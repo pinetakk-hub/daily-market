@@ -1,0 +1,29 @@
+name: Daily Japan Stock Market Update
+on:
+  schedule:
+    # 株探無料版15分ディレイ対応: JST 11:50 / 15:50 / 16:45 / 18:15 (月〜金)
+    - cron: "50 2 * * 1-5"
+    - cron: "50 6 * * 1-5"
+    - cron: "45 7 * * 1-5"
+    - cron: "15 9 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-market-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests beautifulsoup4 openpyxl xlrd
+      - run: python scripts/fetch_market.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add daily-market.json
+          git diff --staged --quiet || git commit -m "chore: update daily market data [skip ci]"
+          git push
