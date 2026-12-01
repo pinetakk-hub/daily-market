@@ -1,9 +1,9 @@
 {
   "patchVersion": 13,
   "dateLabel": "2026年12月1日(火) の相場",
-  "fetchedAt": "19:18",
+  "fetchedAt": "20:23",
   "sourceType": "json",
-  "sourceLabel": "GitHub Actions全自動更新 (12/01 19:18)",
+  "sourceLabel": "GitHub Actions全自動更新 (12/01 20:23)",
   "indices": [
     {
       "name": "日経平均",
@@ -11,7 +11,7 @@
       "diff": "+11,052.57",
       "pct": "+22.42%",
       "isUp": true,
-      "time": "19:18",
+      "time": "20:23",
       "url": "https://kabutan.jp/stock/?code=0000"
     },
     {
@@ -20,7 +20,7 @@
       "diff": "+60.90",
       "pct": "+17.40%",
       "isUp": true,
-      "time": "19:18",
+      "time": "20:23",
       "url": "https://kabutan.jp/stock/?code=0010"
     },
     {
@@ -29,16 +29,16 @@
       "diff": "+3.40",
       "pct": "+0.63%",
       "isUp": true,
-      "time": "19:18",
+      "time": "20:23",
       "url": "https://kabutan.jp/stock/?code=0012"
     },
     {
       "name": "ドル円",
-      "value": "159.73",
-      "diff": "+3.80",
-      "pct": "+2.44%",
+      "value": "159.79",
+      "diff": "+3.86",
+      "pct": "+2.48%",
       "isUp": true,
-      "time": "19:18",
+      "time": "20:24",
       "url": "https://kabutan.jp/stock/?code=0950"
     }
   ],
@@ -66,7 +66,7 @@
     },
     {
       "id": "ma25",
-      "asOf": "12/01 19:18",
+      "asOf": "12/01 20:23",
       "endDate": "2026-12-01",
       "mainValue": "-0.03",
       "valueColor": "down",
@@ -144,7 +144,7 @@
     },
     {
       "id": "rsi",
-      "asOf": "12/01 19:18",
+      "asOf": "12/01 20:23",
       "endDate": "2026-12-01",
       "mainValue": "49.1",
       "badge": {
@@ -218,7 +218,7 @@
     },
     {
       "id": "nt",
-      "asOf": "12/01 19:18",
+      "asOf": "12/01 20:23",
       "endDate": "2026-12-01",
       "mainValue": "146.85",
       "diffText": "前日比 +0.00 (前回 146.85倍)",
