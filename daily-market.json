@@ -1,44 +1,44 @@
 {
   "patchVersion": 13,
-  "dateLabel": "2026年12月1日(火) の相場",
-  "fetchedAt": "20:23",
+  "dateLabel": "2026年12月2日(水) の相場",
+  "fetchedAt": "13:47",
   "sourceType": "json",
-  "sourceLabel": "GitHub Actions全自動更新 (12/01 20:23)",
+  "sourceLabel": "GitHub Actions全自動更新 (12/02 13:47)",
   "indices": [
     {
       "name": "日経平均",
-      "value": "60,355.85",
-      "diff": "+11,052.57",
-      "pct": "+22.42%",
+      "value": "60,874.25",
+      "diff": "+11,570.80",
+      "pct": "+23.47%",
       "isUp": true,
-      "time": "20:23",
+      "time": "13:47",
       "url": "https://kabutan.jp/stock/?code=0000"
     },
     {
       "name": "TOPIX",
-      "value": "411.00",
-      "diff": "+60.90",
-      "pct": "+17.40%",
+      "value": "412.90",
+      "diff": "+62.80",
+      "pct": "+17.94%",
       "isUp": true,
-      "time": "20:23",
+      "time": "13:47",
       "url": "https://kabutan.jp/stock/?code=0010"
     },
     {
       "name": "グロース250",
-      "value": "542.40",
-      "diff": "+3.40",
-      "pct": "+0.63%",
+      "value": "550.10",
+      "diff": "+26.10",
+      "pct": "+4.98%",
       "isUp": true,
-      "time": "20:23",
+      "time": "13:47",
       "url": "https://kabutan.jp/stock/?code=0012"
     },
     {
       "name": "ドル円",
-      "value": "159.79",
-      "diff": "+3.86",
-      "pct": "+2.48%",
+      "value": "160.68",
+      "diff": "+5.12",
+      "pct": "+3.29%",
       "isUp": true,
-      "time": "20:24",
+      "time": "13:47",
       "url": "https://kabutan.jp/stock/?code=0950"
     }
   ],
@@ -56,7 +56,7 @@
       "diffText": "前日比 +0.00倍 (前日 15.42倍)",
       "diffTone": "up",
       "details": [
-        "EPS 3,914円・PBR 1.79倍",
+        "EPS 3,948円・PBR 1.79倍",
         "配当利回り 2.00%・益回り 6.49%"
       ],
       "series": [
@@ -66,21 +66,20 @@
     },
     {
       "id": "ma25",
-      "asOf": "12/01 20:23",
-      "endDate": "2026-12-01",
-      "mainValue": "-0.03",
-      "valueColor": "down",
+      "asOf": "12/02 13:47",
+      "endDate": "2026-12-02",
+      "mainValue": "0.92",
+      "valueColor": "up",
       "badge": {
         "text": "中立圏",
         "tone": "gray"
       },
-      "diffText": "前日比 +0.62pt (前日 -0.65%)",
+      "diffText": "前日比 +0.95pt (前日 -0.03%)",
       "diffTone": "up",
       "details": [
-        "日経平均 60,355.85"
+        "日経平均 60,874.25"
       ],
       "series": [
-        0.7,
         -2.29,
         -2.62,
         -1.58,
@@ -139,22 +138,22 @@
         -5.45,
         -3.08,
         -0.65,
-        -0.03
+        -0.03,
+        0.92
       ]
     },
     {
       "id": "rsi",
-      "asOf": "12/01 20:23",
-      "endDate": "2026-12-01",
-      "mainValue": "49.1",
+      "asOf": "12/02 13:47",
+      "endDate": "2026-12-02",
+      "mainValue": "50.9",
       "badge": {
         "text": "中立",
         "tone": "gray"
       },
-      "diffText": "前日比 +1.0 (前日 48.1)",
+      "diffText": "前日比 +1.8 (前日 49.1)",
       "diffTone": "up",
       "series": [
-        49.6,
         41.2,
         40.7,
         45.3,
@@ -213,15 +212,16 @@
         38.7,
         43.4,
         48.1,
-        49.1
+        49.1,
+        50.9
       ]
     },
     {
       "id": "nt",
-      "asOf": "12/01 20:23",
-      "endDate": "2026-12-01",
-      "mainValue": "146.85",
-      "diffText": "前日比 +0.00 (前回 146.85倍)",
+      "asOf": "12/02 13:47",
+      "endDate": "2026-12-02",
+      "mainValue": "147.43",
+      "diffText": "前日比 +0.58 (前回 146.85倍)",
       "diffTone": "up"
     }
   ],
