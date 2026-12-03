@@ -1,9 +1,9 @@
 {
   "patchVersion": 13,
   "dateLabel": "2026年12月3日(木) の相場",
-  "fetchedAt": "18:23",
+  "fetchedAt": "19:22",
   "sourceType": "json",
-  "sourceLabel": "GitHub Actions全自動更新 (12/03 18:23)",
+  "sourceLabel": "GitHub Actions全自動更新 (12/03 19:22)",
   "indices": [
     {
       "name": "日経平均",
@@ -11,7 +11,7 @@
       "diff": "+11,745.22",
       "pct": "+23.55%",
       "isUp": true,
-      "time": "18:23",
+      "time": "19:22",
       "url": "https://kabutan.jp/stock/?code=0000"
     },
     {
@@ -20,7 +20,7 @@
       "diff": "+69.20",
       "pct": "+19.79%",
       "isUp": true,
-      "time": "18:23",
+      "time": "19:22",
       "url": "https://kabutan.jp/stock/?code=0010"
     },
     {
@@ -29,16 +29,16 @@
       "diff": "+50.40",
       "pct": "+9.68%",
       "isUp": true,
-      "time": "18:23",
+      "time": "19:22",
       "url": "https://kabutan.jp/stock/?code=0012"
     },
     {
       "name": "ドル円",
-      "value": "160.72",
-      "diff": "+4.91",
-      "pct": "+3.15%",
+      "value": "160.46",
+      "diff": "+4.66",
+      "pct": "+2.99%",
       "isUp": true,
-      "time": "18:23",
+      "time": "19:22",
       "url": "https://kabutan.jp/stock/?code=0950"
     }
   ],
@@ -50,23 +50,24 @@
   "sentimentIndicators": [
     {
       "id": "per",
-      "asOf": "12/02 確定",
-      "endDate": "2026-12-02",
-      "mainValue": "15.46",
-      "diffText": "前日比 +0.04倍 (前日 15.42倍)",
+      "asOf": "12/03 確定",
+      "endDate": "2026-12-03",
+      "mainValue": "15.73",
+      "diffText": "前日比 +0.27倍 (前日 15.46倍)",
       "diffTone": "up",
       "details": [
-        "EPS 3,985円・PBR 1.79倍",
-        "配当利回り 1.98%・益回り 6.47%"
+        "EPS 3,917円・PBR 1.82倍",
+        "配当利回り 1.95%・益回り 6.36%"
       ],
       "series": [
         15.42,
-        15.46
+        15.46,
+        15.73
       ]
     },
     {
       "id": "ma25",
-      "asOf": "12/03 18:23",
+      "asOf": "12/03 19:22",
       "endDate": "2026-12-03",
       "mainValue": "2.27",
       "valueColor": "up",
@@ -144,7 +145,7 @@
     },
     {
       "id": "rsi",
-      "asOf": "12/03 18:23",
+      "asOf": "12/03 19:22",
       "endDate": "2026-12-03",
       "mainValue": "53.5",
       "badge": {
@@ -218,11 +219,11 @@
     },
     {
       "id": "nt",
-      "asOf": "12/03 18:23",
+      "asOf": "12/03 19:22",
       "endDate": "2026-12-03",
       "mainValue": "147.11",
-      "diffText": "前日比 -0.43 (前回 147.54倍)",
-      "diffTone": "down"
+      "diffText": "前日比 +0.00 (前回 147.11倍)",
+      "diffTone": "up"
     }
   ],
   "topics": null,
