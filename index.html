@@ -325,7 +325,7 @@
 
   <!-- フッター -->
   <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-[11px] text-slate-500 dark:text-slate-400">
-    <p>日本株マーケットダッシュボード v28（TOPIX・33業種・騰落銘柄数・東証プライム抽出完成版）</p>
+    <p>日本株マーケットダッシュボード v29（全項目自動更新・TOPIX補完完成版）</p>
     <p class="mt-1">※ 本ツールのデータは情報提供を目的としており、投資勧誘を目的としたものではありません。</p>
   </footer>
 
@@ -431,7 +431,7 @@
 
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-slate-800 dark:text-slate-100">scripts/fetch_market.py（v28: TOPIX・33業種・東証プライム修正版）</span>
+              <span class="font-bold text-slate-800 dark:text-slate-100">scripts/fetch_market.py（v29: TOPIX補完・全項目自動更新完成版）</span>
               <div class="flex gap-1.5">
                 <button id="copyPyBtn" type="button" class="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">コピー</button>
                 <button id="dlPyBtn" type="button" class="px-2.5 py-1 rounded-md bg-[#1e5ba8] text-white font-semibold">ダウンロード</button>
@@ -462,9 +462,9 @@
   <script id="tplPythonScript" type="text/plain">#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v28)
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v29)
 Yahoo Finance API (v8) ＋ Yahoo!ファイナンス日本 (finance.yahoo.co.jp) から
-主要4指数・東証33業種・騰落銘柄数・東証プライム各種ランキング(market=tokyo1)・
+主要4指数（TOPIX補完対応）・東証33業種・騰落銘柄数・東証プライム各種ランキング(market=tokyo1)・
 相場ニュース・月次速報を安定取得する完成版。
 """
 
@@ -642,10 +642,10 @@ def fetch_yahoo_jp_quote(yf_code: str, code: str, name: str):
         txt = normalize_symbols(soup.get_text(" ", strip=True))
         price_val, chg_val, pct_val = None, None, None
 
-        # 1) HTML上の「国内指数 3,892.88-23.49-0.60%」形式を最優先で抽出
+        # 1) HTMLテキストから現在値・前日比・％を柔軟に抽出（間に「前日比」等が入る場合にも対応）
         patterns = [
-            rf"{re.escape(yf_code)}[^0-9]{{0,30}}([\d,]+\.\d+)\s*([+-][\d,]+\.\d+)\s*\(?([+-]?\d+\.\d+)%\)?",
-            r"国内指数\s*([\d,]+\.\d+)\s*([+-][\d,]+\.\d+)\s*\(?([+-]?\d+\.\d+)%\)?",
+            rf"{re.escape(yf_code)}[^0-9]{{0,40}}([\d,]+\.\d+)[^0-9+-]{{0,20}}([+-][\d,]+\.\d+)[^0-9+-]{{0,15}}\(?([+-]?\d+\.\d+)%\)?",
+            r"国内指数[^0-9]{0,20}([\d,]+\.\d+)[^0-9+-]{0,20}([+-][\d,]+\.\d+)[^0-9+-]{0,15}\(?([+-]?\d+\.\d+)%\)?",
             r"([\d,]+\.\d+)\s*([+-][\d,]+\.\d+)\s*\(?([+-]?\d+\.\d+)%\)?",
         ]
         for pat in patterns:
@@ -1062,6 +1062,7 @@ def main():
     topix = (
         fetch_yahoo_jp_quote("998405.T", "0010", "TOPIX")
         or fetch_yahoo_api_index("^TOPX", "0010", "TOPIX")
+        or fetch_yahoo_api_index("1306.T", "0010", "TOPIX連動ETF")
         or (prev_indices.get("0010") if is_valid_index(prev_indices.get("0010")) else None)
     )
     growth = (
@@ -1144,7 +1145,7 @@ def main():
         topics.append({"tag": tag, "title": t_title, "tone": tone})
 
     payload = {
-        "patchVersion": 28,
+        "patchVersion": 29,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -1245,13 +1246,13 @@ jobs:
   <!-- アプリケーションロジック -->
   <script>
     // =========================================================================
-    // 1. 定数・ストレージキー（v28: TOPIX・33業種・騰落銘柄数・東証プライム完成版）
+    // 1. 定数・ストレージキー（v29: TOPIX補完・全項目自動更新完成版）
     // =========================================================================
-    const PATCH_VERSION = 28;
+    const PATCH_VERSION = 29;
     const STORAGE_KEYS = {
-      theme: 'jp_market_theme_v28',
-      autoConfig: 'jp_market_autoconfig_v28',
-      cachedData: 'jp_market_cache_v28'
+      theme: 'jp_market_theme_v29',
+      autoConfig: 'jp_market_autoconfig_v29',
+      cachedData: 'jp_market_cache_v29'
     };
 
     const SCHEDULED_SLOTS_JST = ['09:35', '11:50', '15:50', '16:45', '18:15'];
