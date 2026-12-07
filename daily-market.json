@@ -1,15 +1,30 @@
 {
-  "patchVersion": 21,
+  "patchVersion": 26,
   "dateLabel": "2026年12月7日(月) の相場",
-  "updatedAt": "2026-12-07 16:19 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/07 16:19)",
+  "updatedAt": "2026-12-07 17:01 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/07 17:01)",
   "indices": [
     {
       "code": "0000",
       "name": "日経平均株価",
-      "value": "59,801.62",
-      "change": "0.00",
-      "pct": 0.0
+      "value": "59,623.36",
+      "change": "-321.37",
+      "pct": -0.54,
+      "series": [
+        60478.92,
+        60021.82,
+        59477.32,
+        59674.16,
+        59915.19,
+        59918.48,
+        59853.34,
+        59567.84,
+        59827.66,
+        59678.79,
+        59636.97,
+        59572.78,
+        59623.36
+      ]
     },
     {
       "code": "0010",
@@ -28,12 +43,50 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "160.77",
-      "change": "0.00",
-      "pct": 0.0
+      "value": "160.67",
+      "change": "-0.04",
+      "pct": -0.02,
+      "series": [
+        160.75,
+        160.7,
+        160.68,
+        160.87,
+        160.86,
+        160.92,
+        160.94,
+        160.94,
+        160.85,
+        160.86,
+        160.83,
+        160.81,
+        160.67
+      ]
     }
   ],
   "sectors": [],
+  "technicals": [
+    {
+      "label": "東証プライム売買代金",
+      "value": "--",
+      "note": "更新 12/07 17:01 JST"
+    },
+    {
+      "label": "東証プライム騰落比",
+      "value": "--",
+      "note": "値上がり0 / 値下がり0 / 変わらず0"
+    },
+    {
+      "label": "日経平均 現在値",
+      "value": "59,623.36",
+      "note": "前日比 -321.37 (-0.54%)"
+    },
+    {
+      "label": "業種騰落・新高値比",
+      "value": "上昇0 / 下落0",
+      "note": "年初来高値0 / 安値0 (--)"
+    }
+  ],
+  "topics": [],
   "topGainers": [],
   "topLosers": [],
   "highLow": {
@@ -44,5 +97,27 @@
   },
   "turnoverTop": [],
   "news": [],
-  "monthlyReports": []
+  "monthlyReports": [],
+  "diagnostics": [
+    "OK Yahoo[日経平均株価]: 59,623.36 (-321.37 / -0.54%)",
+    "WARN Kabutan[TOPIX] 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/stock/?code=0010",
+    "KEEP [TOPIX]: 前回データを維持 (3,908.51)",
+    "WARN Kabutan[東証グロース250] 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/stock/?code=0012",
+    "KEEP [東証グロース250]: 前回データを維持 (693.32)",
+    "OK Yahoo[ドル / 円]: 160.67 (-0.04 / -0.02%)",
+    "WARN 33業種 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/warning/?mode=9_1",
+    "WARN 騰落銘柄数 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/news/marketnews/?category=1",
+    "WARN 値上がり率 p1 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/warning/?mode=2_1&market=1",
+    "OK 値上がり率: 0件 (全0件)",
+    "WARN 値下がり率 p1 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/warning/?mode=2_2&market=1",
+    "OK 値下がり率: 0件 (全0件)",
+    "WARN 年初来高値 p1 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/warning/?mode=3_3&market=1",
+    "OK 年初来高値: 0件 (全0件)",
+    "WARN 年初来安値 p1 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/warning/?mode=3_4&market=1",
+    "OK 年初来安値: 0件 (全0件)",
+    "WARN 売買代金 p1 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/warning/trading_value_ranking?market=1",
+    "OK 売買代金: 0件 (全0件)",
+    "WARN ニュース 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/news/marketnews/",
+    "WARN 月次速報 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/news/marketnews/?category=3"
+  ]
 }
