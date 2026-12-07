@@ -34,6 +34,23 @@ jobs:
       - name: Fetch latest JP market data
         run: python scripts/fetch_market.py
 
+      - name: Verify fetched market data
+        run: |
+          python - << 'EOF'
+          import json
+          with open('daily-market.json', encoding='utf-8') as f:
+              d = json.load(f)
+          print('=== 更新時刻:', d.get('updatedAt'), 'patchVersion:', d.get('patchVersion'), '===')
+          for x in d.get('indices', []):
+              print('指数:', x.get('name'), x.get('value'), x.get('change'), str(x.get('pct')) + '%')
+          print('33業種:', len(d.get('sectors', [])), '件')
+          b = d.get('breadth') or {}
+          print('騰落銘柄数:', b.get('advancers'), '/', b.get('decliners'), '/', b.get('unchanged'))
+          hl = d.get('highLow', {})
+          print('年初来高値:', len(hl.get('highs', [])), '/', hl.get('highTotal'), '年初来安値:', len(hl.get('lows', [])), '/', hl.get('lowTotal'))
+          print('売買代金上位:', len(d.get('turnoverTop', [])), 'ニュース:', len(d.get('news', [])))
+          EOF
+
       - name: Commit and push daily-market.json
         run: |
           git config --local user.name "github-actions[bot]"
