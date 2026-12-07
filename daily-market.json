@@ -1,8 +1,8 @@
 {
   "patchVersion": 26,
   "dateLabel": "2026年12月7日(月) の相場",
-  "updatedAt": "2026-12-07 17:01 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/07 17:01)",
+  "updatedAt": "2026-12-07 17:06 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/07 17:06)",
   "indices": [
     {
       "code": "0000",
@@ -43,9 +43,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "160.67",
-      "change": "-0.04",
-      "pct": -0.02,
+      "value": "160.62",
+      "change": "-0.08",
+      "pct": -0.05,
       "series": [
         160.75,
         160.7,
@@ -54,12 +54,12 @@
         160.86,
         160.92,
         160.94,
-        160.94,
+        160.93,
         160.85,
         160.86,
         160.83,
         160.81,
-        160.67
+        160.62
       ]
     }
   ],
@@ -68,7 +68,7 @@
     {
       "label": "東証プライム売買代金",
       "value": "--",
-      "note": "更新 12/07 17:01 JST"
+      "note": "更新 12/07 17:06 JST"
     },
     {
       "label": "東証プライム騰落比",
@@ -104,7 +104,7 @@
     "KEEP [TOPIX]: 前回データを維持 (3,908.51)",
     "WARN Kabutan[東証グロース250] 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/stock/?code=0012",
     "KEEP [東証グロース250]: 前回データを維持 (693.32)",
-    "OK Yahoo[ドル / 円]: 160.67 (-0.04 / -0.02%)",
+    "OK Yahoo[ドル / 円]: 160.62 (-0.08 / -0.05%)",
     "WARN 33業種 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/warning/?mode=9_1",
     "WARN 騰落銘柄数 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/news/marketnews/?category=1",
     "WARN 値上がり率 p1 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/warning/?mode=2_1&market=1",
