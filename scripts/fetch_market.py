@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v21)
-修正点:
-1. 全角符号(＋/－/％)を正規化し、主要指数の前日比％が +0.00% になるバグを修正（未取得時は現在値と前日比から逆算）
-2. 東証33業種で上昇業種が抜けるバグを修正し、全33業種を確実に抽出
-3. PC版株探テーブル構造・東証プライム騰落銘柄数・年初来高値/安値・月次速報に対応
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v26)
+総点検・修正点:
+1. 主要指数・為替は Yahoo Finance Chart API (v8) と株探を併用し、前日終値からも検算して 0.00/+0.00% を防止
+2. 株探のPC版・スマホ版どちらのテーブル構造でも見出し検証付きで年初来高値/安値・33業種・売買代金を正確に抽出
+3. 東証プライム騰落銘柄数の抽出で「値上がりは〜」「値上がり：〜」の両表記に対応
+4. テクニカルカード(4枚)と注目材料(3枚)も毎回最新データから自動生成し、全7セクションが確実に更新されるように修正
+5. 取得失敗や0件時は既存の daily-market.json の正常データを保持し、空データ・0.00%で上書きしない
 """
 
 import json
@@ -24,22 +26,43 @@ HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/128.0.0.0 Safari/537.36"
+        "Chrome/131.0.0.0 Safari/537.36"
     ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
     "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
+    "Referer": "https://kabutan.jp/",
+    "Connection": "keep-alive",
+    "Upgrade-Insecure-Requests": "1",
 }
 
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
-STOCK_META_CACHE = {}
+DIAGNOSTICS = []
 
 
-def safe_get(url: str, sleep_sec: float = 0.25, timeout: int = 15):
-    time.sleep(sleep_sec)
-    res = SESSION.get(url, timeout=timeout)
-    res.raise_for_status()
-    res.encoding = res.apparent_encoding or "utf-8"
-    return res
+def log_diag(msg: str):
+    print(msg, flush=True)
+    DIAGNOSTICS.append(msg)
+
+
+def safe_get(url: str, sleep_sec: float = 0.75, timeout: int = 20, retries: int = 2, extra_headers=None):
+    last_err = None
+    for attempt in range(retries + 1):
+        time.sleep(sleep_sec * (attempt + 1))
+        try:
+            res = SESSION.get(url, timeout=timeout, headers=extra_headers)
+            if res.status_code in (403, 429, 500, 502, 503, 504) and attempt < retries:
+                time.sleep(2.0 * (attempt + 1))
+                continue
+            res.raise_for_status()
+            if "json" not in (res.headers.get("Content-Type") or "").lower():
+                res.encoding = res.apparent_encoding or "utf-8"
+            return res
+        except Exception as e:
+            last_err = e
+            if attempt < retries:
+                time.sleep(1.5 * (attempt + 1))
+    raise last_err
 
 
 def normalize_symbols(text: str) -> str:
@@ -129,41 +152,158 @@ def detect_column_indices(table):
 
 
 def find_stock_table(soup: BeautifulSoup):
-    """ページ内から銘柄リンクを含むメインの stock_table を特定する"""
+    """株価・前日比など銘柄一覧テーブルの特徴を持つ table を優先選択する"""
     for tbl in soup.select("table.stock_table"):
-        if tbl.select_one("a[href*='/stock/?code=']"):
+        if tbl.select_one("a[href*='code=']") and len(tbl.select("tr")) >= 2:
             return tbl
+    candidates = []
     for tbl in soup.select("table"):
-        if tbl.select_one("a[href*='/stock/?code=']"):
-            return tbl
+        if tbl.select_one("a[href*='code=']") and len(tbl.select("tr")) >= 2:
+            txt = tbl.get_text(" ", strip=True)
+            score = (2 if "株価" in txt else 0) + (2 if "前日比" in txt else 0) + (1 if "銘柄" in txt else 0)
+            candidates.append((score, len(tbl.select("tr")), tbl))
+    if candidates:
+        candidates.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        return candidates[0][2]
     return None
 
 
-def fetch_stock_meta(code: str):
-    if code in STOCK_META_CACHE:
-        return STOCK_META_CACHE[code]
-    default = {"price": "0", "pct": 0.0, "capOku": 0, "sector": "東証プライム", "market": "P"}
+def fetch_yahoo_index(symbol: str, code: str, name: str):
+    """Yahoo Finance Chart API (v8) から現在値・前日比・前日比％・日中推移を取得"""
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=15m&range=1d"
     try:
-        soup = BeautifulSoup(safe_get(f"https://kabutan.jp/stock/?code={code}", sleep_sec=0.12).text, "html.parser")
-        txt = soup.get_text(" ", strip=True)
-        price_el = soup.select_one("span.kabuka")
-        pct_m = re.search(r"([+-]?\d+\.\d+)%", txt)
-        sec_el = soup.select_one("div#stockinfo_i2 a[href*='themes'], div#stockinfo_i2 div a")
-        mkt = "S" if "東証Ｓ" in txt or "東S" in txt else ("G" if "東証Ｇ" in txt or "東G" in txt else "P")
-        meta = {
-            "price": format_price_str(price_el.get_text(strip=True)) if price_el else "0",
-            "pct": float(pct_m.group(1)) if pct_m else 0.0,
-            "capOku": 0,
-            "sector": sec_el.get_text(strip=True) if sec_el else "東証プライム",
-            "market": mkt,
+        res = safe_get(
+            url,
+            sleep_sec=0.3,
+            timeout=15,
+            retries=1,
+            extra_headers={"Accept": "application/json", "Referer": "https://finance.yahoo.com/"},
+        )
+        data = res.json()
+        result = (data.get("chart", {}).get("result") or [None])[0]
+        if not result:
+            return None
+        meta = result.get("meta") or {}
+        price = meta.get("regularMarketPrice")
+        prev = meta.get("chartPreviousClose") or meta.get("previousClose")
+        if price is None or prev is None or float(prev) <= 0:
+            return None
+        price_f = float(price)
+        prev_f = float(prev)
+        chg_f = price_f - prev_f
+        pct_f = round((chg_f / prev_f) * 100.0, 2)
+
+        closes = (((result.get("indicators") or {}).get("quote") or [{}])[0].get("close")) or []
+        valid_closes = [round(float(x), 2) for x in closes if x is not None]
+        if len(valid_closes) > 12:
+            step = max(1, len(valid_closes) // 12)
+            series = valid_closes[::step][:12]
+            if series[-1] != round(price_f, 2):
+                series.append(round(price_f, 2))
+        else:
+            series = valid_closes
+
+        item = {
+            "code": code,
+            "name": name,
+            "value": f"{price_f:,.2f}",
+            "change": f"{chg_f:+,.2f}",
+            "pct": pct_f,
         }
-        STOCK_META_CACHE[code] = meta
-        return meta
-    except Exception:
-        return default
+        if len(series) >= 2:
+            item["series"] = series
+        log_diag(f"OK Yahoo[{name}]: {item['value']} ({item['change']} / {item['pct']:+.2f}%)")
+        return item
+    except Exception as e:
+        log_diag(f"WARN Yahoo[{name}] 失敗: {e}")
+        return None
 
 
-def fetch_kabutan_warning_stocks(url: str, limit: int = 60, max_pages: int = 4, enrich_meta: bool = False):
+def fetch_kabutan_index(code: str, name: str):
+    """株探の指数ページから現在値・前日比・前日比％を取得（前日終値からの検算付き）"""
+    url = f"https://kabutan.jp/stock/?code={code}"
+    try:
+        soup = BeautifulSoup(safe_get(url, sleep_sec=0.8).text, "html.parser")
+        val_el = soup.select_one("span.kabuka")
+        val_str = ""
+        if val_el:
+            val_str = val_el.get_text(strip=True).replace("円", "").strip()
+        val_num = parse_float(val_str, 0.0)
+
+        page_txt = normalize_symbols(soup.get_text(" ", strip=True))
+        if val_num <= 0:
+            m_now = re.search(r"現在値\s*([\d,]+\.\d+|[\d,]+)", page_txt)
+            if m_now:
+                val_str = m_now.group(1)
+                val_num = parse_float(val_str, 0.0)
+        if val_num <= 0:
+            raise ValueError(f"invalid value: {val_str}")
+
+        info_el = soup.select_one("div#stockinfo_i1")
+        dd_txt = ""
+        if info_el:
+            dd_txt = normalize_symbols(" ".join(d.get_text(" ", strip=True) for d in info_el.select("dl.si_i1_dl1 dd, dd")))
+            if not dd_txt:
+                dd_txt = normalize_symbols(info_el.get_text(" ", strip=True))
+
+        chg_m = re.search(r"([+-][\d,]+\.\d+|[+-][\d,]+)", dd_txt) if dd_txt else None
+        pct_m = re.search(r"([+-]?\d+(?:\.\d+)?)\s*%", dd_txt) if dd_txt else None
+        chg_str = chg_m.group(1) if chg_m else None
+        pct_val = float(pct_m.group(1)) if pct_m else None
+
+        # 前日終値からフォールバック検算（スマホ版等で div#stockinfo_i1 が無い場合の対策）
+        prev_m = re.search(r"前日終値[：:]?\s*([\d,]+\.\d+|[\d,]+)", page_txt)
+        if prev_m:
+            prev_val = parse_float(prev_m.group(1), 0.0)
+            if prev_val > 0 and (chg_str is None or pct_val is None):
+                calc_chg = val_num - prev_val
+                if chg_str is None:
+                    chg_str = f"{calc_chg:+,.2f}"
+                if pct_val is None:
+                    pct_val = round((calc_chg / prev_val) * 100.0, 2)
+
+        if chg_str is None:
+            chg_str = "0.00"
+        chg_num = parse_float(chg_str, 0.0)
+        if (pct_val is None or (pct_val == 0.0 and chg_num != 0.0)) and val_num > 0:
+            prev_val = val_num - chg_num
+            if prev_val > 0:
+                pct_val = round((chg_num / prev_val) * 100.0, 2)
+        if pct_val is None:
+            pct_val = 0.0
+
+        item = {
+            "code": code,
+            "name": name,
+            "value": val_str,
+            "change": chg_str,
+            "pct": pct_val,
+        }
+        log_diag(f"OK Kabutan[{name}]: {item['value']} ({item['change']} / {item['pct']:+.2f}%)")
+        return item
+    except Exception as e:
+        log_diag(f"WARN Kabutan[{name}] 失敗: {e}")
+        return None
+
+
+def fetch_index_robust(code: str, name: str, yahoo_symbol: str = None, prev_item: dict = None):
+    """Yahoo Finance API と株探を併用し、失敗時は前回データを保持"""
+    item = None
+    if yahoo_symbol:
+        item = fetch_yahoo_index(yahoo_symbol, code, name)
+    if not item:
+        item = fetch_kabutan_index(code, name)
+    if item:
+        if prev_item and "series" in prev_item and "series" not in item:
+            item["series"] = prev_item["series"]
+        return item
+    if prev_item:
+        log_diag(f"KEEP [{name}]: 前回データを維持 ({prev_item.get('value')})")
+        return prev_item
+    return None
+
+
+def fetch_kabutan_warning_stocks(url: str, label: str, limit: int = 60, max_pages: int = 2):
     stocks, seen, total_count = [], set(), 0
     is_turnover = "trading_value" in url
 
@@ -171,8 +311,9 @@ def fetch_kabutan_warning_stocks(url: str, limit: int = 60, max_pages: int = 4, 
         sep = "&" if "?" in url else "?"
         page_url = url if page == 1 else f"{url}{sep}page={page}"
         try:
-            soup = BeautifulSoup(safe_get(page_url).text, "html.parser")
-        except Exception:
+            soup = BeautifulSoup(safe_get(page_url, sleep_sec=0.85).text, "html.parser")
+        except Exception as e:
+            log_diag(f"WARN {label} p{page} 失敗: {e}")
             break
 
         if page == 1:
@@ -180,6 +321,8 @@ def fetch_kabutan_warning_stocks(url: str, limit: int = 60, max_pages: int = 4, 
 
         table = find_stock_table(soup)
         if not table:
+            tbl_cnt = len(soup.select("table"))
+            log_diag(f"WARN {label} p{page}: stock_table 未検出 (tables={tbl_cnt}, title={soup.title.get_text(strip=True) if soup.title else ''})")
             break
 
         col_idx = detect_column_indices(table)
@@ -187,27 +330,27 @@ def fetch_kabutan_warning_stocks(url: str, limit: int = 60, max_pages: int = 4, 
         added = 0
 
         for tr in rows:
-            a = tr.select_one("a[href*='/stock/?code=']")
+            a = tr.select_one("a[href*='code=']")
             if not a:
                 continue
-            cm = re.search(r"code=([0-9A-Z]+)", a["href"])
+            cm = re.search(r"code=([0-9A-Z]+)", a.get("href", ""))
             if not cm:
                 continue
             code = cm.group(1)
             if code in seen:
                 continue
 
-            all_cells = [c.get_text(" ", strip=True) for c in tr.select("th, td")]
+            all_cells = [normalize_symbols(c.get_text(" ", strip=True)) for c in tr.select("th, td")]
             row_txt = " ".join(all_cells)
 
-            # 銘柄名取得: PC版はコード列のみにリンクがあるため、銘柄名列のセルを最優先
+            # 銘柄名取得（PC版・スマホ版両対応）
             name = ""
             if col_idx["name"] is not None and col_idx["name"] < len(all_cells):
                 cand_name = all_cells[col_idx["name"]].strip()
                 if cand_name and cand_name != code:
-                    name = re.sub(rf"\b{re.escape(code)}\b.*$", "", cand_name).strip() or cand_name
+                    name = re.sub(rf"\s*{re.escape(code)}\b.*$", "", cand_name).strip() or cand_name
             if not name:
-                name_links = [lk.get_text(" ", strip=True) for lk in tr.select("a[href*='/stock/?code=']")]
+                name_links = [lk.get_text(" ", strip=True) for lk in tr.select("a[href*='code=']")]
                 name = next((t for t in name_links if t and t != code), "")
             if not name and col_idx["code"] is not None and (col_idx["code"] + 1) < len(all_cells):
                 name = all_cells[col_idx["code"] + 1].strip()
@@ -217,8 +360,10 @@ def fetch_kabutan_warning_stocks(url: str, limit: int = 60, max_pages: int = 4, 
             mkt_txt = all_cells[col_idx["market"]] if (col_idx["market"] is not None and col_idx["market"] < len(all_cells)) else row_txt
             mkt_from_row = "S" if ("東S" in mkt_txt or "東Ｓ" in mkt_txt) else ("G" if ("東G" in mkt_txt or "東Ｇ" in mkt_txt) else "P")
 
-            # 株価取得（必ず銘柄名・市場列より後ろから取得し、順位やコードを誤認しない）
-            min_price_col = max([c for c in [col_idx["code"], col_idx["name"], col_idx["market"]] if c is not None] or [1]) + 1
+            # 株価取得（PC版・スマホ版両対応）
+            min_price_col = 1 if (col_idx["code"] is None and col_idx["name"] == 0) else (
+                max([c for c in [col_idx["code"], col_idx["name"], col_idx["market"]] if c is not None] or [1]) + 1
+            )
             price_str = ""
             price_cell_pos = col_idx["price"]
             if price_cell_pos is not None and price_cell_pos < len(all_cells):
@@ -227,9 +372,9 @@ def fetch_kabutan_warning_stocks(url: str, limit: int = 60, max_pages: int = 4, 
             if not price_str:
                 for ci in range(min_price_col, len(all_cells)):
                     cand = all_cells[ci].strip()
-                    if not cand or cand == code or "%" in cand or "％" in cand or ":" in cand:
+                    if not cand or cand == code or "%" in cand or ":" in cand:
                         continue
-                    if cand.startswith(("+", "-", "＋", "－")):
+                    if cand.startswith(("+", "-")):
                         continue
                     formatted = format_price_str(cand)
                     if formatted:
@@ -237,18 +382,18 @@ def fetch_kabutan_warning_stocks(url: str, limit: int = 60, max_pages: int = 4, 
                         price_cell_pos = ci
                         break
 
-            # 前日比％取得（colspan=2 の両列を確認）
+            # 前日比％取得
             pct_val = None
             for pi in col_idx["pct_cols"]:
                 if pi < len(all_cells):
-                    pm = re.search(r"([+-]?\d+(?:\.\d+)?)\s*[%％]", all_cells[pi])
+                    pm = re.search(r"([+-]?\d+(?:\.\d+)?)\s*%", all_cells[pi])
                     if pm:
                         pct_val = float(pm.group(1))
                         break
             if pct_val is None:
                 start_i = (price_cell_pos + 1) if price_cell_pos is not None else min_price_col
                 for c in all_cells[start_i:start_i + 5]:
-                    pm = re.search(r"([+-]?\d+(?:\.\d+)?)\s*[%％]", c)
+                    pm = re.search(r"([+-]?\d+(?:\.\d+)?)\s*%", c)
                     if pm:
                         pct_val = float(pm.group(1))
                         break
@@ -268,9 +413,6 @@ def fetch_kabutan_warning_stocks(url: str, limit: int = 60, max_pages: int = 4, 
                                 turnover_oku = int(round(tv_raw / 100.0))
                                 break
 
-            meta = fetch_stock_meta(code) if enrich_meta else None
-            if (not price_str or price_str == "0") and meta:
-                price_str = meta.get("price", "0")
             if not price_str:
                 continue
 
@@ -278,62 +420,32 @@ def fetch_kabutan_warning_stocks(url: str, limit: int = 60, max_pages: int = 4, 
             stocks.append({
                 "code": code,
                 "name": name,
-                "market": meta["market"] if meta else mkt_from_row,
-                "sector": meta["sector"] if meta else "東証プライム",
+                "market": mkt_from_row,
+                "sector": "東証プライム",
                 "price": price_str,
-                "pct": pct_val if pct_val is not None else (meta["pct"] if meta else 0.0),
+                "pct": pct_val if pct_val is not None else 0.0,
                 "turnoverOku": turnover_oku,
             })
             added += 1
             if len(stocks) >= limit:
+                log_diag(f"OK {label}: {len(stocks)}件 (全{max(total_count, len(stocks))}件)")
                 return stocks, max(total_count, len(stocks))
 
         if added == 0 or (total_count and len(stocks) >= total_count):
             break
 
+    log_diag(f"OK {label}: {len(stocks)}件 (全{max(total_count, len(stocks))}件)")
     return stocks, max(total_count, len(stocks))
-
-
-def fetch_kabutan_index(code: str, name: str, fallback_val: str):
-    try:
-        soup = BeautifulSoup(safe_get(f"https://kabutan.jp/stock/?code={code}", sleep_sec=0.2).text, "html.parser")
-        val_el = soup.select_one("span.kabuka")
-        val_str = val_el.get_text(strip=True).replace("円", "") if val_el else fallback_val
-        info_el = soup.select_one("div#stockinfo_i1") or soup
-        dd_txt = normalize_symbols(" ".join(d.get_text(" ", strip=True) for d in info_el.select("dl.si_i1_dl1 dd, dd")))
-        chg_m = re.search(r"([+-][\d,]+\.\d+|[+-][\d,]+)", dd_txt)
-        pct_m = re.search(r"([+-]?\d+(?:\.\d+)?)\s*%", dd_txt)
-        chg_str = chg_m.group(1) if chg_m else "0.00"
-        pct_val = float(pct_m.group(1)) if pct_m else None
-
-        # ％が取れなかった場合は現在値と前日比から正確に逆算する
-        val_num = parse_float(val_str, 0.0)
-        chg_num = parse_float(chg_str, 0.0)
-        if (pct_val is None or (pct_val == 0.0 and chg_num != 0.0)) and val_num > 0:
-            prev_val = val_num - chg_num
-            if prev_val > 0:
-                pct_val = round((chg_num / prev_val) * 100.0, 2)
-        if pct_val is None:
-            pct_val = 0.0
-
-        return {
-            "code": code,
-            "name": name,
-            "value": val_str,
-            "change": chg_str,
-            "pct": pct_val,
-        }
-    except Exception:
-        return {"code": code, "name": name, "value": fallback_val, "change": "0.00", "pct": 0.0}
 
 
 def fetch_kabutan_sectors():
     sectors = []
     seen_names = set()
     try:
-        soup = BeautifulSoup(safe_get("https://kabutan.jp/warning/?mode=9_1").text, "html.parser")
+        soup = BeautifulSoup(safe_get("https://kabutan.jp/warning/?mode=9_1", sleep_sec=0.85).text, "html.parser")
         table = soup.select_one("table.stock_table") or soup.select_one("table")
         if not table:
+            log_diag("WARN 33業種: table 未検出")
             return sectors
         col_idx = detect_column_indices(table)
         for tr in table.select("tbody tr") or table.select("tr"):
@@ -341,7 +453,6 @@ def fetch_kabutan_sectors():
             if len(tds) < 4:
                 continue
 
-            # 行内で前日比％（最初に出現する％値。利回りは末尾列のため誤認しない）を抽出
             pct_val = None
             for pi in col_idx["pct_cols"]:
                 if pi < len(tds):
@@ -369,47 +480,58 @@ def fetch_kabutan_sectors():
             seen_names.add(name_clean)
             sectors.append({"name": name_clean, "pct": pct_val})
         sectors.sort(key=lambda x: x["pct"], reverse=True)
-    except Exception:
-        pass
+        log_diag(f"OK 33業種: {len(sectors)}業種")
+    except Exception as e:
+        log_diag(f"WARN 33業種 失敗: {e}")
     return sectors[:33]
 
 
 def fetch_kabutan_breadth():
-    """株探の最新市況ニュースから東証プライムの値上がり/値下がり/変わらず銘柄数を抽出"""
+    """株探の最新市況ニュース（最大2記事のみ参照）から東証プライムの騰落銘柄数を抽出"""
     try:
-        soup = BeautifulSoup(safe_get("https://kabutan.jp/news/marketnews/?category=1").text, "html.parser")
-        for tr in soup.select("table.s_news_list tr")[:15]:
+        soup = BeautifulSoup(safe_get("https://kabutan.jp/news/marketnews/?category=1", sleep_sec=0.85).text, "html.parser")
+        checked = 0
+        for tr in soup.select("table.s_news_list tr")[:20]:
             a = tr.select_one("a[href*='/news/']")
             if not a:
                 continue
             title = a.get_text(" ", strip=True)
-            if not any(k in title for k in ("値上がり値下がり銘柄数", "時の日経平均は", "前引け", "大引け")):
+            if not any(k in title for k in ("値上がり値下がり銘柄数", "大引け", "前引け")):
                 continue
             href = a["href"]
             if href.startswith("/"):
                 href = "https://kabutan.jp" + href
-            art = BeautifulSoup(safe_get(href, sleep_sec=0.2).text, "html.parser")
+            checked += 1
+            art = BeautifulSoup(safe_get(href, sleep_sec=0.85).text, "html.parser")
             txt = art.get_text(" ", strip=True)
-            m = re.search(r"値上がり(?:銘柄数)?は\s*([\d,]+).*?値下がり(?:銘柄数)?は\s*([\d,]+)(?:.*?変わらず(?:銘柄数)?は\s*([\d,]+))?", txt)
+            m = re.search(
+                r"値上がり(?:銘柄数)?[は：:]\s*([\d,]+)\s*(?:銘柄)?.*?値下がり(?:銘柄数)?[は：:]\s*([\d,]+)\s*(?:銘柄)?(?:.*?変わらず(?:他|銘柄数)?[は：:]\s*([\d,]+))?",
+                txt,
+            )
             if m:
                 adv = int(m.group(1).replace(",", ""))
                 dec = int(m.group(2).replace(",", ""))
                 unc = int(m.group(3).replace(",", "")) if m.group(3) else max(0, 1546 - adv - dec)
+                tv_m = re.search(r"売買代金は\s*([\d兆億万円,．.]+)", txt)
+                tv_label = tv_m.group(1) if tv_m else f"対象: {adv + dec + unc:,}銘柄"
+                log_diag(f"OK 騰落銘柄数: 上昇{adv} / 下落{dec} / 変わらず{unc}")
                 return {
                     "advancers": adv,
                     "decliners": dec,
                     "unchanged": unc,
-                    "turnoverTrillion": f"対象: {adv + dec + unc:,}銘柄",
+                    "turnoverTrillion": tv_label,
                 }
-    except Exception:
-        pass
+            if checked >= 2:
+                break
+    except Exception as e:
+        log_diag(f"WARN 騰落銘柄数 失敗: {e}")
     return None
 
 
 def fetch_kabutan_news(limit: int = 12):
     items = []
     try:
-        soup = BeautifulSoup(safe_get("https://kabutan.jp/news/marketnews/").text, "html.parser")
+        soup = BeautifulSoup(safe_get("https://kabutan.jp/news/marketnews/", sleep_sec=0.85).text, "html.parser")
         for tr in soup.select("table.s_news_list tr"):
             a = tr.select_one("a[href*='/news/']")
             t = tr.select_one("time")
@@ -425,8 +547,9 @@ def fetch_kabutan_news(limit: int = 12):
             })
             if len(items) >= limit:
                 break
-    except Exception:
-        pass
+        log_diag(f"OK ニュース: {len(items)}件")
+    except Exception as e:
+        log_diag(f"WARN ニュース 失敗: {e}")
     return items
 
 
@@ -434,12 +557,12 @@ def fetch_kabutan_monthly_reports(limit: int = 12):
     reports = []
     seen = set()
     try:
-        soup = BeautifulSoup(safe_get("https://kabutan.jp/news/marketnews/?category=3").text, "html.parser")
+        soup = BeautifulSoup(safe_get("https://kabutan.jp/news/marketnews/?category=3", sleep_sec=0.85).text, "html.parser")
         for tr in soup.select("table.s_news_list tr"):
             a = tr.select_one("a[href*='/news/']")
             if not a:
                 continue
-            title = a.get_text(" ", strip=True)
+            title = normalize_symbols(a.get_text(" ", strip=True))
             if not any(k in title for k in ("月次", "既存店", "全店売上", "月度売上")):
                 continue
             cm = re.search(r"[<＜【\[]([0-9A-Z]{4})[>＞】\]]", title)
@@ -469,56 +592,142 @@ def fetch_kabutan_monthly_reports(limit: int = 12):
             })
             if len(reports) >= limit:
                 break
-    except Exception:
-        pass
+        log_diag(f"OK 月次速報: {len(reports)}件")
+    except Exception as e:
+        log_diag(f"WARN 月次速報 失敗: {e}")
     return reports
 
 
+def load_previous_json(path: Path):
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
 def main():
+    out_path = Path("daily-market.json")
+    prev = load_previous_json(out_path)
+    prev_indices = {i.get("code"): i for i in (prev.get("indices") or []) if isinstance(i, dict)}
+
     now = datetime.now(JST)
     w = WEEKDAYS_JA[now.weekday()]
 
-    indices = [
-        fetch_kabutan_index("0000", "日経平均株価", "59,801.62"),
-        fetch_kabutan_index("0010", "TOPIX", "3,908.51"),
-        fetch_kabutan_index("0012", "東証グロース250", "693.32"),
-        fetch_kabutan_index("0950", "ドル / 円", "160.77"),
+    indices_specs = [
+        ("0000", "日経平均株価", "^N225"),
+        ("0010", "TOPIX", None),
+        ("0012", "東証グロース250", None),
+        ("0950", "ドル / 円", "JPY=X"),
     ]
+    indices = []
+    for code, name, y_sym in indices_specs:
+        item = fetch_index_robust(code, name, y_sym, prev_indices.get(code))
+        if item:
+            indices.append(item)
+
     sectors = fetch_kabutan_sectors()
-    breadth = fetch_kabutan_breadth()
-    gainers, _ = fetch_kabutan_warning_stocks("https://kabutan.jp/warning/?mode=2_1&market=1", limit=15, max_pages=1)
-    losers, _ = fetch_kabutan_warning_stocks("https://kabutan.jp/warning/?mode=2_2&market=1", limit=15, max_pages=1)
-    new_highs, high_total = fetch_kabutan_warning_stocks("https://kabutan.jp/warning/?mode=3_3&market=1", limit=60, max_pages=3)
-    new_lows, low_total = fetch_kabutan_warning_stocks("https://kabutan.jp/warning/?mode=3_4&market=1", limit=60, max_pages=3)
-    turnover_top, _ = fetch_kabutan_warning_stocks("https://kabutan.jp/warning/trading_value_ranking?market=1", limit=15, max_pages=1)
+    if len(sectors) < 10 and prev.get("sectors"):
+        log_diag(f"KEEP 33業種: 今回{len(sectors)}件のため前回({len(prev['sectors'])}件)を維持")
+        sectors = prev["sectors"]
+
+    breadth = fetch_kabutan_breadth() or prev.get("breadth")
+    gainers, _ = fetch_kabutan_warning_stocks("https://kabutan.jp/warning/?mode=2_1&market=1", "値上がり率", limit=15, max_pages=1)
+    losers, _ = fetch_kabutan_warning_stocks("https://kabutan.jp/warning/?mode=2_2&market=1", "値下がり率", limit=15, max_pages=1)
+    new_highs, high_total = fetch_kabutan_warning_stocks("https://kabutan.jp/warning/?mode=3_3&market=1", "年初来高値", limit=60, max_pages=2)
+    new_lows, low_total = fetch_kabutan_warning_stocks("https://kabutan.jp/warning/?mode=3_4&market=1", "年初来安値", limit=60, max_pages=2)
+    turnover_top, _ = fetch_kabutan_warning_stocks("https://kabutan.jp/warning/trading_value_ranking?market=1", "売買代金", limit=15, max_pages=1)
     news = fetch_kabutan_news(limit=12)
     monthly = fetch_kabutan_monthly_reports(limit=12)
 
+    prev_hl = prev.get("highLow") or {}
+    if not new_highs and prev_hl.get("highs"):
+        log_diag("KEEP 年初来高値: 0件のため前回データを維持")
+        new_highs = prev_hl["highs"]
+        high_total = prev_hl.get("highTotal", len(new_highs))
+    if not new_lows and prev_hl.get("lows"):
+        log_diag("KEEP 年初来安値: 0件のため前回データを維持")
+        new_lows = prev_hl["lows"]
+        low_total = prev_hl.get("lowTotal", len(new_lows))
+
+    final_indices = indices if indices else prev.get("indices", [])
+    final_news = news if news else prev.get("news", [])
+
+    # セクション3「テクニカル指標(4枚)」を毎回最新データから自動生成
+    nk = next((x for x in final_indices if x.get("code") == "0000"), None)
+    adv_n = int((breadth or {}).get("advancers") or 0)
+    dec_n = int((breadth or {}).get("decliners") or 0)
+    unc_n = int((breadth or {}).get("unchanged") or 0)
+    ad_ratio = f"{(adv_n / dec_n) * 100:.1f}%" if dec_n > 0 else "--"
+    up_sec = sum(1 for s in sectors if float(s.get("pct") or 0) > 0)
+    dn_sec = sum(1 for s in sectors if float(s.get("pct") or 0) < 0)
+    hl_ratio = f"{(high_total / low_total):.2f}倍" if low_total > 0 else (f"{high_total}件" if high_total > 0 else "--")
+
+    technicals = [
+        {
+            "label": "東証プライム売買代金",
+            "value": (breadth or {}).get("turnoverTrillion") or "--",
+            "note": f"更新 {now.strftime('%m/%d %H:%M')} JST",
+        },
+        {
+            "label": "東証プライム騰落比",
+            "value": ad_ratio,
+            "note": f"値上がり{adv_n} / 値下がり{dec_n} / 変わらず{unc_n}",
+        },
+        {
+            "label": "日経平均 現在値",
+            "value": nk.get("value") if nk else "--",
+            "note": f"前日比 {nk.get('change')} ({float(nk.get('pct') or 0):+.2f}%)" if nk else "--",
+        },
+        {
+            "label": "業種騰落・新高値比",
+            "value": f"上昇{up_sec} / 下落{dn_sec}",
+            "note": f"年初来高値{high_total} / 安値{low_total} ({hl_ratio})",
+        },
+    ]
+
+    # セクション4「注目材料(3枚)」を最新ニュースから自動生成
+    topics = []
+    for n in final_news[:3]:
+        t_title = n.get("title", "")
+        tag = "注目材料"
+        tone = "neutral"
+        if any(k in t_title for k in ("自社株買い", "増配", "上方修正", "最高益", "反発", "続伸", "急伸")):
+            tag, tone = "好材料・強気", "up"
+        elif any(k in t_title for k in ("下方修正", "続落", "反落", "急落", "下落")):
+            tag, tone = "市況・警戒", "down"
+        elif any(k in t_title for k in ("大引け", "前引け", "寄り付き", "業種")):
+            tag = "市況概況"
+        topics.append({"tag": tag, "title": t_title, "tone": tone})
+
     payload = {
-        "patchVersion": 21,
+        "patchVersion": 26,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
-        "indices": indices,
+        "indices": final_indices,
         "sectors": sectors,
-        "topGainers": gainers,
-        "topLosers": losers,
+        "technicals": technicals,
+        "topics": topics if topics else prev.get("topics", []),
+        "topGainers": gainers if gainers else prev.get("topGainers", []),
+        "topLosers": losers if losers else prev.get("topLosers", []),
         "highLow": {
             "highTotal": high_total,
             "lowTotal": low_total,
             "highs": new_highs,
             "lows": new_lows,
         },
-        "turnoverTop": turnover_top,
-        "news": news,
-        "monthlyReports": monthly,
+        "turnoverTop": turnover_top if turnover_top else prev.get("turnoverTop", []),
+        "news": final_news,
+        "monthlyReports": monthly if monthly else prev.get("monthlyReports", []),
+        "diagnostics": DIAGNOSTICS[-25:],
     }
     if breadth:
         payload["breadth"] = breadth
 
-    out_path = Path("daily-market.json")
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {out_path} ({payload['updatedAt']}) highs={len(new_highs)}/{high_total} lows={len(new_lows)}/{low_total}")
+    print(f"Saved {out_path} ({payload['updatedAt']}) indices={len(payload['indices'])} sectors={len(sectors)} highs={len(new_highs)}/{high_total} lows={len(new_lows)}/{low_total}")
 
 
 if __name__ == "__main__":
