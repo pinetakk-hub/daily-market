@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v20)
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v21)
 修正点:
-1. PC版株探テーブル構造（順位|コード|銘柄名|市場|アイコン|株価|空列|前日比[colspan=2]|ニュース|PER|PBR|利回り）に完全対応
-2. リンクがコード列のみに付くPC版でも銘柄名列から正しく名称を取得するよう修正
-3. 東証プライム騰落銘柄数（値上がり/値下がり/変わらず）を市況ニュースから自動取得
-4. 東証33業種も利回り％を誤認しないよう前日比列から厳密抽出
-5. 年初来高値(mode=3_3)・年初来安値(mode=3_4)・東証プライム(market=1)および月次速報対応
+1. 全角符号(＋/－/％)を正規化し、主要指数の前日比％が +0.00% になるバグを修正（未取得時は現在値と前日比から逆算）
+2. 東証33業種で上昇業種が抜けるバグを修正し、全33業種を確実に抽出
+3. PC版株探テーブル構造・東証プライム騰落銘柄数・年初来高値/安値・月次速報に対応
 """
 
 import json
@@ -44,10 +42,23 @@ def safe_get(url: str, sleep_sec: float = 0.25, timeout: int = 15):
     return res
 
 
+def normalize_symbols(text: str) -> str:
+    if not text:
+        return ""
+    return (
+        str(text)
+        .replace("＋", "+")
+        .replace("－", "-")
+        .replace("−", "-")
+        .replace("―", "-")
+        .replace("％", "%")
+    )
+
+
 def parse_float(text: str, default: float = 0.0) -> float:
     if not text:
         return default
-    cleaned = str(text).replace(",", "").replace("＋", "+").replace("－", "-").replace("−", "-")
+    cleaned = normalize_symbols(text).replace(",", "")
     m = re.search(r"[+-]?\d+(?:\.\d+)?", cleaned)
     return float(m.group(0)) if m else default
 
@@ -288,11 +299,23 @@ def fetch_kabutan_index(code: str, name: str, fallback_val: str):
         soup = BeautifulSoup(safe_get(f"https://kabutan.jp/stock/?code={code}", sleep_sec=0.2).text, "html.parser")
         val_el = soup.select_one("span.kabuka")
         val_str = val_el.get_text(strip=True).replace("円", "") if val_el else fallback_val
-        dd_txt = " ".join(d.get_text(" ", strip=True) for d in soup.select("dl.si_i1_dl1 dd, div#stockinfo_i1 dd"))
+        info_el = soup.select_one("div#stockinfo_i1") or soup
+        dd_txt = normalize_symbols(" ".join(d.get_text(" ", strip=True) for d in info_el.select("dl.si_i1_dl1 dd, dd")))
         chg_m = re.search(r"([+-][\d,]+\.\d+|[+-][\d,]+)", dd_txt)
-        pct_m = re.search(r"([+-]?\d+\.\d+)%", dd_txt)
+        pct_m = re.search(r"([+-]?\d+(?:\.\d+)?)\s*%", dd_txt)
         chg_str = chg_m.group(1) if chg_m else "0.00"
-        pct_val = float(pct_m.group(1)) if pct_m else 0.0
+        pct_val = float(pct_m.group(1)) if pct_m else None
+
+        # ％が取れなかった場合は現在値と前日比から正確に逆算する
+        val_num = parse_float(val_str, 0.0)
+        chg_num = parse_float(chg_str, 0.0)
+        if (pct_val is None or (pct_val == 0.0 and chg_num != 0.0)) and val_num > 0:
+            prev_val = val_num - chg_num
+            if prev_val > 0:
+                pct_val = round((chg_num / prev_val) * 100.0, 2)
+        if pct_val is None:
+            pct_val = 0.0
+
         return {
             "code": code,
             "name": name,
@@ -306,6 +329,7 @@ def fetch_kabutan_index(code: str, name: str, fallback_val: str):
 
 def fetch_kabutan_sectors():
     sectors = []
+    seen_names = set()
     try:
         soup = BeautifulSoup(safe_get("https://kabutan.jp/warning/?mode=9_1").text, "html.parser")
         table = soup.select_one("table.stock_table") or soup.select_one("table")
@@ -313,28 +337,36 @@ def fetch_kabutan_sectors():
             return sectors
         col_idx = detect_column_indices(table)
         for tr in table.select("tbody tr") or table.select("tr"):
-            tds = [c.get_text(" ", strip=True) for c in tr.select("th, td")]
+            tds = [normalize_symbols(c.get_text(" ", strip=True)) for c in tr.select("th, td")]
             if len(tds) < 4:
                 continue
+
+            # 行内で前日比％（最初に出現する％値。利回りは末尾列のため誤認しない）を抽出
             pct_val = None
             for pi in col_idx["pct_cols"]:
                 if pi < len(tds):
-                    pm = re.search(r"([+-]?\d+\.\d+)\s*[%％]", tds[pi])
+                    pm = re.search(r"([+-]?\d+(?:\.\d+)?)\s*%", tds[pi])
                     if pm:
                         pct_val = float(pm.group(1))
                         break
             if pct_val is None:
-                pm = re.search(r"([+-]?\d+\.\d+)%", " ".join(tds[:9]))
-                if pm:
-                    pct_val = float(pm.group(1))
+                for c in tds[:10]:
+                    pm = re.search(r"([+-]?\d+(?:\.\d+)?)\s*%", c)
+                    if pm:
+                        pct_val = float(pm.group(1))
+                        break
             if pct_val is None:
                 continue
+
             name_cell = tds[col_idx["name"]] if (col_idx["name"] is not None and col_idx["name"] < len(tds)) else ""
             if not name_cell or not re.search(r"[ぁ-んァ-ヶ一-龠]", name_cell):
                 name_cell = next((c for c in tds if re.search(r"[ぁ-んァ-ヶ一-龠]", c) and "%" not in c), "")
             if not name_cell:
                 continue
             name_clean = re.sub(r"\s*\d{4}$", "", name_cell).strip()
+            if not name_clean or name_clean in ("業種", "銘柄") or name_clean in seen_names:
+                continue
+            seen_names.add(name_clean)
             sectors.append({"name": name_clean, "pct": pct_val})
         sectors.sort(key=lambda x: x["pct"], reverse=True)
     except Exception:
@@ -463,7 +495,7 @@ def main():
     monthly = fetch_kabutan_monthly_reports(limit=12)
 
     payload = {
-        "patchVersion": 20,
+        "patchVersion": 21,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
