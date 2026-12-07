@@ -325,7 +325,7 @@
 
   <!-- フッター -->
   <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-[11px] text-slate-500 dark:text-slate-400">
-    <p>日本株マーケットダッシュボード v27（Yahoo!ファイナンス日本＋API全面移行・安定自動更新版）</p>
+    <p>日本株マーケットダッシュボード v27.1（Yahoo!ファイナンス日本＋API全面移行・構文エラー修正版）</p>
     <p class="mt-1">※ 本ツールのデータは情報提供を目的としており、投資勧誘を目的としたものではありません。</p>
   </footer>
 
@@ -431,7 +431,7 @@
 
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-slate-800 dark:text-slate-100">scripts/fetch_market.py（v27: Yahoo!ファイナンス日本＋API全面移行版）</span>
+              <span class="font-bold text-slate-800 dark:text-slate-100">scripts/fetch_market.py（v27.1: 102行目構文エラー修正版）</span>
               <div class="flex gap-1.5">
                 <button id="copyPyBtn" type="button" class="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">コピー</button>
                 <button id="dlPyBtn" type="button" class="px-2.5 py-1 rounded-md bg-[#1e5ba8] text-white font-semibold">ダウンロード</button>
@@ -560,9 +560,24 @@ def format_price_str(val) -> str:
 
 def extract_preloaded_state(html: str):
     """Yahoo!ファイナンス日本の window.__PRELOADED_STATE__ JSON を抽出"""
-    m = re.search(r"window\.__PRELOADED_STATE__\s*=\s*(\{.*?\})\s*;?\s*</script>", html, re.S)
-    if not m:
-        return None
+    soup = BeautifulSoup(html, "html.parser")
+    for sc in soup.find_all("script"):
+        txt = sc.string or sc.get_text() or ""
+        if "__PRELOADED_STATE__" not in txt:
+            continue
+        m = re.search(r"window\.__PRELOADED_STATE__\s*=\s*(\{.*\})", txt, re.S)
+        if m:
+            raw = m.group(1).strip().rstrip(";")
+            try:
+                return json.loads(raw)
+            except Exception:
+                end_idx = raw.rfind("}")
+                while end_idx > 0:
+                    try:
+                        return json.loads(raw[: end_idx + 1])
+                    except Exception:
+                        end_idx = raw.rfind("}", 0, end_idx)
+    return None
     try:
         return json.loads(m.group(1))
     except Exception:
