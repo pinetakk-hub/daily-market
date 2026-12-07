@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v28)
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v29)
 Yahoo Finance API (v8) ＋ Yahoo!ファイナンス日本 (finance.yahoo.co.jp) から
-主要4指数・東証33業種・騰落銘柄数・東証プライム各種ランキング(market=tokyo1)・
+主要4指数（TOPIX補完対応）・東証33業種・騰落銘柄数・東証プライム各種ランキング(market=tokyo1)・
 相場ニュース・月次速報を安定取得する完成版。
 """
 
@@ -181,10 +181,10 @@ def fetch_yahoo_jp_quote(yf_code: str, code: str, name: str):
         txt = normalize_symbols(soup.get_text(" ", strip=True))
         price_val, chg_val, pct_val = None, None, None
 
-        # 1) HTML上の「国内指数 3,892.88-23.49-0.60%」形式を最優先で抽出
+        # 1) HTMLテキストから現在値・前日比・％を柔軟に抽出（間に「前日比」等が入る場合にも対応）
         patterns = [
-            rf"{re.escape(yf_code)}[^0-9]{{0,30}}([\d,]+\.\d+)\s*([+-][\d,]+\.\d+)\s*\(?([+-]?\d+\.\d+)%\)?",
-            r"国内指数\s*([\d,]+\.\d+)\s*([+-][\d,]+\.\d+)\s*\(?([+-]?\d+\.\d+)%\)?",
+            rf"{re.escape(yf_code)}[^0-9]{{0,40}}([\d,]+\.\d+)[^0-9+-]{{0,20}}([+-][\d,]+\.\d+)[^0-9+-]{{0,15}}\(?([+-]?\d+\.\d+)%\)?",
+            r"国内指数[^0-9]{0,20}([\d,]+\.\d+)[^0-9+-]{0,20}([+-][\d,]+\.\d+)[^0-9+-]{0,15}\(?([+-]?\d+\.\d+)%\)?",
             r"([\d,]+\.\d+)\s*([+-][\d,]+\.\d+)\s*\(?([+-]?\d+\.\d+)%\)?",
         ]
         for pat in patterns:
@@ -601,6 +601,7 @@ def main():
     topix = (
         fetch_yahoo_jp_quote("998405.T", "0010", "TOPIX")
         or fetch_yahoo_api_index("^TOPX", "0010", "TOPIX")
+        or fetch_yahoo_api_index("1306.T", "0010", "TOPIX連動ETF")
         or (prev_indices.get("0010") if is_valid_index(prev_indices.get("0010")) else None)
     )
     growth = (
@@ -683,7 +684,7 @@ def main():
         topics.append({"tag": tag, "title": t_title, "tone": tone})
 
     payload = {
-        "patchVersion": 28,
+        "patchVersion": 29,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
