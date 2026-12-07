@@ -1,18 +1,48 @@
 {
-  "patchVersion": 18,
-  "dateLabel": "2026年12月4日(金) の相場",
-  "updatedAt": "2026-12-04 19:17 JST",
-  "sourceLabel": "GitHub Actions自動更新 (2026/12/04 19:17)",
-  "indices": [],
-  "highLow": {
-    "marketScope": "東証プライム",
-    "newHighTotal": 0,
-    "newLowTotal": 0,
-    "newHighs": [],
-    "newLows": []
-  },
+  "patchVersion": 20,
+  "dateLabel": "2026年12月7日(月) の相場",
+  "updatedAt": "2026-12-07 10:50 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/07 10:50)",
+  "indices": [
+    {
+      "code": "0000",
+      "name": "日経平均株価",
+      "value": "59,801.62",
+      "change": "0.00",
+      "pct": 0.0
+    },
+    {
+      "code": "0010",
+      "name": "TOPIX",
+      "value": "3,908.51",
+      "change": "0.00",
+      "pct": 0.0
+    },
+    {
+      "code": "0012",
+      "name": "東証グロース250",
+      "value": "693.32",
+      "change": "0.00",
+      "pct": 0.0
+    },
+    {
+      "code": "0950",
+      "name": "ドル / 円",
+      "value": "160.77",
+      "change": "0.00",
+      "pct": 0.0
+    }
+  ],
+  "sectors": [],
   "topGainers": [],
   "topLosers": [],
+  "highLow": {
+    "highTotal": 0,
+    "lowTotal": 0,
+    "highs": [],
+    "lows": []
+  },
   "turnoverTop": [],
+  "news": [],
   "monthlyReports": []
 }
