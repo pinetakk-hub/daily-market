@@ -980,6 +980,10 @@ jobs:
     };
 
     const SCHEDULED_SLOTS_JST = ['09:35', '11:50', '15:50', '16:45', '18:15'];
+    const DEFAULT_REMOTE_JSON_URLS = [
+      'https://pinetakk-hub.github.io/daily-market/daily-market.json',
+      'https://raw.githubusercontent.com/pinetakk-hub/daily-market/main/daily-market.json'
+    ];
 
     // =========================================================================
     // 2. 基準データ（2026年12月7日 10:00〜10:17確認の実データ）
@@ -1664,18 +1668,25 @@ jobs:
 
       try {
         const candidates = [];
+        const addCandidate = (rawUrl) => {
+          const u = (rawUrl || '').trim();
+          if (!u) return;
+          const withBust = `${u}${u.includes('?') ? '&' : '?'}${bust}`;
+          if (!candidates.includes(withBust)) candidates.push(withBust);
+        };
         const bust = `t=${Date.now()}`;
         if (autoConfig.jsonUrl && autoConfig.jsonUrl.trim()) {
-          const u = autoConfig.jsonUrl.trim();
-          candidates.push(`${u}${u.includes('?') ? '&' : '?'}${bust}`);
+          addCandidate(autoConfig.jsonUrl);
         } else if (location.protocol.startsWith('http') && !location.hostname.includes('googleusercontent') && !location.hostname.includes('gemini')) {
-          candidates.push(`./daily-market.json?${bust}`);
+          addCandidate('./daily-market.json');
         }
+        // プレビュー画面・ローカル・相対パス失敗時でも最新JSONを取得できるようフォールバック追加
+        DEFAULT_REMOTE_JSON_URLS.forEach(addCandidate);
 
         for (const url of candidates) {
           try {
             appendFetchLog(`外部JSON取得試行 (${reason}): ${url}`);
-            const res = await fetchWithTimeout(url, 5000);
+            const res = await fetchWithTimeout(url, 8000);
             const data = await res.json();
             if (data && Array.isArray(data.indices) && data.indices.length > 0) {
               MARKET_DATA = mergeMarketData(DEFAULT_MARKET_DATA, {
@@ -1687,16 +1698,16 @@ jobs:
               saveCachedMarketData(MARKET_DATA);
               fetched = true;
               appendFetchLog(`外部JSON取得成功: ${MARKET_DATA.dateLabel} / 高値${MARKET_DATA.highLow.highTotal}件 安値${MARKET_DATA.highLow.lowTotal}件`);
-              if (!silent) showToast('最新の相場データを取り込みました', 'success');
+              if (!silent) showToast(`最新の相場データを取り込みました (${MARKET_DATA.updatedAt})`, 'success');
               break;
             }
           } catch (err) {
-            appendFetchLog(`外部JSON未検出 (${err.message})`);
+            appendFetchLog(`外部JSON取得スキップ (${err.message})`);
           }
         }
 
         if (!fetched && !silent) {
-          showToast('外部JSON未検出のため内蔵スナップショットを表示中', 'info');
+          showToast('外部JSONを取得できませんでした（自動更新・連携→取得ログを確認）', 'error');
         }
       } catch (err) {
         appendFetchLog(`取得エラー: ${err.message}`);
