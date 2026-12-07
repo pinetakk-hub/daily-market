@@ -1,8 +1,8 @@
 {
   "patchVersion": 29,
   "dateLabel": "2026年12月7日(月) の相場",
-  "updatedAt": "2026-12-07 18:10 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/07 18:10)",
+  "updatedAt": "2026-12-07 19:29 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/07 19:29)",
   "indices": [
     {
       "code": "0000",
@@ -72,9 +72,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "160.48",
-      "change": "-0.23",
-      "pct": -0.14,
+      "value": "160.41",
+      "change": "-0.30",
+      "pct": -0.19,
       "series": [
         160.75,
         160.75,
@@ -88,7 +88,7 @@
         160.72,
         160.72,
         160.59,
-        160.48
+        160.41
       ]
     }
   ],
@@ -229,13 +229,13 @@
   "technicals": [
     {
       "label": "東証プライム売買代金",
-      "value": "8兆347億円",
-      "note": "更新 12/07 18:10 JST"
+      "value": "対象: 1,496銘柄",
+      "note": "更新 12/07 19:29 JST"
     },
     {
       "label": "東証プライム騰落比",
       "value": "70.6%",
-      "note": "値上がり617 / 値下がり874 / 変わらず55"
+      "note": "値上がり619 / 値下がり877 / 変わらず50"
     },
     {
       "label": "日経平均 現在値",
@@ -251,17 +251,17 @@
   "topics": [
     {
       "tag": "好材料・強気",
-      "title": "アジア株市況-香港ハンセンは5日ぶり反発　中央政治局会議が開催 17:50 トレーダーズ・ウェブ",
+      "title": "本日の【自社株買い】銘柄　(7日大引け後 発表分) 19:20 株探ニュース",
       "tone": "up"
     },
     {
-      "tag": "市況・警戒",
-      "title": "欧州株市況-まちまち　独DAXは下落　ハイテク株が安い 17:50 トレーダーズ・ウェブ",
-      "tone": "down"
+      "tag": "注目材料",
+      "title": "〔中国・香港株式〕まちまち＝不動産不況改善を巡る中央政治局の表明で（7日） 19:11 時事通信",
+      "tone": "neutral"
     },
     {
       "tag": "注目材料",
-      "title": "欧州主要株価指数一覧 17:42 フィスコ",
+      "title": "大証ナイト19時6分時点、59690円で推移/先物ＯＰ市場ウォッチ 19:07 フィスコ",
       "tone": "neutral"
     }
   ],
@@ -1161,6 +1161,56 @@
   ],
   "news": [
     {
+      "time": "19:20",
+      "title": "本日の【自社株買い】銘柄　(7日大引け後 発表分) 19:20 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/18b870e1d1df84031817ef96519fa8a8cee9e223"
+    },
+    {
+      "time": "19:11",
+      "title": "〔中国・香港株式〕まちまち＝不動産不況改善を巡る中央政治局の表明で（7日） 19:11 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/fb2eff5962c4701a3c2c1551307e6c8bc8da0f49"
+    },
+    {
+      "time": "19:07",
+      "title": "大証ナイト19時6分時点、59690円で推移/先物ＯＰ市場ウォッチ 19:07 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/e234705cb537b0a63f80e12a6cc6acb587c96576"
+    },
+    {
+      "time": "19:04",
+      "title": "欧州為替:ドル・円は下げ渋り、ユーロ・ドルは上昇一服 19:04 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/991ca15c0f2ff41636c1762ca599e79c3c77441b"
+    },
+    {
+      "time": "18:50",
+      "title": "本日の【株式分割】銘柄　(7日大引け後 発表分) 18:50 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/ed098654d17dc1eba8c92339c8d8be530d61ecd8"
+    },
+    {
+      "time": "18:40",
+      "title": "本日の【増資・売り出し】銘柄　(7日大引け後 発表分) 18:40 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/38dbeb1385f47d0d2935396924232a0db5d3dfe4"
+    },
+    {
+      "time": "18:34",
+      "title": "欧州為替:ドル・円は軟調、ドル売り続く 18:34 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/6421c894db18e8211b5ab7bf3cca46f328af6b85"
+    },
+    {
+      "time": "18:22",
+      "title": "【↓】日経平均 大引け｜ 続落、朝高もAI・半導体関連の一角が売られる (12月7日) 18:22 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/ae9bb111968cc76c4ad013b80e1a9292dd7e46f0"
+    },
+    {
+      "time": "18:15",
+      "title": "日経平均テクニカル:続落、連日の25日線割れ 18:15 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/39123a95da3f354c3492e8f9499855f284b3bb76"
+    },
+    {
+      "time": "18:09",
+      "title": "2026年12月7日公表の日経225先物証拠金/先物ＯＰ市場ウォッチ 18:09 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/6268cd4a7c85b1cd63146e4acb588c83ab4abe94"
+    },
+    {
       "time": "17:50",
       "title": "アジア株市況-香港ハンセンは5日ぶり反発　中央政治局会議が開催 17:50 トレーダーズ・ウェブ",
       "url": "https://finance.yahoo.co.jp/news/detail/5280ee10cf265ab3c9cd6706218b5eda5f060a57"
@@ -1169,56 +1219,6 @@
       "time": "17:50",
       "title": "欧州株市況-まちまち　独DAXは下落　ハイテク株が安い 17:50 トレーダーズ・ウェブ",
       "url": "https://finance.yahoo.co.jp/news/detail/7cfe2edebd5b1befaae493efff9cb0845af2433d"
-    },
-    {
-      "time": "17:42",
-      "title": "欧州主要株価指数一覧 17:42 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/74868c8f008c072e3d5404a162e173194dd567f8"
-    },
-    {
-      "time": "17:40",
-      "title": "２２５オプション・コール（期近・１２月７日・権利行使価格６万円） 17:40 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/e28edb8c86b19b9cc3d87eee302f1c5677f99c91"
-    },
-    {
-      "time": "17:40",
-      "title": "２２５先物ミニ・日々手口情報（期近・１２月７日） 17:40 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/a8df0a235995ffbf21cc499ef8d2fabbf30709d2"
-    },
-    {
-      "time": "17:39",
-      "title": "２２５オプション・プット（期近・１２月７日・権利行使価格５万９０００円） 17:39 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/4427f0980e8cf30f27e4a079e392724ca28a7a4d"
-    },
-    {
-      "time": "17:39",
-      "title": "２２５先物ラージ・日々手口情報（期近・１２月７日） 17:39 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/bba17a6c5378a7c360a7916e080949ac1bb3f01a"
-    },
-    {
-      "time": "17:33",
-      "title": "[PTS]ナイトタイムセッション17時30分時点　上昇113銘柄・下落74銘柄（東証終値比） 17:33 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/25ac95064a8de819667135acf4a33f83d9952298"
-    },
-    {
-      "time": "17:32",
-      "title": "東京為替:ドル・円は反落、午後は上昇分を削る 17:32 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/e98881dd93f2b42f11b92901f8b73a8924b6a0b6"
-    },
-    {
-      "time": "17:25",
-      "title": "欧米為替見通し: ドル・円は伸び悩みか、ドルに買戻しも米政策決定を見極め 17:25 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/abba37a1bb7b09c974cbf07afe2ae44de13b3ebb"
-    },
-    {
-      "time": "17:23",
-      "title": "〔東南アジア株式〕大半が下落（7日中盤） 17:23 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/70b3a521a3e11683c89db4ba180b728e0d07c46f"
-    },
-    {
-      "time": "17:13",
-      "title": "〔東京外為〕ドル、160円台後半＝調整売りで下落（7日午後5時） 17:13 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/9dd5807dc0c57fc7df51baafa1d2245a6eef21c5"
     }
   ],
   "monthlyReports": [],
@@ -1229,10 +1229,8 @@
     "OK YahooAPI[TOPIX連動ETF]: 409.20 (-2.00 / -0.49%)",
     "WARN YahooJP[東証グロース250](998407.O): 価格抽出できず",
     "OK YahooAPI[東証グロース250ETF]: 543.50 (-5.40 / -0.98%)",
-    "OK YahooAPI[ドル / 円]: 160.48 (-0.23 / -0.14%)",
-    "OK YahooJP騰落銘柄数: 上昇617 / 下落874 / 変わらず55",
-    "OK YahooJP(株探記事) 33業種: 33業種",
-    "OK YahooJPニュース: 12件 / 33業種: 33件 / 月次: 0件",
+    "OK YahooAPI[ドル / 円]: 160.41 (-0.30 / -0.19%)",
+    "OK YahooJPニュース: 12件 / 33業種: 0件 / 月次: 0件",
     "OK YahooJP[値上がり率]: 0件 (全619件)",
     "OK YahooJP[値下がり率]: 0件 (全878件)",
     "OK YahooJP-HTML[年初来高値]: 60件 (全62件)",
@@ -1240,9 +1238,9 @@
     "OK YahooJP-HTML[売買代金]: 15件 (全1552件)"
   ],
   "breadth": {
-    "advancers": 617,
-    "decliners": 874,
-    "unchanged": 55,
-    "turnoverTrillion": "8兆347億円"
+    "advancers": 619,
+    "decliners": 877,
+    "unchanged": 50,
+    "turnoverTrillion": "対象: 1,496銘柄"
   }
 }
