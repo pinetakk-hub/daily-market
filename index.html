@@ -106,6 +106,7 @@
         <a href="#sec-highlow" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">5. 年初来高値・安値</a>
         <a href="#sec-turnover" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">6. 売買代金・適時開示</a>
         <a href="#sec-monthly" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">7. 月次速報</a>
+        <a href="#sec-activist" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">8. アクティビスト</a>
       </nav>
     </div>
   </header>
@@ -123,21 +124,6 @@
         <span id="indicesTimestamp" class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">更新: 2026-12-07 15:30 JST</span>
       </div>
       <div id="indicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
-    </section>
-
-    <!-- アクティビスト大量保有・買い増し速報（該当報告があるときだけ自動表示） -->
-    <section id="sec-activist" class="hidden scroll-mt-28">
-      <div class="bg-amber-50/80 dark:bg-amber-950/25 rounded-xl border border-amber-300/90 dark:border-amber-700/70 border-l-4 border-l-amber-500 shadow-sm p-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-amber-200/80 dark:border-amber-800/60">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-            <h2 class="text-sm sm:text-base font-extrabold text-amber-900 dark:text-amber-300">アクティビスト大量保有・買い増し速報</h2>
-            <span id="activistCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-200/80 dark:bg-amber-900/70 text-amber-900 dark:text-amber-200 tabular-nums">0件</span>
-          </div>
-          <span class="text-[11px] text-amber-700 dark:text-amber-400">大量保有報告書・買い増し関連ニュース自動抽出</span>
-        </div>
-        <div id="activistList" class="divide-y divide-amber-200/60 dark:divide-amber-800/40 max-h-[260px] overflow-y-auto pr-1"></div>
-      </div>
     </section>
 
     <!-- 2. 東証33業種 騰落率 -->
@@ -333,6 +319,21 @@
       </div>
 
       <div id="monthlyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- 8. アクティビスト大量保有・買い増し速報（常時表示） -->
+    <section id="sec-activist" class="scroll-mt-28">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-1 h-5 rounded-full bg-amber-500"></span>
+          <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">アクティビスト大量保有・買い増し速報</h2>
+          <span id="activistCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 tabular-nums">0件</span>
+        </div>
+        <span class="text-[11px] text-slate-500 dark:text-slate-400">大量保有報告書・買い増し関連ニュース自動抽出</span>
+      </div>
+      <div id="activistCard" class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
+        <div id="activistList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[300px] overflow-y-auto pr-1"></div>
+      </div>
     </section>
 
   </main>
@@ -991,19 +992,27 @@ jobs:
     }
 
     function renderActivist() {
-      const sec = document.getElementById('sec-activist');
       const listEl = document.getElementById('activistList');
       const countEl = document.getElementById('activistCountBadge');
-      if (!sec || !listEl) return;
+      const cardEl = document.getElementById('activistCard');
+      if (!listEl) return;
 
       const list = Array.isArray(MARKET_DATA.activistHoldings) ? MARKET_DATA.activistHoldings : [];
+      if (countEl) countEl.textContent = `${list.length}件`;
+
+      if (cardEl) {
+        if (list.length > 0) {
+          cardEl.className = 'bg-amber-50/60 dark:bg-amber-950/20 rounded-xl border border-amber-300/90 dark:border-amber-700/70 border-l-4 border-l-amber-500 shadow-sm p-4';
+        } else {
+          cardEl.className = 'bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4';
+        }
+      }
+
       if (list.length === 0) {
-        sec.classList.add('hidden');
+        listEl.innerHTML = '<p class="py-6 text-center text-xs text-slate-400">本日のアクティビスト大量保有・買い増し報告はありません</p>';
         return;
       }
 
-      sec.classList.remove('hidden');
-      if (countEl) countEl.textContent = `${list.length}件`;
       listEl.innerHTML = list.map(item => `
         <a href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer"
            class="flex items-start justify-between gap-3 py-2.5 px-2 rounded-lg hover:bg-amber-100/70 dark:hover:bg-amber-900/30 transition">
@@ -1261,13 +1270,13 @@ jobs:
     function renderAll() {
       renderHeaderMeta();
       renderIndices();
-      renderActivist();
       renderSectors();
       renderTechnicals();
       renderMovers();
       renderHighLow();
       renderTurnoverAndNews();
       renderMonthly();
+      renderActivist();
     }
 
     // =========================================================================
