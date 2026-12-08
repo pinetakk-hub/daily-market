@@ -247,9 +247,10 @@ def fetch_yahoo_jp_ranking(ranking_type: str, label: str, limit: int = 50, max_p
     """Yahoo!ファイナンス日本の東証プライムランキング (market=tokyo1) から銘柄リストを取得"""
     stocks, seen, total_count = [], set(), 0
     is_turnover = "tradingValue" in ranking_type
+    extra_q = "&term=daily" if ranking_type in ("up", "down", "tradingValueHigh") else ""
 
     for page in range(1, max_pages + 1):
-        url = f"https://finance.yahoo.co.jp/stocks/ranking/{ranking_type}?market=tokyo1&page={page}"
+        url = f"https://finance.yahoo.co.jp/stocks/ranking/{ranking_type}?market=tokyo1{extra_q}&page={page}"
         try:
             html = safe_get(url, sleep_sec=0.45, timeout=12).text
         except Exception as e:
@@ -266,7 +267,10 @@ def fetch_yahoo_jp_ranking(ranking_type: str, label: str, limit: int = 50, max_p
                     for k in ("totalCount", "total", "totalNumber"):
                         if isinstance(obj.get(k), int) and obj[k] > total_count:
                             total_count = obj[k]
-                    if "code" in obj and ("name" in obj or "stockName" in obj) and ("price" in obj or "closePrice" in obj):
+                    has_code = "code" in obj or "stockCode" in obj
+                    has_name = "name" in obj or "stockName" in obj
+                    has_price = any(k in obj for k in ("price", "closePrice", "tradePrice", "displayPrice", "savePrice"))
+                    if has_code and has_name and has_price:
                         found.append(obj)
                     for v in obj.values():
                         found.extend(find_ranking_items(v))
@@ -276,16 +280,20 @@ def fetch_yahoo_jp_ranking(ranking_type: str, label: str, limit: int = 50, max_p
                 return found
 
             for it in find_ranking_items(state):
-                code = str(it.get("code") or "").replace(".T", "").strip()
+                code = str(it.get("code") or it.get("stockCode") or "").replace(".T", "").strip()
                 if not re.match(r"^[0-9A-Z]{4}$", code) or code in seen:
                     continue
                 name = str(it.get("name") or it.get("stockName") or "").strip()
-                price_str = format_price_str(it.get("price") or it.get("closePrice"))
+                price_raw = (
+                    it.get("price") or it.get("closePrice") or it.get("tradePrice")
+                    or it.get("displayPrice") or it.get("savePrice")
+                )
+                price_str = format_price_str(price_raw)
                 if not name or not price_str:
                     continue
                 pct_raw = it.get("priceChangeRate")
                 if pct_raw is None:
-                    pct_raw = it.get("changeRate") or it.get("percentChange") or 0
+                    pct_raw = it.get("changeRate") or it.get("percentChange") or it.get("changePriceRate") or 0
                 pct_val = parse_float(str(pct_raw), 0.0)
                 tv_oku = 0
                 if is_turnover:
@@ -335,7 +343,7 @@ def fetch_yahoo_jp_ranking(ranking_type: str, label: str, limit: int = 50, max_p
                     t = normalize_symbols(td.get_text(" ", strip=True))
                     if "%" in t or code in t or not re.search(r"\d", t):
                         continue
-                    cand = re.search(r"^([\d,]+(?:\.\d+)?)$", t)
+                    cand = re.search(r"^([\d,]+(?:\.\d+)?)(?:\s|$|円)", t)
                     if cand:
                         price_str = format_price_str(cand.group(1))
                         if price_str:
@@ -794,7 +802,8 @@ def main():
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
         f"Saved {out_path} ({payload['updatedAt']}) indices={len(indices)} sectors={len(sectors)} "
-        f"highs={len(new_highs)}/{high_total} lows={len(new_lows)}/{low_total} activist={len(activist_holdings)}"
+        f"gainers={len(gainers)} losers={len(losers)} highs={len(new_highs)}/{high_total} "
+        f"lows={len(new_lows)}/{low_total} activist={len(activist_holdings)}"
     )
 
 
