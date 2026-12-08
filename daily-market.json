@@ -1,8 +1,8 @@
 {
   "patchVersion": 30,
   "dateLabel": "2026年12月8日(火) の相場",
-  "updatedAt": "2026-12-08 17:08 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/08 17:08)",
+  "updatedAt": "2026-12-08 17:49 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/08 17:49)",
   "indices": [
     {
       "code": "0000",
@@ -72,23 +72,23 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "160.52",
-      "change": "+0.21",
-      "pct": 0.13,
+      "value": "160.57",
+      "change": "+0.25",
+      "pct": 0.16,
       "series": [
         160.23,
-        160.28,
-        160.35,
+        160.3,
         160.31,
-        160.32,
-        160.42,
         160.41,
-        160.47,
-        160.44,
+        160.41,
+        160.46,
         160.52,
         160.53,
-        160.57,
-        160.52
+        160.53,
+        160.46,
+        160.47,
+        160.54,
+        160.57
       ]
     }
   ],
@@ -230,7 +230,7 @@
     {
       "label": "東証プライム売買代金",
       "value": "7兆8,030億円",
-      "note": "更新 12/08 17:08 JST"
+      "note": "更新 12/08 17:49 JST"
     },
     {
       "label": "東証プライム騰落比",
@@ -251,17 +251,17 @@
   "topics": [
     {
       "tag": "注目材料",
-      "title": "225ナイト・セッションは日中終値比60円安の59870円で開始/先物ＯＰ市場ウォッチ 17:02 フィスコ",
+      "title": "２２５オプション・コール（期近・１２月８日・権利行使価格６万１０００円） 17:40 ウエルスアドバイザー",
       "tone": "neutral"
     },
     {
-      "tag": "好材料・強気",
-      "title": "〔ソウル株式〕3日ぶり反発＝半導体株下落で押し目買い（8日） 17:01 時事通信",
-      "tone": "up"
+      "tag": "注目材料",
+      "title": "２２５オプション・プット（期近・１２月８日・権利行使価格５万９０００円） 17:39 ウエルスアドバイザー",
+      "tone": "neutral"
     },
     {
       "tag": "注目材料",
-      "title": "＜マ-ケット日報＞　2026年12月8日 16:47 株探ニュース",
+      "title": "２２５先物ミニ・日々手口情報（期近・１２月８日） 17:39 ウエルスアドバイザー",
       "tone": "neutral"
     }
   ],
@@ -1315,6 +1315,46 @@
   ],
   "news": [
     {
+      "time": "17:40",
+      "title": "２２５オプション・コール（期近・１２月８日・権利行使価格６万１０００円） 17:40 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/6781fde5065aa6852f57d475e21dc79eafcd31e9"
+    },
+    {
+      "time": "17:39",
+      "title": "２２５オプション・プット（期近・１２月８日・権利行使価格５万９０００円） 17:39 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/80075e64ae1b2fcb7cc3c18f659e3a18b6ee70fa"
+    },
+    {
+      "time": "17:39",
+      "title": "２２５先物ミニ・日々手口情報（期近・１２月８日） 17:39 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/063c458cb95cf92c241cdfe7904ce14c654632e9"
+    },
+    {
+      "time": "17:39",
+      "title": "２２５先物ラージ・日々手口情報（期近・１２月８日） 17:39 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/51c04f11eb1d277b77540caefbe7deebb7df1766"
+    },
+    {
+      "time": "17:33",
+      "title": "[PTS]ナイトタイムセッション17時30分時点　上昇89銘柄・下落114銘柄（東証終値比） 17:33 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/89f3c01150fb83839211971c17df985ff148f1cf"
+    },
+    {
+      "time": "17:28",
+      "title": "東京為替:ドル・円は伸び悩み、材料難で上値は重い 17:28 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/c04ed0f348415d415f637e841dcec489ebe1269d"
+    },
+    {
+      "time": "17:25",
+      "title": "欧米為替見通し:ドル・円は伸び悩みか、米政策決定後のインフレ指標を注視 17:25 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/7c2e1ae024abde2c55292cbe68b3f56dea5aef23"
+    },
+    {
+      "time": "17:08",
+      "title": "〔東京外為〕ドル、160円台半ば＝FOMC控え、もみ合い（8日午後5時） 17:08 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/a0997b93182fbbad57e7d3cc14f9c74563884088"
+    },
+    {
       "time": "17:02",
       "title": "225ナイト・セッションは日中終値比60円安の59870円で開始/先物ＯＰ市場ウォッチ 17:02 フィスコ",
       "url": "https://finance.yahoo.co.jp/news/detail/fc7ee252b21f5e10539b4bdeef3ccb98d1be609f"
@@ -1333,46 +1373,6 @@
       "time": "16:43",
       "title": "空売り集計（8日）43.7%に低下　日経平均は3日ぶり反発 16:43 トレーダーズ・ウェブ",
       "url": "https://finance.yahoo.co.jp/news/detail/de879c2c74a20f485df8c6189770e9b678ff78bf"
-    },
-    {
-      "time": "16:38",
-      "title": "東証グロ-ス指数は小幅に3日続落、AI不安で売り先行だが下値は堅い展開/グロース市況 16:38 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/be1fd1ecb578c4db63aa20f4506b8d7ab70d66c7"
-    },
-    {
-      "time": "16:35",
-      "title": "日経VI:低下、株価の下値堅く安心感 16:35 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/89120932b6e6e369d31c894f4ecb4c21623005e8"
-    },
-    {
-      "time": "16:33",
-      "title": "[PTS]デイタイムセッション終了　15時30分以降の上昇1222銘柄・下落1278銘柄（東証終値比） 16:33 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/215ef35df700eec04fdf15d9d898808e8a2022a1"
-    },
-    {
-      "time": "16:30",
-      "title": "東証グロース市場250指数先物概況:下げ幅縮小もFOMC前で3日続落 16:30 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/31d6218cbcde31f7a1e6b764a2a9c1990d4e666b"
-    },
-    {
-      "time": "16:30",
-      "title": "東証グロース市場250指数先物概況:下げ幅縮小もFOMC前で3日続落/先物ＯＰ市場ウォッチ 16:30 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/ff6aa5bde0703646e6dfcf8543caaa985845a895"
-    },
-    {
-      "time": "16:29",
-      "title": "今晩のＮＹ株の読み筋＝ハイテク株は反発を試すか、ＦＯＭＣ控え上値は限定的 16:29 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/877a55f525652dc1b536bdb3dfccc3546b4d7e89"
-    },
-    {
-      "time": "16:26",
-      "title": "〔香港外為〕ドル、午後3時現在160円43～49銭（8日） 16:26 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/e20a493de0ebf8188c1315d4435d82697dda8a9f"
-    },
-    {
-      "time": "16:26",
-      "title": "明日の戦略-一時4桁下落も急反発、6万円台を回復して高値引け 16:26 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/01941d4deebcfdd7a5a6ac2ba061d60c9138bf46"
     }
   ],
   "monthlyReports": [
@@ -1392,7 +1392,7 @@
     "OK YahooAPI[TOPIX連動ETF]: 409.60 (+0.40 / +0.10%)",
     "WARN YahooJP[東証グロース250](998407.O): 価格抽出できず",
     "OK YahooAPI[東証グロース250ETF]: 544.20 (+0.70 / +0.13%)",
-    "OK YahooAPI[ドル / 円]: 160.52 (+0.21 / +0.13%)",
+    "OK YahooAPI[ドル / 円]: 160.57 (+0.25 / +0.16%)",
     "OK YahooJP騰落銘柄数: 上昇738 / 下落755 / 変わらず53",
     "OK YahooJP(株探記事) 33業種: 33業種",
     "OK YahooJPニュース: 12件 / 33業種: 33件 / 月次: 0件",
