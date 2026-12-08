@@ -1,8 +1,8 @@
 {
   "patchVersion": 30,
   "dateLabel": "2026年12月8日(火) の相場",
-  "updatedAt": "2026-12-08 16:12 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/08 16:12)",
+  "updatedAt": "2026-12-08 16:54 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/08 16:54)",
   "indices": [
     {
       "code": "0000",
@@ -72,9 +72,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "160.42",
-      "change": "+0.11",
-      "pct": 0.07,
+      "value": "160.49",
+      "change": "+0.17",
+      "pct": 0.11,
       "series": [
         160.23,
         160.28,
@@ -88,7 +88,7 @@
         160.52,
         160.53,
         160.57,
-        160.42
+        160.49
       ]
     }
   ],
@@ -230,7 +230,7 @@
     {
       "label": "東証プライム売買代金",
       "value": "7兆8,030億円",
-      "note": "更新 12/08 16:12 JST"
+      "note": "更新 12/08 16:54 JST"
     },
     {
       "label": "東証プライム騰落比",
@@ -250,22 +250,29 @@
   ],
   "topics": [
     {
+      "tag": "注目材料",
+      "title": "＜マ-ケット日報＞　2026年12月8日 16:47 株探ニュース",
+      "tone": "neutral"
+    },
+    {
       "tag": "好材料・強気",
-      "title": "〔JPXゴム〕RSS、上海市場高や株高受け大幅続伸＝上海ゴムも高い（8日） 16:08 時事通信",
+      "title": "空売り集計（8日）43.7%に低下　日経平均は3日ぶり反発 16:43 トレーダーズ・ウェブ",
       "tone": "up"
     },
     {
       "tag": "市況・警戒",
-      "title": "〔JPXエネルギー〕ドバイ原油、WTI安受け4日続落＝供給過剰観測に（8日） 16:06 時事通信",
+      "title": "東証グロ-ス指数は小幅に3日続落、AI不安で売り先行だが下値は堅い展開/グロース市況 16:38 フィスコ",
       "tone": "down"
-    },
-    {
-      "tag": "好材料・強気",
-      "title": "日経平均は反発、半導体株に買い戻し広がり6万円回復/相場概況 15:58 フィスコ",
-      "tone": "up"
     }
   ],
-  "activistHoldings": [],
+  "activistHoldings": [
+    {
+      "time": "16:42",
+      "title": "株価低迷を重く受け止めると表明、増資での買い増しはせず──リミックスポイントと暗号資産ビットコイン 16:42 NADA NEWS",
+      "url": "https://finance.yahoo.co.jp/news/detail/89ce31f616931a8d7feb29aa260a8e61e2860a96",
+      "source": "Yahoo!ファイナンス"
+    }
+  ],
   "topGainers": [
     {
       "code": "6525",
@@ -1308,64 +1315,64 @@
   ],
   "news": [
     {
-      "time": "16:08",
-      "title": "〔JPXゴム〕RSS、上海市場高や株高受け大幅続伸＝上海ゴムも高い（8日） 16:08 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/374961e9e4968d3b3ae47605dc7a0bba750a6151"
+      "time": "16:47",
+      "title": "＜マ-ケット日報＞　2026年12月8日 16:47 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/47822345c881f7c68a3ae1a06d7f79a758a72466"
     },
     {
-      "time": "16:06",
-      "title": "〔JPXエネルギー〕ドバイ原油、WTI安受け4日続落＝供給過剰観測に（8日） 16:06 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/8095f94fc8ad01cd61909995cfd15857c05dc32b"
+      "time": "16:43",
+      "title": "空売り集計（8日）43.7%に低下　日経平均は3日ぶり反発 16:43 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/de879c2c74a20f485df8c6189770e9b678ff78bf"
     },
     {
-      "time": "15:58",
-      "title": "日経平均は反発、半導体株に買い戻し広がり6万円回復/相場概況 15:58 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/cd80d76dc3d65cbe26865493d84716cd67aadeb9"
+      "time": "16:38",
+      "title": "東証グロ-ス指数は小幅に3日続落、AI不安で売り先行だが下値は堅い展開/グロース市況 16:38 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/be1fd1ecb578c4db63aa20f4506b8d7ab70d66c7"
     },
     {
-      "time": "15:52",
-      "title": "抵抗線・支持線(大引け)/先物ＯＰ市場ウォッチ 15:52 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/bc4ab78f8149df32671bc0f480ca1fd01309dcdd"
+      "time": "16:35",
+      "title": "日経VI:低下、株価の下値堅く安心感 16:35 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/89120932b6e6e369d31c894f4ecb4c21623005e8"
     },
     {
-      "time": "15:35",
-      "title": "本日の【業種】騰落ランキング ＝ 大引け　【上昇トップ】非鉄金属　【下落トップ】空運業 [15:35] 15:50 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/dfa80c9e8a579750cd8a67254675eebc62ea6303"
+      "time": "16:33",
+      "title": "[PTS]デイタイムセッション終了　15時30分以降の上昇1222銘柄・下落1278銘柄（東証終値比） 16:33 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/215ef35df700eec04fdf15d9d898808e8a2022a1"
     },
     {
-      "time": "15:50",
-      "title": "大引け概況-日経平均は3日ぶり反発　後場プラス転換から上げ幅拡大 15:50 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/d53bcdd6866408373f0aec80b93ff020417e92d6"
+      "time": "16:30",
+      "title": "東証グロース市場250指数先物概況:下げ幅縮小もFOMC前で3日続落 16:30 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/31d6218cbcde31f7a1e6b764a2a9c1990d4e666b"
     },
     {
-      "time": "15:43",
-      "title": "〔新興株式〕小幅続落＝手じまい売りが重し（8日） 15:43 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/71bf8d65e050c7582d5cc78f8a898c86b8f70ea2"
+      "time": "16:30",
+      "title": "東証グロース市場250指数先物概況:下げ幅縮小もFOMC前で3日続落/先物ＯＰ市場ウォッチ 16:30 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/ff6aa5bde0703646e6dfcf8543caaa985845a895"
     },
     {
-      "time": "15:43",
-      "title": "東証業種別ランキング:非鉄金属が上昇率トップ 15:43 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/7fc07720ce55e4ce8e1d56a1646ab1d3f80f4769"
+      "time": "16:29",
+      "title": "今晩のＮＹ株の読み筋＝ハイテク株は反発を試すか、ＦＯＭＣ控え上値は限定的 16:29 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/877a55f525652dc1b536bdb3dfccc3546b4d7e89"
     },
     {
-      "time": "15:42",
-      "title": "〔シドニー株式〕続落＝豪中銀は金利据え置き（8日） 15:42 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/2766202854a28033366077f0545aa889e1a222bc"
+      "time": "16:26",
+      "title": "〔香港外為〕ドル、午後3時現在160円43～49銭（8日） 16:26 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/e20a493de0ebf8188c1315d4435d82697dda8a9f"
     },
     {
-      "time": "15:41",
-      "title": "明日の決算発表予定　エニーカラー、プラスゼロなど8社 (12月8日) 15:41 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/f7c69d4444970f247fb0831bab6e879810cce346"
+      "time": "16:26",
+      "title": "明日の戦略-一時4桁下落も急反発、6万円台を回復して高値引け 16:26 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/01941d4deebcfdd7a5a6ac2ba061d60c9138bf46"
     },
     {
-      "time": "15:41",
-      "title": "〔東京株式〕切り返す＝AI株の一角に買い（8日）☆差替 15:41 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/84d3391fa4f80da2c63e8f6b026f045e8cf7f2fe"
+      "time": "16:25",
+      "title": "売り先行スタートもAI関連株中心に買い戻され3日ぶりに60000円の大台回復【クロージング】 16:25 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/d9b328001148ab2bd8329c741e178b4f84db9696"
     },
     {
-      "time": "15:38",
-      "title": "12月8日日本国債市場:債券先物は128円08銭で取引終了 15:38 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/7b8761df68555a33c5c571be399d469ea2d86d6e"
+      "time": "16:24",
+      "title": "引けのインデックス売買 /先物ＯＰ市場ウォッチ 16:24 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/40a2086040d68360fa66187acb2a14778860abd2"
     }
   ],
   "monthlyReports": [
@@ -1385,11 +1392,11 @@
     "OK YahooAPI[TOPIX連動ETF]: 409.60 (+0.40 / +0.10%)",
     "WARN YahooJP[東証グロース250](998407.O): 価格抽出できず",
     "OK YahooAPI[東証グロース250ETF]: 544.20 (+0.70 / +0.13%)",
-    "OK YahooAPI[ドル / 円]: 160.42 (+0.11 / +0.07%)",
+    "OK YahooAPI[ドル / 円]: 160.49 (+0.17 / +0.11%)",
     "OK YahooJP騰落銘柄数: 上昇738 / 下落755 / 変わらず53",
     "OK YahooJP(株探記事) 33業種: 33業種",
-    "OK YahooJPニュース: 12件 / 33業種: 33件 / 月次: 1件",
-    "OK アクティビスト大量保有: 0件",
+    "OK YahooJPニュース: 12件 / 33業種: 33件 / 月次: 0件",
+    "OK アクティビスト大量保有: 1件",
     "OK YahooJP[値上がり率]: 15件 (全15件)",
     "OK YahooJP[値下がり率]: 15件 (全15件)",
     "OK YahooJP[年初来高値]: 29件 (全29件)",
