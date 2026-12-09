@@ -1,8 +1,8 @@
 {
   "patchVersion": 30,
   "dateLabel": "2026年12月9日(水) の相場",
-  "updatedAt": "2026-12-09 16:42 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/09 16:42)",
+  "updatedAt": "2026-12-09 17:33 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/09 17:33)",
   "indices": [
     {
       "code": "0000",
@@ -73,23 +73,23 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.26",
-      "change": "+0.56",
-      "pct": 0.35,
+      "value": "161.17",
+      "change": "+0.47",
+      "pct": 0.29,
       "series": [
         160.81,
-        160.9,
-        160.86,
+        160.88,
         160.87,
-        160.98,
-        160.87,
-        160.84,
-        160.86,
-        160.91,
         160.94,
-        160.98,
-        161.03,
-        161.26
+        160.84,
+        160.87,
+        160.94,
+        160.96,
+        161.09,
+        161.23,
+        161.24,
+        161.13,
+        161.17
       ]
     }
   ],
@@ -230,8 +230,8 @@
   "technicals": [
     {
       "label": "東証プライム売買代金",
-      "value": "6兆8,825億円",
-      "note": "更新 12/09 16:42 JST"
+      "value": "対象: 1,546銘柄",
+      "note": "更新 12/09 17:33 JST"
     },
     {
       "label": "東証プライム騰落比",
@@ -251,18 +251,18 @@
   ],
   "topics": [
     {
-      "tag": "市況・警戒",
-      "title": "〔ソウル株式〕反落＝米FRB決定前に慎重姿勢（9日） 16:40 時事通信",
-      "tone": "down"
-    },
-    {
       "tag": "注目材料",
-      "title": "＜マ-ケット日報＞　2026年12月9日 16:37 株探ニュース",
+      "title": "２２５オプション・コール（期近・１２月９日・権利行使価格６万円） 17:27 ウエルスアドバイザー",
       "tone": "neutral"
     },
     {
       "tag": "注目材料",
-      "title": "〔香港外為〕ドル、午後3時現在161円21～27銭（9日） 16:36 時事通信",
+      "title": "２２５オプション・プット（期近・１２月９日・権利行使価格５万９０００円） 17:26 ウエルスアドバイザー",
+      "tone": "neutral"
+    },
+    {
+      "tag": "注目材料",
+      "title": "２２５先物ミニ・日々手口情報（期近・１２月９日） 17:26 ウエルスアドバイザー",
       "tone": "neutral"
     }
   ],
@@ -1111,64 +1111,64 @@
   ],
   "news": [
     {
-      "time": "16:40",
-      "title": "〔ソウル株式〕反落＝米FRB決定前に慎重姿勢（9日） 16:40 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/e672f3443824dd56606410175ca237a921eb2c67"
+      "time": "17:27",
+      "title": "２２５オプション・コール（期近・１２月９日・権利行使価格６万円） 17:27 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/f0685a130eb5638510010143140a3486499f3e73"
     },
     {
-      "time": "16:37",
-      "title": "＜マ-ケット日報＞　2026年12月9日 16:37 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/1d47e5b8c21c2555b884a7e0ebce6335a4bfda31"
+      "time": "17:26",
+      "title": "２２５オプション・プット（期近・１２月９日・権利行使価格５万９０００円） 17:26 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/459a15a17370cd2a6a1ab7c719eb888d84eaebbb"
     },
     {
-      "time": "16:36",
-      "title": "〔香港外為〕ドル、午後3時現在161円21～27銭（9日） 16:36 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/b87466c492912c59f25461d2aa3dca420da8fc4e"
+      "time": "17:26",
+      "title": "２２５先物ミニ・日々手口情報（期近・１２月９日） 17:26 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/712fa188620e68bca7a09b57de74f62cf84655a6"
     },
     {
-      "time": "16:35",
-      "title": "日経VI:小幅に上昇、イベント控え市場心理は一方向に傾かず 16:35 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/3ad4d43cef3d6a1606ecfd6c756e07e2b820fa96"
+      "time": "17:25",
+      "title": "２２５先物ラージ・日々手口情報（期近・１２月９日） 17:25 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/b67fafc3903eb18b866b2605131e3be722399a29"
     },
     {
-      "time": "16:33",
-      "title": "[PTS]デイタイムセッション終了　15時30分以降の上昇1447銘柄・下落1045銘柄（東証終値比） 16:33 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/86864e406e7b5327c2922a1ee219cd13c1f2a39b"
+      "time": "17:25",
+      "title": "東京為替:ドル・円は上げ渋り、午後は161円台 17:25 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/372e2c8089a2b133c66b91009120bbfb70c4715e"
     },
     {
-      "time": "16:30",
-      "title": "今晩のＮＹ株の読み筋＝ＦＯＭＣ結果待ち、ハイテク株は神経質な展開か 16:30 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/26934d05f8f7005922dafc58f29fc1fcc11bfb3b"
+      "time": "17:25",
+      "title": "欧米為替見通し: ドル・円は伸び悩みか、米FOMC後のインフレ指標を見極め 17:25 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/a01795d93867981e740b4a52cb53a4d31ed136c6"
     },
     {
-      "time": "16:30",
-      "title": "東証グロース市場250指数先物概況:ハイテク株主導で売られ4日続落 16:30 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/6c2c1c38f621d9a7a6d3be849e267f7c07893d2a"
+      "time": "17:11",
+      "title": "〔東京外為〕ドル、161円台前半に上昇＝FOMC前の調整買いで（9日午後5時） 17:11 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/a1c5cec128567724de3e752a227fcf2235b20ff5"
     },
     {
-      "time": "16:30",
-      "title": "東証グロース市場250指数先物概況:ハイテク株主導で売られ4日続落/先物ＯＰ市場ウォッチ 16:30 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/ac35028a5718e7d03ceab35d1d38851ef259be1b"
+      "time": "17:02",
+      "title": "225ナイト・セッションは日中終値比220円高の59470円で開始/先物ＯＰ市場ウォッチ 17:02 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/861bf016de20c2f0a70001359dd8c8836a230eb2"
     },
     {
-      "time": "16:29",
-      "title": "９日の米国債券市場見通し＝０．２５%利上げほぼ織り込み済み 16:29 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/7e12f79a30201252262c29f3bda75b3083fefbd2"
+      "time": "16:59",
+      "title": "東証グロ-ス指数は大幅に4日続落、AI不安続く/グロース市況 16:59 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/14b35798c82918f9d06c65972449daf30202a6af"
     },
     {
-      "time": "16:21",
-      "title": "〔JPX貴金属〕金、NY相場安で反落＝白金は続落（9日） 16:21 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/b2e8c95b6ff9a9271dc0b4a82c3d3e2fdfae5068"
+      "time": "16:54",
+      "title": "空売り集計（9日）44.3%に上昇　日経平均は反落 16:54 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/bbd138b0ef1c1a16b6887bb5c18309cf1a858118"
     },
     {
-      "time": "16:18",
-      "title": "明日の戦略-米国株高を受けても大幅安、あすは材料満載で波乱含み 16:18 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/482f39f8c0492af9043159fa1bd701be963c04cb"
+      "time": "16:43",
+      "title": "AI関連株中心に売られ、その後は模様眺めムード【クロージング】 16:43 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/d1a5301494ac482597653bcd2f5c856787218d59"
     },
     {
-      "time": "16:14",
-      "title": "東京為替:ドル・円は堅調、ドルに買戻し 16:14 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/4a57c1be568995cf21555aa0245183e376fc8eb6"
+      "time": "16:41",
+      "title": "大引け:後場はこう着感強まる/先物ＯＰ市場ウォッチ 16:41 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/55b8dc1ed22675cd2631a73faef615032fb37808"
     }
   ],
   "monthlyReports": [
@@ -1188,7 +1188,7 @@
     "OK YahooAPI[TOPIX連動ETF]: 406.60 (-3.00 / -0.73%)",
     "WARN YahooJP[東証グロース250](998407.O): 価格抽出できず",
     "OK YahooAPI[東証グロース250ETF]: 539.50 (-4.70 / -0.86%)",
-    "OK YahooAPI[ドル / 円]: 161.26 (+0.56 / +0.35%)",
+    "OK YahooAPI[ドル / 円]: 161.17 (+0.47 / +0.29%)",
     "OK YahooJP騰落銘柄数: 上昇800 / 下落701 / 変わらず45",
     "OK YahooJP(株探記事) 33業種: 33業種",
     "OK YahooJPニュース: 12件 / 33業種: 33件 / 月次: 0件",
@@ -1205,6 +1205,6 @@
     "advancers": 800,
     "decliners": 701,
     "unchanged": 45,
-    "turnoverTrillion": "6兆8,825億円"
+    "turnoverTrillion": "対象: 1,546銘柄"
   }
 }
