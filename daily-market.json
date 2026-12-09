@@ -1,8 +1,8 @@
 {
   "patchVersion": 30,
   "dateLabel": "2026年12月9日(水) の相場",
-  "updatedAt": "2026-12-09 17:33 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/09 17:33)",
+  "updatedAt": "2026-12-09 17:48 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/09 17:48)",
   "indices": [
     {
       "code": "0000",
@@ -73,9 +73,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.17",
-      "change": "+0.47",
-      "pct": 0.29,
+      "value": "161.19",
+      "change": "+0.48",
+      "pct": 0.3,
       "series": [
         160.81,
         160.88,
@@ -89,7 +89,7 @@
         161.23,
         161.24,
         161.13,
-        161.17
+        161.19
       ]
     }
   ],
@@ -231,7 +231,7 @@
     {
       "label": "東証プライム売買代金",
       "value": "対象: 1,546銘柄",
-      "note": "更新 12/09 17:33 JST"
+      "note": "更新 12/09 17:48 JST"
     },
     {
       "label": "東証プライム騰落比",
@@ -252,18 +252,18 @@
   "topics": [
     {
       "tag": "注目材料",
-      "title": "２２５オプション・コール（期近・１２月９日・権利行使価格６万円） 17:27 ウエルスアドバイザー",
+      "title": "欧州主要株価指数一覧 17:41 フィスコ",
       "tone": "neutral"
     },
     {
       "tag": "注目材料",
-      "title": "２２５オプション・プット（期近・１２月９日・権利行使価格５万９０００円） 17:26 ウエルスアドバイザー",
+      "title": "米雇用低下も高まる利上げ期待。FOMCと日銀会合に注目 17:39 トウシル",
       "tone": "neutral"
     },
     {
-      "tag": "注目材料",
-      "title": "２２５先物ミニ・日々手口情報（期近・１２月９日） 17:26 ウエルスアドバイザー",
-      "tone": "neutral"
+      "tag": "市況・警戒",
+      "title": "[PTS]ナイトタイムセッション17時30分時点　上昇109銘柄・下落73銘柄（東証終値比） 17:33 株探ニュース",
+      "tone": "down"
     }
   ],
   "activistHoldings": [],
@@ -1111,6 +1111,21 @@
   ],
   "news": [
     {
+      "time": "17:41",
+      "title": "欧州主要株価指数一覧 17:41 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/43e7e7f015988adaae7cab541cf90b3216164913"
+    },
+    {
+      "time": "17:39",
+      "title": "米雇用低下も高まる利上げ期待。FOMCと日銀会合に注目 17:39 トウシル",
+      "url": "https://finance.yahoo.co.jp/news/detail/8ca2cca824ef1ddb9acc910c2f85b937fbea327f"
+    },
+    {
+      "time": "17:33",
+      "title": "[PTS]ナイトタイムセッション17時30分時点　上昇109銘柄・下落73銘柄（東証終値比） 17:33 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/9a01a0c66d454a4b36438c56a3c0d3dd37691fb0"
+    },
+    {
       "time": "17:27",
       "title": "２２５オプション・コール（期近・１２月９日・権利行使価格６万円） 17:27 ウエルスアドバイザー",
       "url": "https://finance.yahoo.co.jp/news/detail/f0685a130eb5638510010143140a3486499f3e73"
@@ -1154,21 +1169,6 @@
       "time": "16:59",
       "title": "東証グロ-ス指数は大幅に4日続落、AI不安続く/グロース市況 16:59 フィスコ",
       "url": "https://finance.yahoo.co.jp/news/detail/14b35798c82918f9d06c65972449daf30202a6af"
-    },
-    {
-      "time": "16:54",
-      "title": "空売り集計（9日）44.3%に上昇　日経平均は反落 16:54 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/bbd138b0ef1c1a16b6887bb5c18309cf1a858118"
-    },
-    {
-      "time": "16:43",
-      "title": "AI関連株中心に売られ、その後は模様眺めムード【クロージング】 16:43 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/d1a5301494ac482597653bcd2f5c856787218d59"
-    },
-    {
-      "time": "16:41",
-      "title": "大引け:後場はこう着感強まる/先物ＯＰ市場ウォッチ 16:41 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/55b8dc1ed22675cd2631a73faef615032fb37808"
     }
   ],
   "monthlyReports": [
@@ -1188,7 +1188,7 @@
     "OK YahooAPI[TOPIX連動ETF]: 406.60 (-3.00 / -0.73%)",
     "WARN YahooJP[東証グロース250](998407.O): 価格抽出できず",
     "OK YahooAPI[東証グロース250ETF]: 539.50 (-4.70 / -0.86%)",
-    "OK YahooAPI[ドル / 円]: 161.17 (+0.47 / +0.29%)",
+    "OK YahooAPI[ドル / 円]: 161.19 (+0.48 / +0.30%)",
     "OK YahooJP騰落銘柄数: 上昇800 / 下落701 / 変わらず45",
     "OK YahooJP(株探記事) 33業種: 33業種",
     "OK YahooJPニュース: 12件 / 33業種: 33件 / 月次: 0件",
