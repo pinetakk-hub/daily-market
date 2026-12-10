@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>日本株マーケットダッシュボード | 今日の相場まとめ</title>
-  <!-- Tailwind CSS CDN -->
+  <title>今日の相場まとめ | 日本株マーケットダッシュボード</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -28,54 +27,47 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased selection:bg-blue-500/20">
 
   <!-- ヘッダー -->
-  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="flex flex-wrap items-center justify-between gap-3 py-3">
-        <!-- 左側: タイトル・日付・データソース -->
+        <!-- 左側 -->
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-1.5 h-8 rounded-full bg-[#1e5ba8] dark:bg-blue-500 shrink-0"></div>
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
-                日本株マーケットダッシュボード
+                今日の相場まとめ
               </h1>
-              <span id="dateLabelBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
-                2026年12月7日(月) の相場
+              <span id="dateLabelBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1e5ba8]/10 dark:bg-blue-500/20 text-[#1e5ba8] dark:text-blue-300">
+                読み込み中...
               </span>
             </div>
             <div class="flex flex-wrap items-center gap-2 mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
               <span id="dataSourceBadge" class="inline-flex items-center gap-1.5 font-medium">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                内蔵スナップショット (2026/12/07 大引け確定)
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                データ確認中...
               </span>
               <span class="text-slate-300 dark:text-slate-700">|</span>
-              <span id="updatedAtLabel" class="tabular-nums">更新: 2026-12-07 15:30 JST</span>
+              <span id="updatedAtLabel" class="tabular-nums">更新: --</span>
             </div>
           </div>
         </div>
 
-        <!-- 右側: 操作ボタン群 -->
+        <!-- 右側 -->
         <div class="flex items-center gap-2">
           <button id="refreshBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[#1e5ba8] hover:bg-[#174a8c] text-white shadow-sm transition active:scale-95">
             <svg id="refreshIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
-            <span>最新取得</span>
+            <span>更新</span>
           </button>
 
           <button id="openSettingsBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 shadow-sm transition">
@@ -87,26 +79,41 @@
           </button>
 
           <button id="themeToggleBtn" type="button" aria-label="テーマ切替" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 shadow-sm transition">
-            <svg id="themeIconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <svg id="themeIconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
           </button>
         </div>
       </div>
 
-      <!-- セクションナビゲーション -->
+      <!-- セクションナビゲーション（件数バッジ付き） -->
       <nav aria-label="セクション移動" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-2.5 -mx-1 px-1 text-xs font-semibold">
-        <a href="#sec-indices" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">1. 主要指数</a>
-        <a href="#sec-sectors" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">2. 東証33業種</a>
-        <a href="#sec-technicals" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">3. 需給・テクニカル</a>
-        <a href="#sec-movers" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">4. 材料・大幅高安</a>
-        <a href="#sec-highlow" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">5. 年初来高値・安値</a>
-        <a href="#sec-turnover" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">6. 売買代金・適時開示</a>
-        <a href="#sec-monthly" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">7. 月次速報</a>
-        <a href="#sec-activist" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">8. アクティビスト</a>
+        <a href="#sec-overview" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">概況</a>
+        <a href="#sec-sentiment" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">地合い</a>
+        <a href="#sec-topics" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          好材料決算 <span id="navEarningsCnt" class="text-[10px] font-bold text-[#1e5ba8] dark:text-blue-400">0</span>
+        </a>
+        <a href="#sec-activist" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          大量保有 <span id="navActivistCnt" class="text-[10px] font-bold text-amber-600 dark:text-amber-400">0</span>
+        </a>
+        <a href="#sec-monthly" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          月次 <span id="navMonthlyCnt" class="text-[10px] font-bold text-[#1e5ba8] dark:text-blue-400">0</span>
+        </a>
+        <a href="#sec-movers" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          大幅高安 <span id="navMoversCnt" class="text-[10px] font-bold text-slate-400">0</span>
+        </a>
+        <a href="#sec-highlow" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          新高値・新安値 <span id="navHLCnt" class="text-[10px] font-bold text-slate-400">0</span>
+        </a>
+        <a href="#sec-turnover" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          売買代金 <span id="navTurnoverCnt" class="text-[10px] font-bold text-slate-400">0</span>
+        </a>
+        <a href="#sec-news" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          ニュース <span id="navNewsCnt" class="text-[10px] font-bold text-slate-400">0</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -114,93 +121,102 @@
   <!-- メインコンテンツ -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-8">
 
-    <!-- 1. 主要指数・為替 -->
-    <section id="sec-indices" class="scroll-mt-28">
-      <div class="flex items-center justify-between mb-3">
+    <!-- 1. 概況（主要指数・為替） -->
+    <section id="sec-overview" class="scroll-mt-28 space-y-4">
+      <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="w-1 h-5 rounded-full bg-[#1e5ba8] dark:bg-blue-500"></span>
           <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">主要指数・為替</h2>
         </div>
-        <span id="indicesTimestamp" class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">更新: 2026-12-07 15:30 JST</span>
+        <span id="indicesTimestamp" class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">更新: --</span>
       </div>
       <div id="indicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
     </section>
 
-    <!-- 2. 東証33業種 騰落率 -->
-    <section id="sec-sectors" class="scroll-mt-28">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <!-- 2. 相場全体の指標（地合い） -->
+    <section id="sec-sentiment" class="scroll-mt-28 space-y-3">
+      <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="w-1 h-5 rounded-full bg-[#1e5ba8] dark:bg-blue-500"></span>
-          <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">東証33業種 騰落率</h2>
-          <span id="sectorSummaryBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 tabular-nums">
-            上昇 11 / 下落 22
-          </span>
+          <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">相場全体の指標（地合い）</h2>
         </div>
-        <a href="https://kabutan.jp/warning/?mode=9_1" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-[#1e5ba8] dark:text-blue-400 hover:underline">
-          株探 業種別ランキング ↗
-        </a>
+        <span class="text-[11px] text-slate-400">日足・騰落データから自動算出</span>
+      </div>
+      <div id="sentimentGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+      <!-- 東証33業種 騰落率（折りたたみ可能・デフォルト表示） -->
+      <details open class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
+        <summary class="flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none">
+          <div class="flex items-center gap-2">
+            <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">東証33業種 騰落率</h3>
+            <span id="sectorSummaryBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 tabular-nums">
+              上昇 -- / 下落 --
+            </span>
+          </div>
+          <a href="https://kabutan.jp/warning/?mode=9_1" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-[#1e5ba8] dark:text-blue-400 hover:underline">
+            株探 業種別 ↗
+          </a>
+        </summary>
+        <div id="sectorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800"></div>
+      </details>
+    </section>
+
+    <!-- 3. 大型株の好材料決算ピックアップ（上方修正・増配・自社株買い） -->
+    <section id="sec-topics" class="scroll-mt-28 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-1 h-5 rounded-full bg-red-600"></span>
+          <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">大型株 好材料決算ピックアップ</h2>
+          <span id="earningsCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-50 dark:bg-red-950/50 text-market-up tabular-nums">0件</span>
+        </div>
+        <span class="text-[11px] text-slate-500 dark:text-slate-400">上方修正・増配・自社株買い（時価総額が大きい銘柄を優先抽出）</span>
       </div>
       <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
-        <div id="sectorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2"></div>
+        <div id="goodEarningsList" class="divide-y divide-slate-100 dark:divide-slate-800/70"></div>
       </div>
     </section>
 
-    <!-- 3. 需給・テクニカル -->
-    <section id="sec-technicals" class="scroll-mt-28">
-      <div class="flex items-center gap-2 mb-3">
+    <!-- 4. 大量保有（5%ルール・アクティビスト）＆ 月次速報 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- 大量保有 -->
+      <section id="sec-activist" class="scroll-mt-28 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
+        <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">大量保有（5%ルール・アクティビスト）</h2>
+            <span id="activistCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 tabular-nums">0件</span>
+          </div>
+        </div>
+        <div id="activistList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[320px] overflow-y-auto pr-1"></div>
+      </section>
+
+      <!-- 月次 -->
+      <section id="sec-monthly" class="scroll-mt-28 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
+        <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#1e5ba8]"></span>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">月次（既存店・全店売上など）</h2>
+            <span id="monthlyCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 tabular-nums">0件</span>
+          </div>
+        </div>
+        <div id="monthlyList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[320px] overflow-y-auto pr-1"></div>
+      </section>
+    </div>
+
+    <!-- 5. 大きく動いた銘柄（大幅高安） -->
+    <section id="sec-movers" class="scroll-mt-28 space-y-3">
+      <div class="flex items-center gap-2">
         <span class="w-1 h-5 rounded-full bg-[#1e5ba8] dark:bg-blue-500"></span>
-        <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">需給・テクニカル指標</h2>
+        <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">大きく動いた銘柄（東証プライム）</h2>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <!-- 東証プライム騰落銘柄数 -->
-        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold text-slate-700 dark:text-slate-200">東証プライム 騰落銘柄数</h3>
-            <span id="primeTurnoverLabel" class="text-xs font-bold text-slate-900 dark:text-white tabular-nums">売買代金: 8兆347億円</span>
-          </div>
-          <div id="breadthBar" class="w-full h-3 rounded-full overflow-hidden flex bg-slate-100 dark:bg-slate-800"></div>
-          <div class="grid grid-cols-3 gap-2 text-center pt-1">
-            <div class="p-2 rounded-lg bg-red-50/70 dark:bg-red-950/30">
-              <div class="text-[10px] text-slate-500 dark:text-slate-400">値上がり</div>
-              <div id="advancersVal" class="text-base font-extrabold text-market-up tabular-nums">617</div>
-            </div>
-            <div class="p-2 rounded-lg bg-blue-50/70 dark:bg-blue-950/30">
-              <div class="text-[10px] text-slate-500 dark:text-slate-400">値下がり</div>
-              <div id="declinersVal" class="text-base font-extrabold text-market-down tabular-nums">874</div>
-            </div>
-            <div class="p-2 rounded-lg bg-slate-100/80 dark:bg-slate-800/70">
-              <div class="text-[10px] text-slate-500 dark:text-slate-400">変わらず</div>
-              <div id="unchangedVal" class="text-base font-extrabold text-slate-600 dark:text-slate-300 tabular-nums">55</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- テクニカル指標カード -->
-        <div id="technicalCards" class="lg:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-      </div>
-    </section>
-
-    <!-- 4. 材料・大幅高安 -->
-    <section id="sec-movers" class="scroll-mt-28">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div class="flex items-center gap-2">
-          <span class="w-1 h-5 rounded-full bg-[#1e5ba8] dark:bg-blue-500"></span>
-          <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">注目材料（M&amp;A・自社株買い等）＆ 大幅高安</h2>
-        </div>
-      </div>
-
-      <!-- 材料トピックス -->
-      <div id="topicsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4"></div>
-
-      <!-- 大幅高・大幅安 -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
           <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-market-up"></span>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">値上がり率上位</h3>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">大幅上昇（値上がり率上位）</h3>
             </div>
-            <a href="https://kabutan.jp/warning/?mode=2_1&market=1" target="_blank" rel="noopener noreferrer" class="text-[11px] text-slate-400 hover:text-[#1e5ba8] dark:hover:text-blue-400">株探 東証プライム ↗</a>
+            <a href="https://kabutan.jp/warning/?mode=2_1&market=1" target="_blank" rel="noopener noreferrer" class="text-[11px] text-slate-400 hover:text-[#1e5ba8]">株探 ↗</a>
           </div>
           <div id="topGainersList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[340px] overflow-y-auto pr-1"></div>
         </div>
@@ -209,18 +225,18 @@
           <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-market-down"></span>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">値下がり率上位</h3>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">大幅下落（値下がり率上位）</h3>
             </div>
-            <a href="https://kabutan.jp/warning/?mode=2_2&market=1" target="_blank" rel="noopener noreferrer" class="text-[11px] text-slate-400 hover:text-[#1e5ba8] dark:hover:text-blue-400">株探 東証プライム ↗</a>
+            <a href="https://kabutan.jp/warning/?mode=2_2&market=1" target="_blank" rel="noopener noreferrer" class="text-[11px] text-slate-400 hover:text-[#1e5ba8]">株探 ↗</a>
           </div>
           <div id="topLosersList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[340px] overflow-y-auto pr-1"></div>
         </div>
       </div>
     </section>
 
-    <!-- 5. 新高値・新安値（年初来） -->
-    <section id="sec-highlow" class="scroll-mt-28">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+    <!-- 6. 年初来高値・年初来安値 更新銘柄 -->
+    <section id="sec-highlow" class="scroll-mt-28 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <span class="w-1 h-5 rounded-full bg-[#1e5ba8] dark:bg-blue-500"></span>
           <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">年初来高値・年初来安値 更新銘柄</h2>
@@ -239,7 +255,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- 年初来高値更新 -->
         <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
           <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800">
             <div class="flex items-center gap-2">
@@ -247,15 +262,11 @@
               <h3 class="text-sm font-bold text-slate-900 dark:text-white">年初来高値更新</h3>
               <span id="highCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-50 dark:bg-red-950/50 text-market-up tabular-nums">0</span>
             </div>
-            <div class="flex items-center gap-2 text-[11px]">
-              <span id="highShownLabel" class="text-slate-400 tabular-nums">表示 0件 / 全0件</span>
-              <a href="https://kabutan.jp/warning/?mode=3_3&market=1" target="_blank" rel="noopener noreferrer" class="text-[#1e5ba8] dark:text-blue-400 hover:underline">株探 東証プライム ↗</a>
-            </div>
+            <span id="highShownLabel" class="text-[11px] text-slate-400 tabular-nums">表示 0件</span>
           </div>
-          <div id="newHighsList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[420px] overflow-y-auto pr-1"></div>
+          <div id="newHighsList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[400px] overflow-y-auto pr-1"></div>
         </div>
 
-        <!-- 年初来安値更新 -->
         <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
           <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800">
             <div class="flex items-center gap-2">
@@ -263,90 +274,43 @@
               <h3 class="text-sm font-bold text-slate-900 dark:text-white">年初来安値更新</h3>
               <span id="lowCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 dark:bg-blue-950/50 text-market-down tabular-nums">0</span>
             </div>
-            <div class="flex items-center gap-2 text-[11px]">
-              <span id="lowShownLabel" class="text-slate-400 tabular-nums">表示 0件 / 全0件</span>
-              <a href="https://kabutan.jp/warning/?mode=3_4&market=1" target="_blank" rel="noopener noreferrer" class="text-[#1e5ba8] dark:text-blue-400 hover:underline">株探 東証プライム ↗</a>
-            </div>
+            <span id="lowShownLabel" class="text-[11px] text-slate-400 tabular-nums">表示 0件</span>
           </div>
-          <div id="newLowsList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[420px] overflow-y-auto pr-1"></div>
+          <div id="newLowsList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[400px] overflow-y-auto pr-1"></div>
         </div>
       </div>
     </section>
 
-    <!-- 6. 売買代金上位 ＆ 相場ニュース・適時開示 -->
-    <section id="sec-turnover" class="scroll-mt-28">
-      <div class="flex items-center gap-2 mb-3">
-        <span class="w-1 h-5 rounded-full bg-[#1e5ba8] dark:bg-blue-500"></span>
-        <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">売買代金上位 ＆ 相場ニュース</h2>
-      </div>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- 売買代金上位 -->
-        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
-          <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">売買代金ランキング</h3>
-            <a href="https://kabutan.jp/warning/trading_value_ranking?market=1" target="_blank" rel="noopener noreferrer" class="text-[11px] text-[#1e5ba8] dark:text-blue-400 hover:underline">株探 売買代金 ↗</a>
-          </div>
-          <div id="turnoverList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[360px] overflow-y-auto pr-1"></div>
+    <!-- 7. 売買代金上位 ＆ 相場ニュース -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <section id="sec-turnover" class="scroll-mt-28 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
+        <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">売買代金ランキング</h2>
+          <a href="https://kabutan.jp/warning/trading_value_ranking?market=1" target="_blank" rel="noopener noreferrer" class="text-[11px] text-[#1e5ba8] dark:text-blue-400 hover:underline">株探 売買代金 ↗</a>
         </div>
+        <div id="turnoverList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[380px] overflow-y-auto pr-1"></div>
+      </section>
 
-        <!-- 相場ニュース・適時開示 -->
-        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
-          <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">相場ニュース・注目材料</h3>
-            <a href="https://kabutan.jp/news/marketnews/" target="_blank" rel="noopener noreferrer" class="text-[11px] text-[#1e5ba8] dark:text-blue-400 hover:underline">株探ニュース ↗</a>
-          </div>
-          <div id="newsList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[360px] overflow-y-auto pr-1"></div>
+      <section id="sec-news" class="scroll-mt-28 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
+        <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">相場ニュース・注目材料</h2>
+          <a href="https://kabutan.jp/news/marketnews/" target="_blank" rel="noopener noreferrer" class="text-[11px] text-[#1e5ba8] dark:text-blue-400 hover:underline">株探ニュース ↗</a>
         </div>
-      </div>
-    </section>
-
-    <!-- 7. 月次速報（既存店・全店売上高） -->
-    <section id="sec-monthly" class="scroll-mt-28">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <div class="flex items-center gap-2">
-          <span class="w-1 h-5 rounded-full bg-[#1e5ba8] dark:bg-blue-500"></span>
-          <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">月次速報（既存店・全店売上高）</h2>
-          <span id="monthlyCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 tabular-nums">0件</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5 text-[11px] font-semibold">
-            <button type="button" data-monthly-filter="all" class="monthly-filter-btn px-2.5 py-1 rounded-md bg-[#1e5ba8] text-white">すべて</button>
-            <button type="button" data-monthly-filter="up" class="monthly-filter-btn px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300">前年超え</button>
-            <button type="button" data-monthly-filter="down" class="monthly-filter-btn px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300">前年割れ</button>
-          </div>
-          <input id="monthlySearchInput" type="search" placeholder="月次銘柄を検索..." class="px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#1e5ba8]/40 w-40 sm:w-48" />
-        </div>
-      </div>
-
-      <div id="monthlyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
-    </section>
-
-    <!-- 8. アクティビスト大量保有・買い増し速報（常時表示） -->
-    <section id="sec-activist" class="scroll-mt-28">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div class="flex items-center gap-2">
-          <span class="w-1 h-5 rounded-full bg-amber-500"></span>
-          <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">アクティビスト大量保有・買い増し速報</h2>
-          <span id="activistCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 tabular-nums">0件</span>
-        </div>
-        <span class="text-[11px] text-slate-500 dark:text-slate-400">大量保有報告書・買い増し関連ニュース自動抽出</span>
-      </div>
-      <div id="activistCard" class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
-        <div id="activistList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[300px] overflow-y-auto pr-1"></div>
-      </div>
-    </section>
+        <div id="newsList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[380px] overflow-y-auto pr-1"></div>
+      </section>
+    </div>
 
   </main>
 
   <!-- フッター -->
   <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-[11px] text-slate-500 dark:text-slate-400">
-    <p>日本株マーケットダッシュボード v30（年初来％補完・アクティビスト大量保有速報対応版）</p>
+    <p>今日の相場まとめ v31（地合い指標・大型株好材料決算・大量保有対応版）</p>
     <p class="mt-1">※ 本ツールのデータは情報提供を目的としており、投資勧誘を目的としたものではありません。</p>
   </footer>
 
   <!-- 自動更新・連携 設定モーダル -->
   <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <h3 class="text-sm font-bold text-slate-900 dark:text-white">自動更新・GitHub Actions連携設定</h3>
         <button id="closeSettingsBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
@@ -356,328 +320,88 @@
         </button>
       </div>
 
-      <div class="px-5 pt-2 flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 text-xs font-semibold">
-        <button id="tabBtnBrowser" type="button" class="px-3 py-2 border-b-2 border-[#1e5ba8] text-[#1e5ba8] dark:text-blue-400">1. ブラウザ自動更新</button>
-        <button id="tabBtnGithub" type="button" class="px-3 py-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">2. 毎日1日5回 完全自動更新 (GitHub Actions)</button>
-      </div>
-
       <div class="p-5 overflow-y-auto space-y-4 text-xs">
-        <div id="tabPanelBrowser" class="space-y-4">
-          <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed">
-            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-0.5">ブラウザ自動更新（株探15分ディレイ対応）</div>
-            起動時・タブ復帰時・指定間隔ごとに、外部JSON（<code>./daily-market.json</code> または指定URL）を自動読み込みします。無料版株探の15分ディレイに合わせて <strong>09:35 / 11:50 / 15:50 / 16:45 / 18:15</strong> の定時チェックも自動で実行されます。
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40">
+            <span class="font-semibold text-slate-700 dark:text-slate-200">自動更新を有効にする</span>
+            <input id="autoEnabledChk" type="checkbox" class="w-4 h-4 accent-[#1e5ba8]" />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40">
+            <span class="font-semibold text-slate-700 dark:text-slate-200">更新間隔</span>
+            <select id="autoIntervalSel" class="px-2 py-1 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+              <option value="5">5分ごと</option>
+              <option value="15">15分ごと</option>
+              <option value="30">30分ごと</option>
+              <option value="60">60分ごと</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="jsonUrlInput" class="block font-semibold text-slate-700 dark:text-slate-200">外部日次JSON URL（空欄時は <code>./daily-market.json</code>）</label>
+          <input id="jsonUrlInput" type="url" placeholder="https://pinetakk-hub.github.io/daily-market/daily-market.json" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
+        </div>
+
+        <div class="p-3.5 rounded-xl border border-blue-200 dark:border-blue-900/70 bg-blue-50/50 dark:bg-blue-950/20 space-y-3">
+          <div class="font-bold text-[#1e5ba8] dark:text-blue-300">「更新」ボタンから GitHub Actions を即時起動（任意）</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="ghRepoInput" type="text" placeholder="pinetakk-hub/daily-market" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono" />
+            <input id="ghWorkflowInput" type="text" placeholder="daily-update.yml" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono" />
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40">
-              <span class="font-semibold text-slate-700 dark:text-slate-200">自動更新を有効にする</span>
-              <input id="autoEnabledChk" type="checkbox" class="w-4 h-4 accent-[#1e5ba8]" />
-            </label>
-
-            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40">
-              <span class="font-semibold text-slate-700 dark:text-slate-200">更新間隔</span>
-              <select id="autoIntervalSel" class="px-2 py-1 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
-                <option value="5">5分ごと</option>
-                <option value="15">15分ごと</option>
-                <option value="30">30分ごと</option>
-                <option value="60">60分ごと</option>
-              </select>
-            </label>
-          </div>
-
-          <div class="space-y-1.5">
-            <label for="jsonUrlInput" class="block font-semibold text-slate-700 dark:text-slate-200">
-              外部日次JSON URL（空欄時は同一オリジンの <code>./daily-market.json</code> を自動参照）
-            </label>
-            <input id="jsonUrlInput" type="url" placeholder="https://example.github.io/daily-market/daily-market.json" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" />
-          </div>
-
-          <div class="p-3.5 rounded-xl border border-blue-200 dark:border-blue-900/70 bg-blue-50/50 dark:bg-blue-950/20 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div class="font-bold text-[#1e5ba8] dark:text-blue-300">「最新取得」ボタンからその場でデータを更新（任意設定）</div>
-              <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-[#1e5ba8] dark:text-blue-400 hover:underline shrink-0">
-                トークン発行ページ ↗
-              </a>
-            </div>
-            <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-              GitHub の Fine-grained Personal Access Token（対象リポジトリのみ・Permissions で <strong>Actions: Read and write</strong> と <strong>Contents: Read-only</strong> を付与）を登録すると、ヘッダーの「最新取得」ボタンからそのまま GitHub Actions を起動し、約20〜30秒後に最新データへ自動切替します。※トークンはこのブラウザ内にのみ保存されます。
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div class="space-y-1">
-                <label for="ghRepoInput" class="block text-[11px] font-semibold text-slate-700 dark:text-slate-200">リポジトリ (owner/repo)</label>
-                <input id="ghRepoInput" type="text" placeholder="pinetakk-hub/daily-market" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono" />
-              </div>
-              <div class="space-y-1">
-                <label for="ghWorkflowInput" class="block text-[11px] font-semibold text-slate-700 dark:text-slate-200">ワークフロー名</label>
-                <input id="ghWorkflowInput" type="text" placeholder="daily-update.yml" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono" />
-              </div>
-            </div>
-            <div class="space-y-1">
-              <label for="ghTokenInput" class="block text-[11px] font-semibold text-slate-700 dark:text-slate-200">GitHub Personal Access Token</label>
-              <div class="flex gap-2">
-                <input id="ghTokenInput" type="password" autocomplete="off" placeholder="github_pat_..." class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono" />
-                <button id="clearTokenBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-semibold text-slate-600 dark:text-slate-300 shrink-0">消去</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="saveAutoConfigBtn" type="button" class="px-4 py-2 rounded-lg bg-[#1e5ba8] hover:bg-[#174a8c] text-white font-semibold">設定を保存して再取得</button>
-            <button id="clearCacheBtn" type="button" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">キャッシュをリセット</button>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="font-semibold text-slate-700 dark:text-slate-200">取得ログ</div>
-            <pre id="fetchLogBox" class="p-3 rounded-xl bg-slate-950 text-emerald-300 font-mono text-[10px] max-h-36 overflow-auto whitespace-pre-wrap">待機中...</pre>
+          <div class="flex gap-2">
+            <input id="ghTokenInput" type="password" autocomplete="off" placeholder="github_pat_..." class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono" />
+            <button id="clearTokenBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-semibold">消去</button>
           </div>
         </div>
 
-        <div id="tabPanelGithub" class="hidden space-y-4">
-          <div class="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed">
-            <div class="font-bold text-[#1e5ba8] dark:text-blue-300 mb-0.5">GitHub Actions + GitHub Pages で完全自動更新</div>
-            以下のワークフローをリポジトリに配置すると、平日自動で <code>daily-market.json</code> が更新されます。
-          </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="saveAutoConfigBtn" type="button" class="px-4 py-2 rounded-lg bg-[#1e5ba8] hover:bg-[#174a8c] text-white font-semibold">設定を保存して再取得</button>
+          <button id="clearCacheBtn" type="button" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">キャッシュをリセット</button>
+        </div>
 
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-slate-800 dark:text-slate-100">.github/workflows/daily-update.yml</span>
-              <div class="flex gap-1.5">
-                <button id="copyYmlBtn" type="button" class="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">コピー</button>
-                <button id="dlYmlBtn" type="button" class="px-2.5 py-1 rounded-md bg-[#1e5ba8] text-white font-semibold">ダウンロード</button>
-              </div>
-            </div>
-            <pre id="yamlCodeBox" class="p-3 rounded-xl bg-slate-950 text-slate-200 font-mono text-[10px] max-h-48 overflow-auto"></pre>
-          </div>
+        <div class="space-y-1.5">
+          <div class="font-semibold text-slate-700 dark:text-slate-200">取得ログ</div>
+          <pre id="fetchLogBox" class="p-3 rounded-xl bg-slate-950 text-emerald-300 font-mono text-[10px] max-h-40 overflow-auto whitespace-pre-wrap">待機中...</pre>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- トースト通知コンテナ -->
+  <!-- トースト通知 -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- 埋め込みテンプレート: .github/workflows/daily-update.yml -->
-  <script id="tplYamlWorkflow" type="text/plain">name: Daily JP Market Data Update
-
-on:
-  schedule:
-    - cron: '20 0 * * 1-5'
-    - cron: '40 2 * * 1-5'
-    - cron: '5 6 * * 1-5'
-    - cron: '35 6 * * 1-5'
-    - cron: '50 6 * * 1-5'
-    - cron: '45 7 * * 1-5'
-    - cron: '15 9 * * 1-5'
-  workflow_dispatch:
-
-concurrency:
-  group: daily-market-update
-  cancel-in-progress: false
-
-permissions:
-  contents: write
-
-jobs:
-  update-market-data:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: pip install requests beautifulsoup4
-
-      - name: Fetch latest JP market data
-        run: python scripts/fetch_market.py
-
-      - name: Verify fetched market data
-        run: |
-          python - << 'EOF'
-          import json
-          with open('daily-market.json', encoding='utf-8') as f:
-              d = json.load(f)
-          print('=== 更新時刻:', d.get('updatedAt'), 'patchVersion:', d.get('patchVersion'), '===')
-          for x in d.get('indices', []):
-              print('指数:', x.get('name'), x.get('value'), x.get('change'), str(x.get('pct')) + '%')
-          print('33業種:', len(d.get('sectors', [])), '件')
-          b = d.get('breadth') or {}
-          print('騰落銘柄数:', b.get('advancers'), '/', b.get('decliners'), '/', b.get('unchanged'))
-          hl = d.get('highLow', {})
-          print('年初来高値:', len(hl.get('highs', [])), '/', hl.get('highTotal'), '年初来安値:', len(hl.get('lows', [])), '/', hl.get('lowTotal'))
-          print('売買代金上位:', len(d.get('turnoverTop', [])), 'ニュース:', len(d.get('news', [])), 'アクティビスト:', len(d.get('activistHoldings', [])))
-          EOF
-
-      - name: Commit and push daily-market.json
-        run: |
-          git config --local user.name "github-actions[bot]"
-          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add daily-market.json
-          git diff --staged --quiet || (git commit -m "chore: update daily market data" && git pull --rebase && git push)
-  </script>
-
-  <!-- アプリケーションロジック -->
   <script>
-    // =========================================================================
-    // 1. 定数・ストレージキー（v30: 年初来％補完・アクティビスト大量保有速報対応版）
-    // =========================================================================
-    const PATCH_VERSION = 30;
+    const PATCH_VERSION = 31;
     const STORAGE_KEYS = {
-      theme: 'jp_market_theme_v30',
-      autoConfig: 'jp_market_autoconfig_v30',
-      cachedData: 'jp_market_cache_v30'
+      theme: 'jp_market_theme_v31',
+      autoConfig: 'jp_market_autoconfig_v31',
+      cachedData: 'jp_market_cache_v31'
     };
-
     const SCHEDULED_SLOTS_JST = ['09:35', '11:50', '15:50', '16:45', '18:15'];
     const DEFAULT_REMOTE_JSON_URLS = [
       'https://pinetakk-hub.github.io/daily-market/daily-market.json',
       'https://raw.githubusercontent.com/pinetakk-hub/daily-market/main/daily-market.json'
     ];
 
-    // =========================================================================
-    // 2. 基準データ（2026年12月7日 大引け確定 株探実ページ確認済データ）
-    // =========================================================================
     const DEFAULT_MARKET_DATA = {
       patchVersion: PATCH_VERSION,
-      dateLabel: '2026年12月7日(月) の相場',
-      updatedAt: '2026-12-07 15:35 JST',
+      dateLabel: 'データ取得中...',
+      updatedAt: '--',
       sourceType: 'snapshot',
-      sourceLabel: '内蔵スナップショット (2026/12/07 株探大引け確定)',
-      indices: [
-        { code: '0000', name: '日経平均株価', value: '59,623.36', change: '-321.37', pct: -0.54, series: [59945, 60407, 59918, 59767, 59656, 59623] },
-        { code: '0010', name: 'TOPIX', value: '3,892.88', change: '-23.49', pct: -0.60, series: [3916, 3934, 3908, 3900, 3893, 3892.88] },
-        { code: '0012', name: '東証グロース250', value: '687.09', change: '-8.99', pct: -1.29, series: [696.08, 707.38, 693.32, 690.59, 687.37, 687.09] },
-        { code: '0950', name: 'ドル / 円', value: '160.69', change: '-0.02', pct: -0.02, series: [160.71, 160.87, 160.77, 160.74, 160.69] }
-      ],
+      sourceLabel: '初回読み込み中',
+      indices: [],
+      sentiment: {},
+      sectors: [],
+      goodEarnings: [],
       activistHoldings: [],
-      sectors: [
-        { name: '空運業', pct: 1.83 }, { name: '石油・石炭', pct: 1.61 }, { name: '鉄鋼', pct: 1.43 },
-        { name: 'ゴム製品', pct: 0.87 }, { name: 'パルプ・紙', pct: 0.69 }, { name: '医薬品', pct: 0.61 },
-        { name: '輸送用機器', pct: 0.58 }, { name: '不動産業', pct: 0.44 }, { name: '水産・農林業', pct: 0.42 },
-        { name: '情報・通信業', pct: 0.41 }, { name: '精密機器', pct: 0.01 },
-        { name: '海運業', pct: -0.02 }, { name: '食料品', pct: -0.10 }, { name: '小売業', pct: -0.20 },
-        { name: '倉庫・運輸', pct: -0.22 }, { name: '鉱業', pct: -0.28 }, { name: '陸運業', pct: -0.38 },
-        { name: '機械', pct: -0.39 }, { name: '建設業', pct: -0.43 }, { name: '電気機器', pct: -0.61 },
-        { name: '金属製品', pct: -0.69 }, { name: '卸売業', pct: -0.70 }, { name: '繊維製品', pct: -0.77 },
-        { name: 'その他金融業', pct: -0.87 }, { name: 'サービス業', pct: -0.89 }, { name: 'その他製品', pct: -0.98 },
-        { name: '電気・ガス', pct: -1.04 }, { name: '証券・商品', pct: -1.12 }, { name: '保険業', pct: -1.21 },
-        { name: 'ガラス・土石', pct: -1.62 }, { name: '銀行業', pct: -1.68 }, { name: '化学', pct: -1.73 },
-        { name: '非鉄金属', pct: -3.78 }
-      ],
-      breadth: {
-        advancers: 617,
-        decliners: 874,
-        unchanged: 55,
-        turnoverTrillion: '8兆347億円'
-      },
-      technicals: [
-        { label: '東証プライム売買代金', value: '8兆347億円', note: '売買高 24億4,915万株 (大引け)' },
-        { label: '東証プライム騰落比', value: '70.6%', note: '値上がり617 / 値下がり874 / 変わらず55' },
-        { label: '日経平均 寄り→大引け', value: '59,623.36', note: '寄り60,407.23 (+462.50円) から反落' },
-        { label: '東証グロース騰落', value: '181 / 373', note: '値上がり181・値下がり373 (大引け)' }
-      ],
-      topics: [
-        { tag: '自社株買い', title: 'キオクシアHD<285A>が上限4億株(25.0%)・2.2兆円の自社株買いを発表し大幅反発(+4.07%)', tone: 'up' },
-        { tag: '大引け概況', title: '日経平均は321.37円安の59,623.36円と続落、東エレク(-101.64円寄与)・信越化・アドテストが重し', tone: 'down' },
-        { tag: '好業績・月次', title: 'カナモト<9678>が今期増収増益・増配見通しで+11.8%(東証P上昇率1位)、JINS HD<3046>は11月既存店+4.6%で+7.8%', tone: 'up' }
-      ],
-      topGainers: [
-        { code: '9678', name: 'カナモト', market: 'P', price: '6,170', pct: 11.80 },
-        { code: '3046', name: 'ＪＩＮＳＨＤ', market: 'P', price: '6,920', pct: 7.80 },
-        { code: '6027', name: '弁護士ＣＯＭ', market: 'P', price: '3,905', pct: 7.70 },
-        { code: '9416', name: 'ビジョン', market: 'P', price: '1,098', pct: 6.60 },
-        { code: '4704', name: 'トレンド', market: 'P', price: '8,737', pct: 6.10 },
-        { code: '3923', name: 'ラクス', market: 'P', price: '939.5', pct: 5.80 },
-        { code: '4180', name: 'Ａｐｐｉｅｒ', market: 'P', price: '1,389', pct: 5.70 },
-        { code: '4475', name: 'ＨＥＮＮＧＥ', market: 'P', price: '3,185', pct: 5.60 },
-        { code: '4443', name: 'Ｓａｎｓａｎ', market: 'P', price: '1,954', pct: 5.50 },
-        { code: '3994', name: 'マネフォ', market: 'P', price: '6,715', pct: 5.50 },
-        { code: '1873', name: '日本ハウス', market: 'P', price: '345', pct: 5.18 }
-      ],
-      topLosers: [
-        { code: '3903', name: 'ｇｕｍｉ', market: 'P', price: '118', pct: -7.80 },
-        { code: '6740', name: 'Ｊディスプレ', market: 'P', price: '26', pct: -7.10 },
-        { code: '6787', name: 'メイコー', market: 'P', price: '10,050', pct: -7.10 },
-        { code: '5803', name: 'フジクラ', market: 'P', price: '2,343.5', pct: -5.04 },
-        { code: '2353', name: '日本駐車場開発', market: 'P', price: '252', pct: -3.82 },
-        { code: '8035', name: '東京エレクトロン', market: 'P', price: '8,342', pct: -2.27 }
-      ],
-      highLow: {
-        highTotal: 62,
-        lowTotal: 16,
-        highs: [
-          { code: '1873', name: '日本ハウス', market: 'P', price: '345', pct: 5.18 },
-          { code: '2175', name: 'エスエムエス', market: 'P', price: '2,739', pct: 1.97 },
-          { code: '2207', name: 'ｍｅｉｔｏ', market: 'P', price: '4,020', pct: -2.43 },
-          { code: '2212', name: '山パン', market: 'P', price: '4,619', pct: 0.09 },
-          { code: '2229', name: 'カルビー', market: 'P', price: '3,426.0', pct: -0.67 },
-          { code: '2326', name: 'デジアーツ', market: 'P', price: '6,790', pct: 4.78 },
-          { code: '2331', name: 'ＡＬＳＯＫ', market: 'P', price: '1,493.0', pct: 1.46 },
-          { code: '2384', name: 'ＳＢＳＨＤ', market: 'P', price: '5,960', pct: 0.34 },
-          { code: '2503', name: 'キリンＨＤ', market: 'P', price: '3,197.0', pct: -0.31 },
-          { code: '2593', name: '伊藤園', market: 'P', price: '3,595.0', pct: 0.14 },
-          { code: '2594', name: 'キーコーヒー', market: 'P', price: '2,155', pct: -0.05 },
-          { code: '2910', name: 'Ｒフィールド', market: 'P', price: '1,467', pct: 2.52 },
-          { code: '3076', name: 'あいＨＤ', market: 'P', price: '3,410', pct: -0.44 },
-          { code: '3087', name: 'ドトル日レス', market: 'P', price: '4,320', pct: 1.41 },
-          { code: '3387', name: 'クリレスＨＤ', market: 'P', price: '916', pct: 3.27 },
-          { code: '3708', name: '特種東海', market: 'P', price: '2,312', pct: -0.43 },
-          { code: '3774', name: 'ＩＩＪ', market: 'P', price: '4,210', pct: 1.27 },
-          { code: '4307', name: '野村総研', market: 'P', price: '7,473', pct: 3.46 },
-          { code: '4373', name: 'シンプレクス', market: 'P', price: '1,324', pct: 5.33 },
-          { code: '4452', name: '花王', market: 'P', price: '4,170', pct: -1.56 }
-        ],
-        lows: [
-          { code: '262A', name: 'インターメス', market: 'P', price: '1,400', pct: -1.62 },
-          { code: '3288', name: 'オープンＨ', market: 'P', price: '7,114', pct: -0.41 },
-          { code: '3482', name: 'ロードスター', market: 'P', price: '2,151', pct: -0.55 },
-          { code: '3903', name: 'ｇｕｍｉ', market: 'P', price: '118', pct: -7.80 },
-          { code: '4071', name: 'ＰＡコンサル', market: 'P', price: '1,870', pct: 0.27 },
-          { code: '4755', name: '楽天グループ', market: 'P', price: '520.9', pct: 0.17 },
-          { code: '4784', name: 'ＧＭＯインタ', market: 'P', price: '351', pct: -1.40 },
-          { code: '4996', name: 'クミアイ化', market: 'P', price: '576', pct: -1.37 },
-          { code: '547A', name: 'ムニノバＨＤ', market: 'P', price: '384', pct: -0.26 },
-          { code: '5838', name: '楽天銀', market: 'P', price: '3,548.0', pct: -2.61 },
-          { code: '6464', name: 'ツバキナカ', market: 'P', price: '142', pct: -1.39 },
-          { code: '7201', name: '日産自', market: 'P', price: '236.8', pct: -1.74 },
-          { code: '7820', name: 'ニホンフラ', market: 'P', price: '583', pct: -1.35 },
-          { code: '7952', name: '河合楽', market: 'P', price: '2,600', pct: -0.08 },
-          { code: '8698', name: 'マネックスＧ', market: 'P', price: '526', pct: -2.05 },
-          { code: '9519', name: 'レノバ', market: 'P', price: '624', pct: -0.32 }
-        ]
-      },
-      turnoverTop: [
-        { code: '285A', name: 'キオクシアＨＤ', market: 'P', price: '10,140', pct: 4.07, turnoverOku: 16800 },
-        { code: '8035', name: '東京エレクトロン', market: 'P', price: '8,342', pct: -2.27, turnoverOku: 0 },
-        { code: '9984', name: 'ソフトバンクＧ', market: 'P', price: '3,114', pct: -1.74, turnoverOku: 0 },
-        { code: '5803', name: 'フジクラ', market: 'P', price: '2,343.5', pct: -5.04, turnoverOku: 0 },
-        { code: '9983', name: 'ファーストリテイリング', market: 'P', price: '79,500', pct: 0.77, turnoverOku: 0 },
-        { code: '6701', name: 'ＮＥＣ', market: 'P', price: '5,313', pct: 2.59, turnoverOku: 0 },
-        { code: '4704', name: 'トレンド', market: 'P', price: '8,737', pct: 6.10, turnoverOku: 0 }
-      ],
-      news: [
-        { time: '15:58', title: '本日の注目個別銘柄：カナモト、オーミケンシ、YEデジタルなど', url: 'https://s.kabutan.jp/news/n202612071053/' },
-        { time: '15:52', title: '日経平均は続落、キオクシア急伸もAI・半導体株安が重し（売買代金8兆347億円）', url: 'https://s.kabutan.jp/news/n202612071041/' },
-        { time: '15:47', title: '話題株ピックアップ【夕刊】（1）：ＪＩＮＳＨＤ、ビジョン、キオクシア', url: 'https://kabutan.jp/news/marketnews/?b=n202612071021' },
-        { time: '15:40', title: '本日のランキング【値下がり率】 (12月7日) 東証Pトップはｇｕｍｉ(-7.8%)', url: 'https://s.kabutan.jp/news/n202612070991/' },
-        { time: '15:35', title: '本日の【業種】騰落ランキング ＝ 大引け 【上昇トップ】空運業 【下落トップ】非鉄金属', url: 'https://kabutan.jp/news/marketnews/?b=n202612070962' },
-        { time: '15:33', title: '東証グロース（大引け）＝値下がり優勢、ＨｉＪｏＪｏがS高（値上がり181・値下がり373）', url: 'https://kabutan.jp/news/marketnews/?b=n202612070957' },
-        { time: '15:32', title: '日経平均7日大引け＝続落、321円安の5万9623円（東証プライム値上がり617・値下がり874）', url: 'https://kabutan.jp/news/marketnews/?b=n202612070954' }
-      ],
-      monthlyReports: [
-        { code: '3046', name: 'ＪＩＮＳＨＤ', period: '12/4引け後発表・11月度', yoyPct: 4.6, summary: '国内既存店売上高+4.6%（3カ月連続増）、全店売上高+12.5%。本日終値6,920円(+7.8%)で東証P上昇率2位', url: 'https://kabutan.jp/news/marketnews/?b=n202612071021' },
-        { code: '9278', name: 'ブックオフＧＨＤ', period: '12/4引け後発表・11月度', yoyPct: 5.2, summary: '国内ブックオフ直営既存店が70カ月連続で前年同月を上回り堅調', url: 'https://kabutan.jp/news/marketnews/?b=n202612070226' },
-        { code: '262A', name: 'インターメスティック', period: '12/4引け後発表・11月度', yoyPct: -1.4, summary: '主力Zoffの既存店売上高-1.4%（2カ月ぶり前年割れ、全店+2.7%）。本日終値1,400円(-1.6%)', url: 'https://s.kabutan.jp/news/n202612071039/' }
-      ]
+      monthlyReports: [],
+      topGainers: [],
+      topLosers: [],
+      highLow: { highTotal: 0, lowTotal: 0, highs: [], lows: [] },
+      turnoverTop: [],
+      news: []
     };
 
-    // =========================================================================
-    // 3. 状態管理
-    // =========================================================================
     let MARKET_DATA = JSON.parse(JSON.stringify(DEFAULT_MARKET_DATA));
     let autoConfig = {
       enabled: true,
@@ -692,47 +416,32 @@ jobs:
       isFetching: false,
       hlQuery: '',
       hlSort: 'code',
-      monthlyFilter: 'all',
-      monthlyQuery: '',
       intervalTimer: null,
       slotTimer: null,
       lastSlotKey: '',
       logs: []
     };
 
-    // =========================================================================
-    // 4. ユーティリティ関数
-    // =========================================================================
     function escapeHtml(str) {
       return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function formatNowJST() {
       const now = new Date();
       const jst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
       const pad = n => String(n).padStart(2, '0');
-      const y = jst.getFullYear();
-      const m = pad(jst.getMonth() + 1);
-      const d = pad(jst.getDate());
-      const hh = pad(jst.getHours());
-      const mm = pad(jst.getMinutes());
-      const ss = pad(jst.getSeconds());
       return {
-        dateKey: `${y}-${m}-${d}`,
-        hm: `${hh}:${mm}`,
-        hms: `${hh}:${mm}:${ss}`,
-        full: `${y}-${m}-${d} ${hh}:${mm} JST`
+        dateKey: `${jst.getFullYear()}-${pad(jst.getMonth() + 1)}-${pad(jst.getDate())}`,
+        hm: `${pad(jst.getHours())}:${pad(jst.getMinutes())}`,
+        hms: `${pad(jst.getHours())}:${pad(jst.getMinutes())}:${pad(jst.getSeconds())}`
       };
     }
 
-    function appendFetchLog(message) {
+    function appendFetchLog(msg) {
       const now = formatNowJST();
-      state.logs.unshift(`[${now.hms}] ${message}`);
+      state.logs.unshift(`[${now.hms}] ${msg}`);
       if (state.logs.length > 40) state.logs.pop();
       const box = document.getElementById('fetchLogBox');
       if (box) box.textContent = state.logs.join('\n');
@@ -757,45 +466,7 @@ jobs:
       }, 2800);
     }
 
-    function copyTextToClipboard(text, label) {
-      const fallbackCopy = () => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast(`${label}をコピーしました`, 'success');
-        } catch (e) {
-          showToast('コピーに失敗しました', 'error');
-        }
-        ta.remove();
-      };
-
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast(`${label}をコピーしました`, 'success'))
-          .catch(fallbackCopy);
-      } else {
-        fallbackCopy();
-      }
-    }
-
-    function downloadTextFile(filename, text) {
-      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    async function fetchWithTimeout(url, timeoutMs = 5000) {
+    async function fetchWithTimeout(url, timeoutMs = 8000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -807,172 +478,54 @@ jobs:
       }
     }
 
-    // =========================================================================
-    // 5. データマージ＆ストレージ操作
-    // =========================================================================
-    function parseNumericValue(str) {
-      const cleaned = String(str ?? '').replace(/[＋]/g, '+').replace(/[－−―]/g, '-').replace(/,/g, '');
-      const m = cleaned.match(/[+-]?\d+(?:\.\d+)?/);
-      return m ? Number(m[0]) : 0;
-    }
-
-    function mergeMarketData(base, incoming) {
-      const merged = JSON.parse(JSON.stringify(base));
-      if (!incoming || typeof incoming !== 'object') return merged;
-
-      if (incoming.dateLabel) merged.dateLabel = incoming.dateLabel;
-      if (incoming.updatedAt) merged.updatedAt = incoming.updatedAt;
-      if (incoming.sourceType) merged.sourceType = incoming.sourceType;
-      if (incoming.sourceLabel) merged.sourceLabel = incoming.sourceLabel;
-      if (incoming.patchVersion) merged.patchVersion = incoming.patchVersion;
-
-      if (Array.isArray(incoming.indices) && incoming.indices.length > 0) {
-        const allZeroFallback = incoming.indices.every(
-          item => parseNumericValue(item.change) === 0 && Number(item.pct || 0) === 0
-        );
-        if (!allZeroFallback) {
-          merged.indices = incoming.indices.map((item, idx) => {
-            const baseItem = base.indices[idx] || {};
-            const valNum = parseNumericValue(item.value);
-            if (valNum <= 0) {
-              return { ...baseItem };
-            }
-            const chgNum = parseNumericValue(item.change);
-            let pctNum = Number(item.pct || 0);
-            if (pctNum === 0 && chgNum !== 0 && valNum > 0) {
-              const prevVal = valNum - chgNum;
-              if (prevVal > 0) pctNum = Number(((chgNum / prevVal) * 100).toFixed(2));
-            }
-            return {
-              ...baseItem,
-              ...item,
-              pct: pctNum
-            };
-          });
-        }
-      }
-      if (Array.isArray(incoming.activistHoldings)) {
-        merged.activistHoldings = incoming.activistHoldings;
-      }
-      if (Array.isArray(incoming.sectors) && incoming.sectors.length >= 10) {
-        merged.sectors = incoming.sectors;
-      }
-      if (incoming.breadth && (Number(incoming.breadth.advancers || 0) + Number(incoming.breadth.decliners || 0)) > 0) {
-        merged.breadth = { ...merged.breadth, ...incoming.breadth };
-      }
-      if (Array.isArray(incoming.technicals) && incoming.technicals.length > 0) {
-        merged.technicals = incoming.technicals;
-      }
-      if (Array.isArray(incoming.topics) && incoming.topics.length > 0) {
-        merged.topics = incoming.topics;
-      }
-      if (Array.isArray(incoming.topGainers) && incoming.topGainers.length > 0) {
-        merged.topGainers = incoming.topGainers;
-      }
-      if (Array.isArray(incoming.topLosers) && incoming.topLosers.length > 0) {
-        merged.topLosers = incoming.topLosers;
-      }
-      if (incoming.highLow && typeof incoming.highLow === 'object') {
-        const highs = Array.isArray(incoming.highLow.highs) ? incoming.highLow.highs : [];
-        const lows = Array.isArray(incoming.highLow.lows) ? incoming.highLow.lows : [];
-        if (highs.length > 0 || lows.length > 0) {
-          merged.highLow = {
-            highs: highs.length > 0 ? highs : merged.highLow.highs,
-            lows: lows.length > 0 ? lows : merged.highLow.lows,
-            highTotal: highs.length > 0 ? Math.max(Number(incoming.highLow.highTotal || 0), highs.length) : merged.highLow.highTotal,
-            lowTotal: lows.length > 0 ? Math.max(Number(incoming.highLow.lowTotal || 0), lows.length) : merged.highLow.lowTotal
-          };
-        }
-      }
-      if (Array.isArray(incoming.turnoverTop) && incoming.turnoverTop.length > 0) {
-        merged.turnoverTop = incoming.turnoverTop;
-      }
-      if (Array.isArray(incoming.news) && incoming.news.length > 0) {
-        merged.news = incoming.news;
-      }
-      if (Array.isArray(incoming.monthlyReports) && incoming.monthlyReports.length > 0) {
-        merged.monthlyReports = incoming.monthlyReports;
-      }
-      if (Array.isArray(incoming.diagnostics)) {
-        merged.diagnostics = incoming.diagnostics;
-      }
-      return merged;
-    }
-
-    function loadAutoConfig() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.autoConfig);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          autoConfig = { ...autoConfig, ...parsed };
-        }
-      } catch (e) {}
-    }
-
-    function saveAutoConfig() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.autoConfig, JSON.stringify(autoConfig));
-      } catch (e) {}
-    }
-
-    function loadCachedMarketData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.cachedData);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function saveCachedMarketData(data) {
-      try {
-        localStorage.setItem(STORAGE_KEYS.cachedData, JSON.stringify(data));
-      } catch (e) {}
-    }
-
-    // =========================================================================
-    // 6. レンダリング関数群
-    // =========================================================================
-    function buildSparklineSVG(series, isUp) {
+    function buildSparklineSVG(series, strokeColor = '#1e5ba8', w = 180, h = 36) {
       if (!Array.isArray(series) || series.length < 2) return '';
       const min = Math.min(...series);
       const max = Math.max(...series);
       const range = max - min || 1;
-      const w = 88;
-      const h = 28;
       const pts = series.map((v, i) => {
         const x = (i / (series.length - 1)) * w;
         const y = h - ((v - min) / range) * (h - 6) - 3;
         return `${x.toFixed(1)},${y.toFixed(1)}`;
       }).join(' ');
-      const stroke = isUp ? '#dc2626' : '#2563eb';
-      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="overflow-visible"><polyline fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /></svg>`;
+      return `<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="overflow-visible"><polyline fill="none" stroke="${strokeColor}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /></svg>`;
     }
 
-    function renderHeaderMeta() {
-      const dateEl = document.getElementById('dateLabelBadge');
-      const srcEl = document.getElementById('dataSourceBadge');
-      const updEl = document.getElementById('updatedAtLabel');
-      const idxTsEl = document.getElementById('indicesTimestamp');
+    function renderHeaderAndNav() {
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('dateLabelBadge', MARKET_DATA.dateLabel || '--');
+      setTxt('updatedAtLabel', `更新: ${MARKET_DATA.updatedAt || '--'}`);
+      setTxt('indicesTimestamp', `更新: ${MARKET_DATA.updatedAt || '--'}`);
 
-      if (dateEl) dateEl.textContent = MARKET_DATA.dateLabel || '';
+      const srcEl = document.getElementById('dataSourceBadge');
       if (srcEl) {
-        const dotColor = MARKET_DATA.sourceType === 'json' ? 'bg-emerald-500' : 'bg-amber-500';
-        srcEl.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span>${escapeHtml(MARKET_DATA.sourceLabel || '')}`;
+        const dot = MARKET_DATA.sourceType === 'json' ? 'bg-emerald-500' : 'bg-amber-500';
+        srcEl.innerHTML = `<span class="w-2 h-2 rounded-full ${dot}"></span>${escapeHtml(MARKET_DATA.sourceLabel || '')}`;
       }
-      if (updEl) updEl.textContent = `更新: ${MARKET_DATA.updatedAt || '--'}`;
-      if (idxTsEl) idxTsEl.textContent = `更新: ${MARKET_DATA.updatedAt || '--'}`;
+
+      const hl = MARKET_DATA.highLow || {};
+      setTxt('navEarningsCnt', (MARKET_DATA.goodEarnings || []).length);
+      setTxt('navActivistCnt', (MARKET_DATA.activistHoldings || []).length);
+      setTxt('navMonthlyCnt', (MARKET_DATA.monthlyReports || []).length);
+      setTxt('navMoversCnt', (MARKET_DATA.topGainers || []).length + (MARKET_DATA.topLosers || []).length);
+      setTxt('navHLCnt', Number(hl.highTotal || 0) + Number(hl.lowTotal || 0));
+      setTxt('navTurnoverCnt', (MARKET_DATA.turnoverTop || []).length);
+      setTxt('navNewsCnt', (MARKET_DATA.news || []).length);
     }
 
     function renderIndices() {
       const grid = document.getElementById('indicesGrid');
       if (!grid) return;
-      grid.innerHTML = (MARKET_DATA.indices || []).map(item => {
+      const list = MARKET_DATA.indices || [];
+      if (!list.length) {
+        grid.innerHTML = '<div class="col-span-full text-center py-8 text-xs text-slate-400">指数データを読み込み中...</div>';
+        return;
+      }
+      grid.innerHTML = list.map(item => {
         const pct = Number(item.pct || 0);
         const isUp = pct >= 0;
         const colorClass = isUp ? 'text-market-up' : 'text-market-down';
         const pillBg = isUp ? 'bg-red-50 dark:bg-red-950/50 text-market-up' : 'bg-blue-50 dark:bg-blue-950/50 text-market-down';
-        const pctStr = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
         return `
           <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 flex flex-col justify-between">
             <div class="flex items-start justify-between gap-2">
@@ -980,126 +533,251 @@ jobs:
                 <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(item.name)}</div>
                 <div class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1 tabular-nums">${escapeHtml(item.value)}</div>
               </div>
-              <div class="pt-1">${buildSparklineSVG(item.series, isUp)}</div>
+              <div class="w-20 pt-1">${buildSparklineSVG(item.series, isUp ? '#dc2626' : '#2563eb', 80, 28)}</div>
             </div>
             <div class="flex items-center justify-between pt-3 mt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs font-bold tabular-nums">
               <span class="${colorClass}">${escapeHtml(item.change)}</span>
-              <span class="px-2 py-0.5 rounded-full ${pillBg}">${pctStr}</span>
+              <span class="px-2 py-0.5 rounded-full ${pillBg}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function renderActivist() {
-      const listEl = document.getElementById('activistList');
-      const countEl = document.getElementById('activistCountBadge');
-      const cardEl = document.getElementById('activistCard');
-      if (!listEl) return;
+    function renderSentiment() {
+      const grid = document.getElementById('sentimentGrid');
+      if (!grid) return;
+      const s = MARKET_DATA.sentiment || {};
+      const cards = [];
 
-      const list = Array.isArray(MARKET_DATA.activistHoldings) ? MARKET_DATA.activistHoldings : [];
-      if (countEl) countEl.textContent = `${list.length}件`;
-
-      if (cardEl) {
-        if (list.length > 0) {
-          cardEl.className = 'bg-amber-50/60 dark:bg-amber-950/20 rounded-xl border border-amber-300/90 dark:border-amber-700/70 border-l-4 border-l-amber-500 shadow-sm p-4';
-        } else {
-          cardEl.className = 'bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4';
-        }
-      }
-
-      if (list.length === 0) {
-        listEl.innerHTML = '<p class="py-6 text-center text-xs text-slate-400">本日のアクティビスト大量保有・買い増し報告はありません</p>';
-        return;
-      }
-
-      listEl.innerHTML = list.map(item => `
-        <a href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer"
-           class="flex items-start justify-between gap-3 py-2.5 px-2 rounded-lg hover:bg-amber-100/70 dark:hover:bg-amber-900/30 transition">
-          <div class="flex items-start gap-2.5 min-w-0">
-            <span class="text-[11px] font-mono font-semibold text-amber-700 dark:text-amber-400 shrink-0 mt-0.5">${escapeHtml(item.time || '速報')}</span>
-            <span class="text-xs font-bold text-slate-900 dark:text-amber-100 leading-snug">${escapeHtml(item.title)}</span>
+      // 1. 騰落比（当日）
+      const br = s.breadthRatio;
+      if (br) {
+        const badgeCls = br.value >= 110 ? 'bg-red-50 dark:bg-red-950/50 text-market-up' : (br.value <= 90 ? 'bg-blue-50 dark:bg-blue-950/50 text-market-down' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300');
+        cards.push(`
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 flex flex-col justify-between">
+            <div class="text-xs font-bold text-slate-600 dark:text-slate-300">東証プライム 騰落比（当日）</div>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">${br.value.toFixed(1)}%</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${escapeHtml(br.status)}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">
+              値上がり <strong class="text-market-up">${br.advancers}</strong> ・ 値下がり <strong class="text-market-down">${br.decliners}</strong> ・ 変わらず ${br.unchanged}
+            </div>
           </div>
-          <span class="text-[11px] font-semibold text-amber-700 dark:text-amber-400 shrink-0">↗</span>
-        </a>
-      `).join('');
+        `);
+      }
+
+      // 2. 日経平均 25日線乖離率
+      const ma = s.maDeviation;
+      if (ma) {
+        const devColor = ma.dev25 >= 0 ? 'text-market-up' : 'text-market-down';
+        cards.push(`
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 flex flex-col justify-between">
+            <div class="text-xs font-bold text-slate-600 dark:text-slate-300">日経平均 25日線乖離率</div>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span class="text-2xl font-extrabold tabular-nums ${devColor}">${ma.dev25 >= 0 ? '+' : ''}${ma.dev25.toFixed(2)}%</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(ma.status)}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
+              75日線 ${ma.dev75 !== null ? (ma.dev75 >= 0 ? '+' : '') + ma.dev75 + '%' : '--'} ・ 200日線 ${ma.dev200 !== null ? (ma.dev200 >= 0 ? '+' : '') + ma.dev200 + '%' : '--'}
+            </div>
+            <div class="mt-2">${buildSparklineSVG(ma.series, '#1e5ba8', 220, 32)}</div>
+          </div>
+        `);
+      }
+
+      // 3. 日経平均 RSI (14日)
+      const rsi = s.rsi14;
+      if (rsi) {
+        const chgCls = rsi.change >= 0 ? 'text-market-up' : 'text-market-down';
+        cards.push(`
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 flex flex-col justify-between">
+            <div class="text-xs font-bold text-slate-600 dark:text-slate-300">日経平均 RSI (14日)</div>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">${rsi.value.toFixed(1)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(rsi.status)}</span>
+            </div>
+            <div class="text-[11px] mt-1 font-semibold tabular-nums ${chgCls}">前日比 ${rsi.change >= 0 ? '+' : ''}${rsi.change.toFixed(1)}</div>
+            <div class="mt-2">${buildSparklineSVG(rsi.series, '#0284c7', 220, 32)}</div>
+          </div>
+        `);
+      }
+
+      // 4. 新高値・新安値の銘柄数
+      const hl = s.highLowDiff;
+      if (hl) {
+        const diffCls = hl.diff >= 0 ? 'text-market-up' : 'text-market-down';
+        cards.push(`
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 flex flex-col justify-between">
+            <div class="text-xs font-bold text-slate-600 dark:text-slate-300">新高値・新安値の銘柄数（東証P）</div>
+            <div class="flex items-baseline gap-3 mt-2 tabular-nums">
+              <span class="text-2xl font-extrabold text-market-up">${hl.highs}<span class="text-xs font-normal text-slate-400 ml-0.5">銘柄</span></span>
+              <span class="text-2xl font-extrabold text-market-down">${hl.lows}<span class="text-xs font-normal text-slate-400 ml-0.5">銘柄</span></span>
+            </div>
+            <div class="text-[11px] mt-2 font-semibold tabular-nums ${diffCls}">
+              差し引き ${hl.diff >= 0 ? '+' : ''}${hl.diff}銘柄
+            </div>
+          </div>
+        `);
+      }
+
+      // 5. NT倍率
+      const nt = s.ntRatio;
+      if (nt) {
+        const chgCls = nt.change >= 0 ? 'text-market-up' : 'text-market-down';
+        cards.push(`
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 flex flex-col justify-between">
+            <div class="text-xs font-bold text-slate-600 dark:text-slate-300">NT倍率（日経平均 ÷ TOPIX）</div>
+            <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">${nt.value.toFixed(2)}<span class="text-xs font-normal text-slate-400 ml-1">倍</span></div>
+            <div class="text-[11px] mt-1 font-semibold tabular-nums ${chgCls}">前日比 ${nt.change >= 0 ? '+' : ''}${nt.change.toFixed(2)} (前日 ${nt.prev.toFixed(2)}倍)</div>
+            <div class="text-[10px] text-slate-400 mt-1">上昇＝日経平均（値がさ株）優位、低下＝TOPIX優位</div>
+          </div>
+        `);
+      }
+
+      // 6. 日経VI（ニュースから抽出できた場合）
+      const vi = s.nikkeiVI;
+      if (vi) {
+        const viBadge = vi.value >= 30 ? 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        cards.push(`
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 flex flex-col justify-between">
+            <div class="text-xs font-bold text-slate-600 dark:text-slate-300">日経VI（恐怖指数）</div>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">${vi.value.toFixed(2)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${viBadge}">${escapeHtml(vi.status)}</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-2">市況ニュースより自動抽出</div>
+          </div>
+        `);
+      }
+
+      grid.innerHTML = cards.length ? cards.join('') : '<div class="col-span-full text-center py-6 text-xs text-slate-400">地合い指標を算出中...</div>';
     }
 
     function renderSectors() {
       const grid = document.getElementById('sectorsGrid');
       const badge = document.getElementById('sectorSummaryBadge');
       if (!grid) return;
-
       const list = [...(MARKET_DATA.sectors || [])].sort((a, b) => Number(b.pct) - Number(a.pct));
-      const upCount = list.filter(s => Number(s.pct) > 0).length;
-      const downCount = list.filter(s => Number(s.pct) < 0).length;
-      if (badge) badge.textContent = `上昇 ${upCount} / 下落 ${downCount}`;
-
+      const up = list.filter(s => Number(s.pct) > 0).length;
+      const dn = list.filter(s => Number(s.pct) < 0).length;
+      if (badge) badge.textContent = `上昇 ${up} / 下落 ${dn}`;
       const maxAbs = Math.max(1, ...list.map(s => Math.abs(Number(s.pct || 0))));
       grid.innerHTML = list.map(s => {
         const pct = Number(s.pct || 0);
         const isUp = pct >= 0;
         const barW = Math.min(100, (Math.abs(pct) / maxAbs) * 100);
-        const barColor = isUp ? 'bg-red-500/80' : 'bg-blue-500/80';
-        const txtColor = isUp ? 'text-market-up' : 'text-market-down';
         return `
           <div class="flex items-center gap-2 text-xs py-1">
             <span class="w-24 shrink-0 truncate text-slate-700 dark:text-slate-200 font-medium">${escapeHtml(s.name)}</span>
             <div class="flex-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <div class="h-full rounded-full ${barColor}" style="width:${barW.toFixed(1)}%"></div>
+              <div class="h-full rounded-full ${isUp ? 'bg-red-500/80' : 'bg-blue-500/80'}" style="width:${barW.toFixed(1)}%"></div>
             </div>
-            <span class="w-14 text-right font-bold tabular-nums ${txtColor}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>
+            <span class="w-14 text-right font-bold tabular-nums ${isUp ? 'text-market-up' : 'text-market-down'}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>
           </div>
         `;
       }).join('');
     }
 
-    function renderTechnicals() {
-      const b = MARKET_DATA.breadth || { advancers: 0, decliners: 0, unchanged: 0, turnoverTrillion: '--' };
-      const total = Math.max(1, Number(b.advancers) + Number(b.decliners) + Number(b.unchanged));
-      const advPct = (Number(b.advancers) / total) * 100;
-      const decPct = (Number(b.decliners) / total) * 100;
-      const uncPct = (Number(b.unchanged) / total) * 100;
+    function renderGoodEarnings() {
+      const listEl = document.getElementById('goodEarningsList');
+      const countEl = document.getElementById('earningsCountBadge');
+      if (!listEl) return;
+      const list = MARKET_DATA.goodEarnings || [];
+      if (countEl) countEl.textContent = `${list.length}件`;
 
-      const bar = document.getElementById('breadthBar');
-      if (bar) {
-        bar.innerHTML = `
-          <div class="bg-market-up h-full" style="width:${advPct.toFixed(1)}%"></div>
-          <div class="bg-slate-400 h-full" style="width:${uncPct.toFixed(1)}%"></div>
-          <div class="bg-market-down h-full" style="width:${decPct.toFixed(1)}%"></div>
-        `;
+      if (!list.length) {
+        listEl.innerHTML = '<p class="py-6 text-center text-xs text-slate-400">本日の大型株 好材料決算（上方修正・増配・自社株買い）はありません</p>';
+        return;
       }
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setTxt('advancersVal', Number(b.advancers || 0).toLocaleString());
-      setTxt('declinersVal', Number(b.decliners || 0).toLocaleString());
-      setTxt('unchangedVal', Number(b.unchanged || 0).toLocaleString());
-      setTxt('primeTurnoverLabel', `売買代金: ${b.turnoverTrillion || '--'}`);
 
-      const cards = document.getElementById('technicalCards');
-      if (cards) {
-        cards.innerHTML = (MARKET_DATA.technicals || []).map(t => `
-          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 flex flex-col justify-between">
-            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(t.label)}</div>
-            <div class="text-xl font-extrabold text-slate-900 dark:text-white my-2 tabular-nums">${escapeHtml(t.value)}</div>
-            <div class="text-[10px] text-slate-400">${escapeHtml(t.note || '')}</div>
-          </div>
-        `).join('');
+      listEl.innerHTML = list.map(item => {
+        const tagsHtml = (item.tags || []).map(t => {
+          const cls = t === '自社株買い'
+            ? 'bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300'
+            : (t === '増配' ? 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300' : 'bg-red-100 dark:bg-red-900/50 text-market-up');
+          return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${cls}">${escapeHtml(t)}</span>`;
+        }).join(' ');
+        const isMega = Number(item.marketCap || 0) >= 1e12;
+        const mcapHtml = item.marketCapLabel
+          ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isMega ? 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${isMega ? '超大型 ' : ''}${escapeHtml(item.marketCapLabel)}</span>`
+          : '';
+        const pct = Number(item.pct || 0);
+        const pctCls = pct > 0 ? 'text-market-up' : (pct < 0 ? 'text-market-down' : 'text-slate-400');
+        return `
+          <a href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer"
+             class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3 px-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${item.code ? `<span class="text-[11px] font-mono font-bold text-slate-500">${escapeHtml(item.code)}</span>` : ''}
+                ${mcapHtml}
+                ${tagsHtml}
+                <span class="text-[10px] font-mono text-slate-400">${escapeHtml(item.time || '')}</span>
+              </div>
+              <div class="text-xs font-bold text-slate-900 dark:text-slate-100 leading-snug">${escapeHtml(item.title)}</div>
+            </div>
+            ${item.price ? `
+              <div class="flex items-center gap-2 shrink-0 tabular-nums text-xs font-bold">
+                <span class="text-slate-900 dark:text-white">${escapeHtml(item.price)}円</span>
+                <span class="${pctCls}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>
+              </div>
+            ` : ''}
+          </a>
+        `;
+      }).join('');
+    }
+
+    function renderActivistAndMonthly() {
+      const aEl = document.getElementById('activistList');
+      const aCnt = document.getElementById('activistCountBadge');
+      const activists = MARKET_DATA.activistHoldings || [];
+      if (aCnt) aCnt.textContent = `${activists.length}件`;
+      if (aEl) {
+        aEl.innerHTML = activists.length ? activists.map(item => `
+          <a href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer"
+             class="flex items-start gap-2.5 py-2.5 px-1.5 rounded-lg hover:bg-amber-50/70 dark:hover:bg-amber-950/30 transition">
+            <span class="text-[11px] font-mono font-semibold text-amber-700 dark:text-amber-400 shrink-0 mt-0.5">${escapeHtml(item.time || '速報')}</span>
+            <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">${escapeHtml(item.title)}</span>
+          </a>
+        `).join('') : '<p class="py-8 text-center text-xs text-slate-400">本日の大量保有・アクティビスト関連報告はありません</p>';
+      }
+
+      const mEl = document.getElementById('monthlyList');
+      const mCnt = document.getElementById('monthlyCountBadge');
+      const monthly = MARKET_DATA.monthlyReports || [];
+      if (mCnt) mCnt.textContent = `${monthly.length}件`;
+      if (mEl) {
+        mEl.innerHTML = monthly.length ? monthly.map(r => {
+          const yoy = Number(r.yoyPct || 0);
+          const badge = yoy !== 0 ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums ${yoy >= 0 ? 'bg-red-50 dark:bg-red-950/50 text-market-up' : 'bg-blue-50 dark:bg-blue-950/50 text-market-down'}">${yoy >= 0 ? '+' : ''}${yoy.toFixed(1)}%</span>` : '';
+          return `
+            <a href="${escapeHtml(r.url || '#')}" target="_blank" rel="noopener noreferrer"
+               class="flex items-start justify-between gap-2 py-2.5 px-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <span class="text-[11px] font-mono font-bold text-slate-400">${escapeHtml(r.code)}</span>
+                  ${badge}
+                  <span class="text-[10px] text-slate-400">${escapeHtml(r.period || '')}</span>
+                </div>
+                <div class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">${escapeHtml(r.summary || r.name)}</div>
+              </div>
+            </a>
+          `;
+        }).join('') : '<p class="py-8 text-center text-xs text-slate-400">本日の月次発表はありません</p>';
       }
     }
 
     function renderStockRow(s, showTurnover = false) {
       const pct = Number(s.pct || 0);
-      const isUp = pct > 0;
-      const isDown = pct < 0;
-      const pctClass = isUp ? 'text-market-up' : (isDown ? 'text-market-down' : 'text-slate-500');
-      const mktLabel = s.market === 'S' ? '東S' : (s.market === 'G' ? '東G' : '東P');
+      const pctClass = pct > 0 ? 'text-market-up' : (pct < 0 ? 'text-market-down' : 'text-slate-500');
       const extra = showTurnover && s.turnoverOku ? `<span class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">${Number(s.turnoverOku).toLocaleString()}億</span>` : '';
       return `
         <a href="https://kabutan.jp/stock/?code=${encodeURIComponent(s.code)}" target="_blank" rel="noopener noreferrer"
            class="flex items-center justify-between gap-2 py-2.5 px-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-[11px] font-mono font-bold text-slate-400 w-10 shrink-0">${escapeHtml(s.code)}</span>
-            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 shrink-0">${mktLabel}</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 shrink-0">東P</span>
             <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(s.name)}</span>
           </div>
           <div class="flex items-center gap-3 shrink-0 tabular-nums">
@@ -1112,99 +790,51 @@ jobs:
     }
 
     function renderMovers() {
-      const topicsEl = document.getElementById('topicsGrid');
-      if (topicsEl) {
-        topicsEl.innerHTML = (MARKET_DATA.topics || []).map(tp => {
-          const tagStyle = tp.tone === 'up'
-            ? 'bg-red-50 dark:bg-red-950/50 text-market-up'
-            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-          return `
-            <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-3.5">
-              <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold ${tagStyle} mb-1.5">${escapeHtml(tp.tag)}</span>
-              <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${escapeHtml(tp.title)}</p>
-            </div>
-          `;
-        }).join('');
-      }
-
       const gEl = document.getElementById('topGainersList');
       const lEl = document.getElementById('topLosersList');
-      if (gEl) {
-        const list = MARKET_DATA.topGainers || [];
-        gEl.innerHTML = list.length ? list.map(s => renderStockRow(s)).join('') : '<p class="py-8 text-center text-xs text-slate-400">データがありません</p>';
-      }
-      if (lEl) {
-        const list = MARKET_DATA.topLosers || [];
-        lEl.innerHTML = list.length ? list.map(s => renderStockRow(s)).join('') : '<p class="py-8 text-center text-xs text-slate-400">データがありません</p>';
-      }
-    }
-
-    function filterAndSortHighLow(list) {
-      const q = state.hlQuery.trim().toLowerCase();
-      let filtered = list.filter(s => {
-        if (!q) return true;
-        return String(s.code).toLowerCase().includes(q) || String(s.name).toLowerCase().includes(q);
-      });
-      if (state.hlSort === 'pct_desc') {
-        filtered.sort((a, b) => Number(b.pct || 0) - Number(a.pct || 0));
-      } else if (state.hlSort === 'pct_asc') {
-        filtered.sort((a, b) => Number(a.pct || 0) - Number(b.pct || 0));
-      } else {
-        filtered.sort((a, b) => String(a.code).localeCompare(String(b.code)));
-      }
-      return filtered;
+      const g = MARKET_DATA.topGainers || [];
+      const l = MARKET_DATA.topLosers || [];
+      if (gEl) gEl.innerHTML = g.length ? g.map(s => renderStockRow(s)).join('') : '<p class="py-8 text-center text-xs text-slate-400">データがありません</p>';
+      if (lEl) lEl.innerHTML = l.length ? l.map(s => renderStockRow(s)).join('') : '<p class="py-8 text-center text-xs text-slate-400">データがありません</p>';
     }
 
     function renderHighLow() {
       const hl = MARKET_DATA.highLow || { highTotal: 0, lowTotal: 0, highs: [], lows: [] };
-      const highs = filterAndSortHighLow(hl.highs || []);
-      const lows = filterAndSortHighLow(hl.lows || []);
+      const q = state.hlQuery.trim().toLowerCase();
+      const sortFn = (a, b) => {
+        if (state.hlSort === 'pct_desc') return Number(b.pct || 0) - Number(a.pct || 0);
+        if (state.hlSort === 'pct_asc') return Number(a.pct || 0) - Number(b.pct || 0);
+        return String(a.code).localeCompare(String(b.code));
+      };
+      const filterFn = s => !q || String(s.code).toLowerCase().includes(q) || String(s.name).toLowerCase().includes(q);
+      const highs = (hl.highs || []).filter(filterFn).sort(sortFn);
+      const lows = (hl.lows || []).filter(filterFn).sort(sortFn);
 
-      const highTotal = Math.max(Number(hl.highTotal || 0), (hl.highs || []).length);
-      const lowTotal = Math.max(Number(hl.lowTotal || 0), (hl.lows || []).length);
+      const hTot = Math.max(Number(hl.highTotal || 0), (hl.highs || []).length);
+      const lTot = Math.max(Number(hl.lowTotal || 0), (hl.lows || []).length);
 
-      const highBadge = document.getElementById('highCountBadge');
-      const lowBadge = document.getElementById('lowCountBadge');
-      const highShown = document.getElementById('highShownLabel');
-      const lowShown = document.getElementById('lowShownLabel');
-      const ratioBadge = document.getElementById('hlRatioBadge');
-
-      if (highBadge) highBadge.textContent = highTotal;
-      if (lowBadge) lowBadge.textContent = lowTotal;
-      if (highShown) highShown.textContent = `表示 ${highs.length}件 / 全${highTotal}件`;
-      if (lowShown) lowShown.textContent = `表示 ${lows.length}件 / 全${lowTotal}件`;
-      if (ratioBadge) {
-        const ratio = lowTotal > 0 ? (highTotal / lowTotal).toFixed(2) : (highTotal > 0 ? '∞' : '--');
-        ratioBadge.textContent = `高値/安値比: ${ratio}`;
-      }
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('highCountBadge', hTot);
+      setTxt('lowCountBadge', lTot);
+      setTxt('highShownLabel', `表示 ${highs.length}件 / 全${hTot}件`);
+      setTxt('lowShownLabel', `表示 ${lows.length}件 / 全${lTot}件`);
+      setTxt('hlRatioBadge', `高値/安値比: ${lTot > 0 ? (hTot / lTot).toFixed(2) : (hTot > 0 ? '∞' : '--')}`);
 
       const hEl = document.getElementById('newHighsList');
       const lEl = document.getElementById('newLowsList');
-      if (hEl) {
-        hEl.innerHTML = highs.length
-          ? highs.map(s => renderStockRow(s)).join('')
-          : '<p class="py-10 text-center text-xs text-slate-400">該当する銘柄がありません</p>';
-      }
-      if (lEl) {
-        lEl.innerHTML = lows.length
-          ? lows.map(s => renderStockRow(s)).join('')
-          : '<p class="py-10 text-center text-xs text-slate-400">該当する銘柄がありません</p>';
-      }
+      if (hEl) hEl.innerHTML = highs.length ? highs.map(s => renderStockRow(s)).join('') : '<p class="py-8 text-center text-xs text-slate-400">該当銘柄がありません</p>';
+      if (lEl) lEl.innerHTML = lows.length ? lows.map(s => renderStockRow(s)).join('') : '<p class="py-8 text-center text-xs text-slate-400">該当銘柄がありません</p>';
     }
 
     function renderTurnoverAndNews() {
       const tvEl = document.getElementById('turnoverList');
-      if (tvEl) {
-        const list = MARKET_DATA.turnoverTop || [];
-        tvEl.innerHTML = list.length
-          ? list.map(s => renderStockRow(s, true)).join('')
-          : '<p class="py-8 text-center text-xs text-slate-400">データがありません</p>';
-      }
+      const tv = MARKET_DATA.turnoverTop || [];
+      if (tvEl) tvEl.innerHTML = tv.length ? tv.map(s => renderStockRow(s, true)).join('') : '<p class="py-8 text-center text-xs text-slate-400">データがありません</p>';
 
-      const newsEl = document.getElementById('newsList');
-      if (newsEl) {
-        const list = MARKET_DATA.news || [];
-        newsEl.innerHTML = list.length ? list.map(n => `
+      const nEl = document.getElementById('newsList');
+      const news = MARKET_DATA.news || [];
+      if (nEl) {
+        nEl.innerHTML = news.length ? news.map(n => `
           <a href="${escapeHtml(n.url || 'https://kabutan.jp/news/marketnews/')}" target="_blank" rel="noopener noreferrer"
              class="flex items-start gap-2.5 py-2.5 px-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
             <span class="text-[11px] font-mono text-slate-400 shrink-0 mt-0.5">${escapeHtml(n.time || '--:--')}</span>
@@ -1214,301 +844,68 @@ jobs:
       }
     }
 
-    function renderMonthly() {
-      const grid = document.getElementById('monthlyGrid');
-      const badge = document.getElementById('monthlyCountBadge');
-      if (!grid) return;
-
-      const all = MARKET_DATA.monthlyReports || [];
-      const q = state.monthlyQuery.trim().toLowerCase();
-      const filtered = all.filter(r => {
-        const yoy = Number(r.yoyPct || 0);
-        if (state.monthlyFilter === 'up' && yoy < 0) return false;
-        if (state.monthlyFilter === 'down' && yoy >= 0) return false;
-        if (q && !(String(r.code).toLowerCase().includes(q) || String(r.name).toLowerCase().includes(q) || String(r.summary).toLowerCase().includes(q))) {
-          return false;
-        }
-        return true;
-      });
-
-      if (badge) badge.textContent = `${filtered.length}件`;
-
-      if (!filtered.length) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 p-8 text-center text-xs text-slate-400">
-            本日の月次発表（または条件に一致する銘柄）はありません
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(r => {
-        const yoy = Number(r.yoyPct || 0);
-        const isUp = yoy >= 0;
-        const badgeCls = isUp
-          ? 'bg-red-50 dark:bg-red-950/50 text-market-up'
-          : 'bg-blue-50 dark:bg-blue-950/50 text-market-down';
-        return `
-          <a href="${escapeHtml(r.url || `https://kabutan.jp/stock/?code=${r.code}`)}" target="_blank" rel="noopener noreferrer"
-             class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-sm hover:border-[#1e5ba8]/50 p-4 flex flex-col justify-between transition">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-[11px] font-mono font-bold text-slate-400">${escapeHtml(r.code)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${badgeCls}">
-                  前年比 ${yoy >= 0 ? '+' : ''}${yoy.toFixed(1)}%
-                </span>
-              </div>
-              <div class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(r.name)}</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(r.period || '')}</div>
-            </div>
-            <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed line-clamp-2">${escapeHtml(r.summary || '')}</p>
-          </a>
-        `;
-      }).join('');
-    }
-
     function renderAll() {
-      renderHeaderMeta();
+      renderHeaderAndNav();
       renderIndices();
+      renderSentiment();
       renderSectors();
-      renderTechnicals();
+      renderGoodEarnings();
+      renderActivistAndMonthly();
       renderMovers();
       renderHighLow();
       renderTurnoverAndNews();
-      renderMonthly();
-      renderActivist();
     }
 
-    // =========================================================================
-    // 7. 外部JSON自動取得＆スケジューラ
-    // =========================================================================
-    async function fetchLatestJsonViaGitHubApi() {
-      const repo = (autoConfig.ghRepo || '').trim();
-      const token = (autoConfig.ghToken || '').trim();
-      const branch = (autoConfig.ghBranch || 'main').trim();
-      if (!repo || !token) return null;
-
-      const apiUrl = `https://api.github.com/repos/${repo}/contents/daily-market.json?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
-      appendFetchLog(`GitHub API から即時JSON取得試行: ${repo}`);
-      const res = await fetch(apiUrl, {
-        cache: 'no-store',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Accept': 'application/vnd.github.raw+json',
-          'X-GitHub-Api-Version': '2022-11-28'
-        }
-      });
-      if (!res.ok) throw new Error(`GitHub API HTTP ${res.status}`);
-      return await res.json();
-    }
-
-    async function triggerGitHubActionAndWait() {
-      const repo = (autoConfig.ghRepo || '').trim();
-      const workflow = (autoConfig.ghWorkflow || 'daily-update.yml').trim();
-      const branch = (autoConfig.ghBranch || 'main').trim();
-      const token = (autoConfig.ghToken || '').trim();
-      if (!repo || !workflow || !token) return false;
-
-      const badge = document.getElementById('dataSourceBadge');
-      const headers = {
-        'Authorization': `Bearer ${token}`,
-        'Accept': 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'Content-Type': 'application/json'
-      };
-
-      const startedAt = Date.now() - 5000;
-      appendFetchLog(`GitHub Actions 起動リクエスト送信: ${repo} / ${workflow}`);
-      if (badge) badge.textContent = 'GitHub Actions を起動中...';
-
-      const dispatchRes = await fetch(
-        `https://api.github.com/repos/${repo}/actions/workflows/${encodeURIComponent(workflow)}/dispatches`,
-        {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({ ref: branch })
-        }
-      );
-
-      if (!dispatchRes.ok) {
-        const errText = await dispatchRes.text().catch(() => '');
-        throw new Error(`Actions起動失敗 (HTTP ${dispatchRes.status})${errText ? ': ' + errText.slice(0, 80) : ''}`);
-      }
-
-      showToast('GitHub Actions を起動しました（約20〜30秒で最新化されます）', 'info');
-      appendFetchLog('GitHub Actions 起動成功。完了を待機中...');
-
-      const maxWaitMs = 90000;
-      const pollIntervalMs = 4000;
-      const startClock = Date.now();
-
-      while (Date.now() - startClock < maxWaitMs) {
-        const elapsed = Math.floor((Date.now() - startClock) / 1000);
-        if (badge) badge.textContent = `最新データ取得中... (${elapsed}秒)`;
-        await new Promise(r => setTimeout(r, pollIntervalMs));
-
-        try {
-          const runsRes = await fetch(
-            `https://api.github.com/repos/${repo}/actions/workflows/${encodeURIComponent(workflow)}/runs?event=workflow_dispatch&per_page=3&t=${Date.now()}`,
-            { cache: 'no-store', headers }
-          );
-          if (!runsRes.ok) continue;
-          const runsData = await runsRes.json();
-          const targetRun = (runsData.workflow_runs || []).find(r => new Date(r.created_at).getTime() >= startedAt);
-          if (!targetRun) continue;
-
-          appendFetchLog(`Actions状態: ${targetRun.status} (${targetRun.conclusion || '実行中'})`);
-          if (targetRun.status === 'completed') {
-            if (targetRun.conclusion === 'success') {
-              appendFetchLog('GitHub Actions 完了！最新JSONを取り込みます');
-              return true;
-            }
-            throw new Error(`Actions実行失敗 (${targetRun.conclusion || 'unknown'})`);
-          }
-        } catch (pollErr) {
-          if (String(pollErr.message || '').startsWith('Actions実行失敗')) throw pollErr;
-        }
-      }
-
-      appendFetchLog('完了待機がタイムアウトしました（バックグラウンドで継続中の可能性があります）');
-      return false;
-    }
-
-    async function refreshMarketData({ silent = false, reason = 'manual', triggerAction = false } = {}) {
+    async function refreshMarketData({ silent = false, reason = 'manual' } = {}) {
       if (state.isFetching) return;
       state.isFetching = true;
-
       const icon = document.getElementById('refreshIcon');
-      const badge = document.getElementById('dataSourceBadge');
       if (icon) icon.classList.add('animate-spin');
-      if (badge) badge.textContent = '最新データを取得中...';
 
-      const nowInfo = formatNowJST();
-      let fetched = false;
+      const candidates = [];
+      const bust = `t=${Date.now()}`;
+      const addUrl = u => {
+        const s = (u || '').trim();
+        if (!s) return;
+        const full = `${s}${s.includes('?') ? '&' : '?'}${bust}`;
+        if (!candidates.includes(full)) candidates.push(full);
+      };
+      if (autoConfig.jsonUrl) addUrl(autoConfig.jsonUrl);
+      else if (location.protocol.startsWith('http')) addUrl('./daily-market.json');
+      DEFAULT_REMOTE_JSON_URLS.forEach(addUrl);
 
-      try {
-        if (triggerAction && autoConfig.ghToken && autoConfig.ghToken.trim()) {
-          try {
-            await triggerGitHubActionAndWait();
-          } catch (actErr) {
-            appendFetchLog(`即時更新エラー: ${actErr.message}`);
-            if (!silent) showToast(actErr.message, 'error');
+      let ok = false;
+      for (const url of candidates) {
+        try {
+          appendFetchLog(`取得試行 (${reason}): ${url}`);
+          const res = await fetchWithTimeout(url, 8000);
+          const data = await res.json();
+          if (data && Array.isArray(data.indices)) {
+            MARKET_DATA = { ...DEFAULT_MARKET_DATA, ...data, sourceType: 'json' };
+            try { localStorage.setItem(STORAGE_KEYS.cachedData, JSON.stringify(MARKET_DATA)); } catch (e) {}
+            appendFetchLog(`取得成功: ${MARKET_DATA.dateLabel} (${MARKET_DATA.updatedAt})`);
+            if (!silent) showToast(`最新データに更新しました (${MARKET_DATA.updatedAt})`, 'success');
+            ok = true;
+            break;
           }
+        } catch (e) {
+          appendFetchLog(`スキップ: ${e.message}`);
         }
-
-        if (autoConfig.ghToken && autoConfig.ghToken.trim()) {
-          try {
-            const apiData = await fetchLatestJsonViaGitHubApi();
-            if (apiData && Array.isArray(apiData.indices) && apiData.indices.length > 0) {
-              const apiAllZero = apiData.indices.every(
-                item => parseNumericValue(item.change) === 0 && Number(item.pct || 0) === 0
-              );
-              const apiPatch = Number(apiData.patchVersion || 0);
-              if (apiPatch < PATCH_VERSION && apiAllZero) {
-                appendFetchLog(`GitHub API JSONをスキップ: 旧バージョン(v${apiPatch})の異常データ(0.00%)`);
-              } else {
-                MARKET_DATA = mergeMarketData(DEFAULT_MARKET_DATA, {
-                  ...apiData,
-                  patchVersion: Math.max(PATCH_VERSION, apiPatch),
-                  sourceType: 'json',
-                  sourceLabel: apiData.sourceLabel || `GitHub Actions即時更新 (${nowInfo.hm})`
-                });
-                saveCachedMarketData(MARKET_DATA);
-                fetched = true;
-                appendFetchLog(`GitHub API 取得成功: ${MARKET_DATA.dateLabel} (${MARKET_DATA.updatedAt})`);
-                if (Array.isArray(apiData.diagnostics) && apiData.diagnostics.length > 0) {
-                  appendFetchLog(`--- Actions取得診断 ---\n${apiData.diagnostics.join('\n')}`);
-                }
-                if (!silent) showToast(`最新データに更新しました (${MARKET_DATA.updatedAt})`, 'success');
-              }
-            }
-          } catch (apiErr) {
-            appendFetchLog(`GitHub API 取得スキップ (${apiErr.message})`);
-          }
-        }
-
-        if (!fetched) {
-          const candidates = [];
-          const bust = `t=${Date.now()}`;
-          const addCandidate = (rawUrl) => {
-            const u = (rawUrl || '').trim();
-            if (!u) return;
-            const withBust = `${u}${u.includes('?') ? '&' : '?'}${bust}`;
-            if (!candidates.includes(withBust)) candidates.push(withBust);
-          };
-          if (autoConfig.jsonUrl && autoConfig.jsonUrl.trim()) {
-            addCandidate(autoConfig.jsonUrl);
-          } else if (location.protocol.startsWith('http') && !location.hostname.includes('googleusercontent') && !location.hostname.includes('gemini')) {
-            addCandidate('./daily-market.json');
-          }
-          DEFAULT_REMOTE_JSON_URLS.forEach(addCandidate);
-
-          for (const url of candidates) {
-            try {
-              appendFetchLog(`外部JSON取得試行 (${reason}): ${url}`);
-              const res = await fetchWithTimeout(url, 8000);
-              const data = await res.json();
-              if (data && Array.isArray(data.indices) && data.indices.length > 0) {
-                const remotePatch = Number(data.patchVersion || 0);
-                const allZeroIdx = data.indices.every(
-                  item => parseNumericValue(item.change) === 0 && Number(item.pct || 0) === 0
-                );
-                const hlObj = data.highLow || {};
-                const emptyHL = (!Array.isArray(hlObj.highs) || hlObj.highs.length === 0) && (!Array.isArray(hlObj.lows) || hlObj.lows.length === 0);
-
-                if (remotePatch < PATCH_VERSION && (allZeroIdx || emptyHL)) {
-                  appendFetchLog(`外部JSONをスキップ: 旧バージョン(v${remotePatch})の異常データ(0.00%/0件)を検出`);
-                  continue;
-                }
-
-                MARKET_DATA = mergeMarketData(DEFAULT_MARKET_DATA, {
-                  ...data,
-                  patchVersion: Math.max(PATCH_VERSION, remotePatch),
-                  sourceType: 'json',
-                  sourceLabel: data.sourceLabel || `日次JSON自動連携 (${nowInfo.hm})`
-                });
-                saveCachedMarketData(MARKET_DATA);
-                fetched = true;
-                appendFetchLog(`外部JSON取得成功: ${MARKET_DATA.dateLabel} / 高値${MARKET_DATA.highLow.highTotal}件 安値${MARKET_DATA.highLow.lowTotal}件`);
-                if (Array.isArray(data.diagnostics) && data.diagnostics.length > 0) {
-                  appendFetchLog(`--- Actions取得診断 ---\n${data.diagnostics.join('\n')}`);
-                }
-                if (!silent) {
-                  const hint = (!autoConfig.ghToken && triggerAction)
-                    ? '（その場で更新するには「自動更新・連携」でトークンを設定）'
-                    : '';
-                  showToast(`最新データを確認しました (${MARKET_DATA.updatedAt})${hint}`, 'success');
-                }
-                break;
-              }
-            } catch (err) {
-              appendFetchLog(`外部JSON取得スキップ (${err.message})`);
-            }
-          }
-        }
-
-        if (!fetched && !silent) {
-          showToast('外部JSONを取得できませんでした（自動更新・連携→取得ログを確認）', 'error');
-        }
-      } catch (err) {
-        appendFetchLog(`取得エラー: ${err.message}`);
-      } finally {
-        state.isFetching = false;
-        if (icon) icon.classList.remove('animate-spin');
-        renderAll();
       }
+      if (!ok && !silent) showToast('最新データの取得に失敗しました', 'error');
+
+      state.isFetching = false;
+      if (icon) icon.classList.remove('animate-spin');
+      renderAll();
     }
 
     function setupSchedulers() {
       if (state.intervalTimer) clearInterval(state.intervalTimer);
       if (state.slotTimer) clearInterval(state.slotTimer);
       if (!autoConfig.enabled) return;
-
-      const ms = Math.max(5, Number(autoConfig.intervalMin || 15)) * 60 * 1000;
       state.intervalTimer = setInterval(() => {
         if (!document.hidden) refreshMarketData({ silent: true, reason: 'interval' });
-      }, ms);
-
+      }, Math.max(5, Number(autoConfig.intervalMin || 15)) * 60 * 1000);
       state.slotTimer = setInterval(() => {
         const now = formatNowJST();
         const key = `${now.dateKey}_${now.hm}`;
@@ -1519,168 +916,68 @@ jobs:
       }, 20000);
     }
 
-    // =========================================================================
-    // 8. テーマ・イベントバインド・起動処理
-    // =========================================================================
     function initTheme() {
       const saved = localStorage.getItem(STORAGE_KEYS.theme);
       const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (saved === 'dark' || (!saved && preferDark)) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
+      document.documentElement.classList.toggle('dark', saved === 'dark' || (!saved && preferDark));
     }
 
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
       try {
-        localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+        const cfg = localStorage.getItem(STORAGE_KEYS.autoConfig);
+        if (cfg) autoConfig = { ...autoConfig, ...JSON.parse(cfg) };
+        const cached = localStorage.getItem(STORAGE_KEYS.cachedData);
+        if (cached) MARKET_DATA = { ...DEFAULT_MARKET_DATA, ...JSON.parse(cached) };
       } catch (e) {}
-    }
 
-    function openModal() {
+      renderAll();
+
+      document.getElementById('refreshBtn')?.addEventListener('click', () => refreshMarketData({ silent: false, reason: 'manual' }));
+      document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
       const modal = document.getElementById('settingsModal');
-      if (!modal) return;
-      document.getElementById('autoEnabledChk').checked = !!autoConfig.enabled;
-      document.getElementById('autoIntervalSel').value = String(autoConfig.intervalMin || 15);
-      document.getElementById('jsonUrlInput').value = autoConfig.jsonUrl || '';
-      document.getElementById('ghRepoInput').value = autoConfig.ghRepo || 'pinetakk-hub/daily-market';
-      document.getElementById('ghWorkflowInput').value = autoConfig.ghWorkflow || 'daily-update.yml';
-      document.getElementById('ghTokenInput').value = autoConfig.ghToken || '';
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal() {
-      const modal = document.getElementById('settingsModal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function bindEvents() {
-      document.getElementById('refreshBtn')?.addEventListener('click', () => refreshMarketData({ silent: false, reason: 'manual', triggerAction: true }));
-      document.getElementById('themeToggleBtn')?.addEventListener('click', toggleTheme);
-      document.getElementById('openSettingsBtn')?.addEventListener('click', openModal);
+      document.getElementById('openSettingsBtn')?.addEventListener('click', () => {
+        document.getElementById('autoEnabledChk').checked = !!autoConfig.enabled;
+        document.getElementById('autoIntervalSel').value = String(autoConfig.intervalMin || 15);
+        document.getElementById('jsonUrlInput').value = autoConfig.jsonUrl || '';
+        document.getElementById('ghRepoInput').value = autoConfig.ghRepo || '';
+        document.getElementById('ghWorkflowInput').value = autoConfig.ghWorkflow || '';
+        document.getElementById('ghTokenInput').value = autoConfig.ghToken || '';
+        modal?.classList.remove('hidden');
+        modal?.classList.add('flex');
+      });
+      const closeModal = () => { modal?.classList.add('hidden'); modal?.classList.remove('flex'); };
       document.getElementById('closeSettingsBtn')?.addEventListener('click', closeModal);
-
-      document.getElementById('settingsModal')?.addEventListener('click', (e) => {
-        if (e.target.id === 'settingsModal') closeModal();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeModal();
-      });
-
-      const tabBrowser = document.getElementById('tabBtnBrowser');
-      const tabGithub = document.getElementById('tabBtnGithub');
-      const panelBrowser = document.getElementById('tabPanelBrowser');
-      const panelGithub = document.getElementById('tabPanelGithub');
-
-      const activateTab = (tab) => {
-        const isBrowser = tab === 'browser';
-        panelBrowser?.classList.toggle('hidden', !isBrowser);
-        panelGithub?.classList.toggle('hidden', isBrowser);
-        tabBrowser?.classList.toggle('border-[#1e5ba8]', isBrowser);
-        tabBrowser?.classList.toggle('text-[#1e5ba8]', isBrowser);
-        tabBrowser?.classList.toggle('dark:text-blue-400', isBrowser);
-        tabBrowser?.classList.toggle('border-transparent', !isBrowser);
-        tabBrowser?.classList.toggle('text-slate-500', !isBrowser);
-
-        tabGithub?.classList.toggle('border-[#1e5ba8]', !isBrowser);
-        tabGithub?.classList.toggle('text-[#1e5ba8]', !isBrowser);
-        tabGithub?.classList.toggle('dark:text-blue-400', !isBrowser);
-        tabGithub?.classList.toggle('border-transparent', isBrowser);
-        tabGithub?.classList.toggle('text-slate-500', isBrowser);
-      };
-
-      tabBrowser?.addEventListener('click', () => activateTab('browser'));
-      tabGithub?.addEventListener('click', () => activateTab('github'));
+      modal?.addEventListener('click', e => { if (e.target.id === 'settingsModal') closeModal(); });
 
       document.getElementById('saveAutoConfigBtn')?.addEventListener('click', () => {
         autoConfig.enabled = document.getElementById('autoEnabledChk').checked;
         autoConfig.intervalMin = Number(document.getElementById('autoIntervalSel').value || 15);
         autoConfig.jsonUrl = document.getElementById('jsonUrlInput').value.trim();
-        autoConfig.ghRepo = document.getElementById('ghRepoInput').value.trim() || 'pinetakk-hub/daily-market';
-        autoConfig.ghWorkflow = document.getElementById('ghWorkflowInput').value.trim() || 'daily-update.yml';
+        autoConfig.ghRepo = document.getElementById('ghRepoInput').value.trim();
+        autoConfig.ghWorkflow = document.getElementById('ghWorkflowInput').value.trim();
         autoConfig.ghToken = document.getElementById('ghTokenInput').value.trim();
-        saveAutoConfig();
+        try { localStorage.setItem(STORAGE_KEYS.autoConfig, JSON.stringify(autoConfig)); } catch (e) {}
         setupSchedulers();
         showToast('設定を保存しました', 'success');
-        refreshMarketData({ silent: false, reason: 'config-save', triggerAction: false });
-      });
-
-      document.getElementById('clearTokenBtn')?.addEventListener('click', () => {
-        document.getElementById('ghTokenInput').value = '';
-        autoConfig.ghToken = '';
-        saveAutoConfig();
-        showToast('GitHubトークンを消去しました', 'info');
+        refreshMarketData({ silent: false, reason: 'config-save' });
       });
 
       document.getElementById('clearCacheBtn')?.addEventListener('click', () => {
         localStorage.removeItem(STORAGE_KEYS.cachedData);
-        MARKET_DATA = JSON.parse(JSON.stringify(DEFAULT_MARKET_DATA));
-        renderAll();
         showToast('キャッシュをリセットしました', 'info');
+        refreshMarketData({ silent: false, reason: 'reset' });
       });
 
-      document.getElementById('hlSearchInput')?.addEventListener('input', (e) => {
-        state.hlQuery = e.target.value;
-        renderHighLow();
-      });
-      document.getElementById('hlSortSelect')?.addEventListener('change', (e) => {
-        state.hlSort = e.target.value;
-        renderHighLow();
-      });
+      document.getElementById('hlSearchInput')?.addEventListener('input', e => { state.hlQuery = e.target.value; renderHighLow(); });
+      document.getElementById('hlSortSelect')?.addEventListener('change', e => { state.hlSort = e.target.value; renderHighLow(); });
 
-      document.querySelectorAll('.monthly-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.monthlyFilter = btn.dataset.monthlyFilter || 'all';
-          document.querySelectorAll('.monthly-filter-btn').forEach(b => {
-            const active = b === btn;
-            b.classList.toggle('bg-[#1e5ba8]', active);
-            b.classList.toggle('text-white', active);
-            b.classList.toggle('text-slate-600', !active);
-            b.classList.toggle('dark:text-slate-300', !active);
-          });
-          renderMonthly();
-        });
-      });
-      document.getElementById('monthlySearchInput')?.addEventListener('input', (e) => {
-        state.monthlyQuery = e.target.value;
-        renderMonthly();
-      });
-
-      const ymlText = (document.getElementById('tplYamlWorkflow')?.textContent || '').trim();
-      const ymlBox = document.getElementById('yamlCodeBox');
-      if (ymlBox) ymlBox.textContent = ymlText;
-
-      document.getElementById('copyYmlBtn')?.addEventListener('click', () => copyTextToClipboard(ymlText, 'daily-update.yml'));
-      document.getElementById('dlYmlBtn')?.addEventListener('click', () => downloadTextFile('daily-update.yml', ymlText));
-
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && autoConfig.enabled) {
-          refreshMarketData({ silent: true, reason: 'visibility' });
-        }
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      try {
-        initTheme();
-        loadAutoConfig();
-        const cached = loadCachedMarketData();
-        if (cached && Number(cached.patchVersion || 0) >= PATCH_VERSION) {
-          MARKET_DATA = mergeMarketData(DEFAULT_MARKET_DATA, cached);
-        }
-        renderAll();
-        bindEvents();
-        setupSchedulers();
-        refreshMarketData({ silent: true, reason: 'startup' });
-      } catch (err) {
-        console.error('Initialization error:', err);
-      }
+      setupSchedulers();
+      refreshMarketData({ silent: true, reason: 'startup' });
     });
   </script>
 </body>
