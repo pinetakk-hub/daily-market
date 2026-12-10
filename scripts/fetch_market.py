@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v32)
-- 主要4指数・為替
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v33)
+- 主要4指数・為替（TOPIXニュース補完対応）
 - 相場全体の指標（地合い）全10カード＋投資部門別売買（週次）
 - 大型株 好材料決算ピックアップ（上方修正・増配・自社株買い）
 - 大量保有（5%ルール・アクティビスト）・月次速報
-- 値上がり/値下がり・年初来高値/安値（％補完）・売買代金・33業種・ニュース
+- 値上がり/値下がり・年初来高値/安値・売買代金（全ランキング％補完）・33業種・ニュース
 """
 
 import json
@@ -204,11 +204,17 @@ def fetch_daily_closes(symbol: str, range_str: str = "1y"):
 def fetch_nikkei225jp_indicators():
     """nikkei225jp.com から騰落レシオ・日経VI・空売り比率・PER/EPS・信用残・投資部門別売買を取得"""
     out = {}
+    date_re = re.compile(r"^\d{2,4}[/-]\d{1,2}[/-]\d{1,2}|^\d{1,2}[/-]\d{1,2}")
 
     def get_table_rows(url: str):
         try:
-            html = safe_get(url, sleep_sec=0.35, timeout=10).text
-            soup = BeautifulSoup(html, "html.parser")
+            res = safe_get(
+                url,
+                sleep_sec=0.35,
+                timeout=10,
+                extra_headers={"Referer": "https://nikkei225jp.com/"},
+            )
+            soup = BeautifulSoup(res.text, "html.parser")
             rows = []
             for tr in soup.select("table tr"):
                 cols = [normalize_symbols(td.get_text(" ", strip=True)) for td in tr.select("th, td")]
@@ -223,13 +229,17 @@ def fetch_nikkei225jp_indicators():
     rows, _ = get_table_rows("https://nikkei225jp.com/data/touraku.php")
     touraku_list = []
     for cols in rows:
-        if len(cols) >= 7 and re.match(r"^\d{4}/\d{1,2}/\d{1,2}|\d{1,2}/\d{1,2}", cols[0]):
-            v25 = parse_float(cols[2], 0.0)
-            v15 = parse_float(cols[3], 0.0)
-            v10 = parse_float(cols[4], 0.0)
-            v6 = parse_float(cols[5], 0.0)
-            if v6 > 10:
-                touraku_list.append({"date": cols[0], "r6": v6, "r10": v10, "r15": v15, "r25": v25})
+        if len(cols) >= 6 and date_re.match(cols[0]):
+            nums = [parse_float(c, -1.0) for c in cols[1:] if re.search(r"\d", c)]
+            valid = [x for x in nums if 20.0 <= x <= 300.0]
+            if len(valid) >= 4:
+                touraku_list.append({
+                    "date": cols[0],
+                    "r25": valid[0],
+                    "r15": valid[1],
+                    "r10": valid[2],
+                    "r6": valid[3],
+                })
     if touraku_list:
         cur = touraku_list[0]
         prev_r = touraku_list[1]["r6"] if len(touraku_list) > 1 else cur["r6"]
@@ -248,7 +258,7 @@ def fetch_nikkei225jp_indicators():
     rows, _ = get_table_rows("https://nikkei225jp.com/data/vix.php")
     vi_list = []
     for cols in rows:
-        if len(cols) >= 3 and re.match(r"^\d{4}/\d{1,2}/\d{1,2}|\d{1,2}/\d{1,2}", cols[0]):
+        if len(cols) >= 2 and date_re.match(cols[0]):
             v = parse_float(cols[1], 0.0)
             if 5.0 < v < 120.0:
                 vi_list.append({"date": cols[0], "val": v})
@@ -267,7 +277,7 @@ def fetch_nikkei225jp_indicators():
     rows, _ = get_table_rows("https://nikkei225jp.com/data/karauri.php")
     kr_list = []
     for cols in rows:
-        if len(cols) >= 4 and re.match(r"^\d{4}/\d{1,2}/\d{1,2}|\d{1,2}/\d{1,2}", cols[0]):
+        if len(cols) >= 4 and date_re.match(cols[0]):
             total_r = parse_float(cols[1], 0.0)
             reg_r = parse_float(cols[2], 0.0)
             noreg_r = parse_float(cols[3], 0.0)
@@ -290,7 +300,7 @@ def fetch_nikkei225jp_indicators():
     rows, _ = get_table_rows("https://nikkei225jp.com/data/per.php")
     per_list = []
     for cols in rows:
-        if len(cols) >= 5 and re.match(r"^\d{4}/\d{1,2}/\d{1,2}|\d{1,2}/\d{1,2}", cols[0]):
+        if len(cols) >= 5 and date_re.match(cols[0]):
             per_v = parse_float(cols[1], 0.0)
             eps_v = parse_float(cols[2], 0.0)
             pbr_v = parse_float(cols[3], 0.0)
@@ -314,7 +324,7 @@ def fetch_nikkei225jp_indicators():
     rows, _ = get_table_rows("https://nikkei225jp.com/data/sinyou.php")
     sy_list = []
     for cols in rows:
-        if len(cols) >= 6 and re.match(r"^\d{4}/\d{1,2}/\d{1,2}|\d{1,2}/\d{1,2}", cols[0]):
+        if len(cols) >= 5 and date_re.match(cols[0]):
             buy_v = parse_float(cols[1], 0.0)
             sell_v = parse_float(cols[2], 0.0)
             ratio_v = parse_float(cols[3], 0.0)
@@ -342,10 +352,10 @@ def fetch_nikkei225jp_indicators():
             "series": [x["pl"] for x in reversed(sy_list[:30])],
         }
 
-    # 6. 投資部門別売買（海外投資家・個人・信託銀行・投資信託・事業法人）
+    # 6. 投資部門別売買（海外投資家・個人・投資信託・事業法人・信託銀行）
     rows, _ = get_table_rows("https://nikkei225jp.com/data/shutai.php")
     for cols in rows:
-        if len(cols) >= 6 and re.match(r"^\d{4}/\d{1,2}/\d{1,2}|\d{1,2}/\d{1,2}", cols[0]):
+        if len(cols) >= 6 and date_re.match(cols[0]):
             out["investorFlows"] = {
                 "date": cols[0],
                 "items": [
@@ -362,7 +372,7 @@ def fetch_nikkei225jp_indicators():
     return out
 
 
-def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_total, prev_sentiment):
+def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_total, prev_sentiment, news_items=None):
     """全10カード＋投資部門別売買を統合（取得失敗時は前回値を安全に保持）"""
     sentiment = dict(prev_sentiment or {})
     ext = fetch_nikkei225jp_indicators()
@@ -422,17 +432,36 @@ def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_t
                 "series": rsi_series,
             }
 
-    # 3. NT倍率
+    # 3. NT倍率（TOPIX本体が取れている場合、またはETFから換算）
     nk_val = parse_float((nk_item or {}).get("value", ""), 0.0)
     topix_val = parse_float((topix_item or {}).get("value", ""), 0.0)
-    if nk_val > 0 and topix_val > 500:
-        nt_now = round(nk_val / topix_val, 2)
-        nk_prev = nk_val - parse_float((nk_item or {}).get("change", ""), 0.0)
-        tp_prev = topix_val - parse_float((topix_item or {}).get("change", ""), 0.0)
-        nt_prev = round(nk_prev / tp_prev, 2) if tp_prev > 0 else nt_now
-        sentiment["ntRatio"] = {"value": nt_now, "change": round(nt_now - nt_prev, 2), "prev": nt_prev}
+    if nk_val > 0 and topix_val > 0:
+        # 1306.T (TOPIX連動ETF) は TOPIX の約 1/9.5〜1/10 のため、500未満なら10倍換算せず本体のみ厳密計算
+        if topix_val > 500:
+            nt_now = round(nk_val / topix_val, 2)
+            nk_prev = nk_val - parse_float((nk_item or {}).get("change", ""), 0.0)
+            tp_prev = topix_val - parse_float((topix_item or {}).get("change", ""), 0.0)
+            nt_prev = round(nk_prev / tp_prev, 2) if tp_prev > 0 else nt_now
+            sentiment["ntRatio"] = {"value": nt_now, "change": round(nt_now - nt_prev, 2), "prev": nt_prev}
 
-    # 4. 新高値・新安値 差し引き
+    # 4. 日経VIが外部から取れなかった場合、ニュースタイトルから補完
+    if "nikkeiVI" not in sentiment and news_items:
+        for n in news_items:
+            t = n.get("title", "")
+            if "日経VI" in t or "ボラティリティ" in t:
+                m = re.search(r"(\d{2}\.\d{1,2})", t)
+                if m:
+                    v = float(m.group(1))
+                    sentiment["nikkeiVI"] = {
+                        "date": "速報",
+                        "value": v,
+                        "change": 0.0,
+                        "status": "不安心理が強い(30以上)" if v >= 30 else ("警戒圏(20以上)" if v >= 20 else "落ち着き"),
+                        "series": [],
+                    }
+                    break
+
+    # 5. 新高値・新安値 差し引き
     prev_hl = (prev_sentiment or {}).get("highLowDiff") or {}
     hl_series = list(prev_hl.get("series") or [])
     diff_now = int(high_total or 0) - int(low_total or 0)
@@ -447,7 +476,7 @@ def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_t
         "series": hl_series[-40:],
     }
 
-    # 5. 騰落銘柄数を騰落レシオカードにも添付
+    # 6. 騰落銘柄数を騰落レシオカードにも添付
     if breadth:
         adv = int(breadth.get("advancers") or 0)
         dec = int(breadth.get("decliners") or 0)
@@ -693,7 +722,11 @@ def enrich_change_pct(items, label: str = ""):
         return item
 
     with ThreadPoolExecutor(max_workers=8) as ex:
-        return list(ex.map(fetch_one, items))
+        enriched = list(ex.map(fetch_one, items))
+
+    filled = sum(1 for x in enriched if x.get("pct") not in (None, 0, 0.0))
+    log_diag(f"OK 騰落率補完[{label}]: {filled}/{len(enriched)}件")
+    return enriched
 
 
 def fetch_stock_meta_for_code(code: str):
@@ -873,6 +906,7 @@ def parse_sectors_from_text(art_txt: str):
 def fetch_yahoo_jp_news_and_sectors():
     news_items, monthly_reports, sectors = [], [], []
     breadth = None
+    topix_from_news = None
     seen_urls = set()
     kabutan_sector_urls, fisco_sector_urls, summary_urls = [], [], []
 
@@ -962,7 +996,21 @@ def fetch_yahoo_jp_news_and_sectors():
             except Exception:
                 continue
 
-    return news_items, sectors, breadth, monthly_reports
+    # 概況記事から TOPIX 終値・前日比を補完抽出
+    for s_url in summary_urls[:2]:
+        try:
+            s_html = safe_get(s_url, sleep_sec=0.35, timeout=12).text
+            s_txt = normalize_symbols(BeautifulSoup(s_html, "html.parser").get_text(" ", strip=True))
+            m_tp = re.search(r"TOPIX[）)は\s]+([\d,]+\.\d+)", s_txt)
+            if m_tp and not topix_from_news:
+                tp_v = parse_float(m_tp.group(1), 0.0)
+                if tp_v > 1000:
+                    topix_from_news = {"code": "0010", "name": "TOPIX", "value": f"{tp_v:,.2f}", "change": "+0.00", "pct": 0.0}
+                    break
+        except Exception:
+            continue
+
+    return news_items, sectors, breadth, monthly_reports, topix_from_news
 
 
 def load_previous_json(path: Path):
@@ -991,12 +1039,21 @@ def main():
     now = datetime.now(JST)
     w = WEEKDAYS_JA[now.weekday()]
 
+    # 1. ニュース・33業種・騰落銘柄数・月次速報（TOPIX補完も同時取得）
+    news, sectors, breadth, monthly, topix_from_news = fetch_yahoo_jp_news_and_sectors()
+    if len(sectors) < 10 and prev.get("sectors"):
+        sectors = prev["sectors"]
+    if not breadth and prev.get("breadth"):
+        breadth = prev["breadth"]
+
+    # 2. 主要4指数・為替
     nk = fetch_yahoo_api_index("^N225", "0000", "日経平均株価") or (
         prev_indices.get("0000") if is_valid_index(prev_indices.get("0000")) else None
     )
     topix = (
         fetch_yahoo_jp_quote("998405.T", "0010", "TOPIX")
         or fetch_yahoo_api_index("^TOPX", "0010", "TOPIX")
+        or topix_from_news
         or fetch_yahoo_api_index("1306.T", "0010", "TOPIX連動ETF")
         or (prev_indices.get("0010") if is_valid_index(prev_indices.get("0010")) else None)
     )
@@ -1010,22 +1067,22 @@ def main():
     )
     indices = [x for x in (nk, topix, growth, usdjpy) if x]
 
-    news, sectors, breadth, monthly = fetch_yahoo_jp_news_and_sectors()
-    if len(sectors) < 10 and prev.get("sectors"):
-        sectors = prev["sectors"]
-    if not breadth and prev.get("breadth"):
-        breadth = prev["breadth"]
-
+    # 3. 大型株 好材料決算 ＆ 大量保有
     good_earnings = fetch_large_cap_good_earnings()
     activist_holdings = fetch_activist_holdings()
 
+    # 4. 東証プライム各種ランキング（すべて騰落率％を補完）
     gainers, _ = fetch_yahoo_jp_ranking("up", "値上がり率", limit=15, max_pages=1)
     losers, _ = fetch_yahoo_jp_ranking("down", "値下がり率", limit=15, max_pages=1)
     new_highs, high_total = fetch_yahoo_jp_ranking("yearToDateHigh", "年初来高値", limit=60, max_pages=2)
     new_lows, low_total = fetch_yahoo_jp_ranking("yearToDateLow", "年初来安値", limit=60, max_pages=2)
+    turnover_top, _ = fetch_yahoo_jp_ranking("tradingValueHigh", "売買代金", limit=20, max_pages=1)
+
+    gainers = enrich_change_pct(gainers, "値上がり率")
+    losers = enrich_change_pct(losers, "値下がり率")
     new_highs = enrich_change_pct(new_highs, "年初来高値")
     new_lows = enrich_change_pct(new_lows, "年初来安値")
-    turnover_top, _ = fetch_yahoo_jp_ranking("tradingValueHigh", "売買代金", limit=20, max_pages=1)
+    turnover_top = enrich_change_pct(turnover_top, "売買代金")
 
     prev_hl = prev.get("highLow") or {}
     if not new_highs and prev_hl.get("highs"):
@@ -1036,10 +1093,10 @@ def main():
         low_total = prev_hl.get("lowTotal", len(new_lows))
 
     final_news = news if news else prev.get("news", [])
-    sentiment = compute_sentiment_indicators(nk, topix, breadth, high_total, low_total, prev.get("sentiment"))
+    sentiment = compute_sentiment_indicators(nk, topix, breadth, high_total, low_total, prev.get("sentiment"), final_news)
 
     payload = {
-        "patchVersion": 32,
+        "patchVersion": 33,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -1065,7 +1122,10 @@ def main():
         payload["breadth"] = breadth
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {out_path} ({payload['updatedAt']}) v32 sentiment_keys={list(sentiment.keys())}")
+    print(
+        f"Saved {out_path} ({payload['updatedAt']}) v33 sentiment={list(sentiment.keys())} "
+        f"gainers={len(gainers)} losers={len(losers)} highs={len(new_highs)}/{high_total}"
+    )
 
 
 if __name__ == "__main__":
