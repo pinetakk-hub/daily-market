@@ -1,8 +1,8 @@
 {
   "patchVersion": 34,
   "dateLabel": "2026年12月10日(木) の相場",
-  "updatedAt": "2026-12-10 18:45 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/10 18:45)",
+  "updatedAt": "2026-12-10 19:53 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/10 19:53)",
   "indices": [
     {
       "code": "0000",
@@ -73,9 +73,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.11",
-      "change": "+0.10",
-      "pct": 0.06,
+      "value": "161.13",
+      "change": "+0.12",
+      "pct": 0.08,
       "series": [
         161.08,
         161.01,
@@ -89,7 +89,7 @@
         160.95,
         161.03,
         161.12,
-        161.11
+        161.13
       ]
     }
   ],
@@ -499,7 +499,22 @@
       "pct": -0.84
     }
   ],
-  "goodEarnings": [],
+  "goodEarnings": [
+    {
+      "code": "",
+      "name": "上方修正“先回り”",
+      "tags": [
+        "上方修正"
+      ],
+      "time": "19:40",
+      "title": "上方修正“先回り”、27年3月期【業績上振れ】候補〔第2弾〕 40社選出 ＜成長株特集＞ 19:40 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/48d2d1565b396b737b03957f76f3856327728766",
+      "marketCap": 0.0,
+      "marketCapLabel": "",
+      "price": "",
+      "pct": 0.0
+    }
+  ],
   "activistHoldings": [],
   "monthlyReports": [
     {
@@ -1363,6 +1378,31 @@
   ],
   "news": [
     {
+      "time": "19:40",
+      "title": "本日の【新規公開(IPO)】公開価格決定 (10日大引け後 発表分) 19:40 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/9c2f0e7c7014aee9825319fd24fae9fb30ee07c4"
+    },
+    {
+      "time": "19:29",
+      "title": "〔ロンドン外為〕円上昇、161円近辺（10日午前10時） 19:29 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/7a4dba5f262b4efd6338c1668349d8c3937da576"
+    },
+    {
+      "time": "19:21",
+      "title": "欧州為替:ドル・円は伸び悩み、ドル買い一服 19:21 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/2e5714a263f2d666a95c4095a4a150b90731088c"
+    },
+    {
+      "time": "19:20",
+      "title": "本日の【自社株買い】銘柄　(10日大引け後 発表分) 19:20 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/e2452d80aba8dafe4a1d394d32329e9fed2c7bc3"
+    },
+    {
+      "time": "19:10",
+      "title": "大証ナイト19時8分時点、60040円で推移/先物ＯＰ市場ウォッチ 19:10 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/a902a30808ccb998717ca4fed4ab2069d91fb3dd"
+    },
+    {
       "time": "18:45",
       "title": "〔中国・香港株式〕中国上昇、香港横ばい＝米規制で半導体関連に買い（10日） 18:45 時事通信",
       "url": "https://finance.yahoo.co.jp/news/detail/43e26d352349d63eaf2fbd361656d3613b21401b"
@@ -1436,31 +1476,6 @@
       "time": "17:25",
       "title": "東京為替:ドル・円は底堅い、米引き締め継続の思惑で 17:25 フィスコ",
       "url": "https://finance.yahoo.co.jp/news/detail/89ec16652e1ff83e59fc6fe1ca4ec051cb727430"
-    },
-    {
-      "time": "17:25",
-      "title": "欧米為替見通し:「ドル・円は底堅い値動きか、米引き締め方針変わらずの見方」 17:25 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/42a9fe104dcdece6b139028b579adb150c04a852"
-    },
-    {
-      "time": "17:24",
-      "title": "〔香港外為〕ドル、午後3時現在160円94～97銭（10日） 17:24 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/56b62fed164b42202e2c11f7a5f53ceeb17997d1"
-    },
-    {
-      "time": "17:06",
-      "title": "〔ソウル株式〕反発＝米利上げ決定で（10日） 17:06 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/e9a7b469937d775c4090203d9792710b6fda81f8"
-    },
-    {
-      "time": "17:04",
-      "title": "【↑】日経平均 大引け｜ 反発、米半導体株高受け買い優勢 (12月10日) 17:04 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/358edbf0067af1814c5e1a5beb7af65373cccd1f"
-    },
-    {
-      "time": "17:03",
-      "title": "〔東京外為〕ドル、161円近辺＝米長期金利低下受け小幅安（10日午後5時） 17:03 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/f459af4bcf75c442af14e2b3697b8d6b84adf641"
     }
   ],
   "diagnostics": [
@@ -1469,7 +1484,7 @@
     "WARN YahooAPI[TOPIX](^TOPX) 失敗: 404 Client Error: Not Found for url: https://query1.finance.yahoo.com/v8/finance/chart/%5ETOPX?interval=15m&range=1d",
     "OK YahooAPI[TOPIX連動ETF]: 409.80 (+3.20 / +0.79%)",
     "OK YahooAPI[東証グロース250ETF]: 550.00 (+10.50 / +1.95%)",
-    "OK YahooAPI[ドル / 円]: 161.11 (+0.10 / +0.06%)"
+    "OK YahooAPI[ドル / 円]: 161.13 (+0.12 / +0.08%)"
   ],
   "breadth": {
     "advancers": 1091,
