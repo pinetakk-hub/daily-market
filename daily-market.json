@@ -1,8 +1,8 @@
 {
   "patchVersion": 34,
   "dateLabel": "2026年12月10日(木) の相場",
-  "updatedAt": "2026-12-10 17:04 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/10 17:04)",
+  "updatedAt": "2026-12-10 17:45 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/10 17:45)",
   "indices": [
     {
       "code": "0000",
@@ -73,23 +73,23 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.03",
-      "change": "+0.02",
-      "pct": 0.01,
+      "value": "161.16",
+      "change": "+0.15",
+      "pct": 0.1,
       "series": [
         161.08,
-        161.12,
-        160.86,
+        161.01,
         160.87,
-        161.05,
-        161.08,
-        161.04,
-        161.04,
-        161.1,
         161.03,
-        160.89,
-        160.94,
-        161.03
+        161.04,
+        161.11,
+        161.03,
+        160.95,
+        160.95,
+        160.95,
+        161.03,
+        161.12,
+        161.16
       ]
     }
   ],
@@ -499,22 +499,7 @@
       "pct": -0.84
     }
   ],
-  "goodEarnings": [
-    {
-      "code": "",
-      "name": "レーティング日報【最上位を継続+目標株価",
-      "tags": [
-        "上方修正"
-      ],
-      "time": "17:00",
-      "title": "レーティング日報【最上位を継続+目標株価を増額】　(12月10日) 17:00 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/87e11e44ac2e7ddd2c98888332a8a3f6af29dda9",
-      "marketCap": 0.0,
-      "marketCapLabel": "",
-      "price": "",
-      "pct": 0.0
-    }
-  ],
+  "goodEarnings": [],
   "activistHoldings": [],
   "monthlyReports": [
     {
@@ -1378,9 +1363,64 @@
   ],
   "news": [
     {
+      "time": "17:40",
+      "title": "２２５オプション・コール（期近・１２月１０日・権利行使価格６万５００円） 17:40 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/2103eb4db7b4ea4bdc5254ad34e31c4ef253f0ec"
+    },
+    {
+      "time": "17:40",
+      "title": "２２５オプション・プット（期近・１２月１０日・権利行使価格５万９５００円） 17:40 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/9b6cc38a38cccce6928bd6d813c4509663db3515"
+    },
+    {
+      "time": "17:39",
+      "title": "２２５先物ミニ・日々手口情報（期近・１２月１０日） 17:39 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/314c6a276b0d6418b8789e215d12b3064a297d1b"
+    },
+    {
+      "time": "17:39",
+      "title": "２２５先物ラージ・日々手口情報（期近・１２月１０日） 17:39 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/8d9d2e1d4a2ebea3d603600234c30cf402a34a09"
+    },
+    {
+      "time": "17:33",
+      "title": "[PTS]ナイトタイムセッション17時30分時点　上昇101銘柄・下落116銘柄（東証終値比） 17:33 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/35e9af854d441117b4133731638b91e0c3a0db01"
+    },
+    {
+      "time": "17:25",
+      "title": "東京為替:ドル・円は底堅い、米引き締め継続の思惑で 17:25 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/89ec16652e1ff83e59fc6fe1ca4ec051cb727430"
+    },
+    {
+      "time": "17:25",
+      "title": "欧米為替見通し:「ドル・円は底堅い値動きか、米引き締め方針変わらずの見方」 17:25 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/42a9fe104dcdece6b139028b579adb150c04a852"
+    },
+    {
+      "time": "17:24",
+      "title": "〔香港外為〕ドル、午後3時現在160円94～97銭（10日） 17:24 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/56b62fed164b42202e2c11f7a5f53ceeb17997d1"
+    },
+    {
+      "time": "17:06",
+      "title": "〔ソウル株式〕反発＝米利上げ決定で（10日） 17:06 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/e9a7b469937d775c4090203d9792710b6fda81f8"
+    },
+    {
+      "time": "17:04",
+      "title": "【↑】日経平均 大引け｜ 反発、米半導体株高受け買い優勢 (12月10日) 17:04 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/358edbf0067af1814c5e1a5beb7af65373cccd1f"
+    },
+    {
       "time": "17:03",
       "title": "〔東京外為〕ドル、161円近辺＝米長期金利低下受け小幅安（10日午後5時） 17:03 時事通信",
       "url": "https://finance.yahoo.co.jp/news/detail/f459af4bcf75c442af14e2b3697b8d6b84adf641"
+    },
+    {
+      "time": "17:02",
+      "title": "225ナイト・セッションは日中終値比90円高の59970円で開始/先物ＯＰ市場ウォッチ 17:02 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/b890656a7afdf3799fd2af18e96e112fd8817699"
     },
     {
       "time": "16:53",
@@ -1421,61 +1461,6 @@
       "time": "16:30",
       "title": "今晩のＮＹ株の読み筋＝米ＣＰＩにらみ上値の重い展開か 16:30 ウエルスアドバイザー",
       "url": "https://finance.yahoo.co.jp/news/detail/9e3f927e0e7e4b3f00bf6c7581011347c32b3ed9"
-    },
-    {
-      "time": "16:30",
-      "title": "AI関連株の一角が買い戻され、一時60000円の大台回復【クロージング】 16:30 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/b923de20503d405243d3f031ad33f328a0ded97f"
-    },
-    {
-      "time": "16:30",
-      "title": "１０日の米国債券市場見通し＝ＣＰＩ発表で荒い展開も 16:30 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/82b671af23fcf9710abbbd615c7d231d2c2fc3eb"
-    },
-    {
-      "time": "16:30",
-      "title": "東証グロース市場250指数先物概況:FOMC通過によるアク抜けで5日ぶりに反発/先物ＯＰ市場ウォッチ 16:30 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/0f2c02d22af8e409342feabbddb05cf84582a3dd"
-    },
-    {
-      "time": "16:30",
-      "title": "東証グロース市場250指数先物概況:FOMC通過によるアク抜けで5日ぶりに反発 16:30 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/7c9fae224943d19078dfc9e8304b9d287e776b29"
-    },
-    {
-      "time": "16:28",
-      "title": "〔シドニー株式〕4日ぶり小反発＝鉱業株が主導（10日） 16:28 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/6b131a9791afd9b721bffa0147448aa461326db0"
-    },
-    {
-      "time": "16:27",
-      "title": "東証グロ-ス指数は、大幅に5日ぶり反発、AI不安くすぶるが物色意欲旺盛/グロース市況 16:27 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/f32678af7a2d2a17b0499227b6436a04d4603f32"
-    },
-    {
-      "time": "16:22",
-      "title": "日経平均は反発、FOMC通過で買い先行も米株先物安が重し/相場概況 16:22 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/14a20f1ea0db361f96d65b3b4a12119a4cf372ee"
-    },
-    {
-      "time": "16:22",
-      "title": "大引け:一時マイナスに転じるも切り返す/先物ＯＰ市場ウォッチ 16:22 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/543a40ba2cec4a9fa1ad5c4e138946d09ec3f553"
-    },
-    {
-      "time": "16:16",
-      "title": "〔JPXゴム〕RSS、上海市場高や株高受け上伸＝上海ゴムも高い（10日） 16:16 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/04fb4b463cb67812d17344735a9c335c6fa6d5f8"
-    },
-    {
-      "time": "16:14",
-      "title": "東京為替:ドル・円は戻りが鈍い、午後は伸び悩み 16:14 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/44c12b68612f556ab211d6a1eebce8a7e66e0955"
-    },
-    {
-      "time": "16:13",
-      "title": "〔JPX貴金属〕金、白金ともに反発＝NY高受け（10日） 16:13 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/12feb00b00198e76f041c0928906895edb731835"
     }
   ],
   "diagnostics": [
@@ -1484,7 +1469,7 @@
     "WARN YahooAPI[TOPIX](^TOPX) 失敗: 404 Client Error: Not Found for url: https://query1.finance.yahoo.com/v8/finance/chart/%5ETOPX?interval=15m&range=1d",
     "OK YahooAPI[TOPIX連動ETF]: 409.80 (+3.20 / +0.79%)",
     "OK YahooAPI[東証グロース250ETF]: 550.00 (+10.50 / +1.95%)",
-    "OK YahooAPI[ドル / 円]: 161.03 (+0.02 / +0.01%)"
+    "OK YahooAPI[ドル / 円]: 161.16 (+0.15 / +0.10%)"
   ],
   "breadth": {
     "advancers": 1091,
