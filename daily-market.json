@@ -1,8 +1,8 @@
 {
   "patchVersion": 34,
   "dateLabel": "2026年12月10日(木) の相場",
-  "updatedAt": "2026-12-10 17:45 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/10 17:45)",
+  "updatedAt": "2026-12-10 17:57 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/10 17:57)",
   "indices": [
     {
       "code": "0000",
@@ -75,7 +75,7 @@
       "name": "ドル / 円",
       "value": "161.16",
       "change": "+0.15",
-      "pct": 0.1,
+      "pct": 0.09,
       "series": [
         161.08,
         161.01,
@@ -1363,6 +1363,21 @@
   ],
   "news": [
     {
+      "time": "17:53",
+      "title": "アジア株市況-上海総合指数は反発　FOMC通過で買い安心感 17:53 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/a01b13f1697fca311d9e29120b9c036d73e072b6"
+    },
+    {
+      "time": "17:53",
+      "title": "欧州株市況-軟調　英独仏そろって下落　テクノロジー株が安い 17:53 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/f6293531f595d2d38db061c1c53f90e14feafc3a"
+    },
+    {
+      "time": "17:47",
+      "title": "欧州主要株価指数一覧 17:47 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/a3b6c8a12d01f953017156465a87f8900a56e6e9"
+    },
+    {
       "time": "17:40",
       "title": "２２５オプション・コール（期近・１２月１０日・権利行使価格６万５００円） 17:40 ウエルスアドバイザー",
       "url": "https://finance.yahoo.co.jp/news/detail/2103eb4db7b4ea4bdc5254ad34e31c4ef253f0ec"
@@ -1446,21 +1461,6 @@
       "time": "16:35",
       "title": "日経VI:低下、株価の下値堅く警戒感は緩和 16:35 フィスコ",
       "url": "https://finance.yahoo.co.jp/news/detail/48cf94a0775cbd031bf46ce1df802a4fa37d9674"
-    },
-    {
-      "time": "16:33",
-      "title": "[PTS]デイタイムセッション終了　15時30分以降の上昇1282銘柄・下落1205銘柄（東証終値比） 16:33 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/de1e97c492e5ae15f3599c759e0437a05aee1e25"
-    },
-    {
-      "time": "16:31",
-      "title": "明日の戦略-不安定ながらFOMCを消化して上昇、週間プラスで終えられるか 16:31 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/417bdfb09149acbade54bfd63f48bbf68c397c78"
-    },
-    {
-      "time": "16:30",
-      "title": "今晩のＮＹ株の読み筋＝米ＣＰＩにらみ上値の重い展開か 16:30 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/9e3f927e0e7e4b3f00bf6c7581011347c32b3ed9"
     }
   ],
   "diagnostics": [
@@ -1469,7 +1469,7 @@
     "WARN YahooAPI[TOPIX](^TOPX) 失敗: 404 Client Error: Not Found for url: https://query1.finance.yahoo.com/v8/finance/chart/%5ETOPX?interval=15m&range=1d",
     "OK YahooAPI[TOPIX連動ETF]: 409.80 (+3.20 / +0.79%)",
     "OK YahooAPI[東証グロース250ETF]: 550.00 (+10.50 / +1.95%)",
-    "OK YahooAPI[ドル / 円]: 161.16 (+0.15 / +0.10%)"
+    "OK YahooAPI[ドル / 円]: 161.16 (+0.15 / +0.09%)"
   ],
   "breadth": {
     "advancers": 1091,
