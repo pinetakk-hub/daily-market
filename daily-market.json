@@ -1,8 +1,8 @@
 {
   "patchVersion": 34,
   "dateLabel": "2026年12月10日(木) の相場",
-  "updatedAt": "2026-12-10 17:57 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/10 17:57)",
+  "updatedAt": "2026-12-10 18:45 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/10 18:45)",
   "indices": [
     {
       "code": "0000",
@@ -73,9 +73,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.16",
-      "change": "+0.15",
-      "pct": 0.09,
+      "value": "161.11",
+      "change": "+0.10",
+      "pct": 0.06,
       "series": [
         161.08,
         161.01,
@@ -89,7 +89,7 @@
         160.95,
         161.03,
         161.12,
-        161.16
+        161.11
       ]
     }
   ],
@@ -1363,14 +1363,44 @@
   ],
   "news": [
     {
-      "time": "17:53",
-      "title": "アジア株市況-上海総合指数は反発　FOMC通過で買い安心感 17:53 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/a01b13f1697fca311d9e29120b9c036d73e072b6"
+      "time": "18:45",
+      "title": "〔中国・香港株式〕中国上昇、香港横ばい＝米規制で半導体関連に買い（10日） 18:45 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/43e26d352349d63eaf2fbd361656d3613b21401b"
+    },
+    {
+      "time": "18:40",
+      "title": "本日の【増資・売り出し】銘柄　(10日大引け後 発表分) 18:40 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/6fb88bf5a7a59e526e27c919516ce433276db0fb"
+    },
+    {
+      "time": "18:19",
+      "title": "2026年12月10日公表の日経225先物証拠金/先物ＯＰ市場ウォッチ 18:19 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/3787b0221b671da6d4bac36ecbaa3124bcfec76f"
+    },
+    {
+      "time": "18:18",
+      "title": "株価大底の二つのサイン:順イールド化とQE供給 18:18 トウシル",
+      "url": "https://finance.yahoo.co.jp/news/detail/89671d536a882ea4ee6eb692e1f3b2e1bde8e7e9"
+    },
+    {
+      "time": "18:17",
+      "title": "欧州為替:ドル・円は小高い、クロス円に追随 18:17 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/e4b8e16e0011f432f0ee7268ea99459b31cbdb85"
+    },
+    {
+      "time": "18:15",
+      "title": "日経平均テクニカル: 反発、十字線に似た形状で6万円割れ 18:15 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/3056130f0e5e0620729643fc65f673b460b72579"
     },
     {
       "time": "17:53",
       "title": "欧州株市況-軟調　英独仏そろって下落　テクノロジー株が安い 17:53 トレーダーズ・ウェブ",
       "url": "https://finance.yahoo.co.jp/news/detail/f6293531f595d2d38db061c1c53f90e14feafc3a"
+    },
+    {
+      "time": "17:53",
+      "title": "アジア株市況-上海総合指数は反発　FOMC通過で買い安心感 17:53 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/a01b13f1697fca311d9e29120b9c036d73e072b6"
     },
     {
       "time": "17:47",
@@ -1431,36 +1461,6 @@
       "time": "17:03",
       "title": "〔東京外為〕ドル、161円近辺＝米長期金利低下受け小幅安（10日午後5時） 17:03 時事通信",
       "url": "https://finance.yahoo.co.jp/news/detail/f459af4bcf75c442af14e2b3697b8d6b84adf641"
-    },
-    {
-      "time": "17:02",
-      "title": "225ナイト・セッションは日中終値比90円高の59970円で開始/先物ＯＰ市場ウォッチ 17:02 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/b890656a7afdf3799fd2af18e96e112fd8817699"
-    },
-    {
-      "time": "16:53",
-      "title": "12月のくりっく365、ドル・円は底堅い展開、ランド・円は底堅くも上値の重い展開か 16:53 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/e510dafd891c0a27a9822428bf11f5d8db03d669"
-    },
-    {
-      "time": "16:50",
-      "title": "明日の【信用規制・解除】銘柄 (10日大引け後 発表分) 16:50 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/cd56f02dfe2e07ce1b3613520061b93640ace7f9"
-    },
-    {
-      "time": "16:41",
-      "title": "空売り集計（10日）43.6%に低下　日経平均は反発 16:41 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/1403eb3b20547d3def66345bc4d48eecb953dced"
-    },
-    {
-      "time": "16:37",
-      "title": "＜マ-ケット日報＞　2026年12月10日 16:37 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/ebed77ba0631e48aa80511606372eca2b4d538aa"
-    },
-    {
-      "time": "16:35",
-      "title": "日経VI:低下、株価の下値堅く警戒感は緩和 16:35 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/48cf94a0775cbd031bf46ce1df802a4fa37d9674"
     }
   ],
   "diagnostics": [
@@ -1469,7 +1469,7 @@
     "WARN YahooAPI[TOPIX](^TOPX) 失敗: 404 Client Error: Not Found for url: https://query1.finance.yahoo.com/v8/finance/chart/%5ETOPX?interval=15m&range=1d",
     "OK YahooAPI[TOPIX連動ETF]: 409.80 (+3.20 / +0.79%)",
     "OK YahooAPI[東証グロース250ETF]: 550.00 (+10.50 / +1.95%)",
-    "OK YahooAPI[ドル / 円]: 161.16 (+0.15 / +0.09%)"
+    "OK YahooAPI[ドル / 円]: 161.11 (+0.10 / +0.06%)"
   ],
   "breadth": {
     "advancers": 1091,
