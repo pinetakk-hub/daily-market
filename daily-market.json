@@ -1,8 +1,8 @@
 {
-  "patchVersion": 31,
+  "patchVersion": 32,
   "dateLabel": "2026年12月10日(木) の相場",
-  "updatedAt": "2026-12-10 16:45 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/10 16:45)",
+  "updatedAt": "2026-12-10 16:51 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/10 16:51)",
   "indices": [
     {
       "code": "0000",
@@ -73,9 +73,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.03",
-      "change": "+0.02",
-      "pct": 0.01,
+      "value": "161.07",
+      "change": "+0.06",
+      "pct": 0.04,
       "series": [
         161.08,
         161.12,
@@ -89,7 +89,7 @@
         161.03,
         160.89,
         160.94,
-        161.03
+        161.07
       ]
     }
   ],
@@ -193,7 +193,12 @@
     "highLowDiff": {
       "highs": 34,
       "lows": 8,
-      "diff": 26
+      "diff": 26,
+      "prevHighs": 34,
+      "prevLows": 8,
+      "series": [
+        26
+      ]
     },
     "breadthRatio": {
       "value": 281.91,
@@ -201,6 +206,18 @@
       "decliners": 387,
       "unchanged": 68,
       "status": "値上がり優勢"
+    },
+    "touraku": {
+      "date": "当日",
+      "r6": 281.91,
+      "change": 0.0,
+      "r25": 281.91,
+      "r15": 281.91,
+      "r10": 281.91,
+      "advancers": 1091,
+      "decliners": 387,
+      "status": "値上がり優勢",
+      "series": []
     }
   },
   "sectors": [
@@ -1217,6 +1234,11 @@
   ],
   "news": [
     {
+      "time": "16:50",
+      "title": "明日の【信用規制・解除】銘柄 (10日大引け後 発表分) 16:50 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/cd56f02dfe2e07ce1b3613520061b93640ace7f9"
+    },
+    {
       "time": "16:41",
       "title": "空売り集計（10日）43.6%に低下　日経平均は反発 16:41 トレーダーズ・ウェブ",
       "url": "https://finance.yahoo.co.jp/news/detail/1403eb3b20547d3def66345bc4d48eecb953dced"
@@ -1310,11 +1332,6 @@
       "time": "16:01",
       "title": "〔JPXエネルギー〕ドバイ原油、まちまち＝決め難で方向感乏しい（10日） 16:01 時事通信",
       "url": "https://finance.yahoo.co.jp/news/detail/4fdb30405caed00005b19eb5500428309ea1bcb3"
-    },
-    {
-      "time": "15:58",
-      "title": "抵抗線・支持線(大引け)/先物ＯＰ市場ウォッチ 15:58 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/8be30ff8ae0520ff86e8356c3c1a2ed3616fcff5"
     }
   ],
   "diagnostics": [
@@ -1322,25 +1339,15 @@
     "WARN YahooAPI[TOPIX](^TOPX) 失敗: 404 Client Error: Not Found for url: https://query1.finance.yahoo.com/v8/finance/chart/%5ETOPX?interval=15m&range=1d",
     "OK YahooAPI[TOPIX連動ETF]: 409.80 (+3.20 / +0.79%)",
     "OK YahooAPI[東証グロース250ETF]: 550.00 (+10.50 / +1.95%)",
-    "OK YahooAPI[ドル / 円]: 161.03 (+0.02 / +0.01%)",
-    "OK YahooJP騰落銘柄数: 上昇1091 / 下落387 / 変わらず68",
-    "OK YahooJPニュース: 20件 / 33業種: 33件 / 月次: 0件",
+    "OK YahooAPI[ドル / 円]: 161.07 (+0.06 / +0.04%)",
     "WARN 好材料決算取得(https://finance.yahoo.co.jp/news/kessan) 失敗: 404 Client Error: Not Found for url: https://finance.yahoo.co.jp/news/kessan",
     "WARN 好材料決算取得(https://finance.yahoo.co.jp/news/kessan?page=2) 失敗: 404 Client Error: Not Found for url: https://finance.yahoo.co.jp/news/kessan?page=2",
-    "OK 好材料決算ピックアップ: 全1件中 大型株0件",
-    "OK 大量保有・アクティビスト: 0件",
-    "OK YahooJP[値上がり率]: 15件 (全15件)",
-    "OK YahooJP[値下がり率]: 15件 (全15件)",
-    "OK YahooJP[年初来高値]: 34件 (全34件)",
-    "OK YahooJP[年初来安値]: 8件 (全8件)",
-    "OK 騰落率補完[年初来高値]: 34/34件",
-    "OK 騰落率補完[年初来安値]: 7/8件",
-    "OK YahooJP[売買代金]: 20件 (全20件)"
+    "OK 外部地合い指標取得: []"
   ],
   "breadth": {
     "advancers": 1091,
     "decliners": 387,
     "unchanged": 68,
-    "turnoverTrillion": "7兆6,204億円"
+    "turnoverTrillion": "対象: 1,546銘柄"
   }
 }
