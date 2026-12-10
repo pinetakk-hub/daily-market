@@ -1,1086 +1,360 @@
 {
-  "patchVersion": 30,
+  "patchVersion": 31,
   "dateLabel": "2026年12月10日(木) の相場",
-  "updatedAt": "2026-12-10 13:19 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/10 13:19)",
+  "updatedAt": "2026-12-10 16:45 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/10 16:45)",
   "indices": [
     {
       "code": "0000",
       "name": "日経平均株価",
-      "value": "59,887.52",
-      "change": "+532.53",
-      "pct": 0.9,
+      "value": "59,814.04",
+      "change": "+459.05",
+      "pct": 0.77,
       "series": [
         60371.99,
-        60258.1,
         60163.78,
-        59895.93,
         59622.16,
-        59710.08,
         59446.67,
-        59482.37,
         59644.59,
-        59647.11,
         59636.77,
-        59906.36,
-        59887.52
+        59860.99,
+        59934.95,
+        59886.24,
+        59843.37,
+        59936.89,
+        59830.19,
+        59814.04
       ]
     },
     {
       "code": "0010",
       "name": "TOPIX連動ETF",
-      "value": "410.40",
-      "change": "+3.80",
-      "pct": 0.93,
+      "value": "409.80",
+      "change": "+3.20",
+      "pct": 0.79,
       "series": [
         411.9,
         411.7,
-        411.7,
-        410.5,
         408.9,
-        409.3,
         407.7,
-        408.5,
         409.1,
-        409.5,
         409.2,
-        410.2,
-        410.4
+        410.4,
+        410.6,
+        410.5,
+        410.0,
+        410.4,
+        409.6,
+        409.8
       ]
     },
     {
       "code": "0012",
       "name": "東証グロース250ETF",
-      "value": "548.30",
-      "change": "+8.80",
-      "pct": 1.63,
+      "value": "550.00",
+      "change": "+10.50",
+      "pct": 1.95,
       "series": [
         546.7,
-        547.6,
         549.3,
-        547.1,
         546.2,
-        546.7,
         543.3,
-        542.5,
         542.0,
-        544.5,
         544.7,
+        548.9,
+        549.3,
+        549.8,
+        550.0,
         548.8,
-        548.3
+        549.5,
+        550.0
       ]
     },
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.10",
-      "change": "+0.09",
-      "pct": 0.06,
+      "value": "161.03",
+      "change": "+0.02",
+      "pct": 0.01,
       "series": [
         161.08,
         161.12,
-        161.12,
-        161.01,
         160.86,
-        160.9,
         160.87,
-        160.88,
         161.05,
-        161.03,
         161.08,
-        161.05,
-        161.1
+        161.04,
+        161.04,
+        161.1,
+        161.03,
+        160.89,
+        160.94,
+        161.03
       ]
     }
   ],
+  "sentiment": {
+    "maDeviation": {
+      "dev25": 0.52,
+      "dev75": -5.86,
+      "dev200": -4.41,
+      "status": "中立",
+      "nkPrice": "59,814.04",
+      "series": [
+        1.86,
+        -3.1,
+        -1.68,
+        -2.27,
+        -3.48,
+        -2.62,
+        -5.14,
+        -5.41,
+        -6.1,
+        -4.43,
+        -3.39,
+        -2.3,
+        -4.24,
+        -4.37,
+        -5.51,
+        -6.95,
+        -12.0,
+        -9.38,
+        -6.33,
+        -4.59,
+        -4.67,
+        -3.63,
+        -5.4,
+        -6.07,
+        -5.28,
+        -4.09,
+        -8.47,
+        -4.48,
+        -6.66,
+        -5.45,
+        -3.08,
+        -0.65,
+        -0.03,
+        0.53,
+        2.27,
+        -0.23,
+        -0.43,
+        0.44,
+        -0.41,
+        0.52
+      ]
+    },
+    "rsi14": {
+      "value": 51.2,
+      "change": 0.1,
+      "status": "中立",
+      "series": [
+        61.7,
+        46.2,
+        46.4,
+        46.7,
+        45.3,
+        42.5,
+        27.9,
+        28.8,
+        18.0,
+        20.2,
+        25.7,
+        32.1,
+        28.8,
+        31.3,
+        29.2,
+        35.0,
+        21.7,
+        29.3,
+        38.5,
+        39.4,
+        42.9,
+        44.7,
+        42.0,
+        35.7,
+        33.5,
+        32.2,
+        29.0,
+        37.9,
+        36.4,
+        40.3,
+        54.0,
+        54.0,
+        49.6,
+        47.8,
+        52.7,
+        46.3,
+        49.9,
+        54.0,
+        51.1,
+        51.2
+      ]
+    },
+    "highLowDiff": {
+      "highs": 34,
+      "lows": 8,
+      "diff": 26
+    },
+    "breadthRatio": {
+      "value": 281.91,
+      "advancers": 1091,
+      "decliners": 387,
+      "unchanged": 68,
+      "status": "値上がり優勢"
+    }
+  },
   "sectors": [
     {
       "name": "空運業",
-      "pct": 2.52
-    },
-    {
-      "name": "非鉄金属",
-      "pct": 1.58
-    },
-    {
-      "name": "不動産業",
-      "pct": 1.58
-    },
-    {
-      "name": "情報・通信業",
-      "pct": 1.53
-    },
-    {
-      "name": "建設業",
-      "pct": 1.27
-    },
-    {
-      "name": "証券・商品",
-      "pct": 1.25
-    },
-    {
-      "name": "ガラス・土石",
-      "pct": 1.19
-    },
-    {
-      "name": "ゴム製品",
-      "pct": 1.12
+      "pct": 3.0
     },
     {
       "name": "その他製品",
-      "pct": 1.05
+      "pct": 1.86
     },
     {
-      "name": "金属製品",
-      "pct": 1.0
+      "name": "非鉄金属",
+      "pct": 1.76
     },
     {
-      "name": "陸運業",
-      "pct": 0.99
+      "name": "建設業",
+      "pct": 1.59
+    },
+    {
+      "name": "不動産業",
+      "pct": 1.28
     },
     {
       "name": "小売業",
-      "pct": 0.96
+      "pct": 1.18
+    },
+    {
+      "name": "陸運業",
+      "pct": 1.17
     },
     {
       "name": "機械",
-      "pct": 0.94
+      "pct": 1.15
     },
     {
-      "name": "銀行業",
-      "pct": 0.75
+      "name": "ゴム製品",
+      "pct": 1.14
     },
     {
-      "name": "その他金融業",
-      "pct": 0.68
-    },
-    {
-      "name": "化学",
-      "pct": 0.63
-    },
-    {
-      "name": "保険業",
-      "pct": 0.62
-    },
-    {
-      "name": "卸売業",
-      "pct": 0.6
-    },
-    {
-      "name": "電気機器",
-      "pct": 0.56
-    },
-    {
-      "name": "倉庫・運輸",
-      "pct": 0.5
+      "name": "ガラス・土石",
+      "pct": 1.11
     },
     {
       "name": "鉱業",
-      "pct": 0.49
+      "pct": 1.05
     },
     {
-      "name": "輸送用機器",
-      "pct": 0.23
+      "name": "証券・商品",
+      "pct": 1.02
+    },
+    {
+      "name": "情報・通信業",
+      "pct": 0.94
+    },
+    {
+      "name": "金属製品",
+      "pct": 0.84
+    },
+    {
+      "name": "卸売業",
+      "pct": 0.73
+    },
+    {
+      "name": "保険業",
+      "pct": 0.64
+    },
+    {
+      "name": "銀行業",
+      "pct": 0.61
+    },
+    {
+      "name": "化学",
+      "pct": 0.57
     },
     {
       "name": "繊維製品",
-      "pct": 0.18
-    },
-    {
-      "name": "水産・農林業",
-      "pct": 0.14
-    },
-    {
-      "name": "鉄鋼",
-      "pct": 0.14
+      "pct": 0.51
     },
     {
       "name": "パルプ・紙",
-      "pct": 0.13
+      "pct": 0.5
+    },
+    {
+      "name": "倉庫・運輸",
+      "pct": 0.44
     },
     {
       "name": "サービス業",
-      "pct": 0.11
+      "pct": 0.41
+    },
+    {
+      "name": "その他金融業",
+      "pct": 0.35
+    },
+    {
+      "name": "電気機器",
+      "pct": 0.31
+    },
+    {
+      "name": "輸送用機器",
+      "pct": 0.19
     },
     {
       "name": "精密機器",
-      "pct": 0.06
+      "pct": 0.13
     },
     {
-      "name": "食料品",
-      "pct": -0.03
-    },
-    {
-      "name": "医薬品",
-      "pct": -0.28
+      "name": "水産・農林業",
+      "pct": 0.08
     },
     {
       "name": "電気・ガス",
-      "pct": -0.38
+      "pct": -0.05
+    },
+    {
+      "name": "食料品",
+      "pct": -0.11
+    },
+    {
+      "name": "医薬品",
+      "pct": -0.19
+    },
+    {
+      "name": "鉄鋼",
+      "pct": -0.2
     },
     {
       "name": "石油・石炭",
-      "pct": -0.8
+      "pct": -0.72
     },
     {
       "name": "海運業",
-      "pct": -1.13
+      "pct": -0.84
     }
   ],
-  "technicals": [
+  "goodEarnings": [
     {
-      "label": "東証プライム売買代金",
-      "value": "対象: 1,546銘柄",
-      "note": "更新 12/10 13:19 JST"
-    },
-    {
-      "label": "東証プライム騰落比",
-      "value": "341.1%",
-      "note": "値上がり1153 / 値下がり338 / 変わらず55"
-    },
-    {
-      "label": "日経平均 現在値",
-      "value": "59,887.52",
-      "note": "前日比 +532.53 (+0.90%)"
-    },
-    {
-      "label": "業種騰落・新高値比",
-      "value": "上昇28 / 下落5",
-      "note": "年初来高値30 / 安値7 (4.29倍)"
-    }
-  ],
-  "topics": [
-    {
-      "tag": "注目材料",
-      "title": "欧米為替:デイリー見通し　ランド・円/ドルと円を注視 13:16 フィスコ",
-      "tone": "neutral"
-    },
-    {
-      "tag": "市況概況",
-      "title": "後場の日経平均は526円高でスタート、ソフトバンクGやメイコーなどが上昇/後場の寄り付き概況 13:16 フィスコ",
-      "tone": "neutral"
-    },
-    {
-      "tag": "注目材料",
-      "title": "欧米為替:デイリー見通し　ポンド・円/英利上げ観測継続 13:15 フィスコ",
-      "tone": "neutral"
+      "code": "",
+      "name": "アシックス",
+      "tags": [
+        "増配",
+        "自社株買い"
+      ],
+      "time": "16:09",
+      "title": "アシックスが反発、増配と自社株消却を好感 16:09 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/37001809b819bb121b142fbf924c021e08cadf6f",
+      "marketCap": 0.0,
+      "marketCapLabel": "",
+      "price": "",
+      "pct": 0.0
     }
   ],
   "activistHoldings": [],
-  "topGainers": [
-    {
-      "code": "5032",
-      "name": "ＡＮＹＣＯＬＯＲ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "3,370",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "6058",
-      "name": "ベクトル",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,082",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "7552",
-      "name": "ハピネット",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "6,890",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "6535",
-      "name": "アイモバイル",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "490",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "8070",
-      "name": "東京産業",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,245",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "2910",
-      "name": "ロック・フィールド",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,525",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "3156",
-      "name": "レスター",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "4,600",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "6787",
-      "name": "メイコー",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "10,360",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "9984",
-      "name": "ソフトバンクグループ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "3,488",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "7717",
-      "name": "ブイ・テクノロジー",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "6,190",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "1969",
-      "name": "高砂熱学工業",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "4,625",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "8103",
-      "name": "明和産業",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,025",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "7236",
-      "name": "ティラド",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,464",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "1961",
-      "name": "三機工業",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,679",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "4203",
-      "name": "住友ベークライト",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "7,573",
-      "pct": 0.0,
-      "turnoverOku": 0
-    }
-  ],
-  "topLosers": [
-    {
-      "code": "4819",
-      "name": "デジタルガレージ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,927",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "6740",
-      "name": "ジャパンディスプレイ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "26",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "2737",
-      "name": "トーメンデバイス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "25,140",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "3694",
-      "name": "オプティム",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "379",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "9678",
-      "name": "カナモト",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "5,910",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "6962",
-      "name": "大真空",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "595",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "8798",
-      "name": "アドバンスクリエイト",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "50",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "6315",
-      "name": "ＴＯＷＡ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,470",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "3687",
-      "name": "フィックスターズ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,611",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "3632",
-      "name": "グリーホールディングス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "556",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "9962",
-      "name": "ミスミグループ本社",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "3,769",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "268A",
-      "name": "リガク・ホールディングス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,342",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "7868",
-      "name": "広済堂ホールディングス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "459",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "7261",
-      "name": "マツダ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,019.5",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "3993",
-      "name": "ＰＫＳＨＡ　Ｔｅｃｈｎｏｌｏｇｙ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,869",
-      "pct": 0.0,
-      "turnoverOku": 0
-    }
-  ],
-  "highLow": {
-    "highTotal": 30,
-    "lowTotal": 7,
-    "highs": [
-      {
-        "code": "2121",
-        "name": "ＭＩＸＩ",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "4,295",
-        "pct": 1.06,
-        "turnoverOku": 0
-      },
-      {
-        "code": "2594",
-        "name": "キーコーヒー",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "2,162",
-        "pct": 0.19,
-        "turnoverOku": 0
-      },
-      {
-        "code": "2908",
-        "name": "フジッコ",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "1,669",
-        "pct": 0.66,
-        "turnoverOku": 0
-      },
-      {
-        "code": "2910",
-        "name": "ロック・フィールド",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "1,525",
-        "pct": 5.83,
-        "turnoverOku": 0
-      },
-      {
-        "code": "3635",
-        "name": "コーエーテクモホールディングス",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "2,058.5",
-        "pct": 1.73,
-        "turnoverOku": 0
-      },
-      {
-        "code": "3708",
-        "name": "特種東海製紙",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "2,369",
-        "pct": 0.72,
-        "turnoverOku": 0
-      },
-      {
-        "code": "3765",
-        "name": "ガンホー・オンライン・エンターテイメント",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "2,725",
-        "pct": 0.85,
-        "turnoverOku": 0
-      },
-      {
-        "code": "4044",
-        "name": "セントラル硝子",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "4,980",
-        "pct": 2.59,
-        "turnoverOku": 0
-      },
-      {
-        "code": "4088",
-        "name": "エア・ウォーター",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "3,240",
-        "pct": 0.31,
-        "turnoverOku": 0
-      },
-      {
-        "code": "4373",
-        "name": "シンプレクス・ホールディングス",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "1,357",
-        "pct": 0.07,
-        "turnoverOku": 0
-      },
-      {
-        "code": "446A",
-        "name": "ノースサンド",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "3,125",
-        "pct": 4.83,
-        "turnoverOku": 0
-      },
-      {
-        "code": "4475",
-        "name": "ＨＥＮＮＧＥ",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "3,265",
-        "pct": 1.4,
-        "turnoverOku": 0
-      },
-      {
-        "code": "4680",
-        "name": "ラウンドワン",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "1,582.5",
-        "pct": 4.04,
-        "turnoverOku": 0
-      },
-      {
-        "code": "4912",
-        "name": "ライオン",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "2,428.5",
-        "pct": -0.35,
-        "turnoverOku": 0
-      },
-      {
-        "code": "5901",
-        "name": "東洋製罐グループホールディングス",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "4,550",
-        "pct": 1.38,
-        "turnoverOku": 0
-      },
-      {
-        "code": "6062",
-        "name": "チャーム・ケア・コーポレーション",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "1,968",
-        "pct": 0.05,
-        "turnoverOku": 0
-      },
-      {
-        "code": "6099",
-        "name": "エラン",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "825",
-        "pct": 0.73,
-        "turnoverOku": 0
-      },
-      {
-        "code": "6196",
-        "name": "ストライクグループ",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "1,892",
-        "pct": 2.16,
-        "turnoverOku": 0
-      },
-      {
-        "code": "6706",
-        "name": "電気興業",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "3,640",
-        "pct": 3.41,
-        "turnoverOku": 0
-      },
-      {
-        "code": "6744",
-        "name": "能美防災",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "5,080",
-        "pct": 2.84,
-        "turnoverOku": 0
-      },
-      {
-        "code": "6809",
-        "name": "ＴＯＡ",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "1,977",
-        "pct": 1.33,
-        "turnoverOku": 0
-      },
-      {
-        "code": "7296",
-        "name": "エフ・シー・シー",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "4,390",
-        "pct": 0.23,
-        "turnoverOku": 0
-      },
-      {
-        "code": "7516",
-        "name": "コーナン商事",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "4,970",
-        "pct": 0.1,
-        "turnoverOku": 0
-      },
-      {
-        "code": "7554",
-        "name": "幸楽苑",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "1,289",
-        "pct": 1.57,
-        "turnoverOku": 0
-      },
-      {
-        "code": "8070",
-        "name": "東京産業",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "1,245",
-        "pct": 5.7,
-        "turnoverOku": 0
-      },
-      {
-        "code": "8237",
-        "name": "松屋",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "3,255",
-        "pct": 3.18,
-        "turnoverOku": 0
-      },
-      {
-        "code": "8876",
-        "name": "リログループ",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "2,696.5",
-        "pct": 2.84,
-        "turnoverOku": 0
-      },
-      {
-        "code": "9143",
-        "name": "ＳＧホールディングス",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "1,683.5",
-        "pct": 0.45,
-        "turnoverOku": 0
-      },
-      {
-        "code": "9616",
-        "name": "共立メンテナンス",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "4,388",
-        "pct": 4.36,
-        "turnoverOku": 0
-      },
-      {
-        "code": "9766",
-        "name": "コナミグループ",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "32,380",
-        "pct": 1.13,
-        "turnoverOku": 0
-      }
-    ],
-    "lows": [
-      {
-        "code": "409A",
-        "name": "オリオンビール",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "973",
-        "pct": 0.93,
-        "turnoverOku": 0
-      },
-      {
-        "code": "4587",
-        "name": "ペプチドリーム",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "862",
-        "pct": 1.89,
-        "turnoverOku": 0
-      },
-      {
-        "code": "4784",
-        "name": "ＧＭＯインターネット",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "327",
-        "pct": -0.31,
-        "turnoverOku": 0
-      },
-      {
-        "code": "5019",
-        "name": "出光興産",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "1,156",
-        "pct": -0.9,
-        "turnoverOku": 0
-      },
-      {
-        "code": "6619",
-        "name": "ダブル・スコープ",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "79",
-        "pct": -2.5,
-        "turnoverOku": 0
-      },
-      {
-        "code": "7545",
-        "name": "西松屋チェーン",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "1,774",
-        "pct": 0.06,
-        "turnoverOku": 0
-      },
-      {
-        "code": "9519",
-        "name": "レノバ",
-        "market": "P",
-        "sector": "東証プライム",
-        "price": "604",
-        "pct": 1.17,
-        "turnoverOku": 0
-      }
-    ]
-  },
-  "turnoverTop": [
-    {
-      "code": "285A",
-      "name": "キオクシアホールディングス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "9,515",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "6857",
-      "name": "アドバンテスト",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "26,970",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "9984",
-      "name": "ソフトバンクグループ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "3,488",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "6920",
-      "name": "レーザーテック",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "37,120",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "4062",
-      "name": "イビデン",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "5,878",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "8035",
-      "name": "東京エレクトロン",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "8,092",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "6976",
-      "name": "太陽誘電",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "7,534",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "5803",
-      "name": "フジクラ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,404.5",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "7974",
-      "name": "任天堂",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "8,920",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "6146",
-      "name": "ディスコ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "45,200",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "6981",
-      "name": "村田製作所",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "5,470",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "5801",
-      "name": "古河電気工業",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,129.5",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "8306",
-      "name": "三菱ＵＦＪフィナンシャル・グループ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "3,190",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "6525",
-      "name": "ＫＯＫＵＳＡＩ　ＥＬＥＣＴＲＩＣ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "5,076",
-      "pct": 0.0,
-      "turnoverOku": 0
-    },
-    {
-      "code": "9983",
-      "name": "ファーストリテイリング",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "79,760",
-      "pct": 0.0,
-      "turnoverOku": 0
-    }
-  ],
-  "news": [
-    {
-      "time": "13:16",
-      "title": "欧米為替:デイリー見通し　ランド・円/ドルと円を注視 13:16 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/ffad991296f259cf3ff33e158f5f9b9b2d0509a3"
-    },
-    {
-      "time": "13:16",
-      "title": "後場の日経平均は526円高でスタート、ソフトバンクGやメイコーなどが上昇/後場の寄り付き概況 13:16 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/eaf9888342486bc96994b22c7206ab84cc10f148"
-    },
-    {
-      "time": "13:15",
-      "title": "欧米為替:デイリー見通し　ポンド・円/英利上げ観測継続 13:15 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/d8ff86708bc81c722b59bf7c9f60a086c23c12f1"
-    },
-    {
-      "time": "13:15",
-      "title": "欧米為替:デイリー見通し　ユーロ・円/円買いに警戒 13:15 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/ad3fbf103571150aa3e4e0fc52f2ed9cc10d8c06"
-    },
-    {
-      "time": "13:14",
-      "title": "欧米為替:デイリー見通し　ユーロ・ドル/米インフレ鈍化でドル売り 13:14 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/237ee5fe8d4f3804bc2aba9961dbb7f01a4584bc"
-    },
-    {
-      "time": "13:14",
-      "title": "欧米為替:デイリー見通し　ドル・円/米インフレ指標にらみ 13:14 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/78d90e92a3e72038ac9337e5b19843dccc4c7694"
-    },
-    {
-      "time": "13:01",
-      "title": "13時の日経平均は519円高の5万9874円、ＳＢＧが160.19円押し上げ 13:01 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/a7ce019db8de883e698c6a946e982180376eda81"
-    },
-    {
-      "time": "12:49",
-      "title": "ランチタイムの立会外取引（バスケット）は観測されず 12:49 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/3b4cdfe0fa6126470a93490bf9e5fee657ca8b6c"
-    },
-    {
-      "time": "12:33",
-      "title": "本日の【業種】騰落ランキング ＝ 後場寄付　【上昇トップ】空運業　【下落トップ】海運業 [12:33] 12:48 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/6e7c637d2e8a0b0a51f59f19d3ceb7ad4a94483c"
-    },
-    {
-      "time": "12:42",
-      "title": "〔東京株式〕堅調＝AIに押し目買い（10日後場寄り付き） 12:42 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/6d5a418158cdf93fef87c4d50812062c5be831f8"
-    },
-    {
-      "time": "12:32",
-      "title": "日経平均後場寄り付き:前日比526.34円高の59881.33円 12:32 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/efb555ca86b6f4d0c7624b7ad0b2306a944319d7"
-    },
-    {
-      "time": "12:31",
-      "title": "１０日後場寄り付きの日経平均株価＝５２６円３４銭高の５万９８８１円３３銭 12:31 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/40138f94e79ac79e8573dd400c3466fb6f241789"
-    }
-  ],
   "monthlyReports": [
     {
       "code": "----",
@@ -1099,30 +373,974 @@
       "url": "https://finance.yahoo.co.jp/news/detail/a31b78413d63ac897394c97a185ec4680d1ebb51"
     }
   ],
+  "topGainers": [
+    {
+      "code": "5032",
+      "name": "ＡＮＹＣＯＬＯＲ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "3,400",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "7552",
+      "name": "ハピネット",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "6,960",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6058",
+      "name": "ベクトル",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,091",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6535",
+      "name": "アイモバイル",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "493",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "2910",
+      "name": "ロック・フィールド",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,532",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "8103",
+      "name": "明和産業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,035",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "446A",
+      "name": "ノースサンド",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "3,165",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "8070",
+      "name": "東京産業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,246",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "7717",
+      "name": "ブイ・テクノロジー",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "6,210",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "3563",
+      "name": "ＦＯＯＤ　＆　ＬＩＦＥ　ＣＯＭＰＡＮＩＥＳ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "5,843",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6464",
+      "name": "ツバキ・ナカシマ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "155",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "8050",
+      "name": "セイコーグループ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "8,631",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "7236",
+      "name": "ティラド",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,465",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "1969",
+      "name": "高砂熱学工業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "4,613",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6196",
+      "name": "ストライクグループ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,942",
+      "pct": 0.0,
+      "turnoverOku": 0
+    }
+  ],
+  "topLosers": [
+    {
+      "code": "4819",
+      "name": "デジタルガレージ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,938",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "2929",
+      "name": "ファーマフーズ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "486",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "2737",
+      "name": "トーメンデバイス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "24,700",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "9678",
+      "name": "カナモト",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "5,820",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "8798",
+      "name": "アドバンスクリエイト",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "49",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "3694",
+      "name": "オプティム",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "377",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6315",
+      "name": "ＴＯＷＡ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,439",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "268A",
+      "name": "リガク・ホールディングス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,328",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "4053",
+      "name": "Ｓｕｎ　Ａｓｔｅｒｉｓｋ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "592",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "4828",
+      "name": "ビジネスエンジニアリング",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,280",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "7071",
+      "name": "アンビスホールディングス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "236",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6962",
+      "name": "大真空",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "592",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "7956",
+      "name": "ピジョン",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,350",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6820",
+      "name": "アイコム",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "4,390",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "3993",
+      "name": "ＰＫＳＨＡ　Ｔｅｃｈｎｏｌｏｇｙ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,850",
+      "pct": 0.0,
+      "turnoverOku": 0
+    }
+  ],
+  "highLow": {
+    "highTotal": 34,
+    "lowTotal": 8,
+    "highs": [
+      {
+        "code": "2121",
+        "name": "ＭＩＸＩ",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "4,260",
+        "pct": 0.35,
+        "turnoverOku": 0
+      },
+      {
+        "code": "2594",
+        "name": "キーコーヒー",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "2,152",
+        "pct": -0.28,
+        "turnoverOku": 0
+      },
+      {
+        "code": "2908",
+        "name": "フジッコ",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,668",
+        "pct": 0.54,
+        "turnoverOku": 0
+      },
+      {
+        "code": "2910",
+        "name": "ロック・フィールド",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,532",
+        "pct": 6.39,
+        "turnoverOku": 0
+      },
+      {
+        "code": "3635",
+        "name": "コーエーテクモホールディングス",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "2,067.5",
+        "pct": 2.2,
+        "turnoverOku": 0
+      },
+      {
+        "code": "3708",
+        "name": "特種東海製紙",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "2,387",
+        "pct": 1.7,
+        "turnoverOku": 0
+      },
+      {
+        "code": "3765",
+        "name": "ガンホー・オンライン・エンターテイメント",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "2,704",
+        "pct": -0.41,
+        "turnoverOku": 0
+      },
+      {
+        "code": "4044",
+        "name": "セントラル硝子",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "4,985",
+        "pct": 3.32,
+        "turnoverOku": 0
+      },
+      {
+        "code": "4088",
+        "name": "エア・ウォーター",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "3,240",
+        "pct": 0.47,
+        "turnoverOku": 0
+      },
+      {
+        "code": "4373",
+        "name": "シンプレクス・ホールディングス",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,358",
+        "pct": 0.3,
+        "turnoverOku": 0
+      },
+      {
+        "code": "446A",
+        "name": "ノースサンド",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "3,165",
+        "pct": 6.17,
+        "turnoverOku": 0
+      },
+      {
+        "code": "4475",
+        "name": "ＨＥＮＮＧＥ",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "3,295",
+        "pct": 2.33,
+        "turnoverOku": 0
+      },
+      {
+        "code": "4680",
+        "name": "ラウンドワン",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,591",
+        "pct": 4.6,
+        "turnoverOku": 0
+      },
+      {
+        "code": "4912",
+        "name": "ライオン",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "2,413.5",
+        "pct": -0.94,
+        "turnoverOku": 0
+      },
+      {
+        "code": "5121",
+        "name": "藤倉コンポジット",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "3,345",
+        "pct": 2.92,
+        "turnoverOku": 0
+      },
+      {
+        "code": "5901",
+        "name": "東洋製罐グループホールディングス",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "4,521",
+        "pct": 0.65,
+        "turnoverOku": 0
+      },
+      {
+        "code": "6062",
+        "name": "チャーム・ケア・コーポレーション",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,968",
+        "pct": 0.05,
+        "turnoverOku": 0
+      },
+      {
+        "code": "6099",
+        "name": "エラン",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "823",
+        "pct": 0.49,
+        "turnoverOku": 0
+      },
+      {
+        "code": "6196",
+        "name": "ストライクグループ",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,942",
+        "pct": 5.03,
+        "turnoverOku": 0
+      },
+      {
+        "code": "6418",
+        "name": "日本金銭機械",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,614",
+        "pct": 3.26,
+        "turnoverOku": 0
+      },
+      {
+        "code": "6706",
+        "name": "電気興業",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "3,615",
+        "pct": 2.84,
+        "turnoverOku": 0
+      },
+      {
+        "code": "6744",
+        "name": "能美防災",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "5,060",
+        "pct": 2.64,
+        "turnoverOku": 0
+      },
+      {
+        "code": "6809",
+        "name": "ＴＯＡ",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,978",
+        "pct": 1.44,
+        "turnoverOku": 0
+      },
+      {
+        "code": "7296",
+        "name": "エフ・シー・シー",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "4,395",
+        "pct": 0.46,
+        "turnoverOku": 0
+      },
+      {
+        "code": "7516",
+        "name": "コーナン商事",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "4,935",
+        "pct": -0.6,
+        "turnoverOku": 0
+      },
+      {
+        "code": "7554",
+        "name": "幸楽苑",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,292",
+        "pct": 1.73,
+        "turnoverOku": 0
+      },
+      {
+        "code": "8043",
+        "name": "スターゼン",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,732",
+        "pct": 2.24,
+        "turnoverOku": 0
+      },
+      {
+        "code": "8070",
+        "name": "東京産業",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,246",
+        "pct": 6.04,
+        "turnoverOku": 0
+      },
+      {
+        "code": "8103",
+        "name": "明和産業",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,035",
+        "pct": 6.26,
+        "turnoverOku": 0
+      },
+      {
+        "code": "8237",
+        "name": "松屋",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "3,215",
+        "pct": 2.23,
+        "turnoverOku": 0
+      },
+      {
+        "code": "8876",
+        "name": "リログループ",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "2,700",
+        "pct": 2.99,
+        "turnoverOku": 0
+      },
+      {
+        "code": "9143",
+        "name": "ＳＧホールディングス",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,679",
+        "pct": 0.15,
+        "turnoverOku": 0
+      },
+      {
+        "code": "9616",
+        "name": "共立メンテナンス",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "4,328",
+        "pct": 3.1,
+        "turnoverOku": 0
+      },
+      {
+        "code": "9766",
+        "name": "コナミグループ",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "32,430",
+        "pct": 1.44,
+        "turnoverOku": 0
+      }
+    ],
+    "lows": [
+      {
+        "code": "2929",
+        "name": "ファーマフーズ",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "486",
+        "pct": -7.43,
+        "turnoverOku": 0
+      },
+      {
+        "code": "409A",
+        "name": "オリオンビール",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "975",
+        "pct": 1.04,
+        "turnoverOku": 0
+      },
+      {
+        "code": "4587",
+        "name": "ペプチドリーム",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "860",
+        "pct": 1.53,
+        "turnoverOku": 0
+      },
+      {
+        "code": "4784",
+        "name": "ＧＭＯインターネット",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "331",
+        "pct": 1.22,
+        "turnoverOku": 0
+      },
+      {
+        "code": "5019",
+        "name": "出光興産",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,152",
+        "pct": -1.37,
+        "turnoverOku": 0
+      },
+      {
+        "code": "6619",
+        "name": "ダブル・スコープ",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "79",
+        "pct": -1.25,
+        "turnoverOku": 0
+      },
+      {
+        "code": "7545",
+        "name": "西松屋チェーン",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "1,774",
+        "pct": 0.17,
+        "turnoverOku": 0
+      },
+      {
+        "code": "9519",
+        "name": "レノバ",
+        "market": "P",
+        "sector": "東証プライム",
+        "price": "596",
+        "pct": 0.0,
+        "turnoverOku": 0
+      }
+    ]
+  },
+  "turnoverTop": [
+    {
+      "code": "285A",
+      "name": "キオクシアホールディングス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "9,526",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6857",
+      "name": "アドバンテスト",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "27,015",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "9984",
+      "name": "ソフトバンクグループ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "3,458",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6920",
+      "name": "レーザーテック",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "37,110",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "8035",
+      "name": "東京エレクトロン",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "8,025",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "4062",
+      "name": "イビデン",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "5,874",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6976",
+      "name": "太陽誘電",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "7,521",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "7974",
+      "name": "任天堂",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "9,042",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "5803",
+      "name": "フジクラ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,390",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6146",
+      "name": "ディスコ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "44,950",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6981",
+      "name": "村田製作所",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "5,449",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "8306",
+      "name": "三菱ＵＦＪフィナンシャル・グループ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "3,184",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "5801",
+      "name": "古河電気工業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,122.5",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "9983",
+      "name": "ファーストリテイリング",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "79,840",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6758",
+      "name": "ソニーグループ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "4,118",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6501",
+      "name": "日立製作所",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "5,593",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "4004",
+      "name": "レゾナック・ホールディングス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "14,240",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "6525",
+      "name": "ＫＯＫＵＳＡＩ　ＥＬＥＣＴＲＩＣ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "5,039",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "8316",
+      "name": "三井住友フィナンシャルグループ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "3,055",
+      "pct": 0.0,
+      "turnoverOku": 0
+    },
+    {
+      "code": "7011",
+      "name": "三菱重工業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "3,071",
+      "pct": 0.0,
+      "turnoverOku": 0
+    }
+  ],
+  "news": [
+    {
+      "time": "16:41",
+      "title": "空売り集計（10日）43.6%に低下　日経平均は反発 16:41 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/1403eb3b20547d3def66345bc4d48eecb953dced"
+    },
+    {
+      "time": "16:37",
+      "title": "＜マ-ケット日報＞　2026年12月10日 16:37 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/ebed77ba0631e48aa80511606372eca2b4d538aa"
+    },
+    {
+      "time": "16:35",
+      "title": "日経VI:低下、株価の下値堅く警戒感は緩和 16:35 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/48cf94a0775cbd031bf46ce1df802a4fa37d9674"
+    },
+    {
+      "time": "16:33",
+      "title": "[PTS]デイタイムセッション終了　15時30分以降の上昇1282銘柄・下落1205銘柄（東証終値比） 16:33 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/de1e97c492e5ae15f3599c759e0437a05aee1e25"
+    },
+    {
+      "time": "16:31",
+      "title": "明日の戦略-不安定ながらFOMCを消化して上昇、週間プラスで終えられるか 16:31 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/417bdfb09149acbade54bfd63f48bbf68c397c78"
+    },
+    {
+      "time": "16:30",
+      "title": "今晩のＮＹ株の読み筋＝米ＣＰＩにらみ上値の重い展開か 16:30 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/9e3f927e0e7e4b3f00bf6c7581011347c32b3ed9"
+    },
+    {
+      "time": "16:30",
+      "title": "AI関連株の一角が買い戻され、一時60000円の大台回復【クロージング】 16:30 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/b923de20503d405243d3f031ad33f328a0ded97f"
+    },
+    {
+      "time": "16:30",
+      "title": "１０日の米国債券市場見通し＝ＣＰＩ発表で荒い展開も 16:30 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/82b671af23fcf9710abbbd615c7d231d2c2fc3eb"
+    },
+    {
+      "time": "16:30",
+      "title": "東証グロース市場250指数先物概況:FOMC通過によるアク抜けで5日ぶりに反発/先物ＯＰ市場ウォッチ 16:30 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/0f2c02d22af8e409342feabbddb05cf84582a3dd"
+    },
+    {
+      "time": "16:30",
+      "title": "東証グロース市場250指数先物概況:FOMC通過によるアク抜けで5日ぶりに反発 16:30 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/7c9fae224943d19078dfc9e8304b9d287e776b29"
+    },
+    {
+      "time": "16:28",
+      "title": "〔シドニー株式〕4日ぶり小反発＝鉱業株が主導（10日） 16:28 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/6b131a9791afd9b721bffa0147448aa461326db0"
+    },
+    {
+      "time": "16:27",
+      "title": "東証グロ-ス指数は、大幅に5日ぶり反発、AI不安くすぶるが物色意欲旺盛/グロース市況 16:27 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/f32678af7a2d2a17b0499227b6436a04d4603f32"
+    },
+    {
+      "time": "16:22",
+      "title": "日経平均は反発、FOMC通過で買い先行も米株先物安が重し/相場概況 16:22 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/14a20f1ea0db361f96d65b3b4a12119a4cf372ee"
+    },
+    {
+      "time": "16:22",
+      "title": "大引け:一時マイナスに転じるも切り返す/先物ＯＰ市場ウォッチ 16:22 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/543a40ba2cec4a9fa1ad5c4e138946d09ec3f553"
+    },
+    {
+      "time": "16:16",
+      "title": "〔JPXゴム〕RSS、上海市場高や株高受け上伸＝上海ゴムも高い（10日） 16:16 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/04fb4b463cb67812d17344735a9c335c6fa6d5f8"
+    },
+    {
+      "time": "16:14",
+      "title": "東京為替:ドル・円は戻りが鈍い、午後は伸び悩み 16:14 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/44c12b68612f556ab211d6a1eebce8a7e66e0955"
+    },
+    {
+      "time": "16:13",
+      "title": "〔JPX貴金属〕金、白金ともに反発＝NY高受け（10日） 16:13 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/12feb00b00198e76f041c0928906895edb731835"
+    },
+    {
+      "time": "16:03",
+      "title": "〔新興株式〕グロース250、5日ぶり反発＝値頃感で買いも、商い伸びず（10日） 16:03 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/da0658676b31d38eccf7e926b3f15c66557a6295"
+    },
+    {
+      "time": "16:01",
+      "title": "〔JPXエネルギー〕ドバイ原油、まちまち＝決め難で方向感乏しい（10日） 16:01 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/4fdb30405caed00005b19eb5500428309ea1bcb3"
+    },
+    {
+      "time": "15:58",
+      "title": "抵抗線・支持線(大引け)/先物ＯＰ市場ウォッチ 15:58 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/8be30ff8ae0520ff86e8356c3c1a2ed3616fcff5"
+    }
+  ],
   "diagnostics": [
-    "OK YahooAPI[日経平均株価]: 59,887.52 (+532.53 / +0.90%)",
-    "WARN YahooJP[TOPIX](998405.T): 価格抽出できず",
+    "OK YahooAPI[日経平均株価]: 59,814.04 (+459.05 / +0.77%)",
     "WARN YahooAPI[TOPIX](^TOPX) 失敗: 404 Client Error: Not Found for url: https://query1.finance.yahoo.com/v8/finance/chart/%5ETOPX?interval=15m&range=1d",
-    "OK YahooAPI[TOPIX連動ETF]: 410.40 (+3.80 / +0.93%)",
-    "WARN YahooJP[東証グロース250](998407.O): 価格抽出できず",
-    "OK YahooAPI[東証グロース250ETF]: 548.30 (+8.80 / +1.63%)",
-    "OK YahooAPI[ドル / 円]: 161.10 (+0.09 / +0.06%)",
-    "OK YahooJP騰落銘柄数: 上昇1153 / 下落338 / 変わらず55",
-    "OK YahooJP(株探記事) 33業種: 33業種",
-    "OK YahooJPニュース: 12件 / 33業種: 33件 / 月次: 0件",
-    "OK アクティビスト大量保有: 0件",
+    "OK YahooAPI[TOPIX連動ETF]: 409.80 (+3.20 / +0.79%)",
+    "OK YahooAPI[東証グロース250ETF]: 550.00 (+10.50 / +1.95%)",
+    "OK YahooAPI[ドル / 円]: 161.03 (+0.02 / +0.01%)",
+    "OK YahooJP騰落銘柄数: 上昇1091 / 下落387 / 変わらず68",
+    "OK YahooJPニュース: 20件 / 33業種: 33件 / 月次: 0件",
+    "WARN 好材料決算取得(https://finance.yahoo.co.jp/news/kessan) 失敗: 404 Client Error: Not Found for url: https://finance.yahoo.co.jp/news/kessan",
+    "WARN 好材料決算取得(https://finance.yahoo.co.jp/news/kessan?page=2) 失敗: 404 Client Error: Not Found for url: https://finance.yahoo.co.jp/news/kessan?page=2",
+    "OK 好材料決算ピックアップ: 全1件中 大型株0件",
+    "OK 大量保有・アクティビスト: 0件",
     "OK YahooJP[値上がり率]: 15件 (全15件)",
     "OK YahooJP[値下がり率]: 15件 (全15件)",
-    "OK YahooJP[年初来高値]: 30件 (全30件)",
-    "OK YahooJP[年初来安値]: 7件 (全7件)",
-    "OK 騰落率補完[年初来高値]: 30/30件",
-    "OK 騰落率補完[年初来安値]: 7/7件",
-    "OK YahooJP[売買代金]: 15件 (全15件)"
+    "OK YahooJP[年初来高値]: 34件 (全34件)",
+    "OK YahooJP[年初来安値]: 8件 (全8件)",
+    "OK 騰落率補完[年初来高値]: 34/34件",
+    "OK 騰落率補完[年初来安値]: 7/8件",
+    "OK YahooJP[売買代金]: 20件 (全20件)"
   ],
   "breadth": {
-    "advancers": 1153,
-    "decliners": 338,
-    "unchanged": 55,
-    "turnoverTrillion": "対象: 1,546銘柄"
+    "advancers": 1091,
+    "decliners": 387,
+    "unchanged": 68,
+    "turnoverTrillion": "7兆6,204億円"
   }
 }
