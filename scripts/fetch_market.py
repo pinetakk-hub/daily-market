@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v30)
-Yahoo Finance API (v8) ＋ Yahoo!ファイナンス日本 (finance.yahoo.co.jp) から
-主要4指数（TOPIX補完対応）・東証33業種・騰落銘柄数・東証プライム各種ランキング(market=tokyo1)・
-年初来高値/安値の前日比％補完・アクティビスト大量保有速報・相場ニュース・月次速報を安定取得する完成版。
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v31)
+- 主要指数・為替
+- 相場全体の指標（地合い）：25日/75日/200日線乖離率、RSI(14日)、NT倍率、新高値/新安値差引、騰落比、日経VI
+- 大型株の好材料決算ピックアップ（上方修正・増配・自社株買い ＋ 時価総額判定）
+- 大量保有（5%ルール・アクティビスト）
+- 月次速報
+- 値上がり率/値下がり率・年初来高値/安値（％補完）・売買代金・東証33業種・ニュース
 """
 
 import json
@@ -41,7 +44,7 @@ def log_diag(msg: str):
     DIAGNOSTICS.append(msg)
 
 
-def safe_get(url: str, sleep_sec: float = 0.4, timeout: int = 12, retries: int = 1, extra_headers=None):
+def safe_get(url: str, sleep_sec: float = 0.35, timeout: int = 12, retries: int = 1, extra_headers=None):
     last_err = None
     for attempt in range(retries + 1):
         if sleep_sec > 0:
@@ -100,8 +103,15 @@ def format_price_str(val) -> str:
     return f"{int(round(num)):,}"
 
 
+def format_mcap_ja(mcap_yen: float) -> str:
+    if not mcap_yen or mcap_yen <= 0:
+        return ""
+    if mcap_yen >= 1e12:
+        return f"{mcap_yen / 1e12:.2f}兆円"
+    return f"{int(round(mcap_yen / 1e8)):,}億円"
+
+
 def extract_preloaded_state(html: str):
-    """Yahoo!ファイナンス日本の window.__PRELOADED_STATE__ JSON を安全に抽出"""
     soup = BeautifulSoup(html, "html.parser")
     for sc in soup.find_all("script"):
         txt = sc.string or sc.get_text() or ""
@@ -123,7 +133,6 @@ def extract_preloaded_state(html: str):
 
 
 def fetch_yahoo_api_index(symbol: str, code: str, name: str):
-    """Yahoo Finance Chart API (v8) から指数・為替を取得"""
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=15m&range=1d"
     try:
         res = safe_get(
@@ -173,11 +182,145 @@ def fetch_yahoo_api_index(symbol: str, code: str, name: str):
         return None
 
 
+def fetch_daily_closes(symbol: str, range_str: str = "1y"):
+    """Yahoo Finance API から日足終値配列を取得（地合い指標計算用）"""
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=1d&range={range_str}"
+    try:
+        res = safe_get(
+            url,
+            sleep_sec=0.2,
+            timeout=12,
+            retries=1,
+            extra_headers={"Accept": "application/json", "Referer": "https://finance.yahoo.com/"},
+        )
+        result = (res.json().get("chart", {}).get("result") or [None])[0]
+        if not result:
+            return []
+        closes = (((result.get("indicators") or {}).get("quote") or [{}])[0].get("close")) or []
+        return [float(x) for x in closes if x is not None]
+    except Exception as e:
+        log_diag(f"WARN 日足取得({symbol}) 失敗: {e}")
+        return []
+
+
+def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_total, news_items):
+    """相場全体の指標（地合い）を自動計算して返す"""
+    sentiment = {}
+    nk_closes = fetch_daily_closes("^N225", "1y")
+
+    # 1. 日経平均 25日・75日・200日線乖離率
+    if len(nk_closes) >= 30:
+        cur = nk_closes[-1]
+        ma25 = sum(nk_closes[-25:]) / 25.0
+        dev25 = round((cur - ma25) / ma25 * 100.0, 2)
+        dev75 = round((cur - (sum(nk_closes[-75:]) / 75.0)) / (sum(nk_closes[-75:]) / 75.0) * 100.0, 2) if len(nk_closes) >= 75 else None
+        dev200 = round((cur - (sum(nk_closes[-200:]) / 200.0)) / (sum(nk_closes[-200:]) / 200.0) * 100.0, 2) if len(nk_closes) >= 200 else None
+
+        dev_series = []
+        start_i = max(25, len(nk_closes) - 40)
+        for i in range(start_i, len(nk_closes)):
+            m25 = sum(nk_closes[i - 24 : i + 1]) / 25.0
+            dev_series.append(round((nk_closes[i] - m25) / m25 * 100.0, 2))
+
+        status = "過熱" if dev25 >= 5.0 else ("売られすぎ" if dev25 <= -5.0 else "中立")
+        sentiment["maDeviation"] = {
+            "dev25": dev25,
+            "dev75": dev75,
+            "dev200": dev200,
+            "status": status,
+            "nkPrice": f"{cur:,.2f}",
+            "series": dev_series,
+        }
+
+        # 2. 日経平均 RSI (14日)
+        def calc_rsi(arr, period=14):
+            if len(arr) <= period:
+                return None
+            gains, losses = [], []
+            for j in range(1, len(arr)):
+                diff = arr[j] - arr[j - 1]
+                gains.append(max(0.0, diff))
+                losses.append(max(0.0, -diff))
+            avg_g = sum(gains[-period:]) / period
+            avg_l = sum(losses[-period:]) / period
+            if avg_l == 0:
+                return 100.0
+            rs = avg_g / avg_l
+            return round(100.0 - (100.0 / (1.0 + rs)), 1)
+
+        rsi_now = calc_rsi(nk_closes, 14)
+        rsi_prev = calc_rsi(nk_closes[:-1], 14)
+        rsi_series = []
+        for i in range(max(15, len(nk_closes) - 40), len(nk_closes)):
+            r = calc_rsi(nk_closes[: i + 1], 14)
+            if r is not None:
+                rsi_series.append(r)
+
+        if rsi_now is not None:
+            r_status = "買われすぎ" if rsi_now >= 70 else ("売られすぎ" if rsi_now <= 30 else "中立")
+            sentiment["rsi14"] = {
+                "value": rsi_now,
+                "change": round(rsi_now - rsi_prev, 1) if rsi_prev is not None else 0.0,
+                "status": r_status,
+                "series": rsi_series,
+            }
+
+    # 3. NT倍率（日経平均 ÷ TOPIX）
+    nk_val = parse_float((nk_item or {}).get("value", ""), 0.0)
+    topix_val = parse_float((topix_item or {}).get("value", ""), 0.0)
+    if nk_val > 0 and topix_val > 500:
+        nt_now = round(nk_val / topix_val, 2)
+        nk_prev = nk_val - parse_float((nk_item or {}).get("change", ""), 0.0)
+        tp_prev = topix_val - parse_float((topix_item or {}).get("change", ""), 0.0)
+        nt_prev = round(nk_prev / tp_prev, 2) if tp_prev > 0 else nt_now
+        sentiment["ntRatio"] = {
+            "value": nt_now,
+            "change": round(nt_now - nt_prev, 2),
+            "prev": nt_prev,
+        }
+
+    # 4. 日経VI（ニュースタイトルから最新値を抽出）
+    vi_val = None
+    for n in news_items or []:
+        t = n.get("title", "")
+        if "日経VI" in t or "ボラティリティ" in t:
+            m = re.search(r"(\d{2}\.\d{1,2})", t)
+            if m:
+                vi_val = float(m.group(1))
+                break
+    if vi_val is not None:
+        vi_status = "不安心理が強い(30以上)" if vi_val >= 30 else ("警戒圏(20以上)" if vi_val >= 20 else "落ち着き")
+        sentiment["nikkeiVI"] = {"value": vi_val, "status": vi_status}
+
+    # 5. 新高値・新安値 差し引き
+    sentiment["highLowDiff"] = {
+        "highs": int(high_total or 0),
+        "lows": int(low_total or 0),
+        "diff": int(high_total or 0) - int(low_total or 0),
+    }
+
+    # 6. 騰落比（当日）
+    if breadth:
+        adv = int(breadth.get("advancers") or 0)
+        dec = int(breadth.get("decliners") or 0)
+        unc = int(breadth.get("unchanged") or 0)
+        ratio = round((adv / dec) * 100.0, 2) if dec > 0 else 0.0
+        b_status = "値上がり優勢" if ratio >= 110 else ("値下がり優勢" if ratio <= 90 else "拮抗")
+        sentiment["breadthRatio"] = {
+            "value": ratio,
+            "advancers": adv,
+            "decliners": dec,
+            "unchanged": unc,
+            "status": b_status,
+        }
+
+    return sentiment
+
+
 def fetch_yahoo_jp_quote(yf_code: str, code: str, name: str):
-    """Yahoo!ファイナンス日本の指数/銘柄ページから現在値・前日比・前日比％を取得"""
     url = f"https://finance.yahoo.co.jp/quote/{yf_code}"
     try:
-        html = safe_get(url, sleep_sec=0.4, timeout=12).text
+        html = safe_get(url, sleep_sec=0.35, timeout=12).text
         soup = BeautifulSoup(html, "html.parser")
         txt = normalize_symbols(soup.get_text(" ", strip=True))
         price_val, chg_val, pct_val = None, None, None
@@ -237,14 +380,12 @@ def fetch_yahoo_jp_quote(yf_code: str, code: str, name: str):
             }
             log_diag(f"OK YahooJP[{name}]: {item['value']} ({item['change']} / {item['pct']:+.2f}%)")
             return item
-        log_diag(f"WARN YahooJP[{name}]({yf_code}): 価格抽出できず")
     except Exception as e:
         log_diag(f"WARN YahooJP[{name}]({yf_code}) 失敗: {e}")
     return None
 
 
 def fetch_yahoo_jp_ranking(ranking_type: str, label: str, limit: int = 50, max_pages: int = 2):
-    """Yahoo!ファイナンス日本の東証プライムランキング (market=tokyo1) から銘柄リストを取得"""
     stocks, seen, total_count = [], set(), 0
     is_turnover = "tradingValue" in ranking_type
     extra_q = "&term=daily" if ranking_type in ("up", "down", "tradingValueHigh") else ""
@@ -252,7 +393,7 @@ def fetch_yahoo_jp_ranking(ranking_type: str, label: str, limit: int = 50, max_p
     for page in range(1, max_pages + 1):
         url = f"https://finance.yahoo.co.jp/stocks/ranking/{ranking_type}?market=tokyo1{extra_q}&page={page}"
         try:
-            html = safe_get(url, sleep_sec=0.45, timeout=12).text
+            html = safe_get(url, sleep_sec=0.4, timeout=12).text
         except Exception as e:
             log_diag(f"WARN YahooJP[{label}] p{page} 失敗: {e}")
             break
@@ -373,7 +514,6 @@ def fetch_yahoo_jp_ranking(ranking_type: str, label: str, limit: int = 50, max_p
 
 
 def enrich_change_pct(items, label: str = ""):
-    """年初来高値・安値リストの pct(0.0) を Yahoo Finance API で並列補完する"""
     if not items:
         return items
 
@@ -410,6 +550,127 @@ def enrich_change_pct(items, label: str = ""):
     return enriched
 
 
+def fetch_stock_meta_for_code(code: str):
+    """銘柄コードから時価総額（Yahoo!ファイナンス日本）と株価・騰落率（v8 chart）を取得"""
+    if not code or not re.match(r"^[0-9A-Z]{4}$", code):
+        return {}
+    meta_out = {"marketCap": 0.0, "price": "", "pct": 0.0}
+
+    # 1. 株価・騰落率（認証不要の v8 chart API）
+    try:
+        r = requests.get(
+            f"https://query1.finance.yahoo.com/v8/finance/chart/{code}.T?range=2d&interval=1d",
+            headers={"User-Agent": HEADERS["User-Agent"], "Accept": "application/json"},
+            timeout=6,
+        )
+        if r.status_code == 200:
+            res_list = r.json().get("chart", {}).get("result") or []
+            if res_list:
+                m = res_list[0].get("meta") or {}
+                price = m.get("regularMarketPrice")
+                prev = m.get("chartPreviousClose") or m.get("previousClose")
+                if price is not None:
+                    meta_out["price"] = format_price_str(price)
+                if price is not None and prev is not None and float(prev) > 0:
+                    meta_out["pct"] = round((float(price) - float(prev)) / float(prev) * 100.0, 2)
+    except Exception:
+        pass
+
+    # 2. 時価総額（Yahoo!ファイナンス日本ページから抽出）
+    try:
+        r = requests.get(
+            f"https://finance.yahoo.co.jp/quote/{code}.T",
+            headers=HEADERS,
+            timeout=8,
+        )
+        if r.status_code == 200:
+            txt = normalize_symbols(BeautifulSoup(r.text, "html.parser").get_text(" ", strip=True))
+            m_cap = re.search(r"時価総額[^\d]{0,15}([\d,]+)\s*百万円", txt)
+            if m_cap:
+                meta_out["marketCap"] = float(m_cap.group(1).replace(",", "")) * 1e6
+    except Exception:
+        pass
+
+    return meta_out
+
+
+def fetch_large_cap_good_earnings():
+    """決算速報・日本株ニュースから上方修正・増配・自社株買いを抽出し、大型株を優先ピックアップ"""
+    urls = [
+        "https://finance.yahoo.co.jp/news/kessan",
+        "https://finance.yahoo.co.jp/news/kessan?page=2",
+        "https://finance.yahoo.co.jp/news/stocks",
+    ]
+    candidates = []
+    seen = set()
+
+    for url in urls:
+        try:
+            html = safe_get(url, sleep_sec=0.3, timeout=10).text
+            soup = BeautifulSoup(html, "html.parser")
+            for a in soup.select("a[href*='/news/detail/']"):
+                title = normalize_symbols(a.get_text(" ", strip=True))
+                href = a.get("href", "").strip()
+                if not title or len(title) < 8:
+                    continue
+                full_url = href if href.startswith("http") else f"https://finance.yahoo.co.jp{href}"
+                if full_url in seen:
+                    continue
+
+                tags = []
+                if any(k in title for k in ("上方修正", "増額")):
+                    tags.append("上方修正")
+                if any(k in title for k in ("増配", "配当増額", "記念配", "特別配")):
+                    tags.append("増配")
+                if any(k in title for k in ("自社株買い", "自己株式の取得", "自己株取得", "自社株消却")):
+                    tags.append("自社株買い")
+
+                if not tags:
+                    continue
+                if any(ng in title for ng in ("至らず", "見送り", "下方修正", "減配")):
+                    continue
+
+                seen.add(full_url)
+                cm = re.search(r"[<＜【\[（(]([0-9A-Z]{4})[>＞】\]）)]", title)
+                code = cm.group(1) if cm else ""
+                parent_txt = a.parent.get_text(" ", strip=True) if a.parent else ""
+                tm = re.search(r"(\d{1,2}/\d{1,2}\s+\d{1,2}:\d{2}|\d{1,2}:\d{2})", parent_txt)
+
+                candidates.append({
+                    "code": code,
+                    "name": title.split("、")[0].split("が")[0][:20],
+                    "tags": tags,
+                    "time": tm.group(1) if tm else "",
+                    "title": title,
+                    "url": full_url,
+                    "marketCap": 0.0,
+                    "marketCapLabel": "",
+                    "price": "",
+                    "pct": 0.0,
+                })
+        except Exception as e:
+            log_diag(f"WARN 好材料決算取得({url}) 失敗: {e}")
+
+    def enrich(item):
+        if item["code"]:
+            meta = fetch_stock_meta_for_code(item["code"])
+            if meta:
+                item["marketCap"] = meta.get("marketCap", 0.0)
+                item["marketCapLabel"] = format_mcap_ja(item["marketCap"])
+                item["price"] = meta.get("price", "")
+                item["pct"] = meta.get("pct", 0.0)
+        return item
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        enriched = list(ex.map(enrich, candidates[:30]))
+
+    large_caps = [x for x in enriched if x["marketCap"] >= 1e11]
+    large_caps.sort(key=lambda x: x["marketCap"], reverse=True)
+    final_list = large_caps if large_caps else enriched
+    log_diag(f"OK 好材料決算ピックアップ: 全{len(enriched)}件中 大型株{len(large_caps)}件")
+    return final_list[:15]
+
+
 ACTIVIST_KEYWORDS = [
     "旧村上", "村上ファンド", "シティインデックス", "南青山", "レノ",
     "エフィッシモ", "オアシス", "ダルトン", "ストラテジックキャピタル",
@@ -420,7 +681,6 @@ ACTIVIST_KEYWORDS = [
 
 
 def fetch_activist_holdings():
-    """Yahoo!ファイナンスニュースからアクティビスト大量保有・買い増し記事を抽出"""
     urls = [
         "https://finance.yahoo.co.jp/news/bus_all",
         "https://finance.yahoo.co.jp/news/stocks",
@@ -453,7 +713,7 @@ def fetch_activist_holdings():
                         })
         except Exception as e:
             log_diag(f"WARN アクティビスト取得({url}) 失敗: {e}")
-    log_diag(f"OK アクティビスト大量保有: {len(results)}件")
+    log_diag(f"OK 大量保有・アクティビスト: {len(results)}件")
     return results[:15]
 
 
@@ -495,7 +755,6 @@ SECTOR_ALIASES = [
 
 
 def parse_sectors_from_text(art_txt: str):
-    """株探(業種名 +0.00) / フィスコ(業種名 / 現在値 / +0.00) の両形式から33業種を抽出"""
     found = []
     for canonical, aliases in SECTOR_ALIASES:
         val = None
@@ -517,7 +776,6 @@ def parse_sectors_from_text(art_txt: str):
 
 
 def fetch_yahoo_jp_news_and_sectors():
-    """Yahoo!ファイナンス日本の市況・概況ニュースから最新ニュース・33業種・騰落銘柄数・月次速報を一括抽出"""
     news_items = []
     monthly_reports = []
     sectors = []
@@ -562,7 +820,7 @@ def fetch_yahoo_jp_news_and_sectors():
                 if "日経平均" in title and any(k in title for k in ("大引け", "前引け", "相場概況", "続落", "続伸", "反発", "反落")):
                     summary_urls.append(href)
 
-                if len(news_items) < 12:
+                if len(news_items) < 20:
                     news_items.append({"time": time_str, "title": title, "url": href})
 
                 if any(k in title for k in ("月次", "既存店", "全店売上", "月度売上")) and len(monthly_reports) < 10:
@@ -606,7 +864,6 @@ def fetch_yahoo_jp_news_and_sectors():
                 parsed = parse_sectors_from_text(art_txt)
                 if len(parsed) > len(sectors):
                     sectors = parsed
-                    log_diag(f"OK YahooJP(株探記事) 33業種: {len(sectors)}業種")
             if breadth and len(sectors) >= 30:
                 break
         except Exception as e:
@@ -620,7 +877,6 @@ def fetch_yahoo_jp_news_and_sectors():
                 parsed = parse_sectors_from_text(art_txt)
                 if len(parsed) > len(sectors):
                     sectors = parsed
-                    log_diag(f"OK YahooJP(フィスコ記事) 33業種: {len(sectors)}業種")
                 if len(sectors) >= 30:
                     break
             except Exception as e:
@@ -634,20 +890,8 @@ def fetch_yahoo_jp_news_and_sectors():
             if tv_m and breadth:
                 breadth["turnoverTrillion"] = tv_m.group(1)
                 break
-            elif not breadth:
-                bm = re.search(r"値上がり(?:銘柄数)?[は:]\s*([\d,]+).*?値下がり(?:銘柄数)?[は:]\s*([\d,]+)", s_txt)
-                if bm:
-                    adv = int(bm.group(1).replace(",", ""))
-                    dec = int(bm.group(2).replace(",", ""))
-                    breadth = {
-                        "advancers": adv,
-                        "decliners": dec,
-                        "unchanged": max(0, 1546 - adv - dec),
-                        "turnoverTrillion": tv_m.group(1) if tv_m else f"対象: {adv + dec:,}銘柄",
-                    }
-                    break
-        except Exception as e:
-            log_diag(f"WARN YahooJP概況記事失敗: {e}")
+        except Exception:
+            pass
 
     log_diag(f"OK YahooJPニュース: {len(news_items)}件 / 33業種: {len(sectors)}件 / 月次: {len(monthly_reports)}件")
     return news_items, sectors, breadth, monthly_reports
@@ -697,27 +941,27 @@ def main():
     usdjpy = fetch_yahoo_api_index("JPY=X", "0950", "ドル / 円") or (
         prev_indices.get("0950") if is_valid_index(prev_indices.get("0950")) else None
     )
-
     indices = [x for x in (nk, topix, growth, usdjpy) if x]
 
-    # 2. ニュース・33業種・騰落銘柄数・月次速報（Yahoo!ファイナンス日本）
+    # 2. ニュース・33業種・騰落銘柄数・月次速報
     news, sectors, breadth, monthly = fetch_yahoo_jp_news_and_sectors()
     if len(sectors) < 10 and prev.get("sectors"):
         sectors = prev["sectors"]
     if not breadth and prev.get("breadth"):
         breadth = prev["breadth"]
 
-    # 3. アクティビスト大量保有・買い増し速報
+    # 3. 大型株 好材料決算（上方修正・増配・自社株買い）＆ 大量保有
+    good_earnings = fetch_large_cap_good_earnings()
     activist_holdings = fetch_activist_holdings()
 
-    # 4. 各種東証プライムランキング（market=tokyo1）＋ 年初来高値・安値の騰落率％を並列補完
+    # 4. 東証プライム各種ランキング
     gainers, _ = fetch_yahoo_jp_ranking("up", "値上がり率", limit=15, max_pages=1)
     losers, _ = fetch_yahoo_jp_ranking("down", "値下がり率", limit=15, max_pages=1)
     new_highs, high_total = fetch_yahoo_jp_ranking("yearToDateHigh", "年初来高値", limit=60, max_pages=2)
     new_lows, low_total = fetch_yahoo_jp_ranking("yearToDateLow", "年初来安値", limit=60, max_pages=2)
     new_highs = enrich_change_pct(new_highs, "年初来高値")
     new_lows = enrich_change_pct(new_lows, "年初来安値")
-    turnover_top, _ = fetch_yahoo_jp_ranking("tradingValueHigh", "売買代金", limit=15, max_pages=1)
+    turnover_top, _ = fetch_yahoo_jp_ranking("tradingValueHigh", "売買代金", limit=20, max_pages=1)
 
     prev_hl = prev.get("highLow") or {}
     if not new_highs and prev_hl.get("highs"):
@@ -729,60 +973,20 @@ def main():
 
     final_news = news if news else prev.get("news", [])
 
-    # 5. テクニカルカード(4枚)と注目材料(3枚)を自動生成
-    adv_n = int((breadth or {}).get("advancers") or 0)
-    dec_n = int((breadth or {}).get("decliners") or 0)
-    unc_n = int((breadth or {}).get("unchanged") or 0)
-    ad_ratio = f"{(adv_n / dec_n) * 100:.1f}%" if dec_n > 0 else "--"
-    up_sec = sum(1 for s in sectors if float(s.get("pct") or 0) > 0)
-    dn_sec = sum(1 for s in sectors if float(s.get("pct") or 0) < 0)
-    hl_ratio = f"{(high_total / low_total):.2f}倍" if low_total > 0 else (f"{high_total}件" if high_total > 0 else "--")
-
-    technicals = [
-        {
-            "label": "東証プライム売買代金",
-            "value": (breadth or {}).get("turnoverTrillion") or "--",
-            "note": f"更新 {now.strftime('%m/%d %H:%M')} JST",
-        },
-        {
-            "label": "東証プライム騰落比",
-            "value": ad_ratio,
-            "note": f"値上がり{adv_n} / 値下がり{dec_n} / 変わらず{unc_n}",
-        },
-        {
-            "label": "日経平均 現在値",
-            "value": nk.get("value") if nk else "--",
-            "note": f"前日比 {nk.get('change')} ({float(nk.get('pct') or 0):+.2f}%)" if nk else "--",
-        },
-        {
-            "label": "業種騰落・新高値比",
-            "value": f"上昇{up_sec} / 下落{dn_sec}",
-            "note": f"年初来高値{high_total} / 安値{low_total} ({hl_ratio})",
-        },
-    ]
-
-    topics = []
-    for n in final_news[:3]:
-        t_title = n.get("title", "")
-        tag, tone = "注目材料", "neutral"
-        if any(k in t_title for k in ("自社株買い", "増配", "上方修正", "最高益", "反発", "続伸", "急伸")):
-            tag, tone = "好材料・強気", "up"
-        elif any(k in t_title for k in ("下方修正", "続落", "反落", "急落", "下落")):
-            tag, tone = "市況・警戒", "down"
-        elif any(k in t_title for k in ("大引け", "前引け", "寄り付き", "業種")):
-            tag = "市況概況"
-        topics.append({"tag": tag, "title": t_title, "tone": tone})
+    # 5. 相場全体の指標（地合い）を計算
+    sentiment = compute_sentiment_indicators(nk, topix, breadth, high_total, low_total, final_news)
 
     payload = {
-        "patchVersion": 30,
+        "patchVersion": 31,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
         "indices": indices,
+        "sentiment": sentiment,
         "sectors": sectors,
-        "technicals": technicals,
-        "topics": topics if topics else prev.get("topics", []),
+        "goodEarnings": good_earnings,
         "activistHoldings": activist_holdings,
+        "monthlyReports": monthly if monthly else prev.get("monthlyReports", []),
         "topGainers": gainers if gainers else prev.get("topGainers", []),
         "topLosers": losers if losers else prev.get("topLosers", []),
         "highLow": {
@@ -793,7 +997,6 @@ def main():
         },
         "turnoverTop": turnover_top if turnover_top else prev.get("turnoverTop", []),
         "news": final_news,
-        "monthlyReports": monthly if monthly else prev.get("monthlyReports", []),
         "diagnostics": DIAGNOSTICS[-25:],
     }
     if breadth:
@@ -801,9 +1004,9 @@ def main():
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
-        f"Saved {out_path} ({payload['updatedAt']}) indices={len(indices)} sectors={len(sectors)} "
-        f"gainers={len(gainers)} losers={len(losers)} highs={len(new_highs)}/{high_total} "
-        f"lows={len(new_lows)}/{low_total} activist={len(activist_holdings)}"
+        f"Saved {out_path} ({payload['updatedAt']}) v31 indices={len(indices)} "
+        f"earnings={len(good_earnings)} activist={len(activist_holdings)} "
+        f"highs={len(new_highs)}/{high_total} lows={len(new_lows)}/{low_total}"
     )
 
 
