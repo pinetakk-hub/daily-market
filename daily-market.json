@@ -1,8 +1,8 @@
 {
   "patchVersion": 36,
   "dateLabel": "2026年12月11日(金) の相場",
-  "updatedAt": "2026-12-11 16:09 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/11 16:09)",
+  "updatedAt": "2026-12-11 16:42 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/11 16:42)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.38",
-      "change": "-0.15",
-      "pct": -0.09,
+      "value": "161.23",
+      "change": "-0.29",
+      "pct": -0.18,
       "series": [
         161.53,
         161.48,
@@ -74,7 +74,7 @@
         161.68,
         161.62,
         161.53,
-        161.38
+        161.23
       ]
     }
   ],
@@ -397,14 +397,13 @@
       ]
     },
     "shortRatio": {
-      "date": "2026-12-10",
-      "value": 43.7,
-      "change": -0.6,
-      "reg": 33.7,
-      "noreg": 10.0,
+      "date": "2026-12-11",
+      "value": 46.4,
+      "change": 2.7,
+      "reg": 35.3,
+      "noreg": 11.1,
       "status": "高水準(40%以上)",
       "series": [
-        39.0,
         39.4,
         32.9,
         39.3,
@@ -443,7 +442,8 @@
         44.4,
         43.7,
         44.3,
-        43.7
+        43.7,
+        46.4
       ]
     },
     "perEps": {
@@ -640,14 +640,27 @@
   "goodEarnings": [
     {
       "code": "",
-      "name": "【決算速報】巴工業",
+      "name": "【決算速報】リッジアイ",
       "tags": [
-        "上方修正",
-        "増配"
+        "上方修正"
       ],
-      "time": "16:01",
-      "title": "【決算速報】巴工業、今期経常は7%増で7期連続最高益、前期配当を3円増額・今期は3円増配へ 16:01 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/8585fca5150f59755859f56a7b253048776449cc",
+      "time": "16:31",
+      "title": "【決算速報】リッジアイ、今期経常を35%上方修正・最高益予想を上乗せ 16:31 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/9806d963d346f0f44919a99a0e167ed4b4a4c2b8",
+      "marketCap": 0.0,
+      "marketCapLabel": "",
+      "price": "",
+      "pct": 0.0
+    },
+    {
+      "code": "",
+      "name": "オーミケンシ",
+      "tags": [
+        "上方修正"
+      ],
+      "time": "16:15",
+      "title": "オーミケンシが通期純利益予想を上方修正 16:15 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/331b58a87fcc8c82ae306e43c9051865786edb43",
       "marketCap": 0.0,
       "marketCapLabel": "",
       "price": "",
@@ -1563,6 +1576,86 @@
   ],
   "news": [
     {
+      "time": "16:35",
+      "title": "今晩のＮＹ株の読み筋＝ＡＩ懸念くすぶり神経質な展開か 16:35 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/161cd11c1d898b19d54da2ebff6ef5b1a7e0caa2"
+    },
+    {
+      "time": "16:35",
+      "title": "日経VI:大幅に上昇、AI不安強まる 16:35 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/b693f0338bef14edd2e579b20ad2c69273c97c76"
+    },
+    {
+      "time": "16:34",
+      "title": "１１日の米国債券市場見通し＝リスク回避の動き継続か 16:34 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/0563d6eb535b24fe58d3434071cb9e5f88e78ad8"
+    },
+    {
+      "time": "16:33",
+      "title": "[PTS]デイタイムセッション終了　15時30分以降の上昇1460銘柄・下落1078銘柄（東証終値比） 16:33 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/bc18f7d067083da5a6b2212334ff8591b55b060e"
+    },
+    {
+      "time": "16:33",
+      "title": "AI関連株中心に幅広く売られ、57000円台へ下落【クロージング】 16:33 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/43c2c3a76ef0cc87a1c4cbfaa399317c814526ce"
+    },
+    {
+      "time": "16:32",
+      "title": "大引け:先行き不透明感再燃で/先物ＯＰ市場ウォッチ 16:32 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/98a14a175b07b3d202b5287e1f238175205cb806"
+    },
+    {
+      "time": "16:30",
+      "title": "東証グロース市場250指数先物概況:リスク回避姿勢が強まり大幅反落/先物ＯＰ市場ウォッチ 16:30 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/f3f180ab217c22fa39469f8b035624ff0b3d069d"
+    },
+    {
+      "time": "16:30",
+      "title": "東証グロース市場250指数先物概況:リスク回避姿勢が強まり大幅反落 16:30 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/fc98d9fb78a34e0c2100abb9877b9ee4e9fbaaef"
+    },
+    {
+      "time": "16:26",
+      "title": "【↓】日経平均 大引け｜ 急反落、AI・半導体を中心に売り優勢 (12月11日) 16:26 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/2d10cb5d3cd215465b93c1cced21599d4127da24"
+    },
+    {
+      "time": "16:20",
+      "title": "日経平均は大幅反落、米株急落とAI投資懸念で58000円割れ/相場概況 16:20 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/7f7d3962443a9d033f9618a2906233e587ed23cc"
+    },
+    {
+      "time": "16:20",
+      "title": "〔JPX貴金属〕金、白金ともに大幅反落＝NY安受け（11日） 16:20 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/4556bfae9a2aae2252025cf8f7c31278f5ceffb3"
+    },
+    {
+      "time": "16:17",
+      "title": "東京為替:ドル・円は反落、ドル買い一服 16:17 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/807b5cedc231ea24c7c0ab47dd67ba0482cdae9f"
+    },
+    {
+      "time": "16:12",
+      "title": "〔JPXゴム〕RSS、円安支えに続伸＝上海ゴムは軟調（11日） 16:12 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/c3bd0c65e071a351311c13ebd84ea30c82b2a284"
+    },
+    {
+      "time": "16:10",
+      "title": "来週の決算発表予定 テラドローン、神戸物産、パーク２４など (12月14日～18日) 16:10 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/873ea4bc5acff1f38e9cbb541ea5ea8c6227a09a"
+    },
+    {
+      "time": "16:10",
+      "title": "東証業種別ランキング:サービス業が下落率トップ 16:10 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/eaae0aeed14855fc233a71a84801769d40828f38"
+    },
+    {
+      "time": "16:09",
+      "title": "〔JPXエネルギー〕ドバイ原油、WTI安受け大幅下落＝3カ月ぶり安値（11日） 16:09 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/ec9b55dd6ab6c65f9d3a4aa7653d7fc292296799"
+    },
+    {
       "time": "16:01",
       "title": "抵抗線・支持線(大引け)/先物ＯＰ市場ウォッチ 16:01 フィスコ",
       "url": "https://finance.yahoo.co.jp/news/detail/3ecbee1c18e8c3fdffd65a7495346400a9e2a408"
@@ -1581,93 +1674,13 @@
       "time": "15:44",
       "title": "〔東京株式〕5万8000円割れ＝AI関連中心に売り広がる（11日）☆差替 15:44 時事通信",
       "url": "https://finance.yahoo.co.jp/news/detail/b8c2c55e5d46ea69c052232c4fdf245a15cba863"
-    },
-    {
-      "time": "15:43",
-      "title": "〔新興株式〕グロース250、大幅反落＝AI企業資金難で心理悪化（11日） 15:43 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/d24405e9f0fd9dafe12a96a84304c55f9c139da2"
-    },
-    {
-      "time": "15:41",
-      "title": "明日の決算発表予定　神戸物産、ＧＥＮＤＡなど36社 (12月11日) 15:41 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/e0bc594e656407df65b65132b030cadf9b964c7b"
-    },
-    {
-      "time": "15:39",
-      "title": "〔アジア外為〕下落＝AI関連の資金調達巡る不安で（11日） 15:39 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/ae32d003b25f76af81d7ca013948679c7b1fea8c"
-    },
-    {
-      "time": "15:38",
-      "title": "12月11日日本国債市場:債券先物は129円21銭で取引終了 15:38 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/71712ccb81b5f24dc9d23ea84e66f6fa37438fe7"
-    },
-    {
-      "time": "15:38",
-      "title": "グロース２５０が反落、タイミーはストップ高＝新興市場・１１日 15:38 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/8bc9e70f61becb3593e9e7deae74527d49cab7b0"
-    },
-    {
-      "time": "15:36",
-      "title": "日経平均大引け:前日比2249.43円安の57564.61円 15:36 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/dc3ca4b388849178412befd4d3995645c2c57e1b"
-    },
-    {
-      "time": "15:35",
-      "title": "ETF売買動向＝11日大引け、全銘柄の合計売買代金2894億円 15:35 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/8548a2d9a7e2b7e07420b87b7ba6d219d89992a0"
-    },
-    {
-      "time": "15:35",
-      "title": "日経平均大引け:前日比2249.43円安の57564.61円 15:35 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/2c11c8d7cd617cca14536ba2fb194ea9bc37deb8"
-    },
-    {
-      "time": "15:33",
-      "title": "東証グロース（大引け）＝値下がり優勢、タイミー、ＨｉＪｏＪｏがS高 15:33 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/965039eae2f3b48f2693367cc5661228860e2f25"
-    },
-    {
-      "time": "15:32",
-      "title": "ETF売買代金ランキング＝11日大引け 15:32 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/30801ca73337700d88602b839a04d68655ea417a"
-    },
-    {
-      "time": "15:32",
-      "title": "日経平均11日大引け＝反落、2249円安の5万7564円 15:32 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/13344f722264cf93aece8c718f83347b06a48a36"
-    },
-    {
-      "time": "15:32",
-      "title": "豪S&P/ASX200指数は8874.80で取引終了 15:32 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/7a66f379effa31281fcf2d07d9f242c65de87580"
-    },
-    {
-      "time": "15:32",
-      "title": "東証スタンダード（大引け）＝値下がり優勢、カンロ、スバルがS高 15:32 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/2524401a965aeed084b298e933e7c91de83a8e83"
-    },
-    {
-      "time": "15:32",
-      "title": "豪10年債利回りは変わらず、4.698%近辺で推移 15:32 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/2b7a4a6873bf98d8e8bc6102385436d2e3c437a6"
-    },
-    {
-      "time": "15:32",
-      "title": "１１日大引けの日経平均株価＝２２４９円４３銭安の５万７５６４円６１銭と大幅反落 15:32 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/82a90d9cb319fdc7d02566bc1372cc4be9a6ee8d"
-    },
-    {
-      "time": "15:32",
-      "title": "豪ドルTWI＝60.9（0.0） 15:32 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/1cf0a27e3c48ee8ec287422425f1fd7c8b42f906"
     }
   ],
   "diagnostics": [
     "OK Playwright地合い指標取得(v36): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 57,564.61 (-2,249.43 / -3.76%)",
     "OK YahooAPI[東証グロース250ETF]: 537.30 (-12.70 / -2.31%)",
-    "OK YahooAPI[ドル / 円]: 161.38 (-0.15 / -0.09%)"
+    "OK YahooAPI[ドル / 円]: 161.23 (-0.29 / -0.18%)"
   ],
   "breadth": {
     "advancers": 173,
