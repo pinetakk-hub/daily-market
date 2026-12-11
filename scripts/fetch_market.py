@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v34)
-- Playwright (Chromium) により JS描画後の地合い指標（騰落レシオ・日経VI・空売り比率・PER/EPS・信用残・投資部門別売買）とTOPIXを正確に取得
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v35)
+- Playwright (Chromium) ＋ ヘッダー列名自動認識により、地合い全10指標＋投資部門別売買を正確に抽出
+- 百万円→億円の単位自動補正、NT倍率専用ページ(nt.php)対応
 - 大型株 好材料決算ピックアップ・大量保有・月次・各種東証プライムランキング（全％補完）
 """
 
@@ -198,8 +199,20 @@ def fetch_daily_closes(symbol: str, range_str: str = "1y"):
         return []
 
 
+def find_col(headers, keywords, exclude=None):
+    """ヘッダー列名リストからキーワードに一致する列インデックスを返す"""
+    exclude = exclude or []
+    for idx, h in enumerate(headers):
+        h_norm = h.replace(" ", "").replace(" ", "")
+        if any(ex in h_norm for ex in exclude):
+            continue
+        if any(kw in h_norm for kw in keywords):
+            return idx
+    return None
+
+
 def fetch_with_playwright_indicators():
-    """Playwright (Chromium) で JS描画後の地合い指標6種＋TOPIX本体を正確に取得"""
+    """Playwright (Chromium) でヘッダー自動認識しながら地合い全指標を取得"""
     out = {}
     topix_pw = None
     try:
@@ -210,21 +223,30 @@ def fetch_with_playwright_indicators():
 
     date_re = re.compile(r"^\d{2,4}[/-]\d{1,2}[/-]\d{1,2}|^\d{1,2}[/-]\d{1,2}")
 
-    def read_table_rows(page, url: str):
+    def read_data_table(page, url: str):
         try:
             page.goto(url, wait_until="domcontentloaded", timeout=20000)
-            page.wait_for_timeout(1800)
+            page.wait_for_timeout(2200)
             html = page.content()
             soup = BeautifulSoup(html, "html.parser")
-            rows = []
-            for tr in soup.select("table tr"):
-                cols = [normalize_symbols(td.get_text(" ", strip=True)) for td in tr.select("th, td")]
-                if cols:
-                    rows.append(cols)
-            return rows, normalize_symbols(soup.get_text(" ", strip=True))
+            best_headers, best_rows = [], []
+            for tbl in soup.select("table"):
+                trs = tbl.select("tr")
+                headers, data_rows = [], []
+                for tr in trs:
+                    cols = [normalize_symbols(c.get_text(" ", strip=True)) for c in tr.select("th, td")]
+                    if not cols:
+                        continue
+                    if date_re.match(cols[0]):
+                        data_rows.append(cols)
+                    elif not data_rows and len(cols) >= 3:
+                        headers = cols
+                if len(data_rows) > len(best_rows):
+                    best_headers, best_rows = headers, data_rows
+            return best_headers, best_rows, normalize_symbols(soup.get_text(" ", strip=True))
         except Exception as e:
             log_diag(f"WARN PW取得({url}) 失敗: {e}")
-            return [], ""
+            return [], [], ""
 
     try:
         with sync_playwright() as p:
@@ -232,35 +254,14 @@ def fetch_with_playwright_indicators():
             context = browser.new_context(user_agent=HEADERS["User-Agent"], locale="ja-JP")
             page = context.new_page()
 
-            # 0. TOPIX本体 (Yahoo!ファイナンス日本)
-            try:
-                page.goto("https://finance.yahoo.co.jp/quote/998405.T", wait_until="domcontentloaded", timeout=15000)
-                page.wait_for_timeout(1200)
-                txt = normalize_symbols(BeautifulSoup(page.content(), "html.parser").get_text(" ", strip=True))
-                m = re.search(r"TOPIX[^0-9]{0,40}([\d,]+\.\d+)[^0-9+-]{0,20}([+-][\d,]+\.\d+)[^0-9+-]{0,15}\(?([+-]?\d+\.\d+)%\)?", txt)
-                if m:
-                    pv = parse_float(m.group(1), 0.0)
-                    if pv > 1000:
-                        topix_pw = {
-                            "code": "0010",
-                            "name": "TOPIX",
-                            "value": f"{pv:,.2f}",
-                            "change": f"{parse_float(m.group(2), 0.0):+,.2f}",
-                            "pct": round(parse_float(m.group(3), 0.0), 2),
-                        }
-                        log_diag(f"OK PW[TOPIX]: {topix_pw['value']} ({topix_pw['change']} / {topix_pw['pct']:+.2f}%)")
-            except Exception as e:
-                log_diag(f"WARN PW[TOPIX] 失敗: {e}")
-
             # 1. 騰落レシオ
-            rows, _ = read_table_rows(page, "https://nikkei225jp.com/data/touraku.php")
+            headers, rows, _ = read_data_table(page, "https://nikkei225jp.com/data/touraku.php")
             touraku_list = []
             for cols in rows:
-                if len(cols) >= 6 and date_re.match(cols[0]):
-                    nums = [parse_float(c, -1.0) for c in cols[1:] if re.search(r"\d", c)]
-                    valid = [x for x in nums if 20.0 <= x <= 300.0]
-                    if len(valid) >= 4:
-                        touraku_list.append({"date": cols[0], "r25": valid[0], "r15": valid[1], "r10": valid[2], "r6": valid[3]})
+                nums = [parse_float(c, -1.0) for c in cols[1:] if re.search(r"\d", c)]
+                valid = [x for x in nums if 20.0 <= x <= 300.0]
+                if len(valid) >= 4:
+                    touraku_list.append({"date": cols[0], "r25": valid[0], "r15": valid[1], "r10": valid[2], "r6": valid[3]})
             if touraku_list:
                 cur = touraku_list[0]
                 prev_r = touraku_list[1]["r6"] if len(touraku_list) > 1 else cur["r6"]
@@ -275,12 +276,13 @@ def fetch_with_playwright_indicators():
                     "series": [x["r6"] for x in reversed(touraku_list[:40])],
                 }
 
-            # 2. 日経VI
-            rows, _ = read_table_rows(page, "https://nikkei225jp.com/data/vix.php")
+            # 2. 日経VI（恐怖指数）
+            headers, rows, full_txt = read_data_table(page, "https://nikkei225jp.com/data/vix.php")
+            vi_idx = find_col(headers, ["日本VI", "日経VI", "NKvi", "VI"])
             vi_list = []
             for cols in rows:
-                if len(cols) >= 2 and date_re.match(cols[0]):
-                    v = parse_float(cols[1], 0.0)
+                if vi_idx is not None and vi_idx < len(cols):
+                    v = parse_float(cols[vi_idx], 0.0)
                     if 5.0 < v < 120.0:
                         vi_list.append({"date": cols[0], "val": v})
             if vi_list:
@@ -293,17 +295,37 @@ def fetch_with_playwright_indicators():
                     "status": "不安心理が強い(30以上)" if cur["val"] >= 30 else ("警戒圏(20以上)" if cur["val"] >= 20 else "落ち着き"),
                     "series": [x["val"] for x in reversed(vi_list[:40])],
                 }
+            else:
+                m_vi = re.search(r"日本VI[^\d]{0,30}(\d{2}\.\d{1,2})", full_txt)
+                if m_vi:
+                    v = float(m_vi.group(1))
+                    out["nikkeiVI"] = {
+                        "date": "最新",
+                        "value": v,
+                        "change": 0.0,
+                        "status": "不安心理が強い(30以上)" if v >= 30 else ("警戒圏(20以上)" if v >= 20 else "落ち着き"),
+                        "series": [],
+                    }
 
             # 3. 空売り比率
-            rows, _ = read_table_rows(page, "https://nikkei225jp.com/data/karauri.php")
+            headers, rows, _ = read_data_table(page, "https://nikkei225jp.com/data/karauri.php")
+            tot_idx = find_col(headers, ["合計", "空売り比率", "比率"], exclude=["変化", "規制"])
+            reg_idx = find_col(headers, ["規制あり", "規制有", "あり"])
+            noreg_idx = find_col(headers, ["規制なし", "規制無", "なし"])
             kr_list = []
             for cols in rows:
-                if len(cols) >= 4 and date_re.match(cols[0]):
-                    total_r = parse_float(cols[1], 0.0)
-                    reg_r = parse_float(cols[2], 0.0)
-                    noreg_r = parse_float(cols[3], 0.0)
-                    if 10.0 < total_r < 80.0:
-                        kr_list.append({"date": cols[0], "total": total_r, "reg": reg_r, "noreg": noreg_r})
+                if tot_idx is not None and tot_idx < len(cols):
+                    total_r = parse_float(cols[tot_idx], 0.0)
+                else:
+                    cands = [parse_float(c, 0.0) for c in cols[1:] if 20.0 <= parse_float(c, 0.0) <= 65.0]
+                    total_r = cands[0] if cands else 0.0
+                if 15.0 < total_r < 80.0:
+                    kr_list.append({
+                        "date": cols[0],
+                        "total": total_r,
+                        "reg": parse_float(cols[reg_idx], 0.0) if (reg_idx is not None and reg_idx < len(cols)) else 0.0,
+                        "noreg": parse_float(cols[noreg_idx], 0.0) if (noreg_idx is not None and noreg_idx < len(cols)) else 0.0,
+                    })
             if kr_list:
                 cur = kr_list[0]
                 prev_k = kr_list[1]["total"] if len(kr_list) > 1 else cur["total"]
@@ -317,41 +339,87 @@ def fetch_with_playwright_indicators():
                     "series": [x["total"] for x in reversed(kr_list[:40])],
                 }
 
-            # 4. PER・EPS・PBR・配当利回り
-            rows, _ = read_table_rows(page, "https://nikkei225jp.com/data/per.php")
+            # 4. 日経平均 PER・EPS・PBR・益回り・配当利回り
+            headers, rows, _ = read_data_table(page, "https://nikkei225jp.com/data/per.php")
+            per_idx = find_col(headers, ["PER"]) or 4
+            pbr_idx = find_col(headers, ["PBR"]) or 5
+            eps_idx = find_col(headers, ["EPS"]) or 6
+            ey_idx = find_col(headers, ["益回り"]) or 8
+            div_idx = find_col(headers, ["配当利回り", "配当"]) or 9
             per_list = []
             for cols in rows:
-                if len(cols) >= 5 and date_re.match(cols[0]):
-                    per_v = parse_float(cols[1], 0.0)
-                    eps_v = parse_float(cols[2], 0.0)
-                    pbr_v = parse_float(cols[3], 0.0)
-                    div_v = parse_float(cols[4], 0.0)
+                if len(cols) > max(per_idx, pbr_idx, eps_idx):
+                    per_v = parse_float(cols[per_idx], 0.0)
+                    eps_v = parse_float(cols[eps_idx], 0.0)
+                    pbr_v = parse_float(cols[pbr_idx], 0.0)
+                    ey_v = parse_float(cols[ey_idx], 0.0) if ey_idx < len(cols) else (round(100.0 / per_v, 2) if per_v > 0 else 0.0)
+                    div_v = parse_float(cols[div_idx], 0.0) if div_idx < len(cols) else 0.0
                     if 5.0 < per_v < 50.0:
-                        per_list.append({"date": cols[0], "per": per_v, "eps": eps_v, "pbr": pbr_v, "div": div_v})
+                        per_list.append({"date": cols[0], "per": per_v, "eps": eps_v, "pbr": pbr_v, "ey": ey_v, "div": div_v})
             if per_list:
                 cur = per_list[0]
-                ey = round(100.0 / cur["per"], 2) if cur["per"] > 0 else 0.0
                 out["perEps"] = {
                     "date": cur["date"],
                     "per": cur["per"],
                     "eps": int(round(cur["eps"])),
                     "pbr": cur["pbr"],
                     "divYield": cur["div"],
-                    "earningsYield": ey,
+                    "earningsYield": cur["ey"],
                     "series": [x["per"] for x in reversed(per_list[:40])],
                 }
 
-            # 5. 信用残・信用評価損益率
-            rows, _ = read_table_rows(page, "https://nikkei225jp.com/data/sinyou.php")
+            # 5. NT倍率（専用ページ nt.php から直接取得）
+            headers, rows, _ = read_data_table(page, "https://nikkei225jp.com/data/nt.php")
+            nt_idx = find_col(headers, ["NT倍率", "NT"])
+            tp_idx = find_col(headers, ["TOPIX"])
+            nt_list = []
+            for cols in rows:
+                if nt_idx is not None and nt_idx < len(cols):
+                    v = parse_float(cols[nt_idx], 0.0)
+                else:
+                    cands = [parse_float(c, 0.0) for c in cols[1:] if 10.0 <= parse_float(c, 0.0) <= 22.0]
+                    v = cands[0] if cands else 0.0
+                if 10.0 <= v <= 22.0:
+                    nt_list.append({"date": cols[0], "val": v})
+                    if not topix_pw and tp_idx is not None and tp_idx < len(cols):
+                        tp_v = parse_float(cols[tp_idx], 0.0)
+                        if tp_v > 1000:
+                            topix_pw = {"code": "0010", "name": "TOPIX", "value": f"{tp_v:,.2f}", "change": "+0.00", "pct": 0.0}
+            if nt_list:
+                cur = nt_list[0]
+                prev_nt = nt_list[1]["val"] if len(nt_list) > 1 else cur["val"]
+                out["ntRatio"] = {
+                    "date": cur["date"],
+                    "value": round(cur["val"], 2),
+                    "change": round(cur["val"] - prev_nt, 2),
+                    "prev": round(prev_nt, 2),
+                }
+
+            # 6. 信用残・信用評価損益率（sinyou.php）
+            headers, rows, _ = read_data_table(page, "https://nikkei225jp.com/data/sinyou.php")
+            pl_idx = find_col(headers, ["評価損益", "損益率"])
+            buy_idx = find_col(headers, ["買残", "買い残"], exclude=["前週比", "増減", "変化"])
+            sell_idx = find_col(headers, ["売残", "売り残"], exclude=["前週比", "増減", "変化"])
+            rat_idx = find_col(headers, ["信用倍率", "倍率"])
             sy_list = []
             for cols in rows:
-                if len(cols) >= 5 and date_re.match(cols[0]):
-                    buy_v = parse_float(cols[1], 0.0)
-                    sell_v = parse_float(cols[2], 0.0)
-                    ratio_v = parse_float(cols[3], 0.0)
-                    pl_v = parse_float(cols[4], 0.0)
-                    if buy_v > 0:
-                        sy_list.append({"date": cols[0], "buy": buy_v, "sell": sell_v, "ratio": ratio_v, "pl": pl_v})
+                pl_v = parse_float(cols[pl_idx], 999.0) if (pl_idx is not None and pl_idx < len(cols)) else 999.0
+                if pl_v == 999.0:
+                    # フォールバック: -40% ~ +5% の範囲の列を探す
+                    for c in cols[1:]:
+                        if "%" in c or (-40.0 <= parse_float(c, 999.0) <= 5.0 and "." in c):
+                            pl_v = parse_float(c, 999.0)
+                            break
+                buy_v = parse_float(cols[buy_idx], 0.0) if (buy_idx is not None and buy_idx < len(cols)) else 0.0
+                sell_v = parse_float(cols[sell_idx], 0.0) if (sell_idx is not None and sell_idx < len(cols)) else 0.0
+                rat_v = parse_float(cols[rat_idx], 0.0) if (rat_idx is not None and rat_idx < len(cols)) else 0.0
+                # 百万円単位（例: 5,343,200）なら億円へ変換
+                if buy_v > 500000:
+                    buy_v = buy_v / 100.0
+                if sell_v > 200000:
+                    sell_v = sell_v / 100.0
+                if buy_v > 0 and -50.0 <= pl_v <= 20.0:
+                    sy_list.append({"date": cols[0], "buy": buy_v, "sell": sell_v, "ratio": rat_v, "pl": pl_v})
             if sy_list:
                 cur = sy_list[0]
                 prev_s = sy_list[1] if len(sy_list) > 1 else cur
@@ -359,41 +427,49 @@ def fetch_with_playwright_indicators():
                     "date": cur["date"],
                     "buyOku": int(round(cur["buy"])),
                     "sellOku": int(round(cur["sell"])),
-                    "ratio": cur["ratio"],
-                    "prevRatio": prev_s["ratio"],
+                    "ratio": round(cur["ratio"], 2),
+                    "prevRatio": round(prev_s["ratio"], 2),
                     "buyChgPct": round((cur["buy"] - prev_s["buy"]) / prev_s["buy"] * 100.0, 2) if prev_s["buy"] > 0 else 0.0,
                     "sellChgPct": round((cur["sell"] - prev_s["sell"]) / prev_s["sell"] * 100.0, 2) if prev_s["sell"] > 0 else 0.0,
                     "series": [x["buy"] for x in reversed(sy_list[:30])],
                 }
                 out["marginPL"] = {
                     "date": cur["date"],
-                    "value": cur["pl"],
+                    "value": round(cur["pl"], 2),
                     "change": round(cur["pl"] - prev_s["pl"], 2),
                     "status": "底値圏(-20%以下)" if cur["pl"] <= -20 else ("過熱圏(-3%以上)" if cur["pl"] >= -3 else "中立"),
                     "series": [x["pl"] for x in reversed(sy_list[:30])],
                 }
 
-            # 6. 投資部門別売買
-            rows, _ = read_table_rows(page, "https://nikkei225jp.com/data/shutai.php")
-            for cols in rows:
-                if len(cols) >= 6 and date_re.match(cols[0]):
+            # 7. 投資部門別売買（shutai.php：ヘッダー自動認識＋百万円→億円換算）
+            headers, rows, _ = read_data_table(page, "https://nikkei225jp.com/data/shutai.php")
+            if rows:
+                cur = rows[0]
+                col_map = [
+                    ("海外投資家", find_col(headers, ["海外"])),
+                    ("個人", find_col(headers, ["個人"])),
+                    ("投資信託", find_col(headers, ["投信", "投資信託"])),
+                    ("信託銀行", find_col(headers, ["信託"])),
+                    ("証券自己", find_col(headers, ["証券", "自己"])),
+                ]
+                raw_items = []
+                for label, idx in col_map:
+                    if idx is not None and idx < len(cur):
+                        raw_items.append((label, parse_float(cur[idx], 0.0)))
+                if raw_items:
+                    # 最大絶対値が50,000を超える場合は百万円単位と判断し、100で割って億円に変換
+                    max_abs = max(abs(v) for _, v in raw_items)
+                    scale = 100.0 if max_abs > 50000 else 1.0
                     out["investorFlows"] = {
-                        "date": cols[0],
-                        "items": [
-                            {"name": "海外投資家", "valueOku": int(round(parse_float(cols[1], 0.0)))},
-                            {"name": "個人", "valueOku": int(round(parse_float(cols[2], 0.0)))},
-                            {"name": "投資信託", "valueOku": int(round(parse_float(cols[3], 0.0)))},
-                            {"name": "事業法人", "valueOku": int(round(parse_float(cols[4], 0.0)))},
-                            {"name": "信託銀行", "valueOku": int(round(parse_float(cols[5], 0.0)))},
-                        ],
+                        "date": cur[0],
+                        "items": [{"name": lbl, "valueOku": int(round(v / scale))} for lbl, v in raw_items],
                     }
-                    break
 
             browser.close()
     except Exception as e:
         log_diag(f"WARN Playwright全体失敗: {e}")
 
-    log_diag(f"OK Playwright地合い指標取得: {list(out.keys())}")
+    log_diag(f"OK Playwright地合い指標取得(v35): {list(out.keys())}")
     return out, topix_pw
 
 
@@ -404,22 +480,17 @@ def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_t
             sentiment[k] = v
 
     nk_closes = fetch_daily_closes("^N225", "1y")
-
     if len(nk_closes) >= 30:
         cur = nk_closes[-1]
         ma25 = sum(nk_closes[-25:]) / 25.0
         dev25 = round((cur - ma25) / ma25 * 100.0, 2)
         dev75 = round((cur - (sum(nk_closes[-75:]) / 75.0)) / (sum(nk_closes[-75:]) / 75.0) * 100.0, 2) if len(nk_closes) >= 75 else None
         dev200 = round((cur - (sum(nk_closes[-200:]) / 200.0)) / (sum(nk_closes[-200:]) / 200.0) * 100.0, 2) if len(nk_closes) >= 200 else None
-
         dev_series = [round((nk_closes[i] - (sum(nk_closes[i - 24 : i + 1]) / 25.0)) / (sum(nk_closes[i - 24 : i + 1]) / 25.0) * 100.0, 2) for i in range(max(25, len(nk_closes) - 40), len(nk_closes))]
         sentiment["maDeviation"] = {
-            "dev25": dev25,
-            "dev75": dev75,
-            "dev200": dev200,
+            "dev25": dev25, "dev75": dev75, "dev200": dev200,
             "status": "過熱" if dev25 >= 5.0 else ("売られすぎ" if dev25 <= -5.0 else "中立"),
-            "nkPrice": f"{cur:,.2f}",
-            "series": dev_series,
+            "nkPrice": f"{cur:,.2f}", "series": dev_series,
         }
 
         def calc_rsi(arr, period=14):
@@ -427,12 +498,10 @@ def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_t
                 return None
             gains = [max(0.0, arr[j] - arr[j - 1]) for j in range(1, len(arr))]
             losses = [max(0.0, arr[j - 1] - arr[j]) for j in range(1, len(arr))]
-            avg_g = sum(gains[-period:]) / period
-            avg_l = sum(losses[-period:]) / period
+            avg_g, avg_l = sum(gains[-period:]) / period, sum(losses[-period:]) / period
             return 100.0 if avg_l == 0 else round(100.0 - (100.0 / (1.0 + avg_g / avg_l)), 1)
 
-        rsi_now = calc_rsi(nk_closes, 14)
-        rsi_prev = calc_rsi(nk_closes[:-1], 14)
+        rsi_now, rsi_prev = calc_rsi(nk_closes, 14), calc_rsi(nk_closes[:-1], 14)
         rsi_series = [x for x in (calc_rsi(nk_closes[: i + 1], 14) for i in range(max(15, len(nk_closes) - 40), len(nk_closes))) if x is not None]
         if rsi_now is not None:
             sentiment["rsi14"] = {
@@ -442,49 +511,21 @@ def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_t
                 "series": rsi_series,
             }
 
-    nk_val = parse_float((nk_item or {}).get("value", ""), 0.0)
-    topix_val = parse_float((topix_item or {}).get("value", ""), 0.0)
-    if nk_val > 0 and topix_val > 500:
-        nt_now = round(nk_val / topix_val, 2)
-        nk_prev = nk_val - parse_float((nk_item or {}).get("change", ""), 0.0)
-        tp_prev = topix_val - parse_float((topix_item or {}).get("change", ""), 0.0)
-        nt_prev = round(nk_prev / tp_prev, 2) if tp_prev > 0 else nt_now
-        sentiment["ntRatio"] = {"value": nt_now, "change": round(nt_now - nt_prev, 2), "prev": nt_prev}
-
     prev_hl = (prev_sentiment or {}).get("highLowDiff") or {}
     hl_series = list(prev_hl.get("series") or [])
     diff_now = int(high_total or 0) - int(low_total or 0)
     if not hl_series or hl_series[-1] != diff_now:
         hl_series.append(diff_now)
     sentiment["highLowDiff"] = {
-        "highs": int(high_total or 0),
-        "lows": int(low_total or 0),
-        "diff": diff_now,
+        "highs": int(high_total or 0), "lows": int(low_total or 0), "diff": diff_now,
         "prevHighs": prev_hl.get("highs", int(high_total or 0)),
         "prevLows": prev_hl.get("lows", int(low_total or 0)),
         "series": hl_series[-40:],
     }
 
-    if breadth:
-        adv = int(breadth.get("advancers") or 0)
-        dec = int(breadth.get("decliners") or 0)
-        if "touraku" in sentiment:
-            sentiment["touraku"]["advancers"] = adv
-            sentiment["touraku"]["decliners"] = dec
-        else:
-            ratio = round((adv / dec) * 100.0, 2) if dec > 0 else 0.0
-            sentiment["touraku"] = {
-                "date": "当日",
-                "r6": ratio,
-                "change": 0.0,
-                "r25": ratio,
-                "r15": ratio,
-                "r10": ratio,
-                "advancers": adv,
-                "decliners": dec,
-                "status": "値上がり優勢" if ratio >= 110 else ("値下がり優勢" if ratio <= 90 else "中立"),
-                "series": [],
-            }
+    if breadth and "touraku" in sentiment:
+        sentiment["touraku"]["advancers"] = int(breadth.get("advancers") or 0)
+        sentiment["touraku"]["decliners"] = int(breadth.get("decliners") or 0)
 
     return sentiment
 
@@ -829,28 +870,23 @@ def main():
     now = datetime.now(JST)
     w = WEEKDAYS_JA[now.weekday()]
 
-    # 1. Playwright で地合い6指標＋TOPIX本体を取得
     pw_ext, topix_pw = fetch_with_playwright_indicators()
 
-    # 2. 主要4指数・為替
     nk = fetch_yahoo_api_index("^N225", "0000", "日経平均株価") or prev_indices.get("0000")
     topix = topix_pw or fetch_yahoo_api_index("^TOPX", "0010", "TOPIX") or fetch_yahoo_api_index("1306.T", "0010", "TOPIX連動ETF") or prev_indices.get("0010")
     growth = fetch_yahoo_api_index("2516.T", "0012", "東証グロース250ETF") or prev_indices.get("0012")
     usdjpy = fetch_yahoo_api_index("JPY=X", "0950", "ドル / 円") or prev_indices.get("0950")
     indices = [x for x in (nk, topix, growth, usdjpy) if x]
 
-    # 3. ニュース・33業種・騰落銘柄数・月次
     news, sectors, breadth, monthly = fetch_yahoo_jp_news_and_sectors()
     if len(sectors) < 10 and prev.get("sectors"):
         sectors = prev["sectors"]
     if not breadth and prev.get("breadth"):
         breadth = prev["breadth"]
 
-    # 4. 大型株 好材料決算 ＆ 大量保有
     good_earnings = fetch_large_cap_good_earnings()
     activist_holdings = fetch_activist_holdings()
 
-    # 5. 東証プライム各種ランキング（全％補完）
     gainers, _ = fetch_yahoo_jp_ranking("up", "値上がり率", limit=15, max_pages=1)
     losers, _ = fetch_yahoo_jp_ranking("down", "値下がり率", limit=15, max_pages=1)
     new_highs, high_total = fetch_yahoo_jp_ranking("yearToDateHigh", "年初来高値", limit=60, max_pages=2)
@@ -872,7 +908,7 @@ def main():
     sentiment = compute_sentiment_indicators(nk, topix, breadth, high_total, low_total, prev.get("sentiment"), pw_ext)
 
     payload = {
-        "patchVersion": 34,
+        "patchVersion": 35,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -893,7 +929,7 @@ def main():
         payload["breadth"] = breadth
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {out_path} ({payload['updatedAt']}) v34 sentiment={list(sentiment.keys())}")
+    print(f"Saved {out_path} ({payload['updatedAt']}) v35 sentiment={list(sentiment.keys())}")
 
 
 if __name__ == "__main__":
