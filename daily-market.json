@@ -1,8 +1,8 @@
 {
   "patchVersion": 36,
   "dateLabel": "2026年12月11日(金) の相場",
-  "updatedAt": "2026-12-11 17:40 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/11 17:40)",
+  "updatedAt": "2026-12-11 18:29 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/11 18:29)",
   "indices": [
     {
       "code": "0000",
@@ -58,8 +58,8 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.06",
-      "change": "-0.46",
+      "value": "161.05",
+      "change": "-0.47",
       "pct": -0.29,
       "series": [
         161.53,
@@ -74,7 +74,7 @@
         161.45,
         161.21,
         161.1,
-        161.06
+        161.05
       ]
     }
   ],
@@ -1547,6 +1547,66 @@
   ],
   "news": [
     {
+      "time": "18:21",
+      "title": "2026年12月11日公表の日経225先物証拠金/先物ＯＰ市場ウォッチ 18:21 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/0a8221842b64862b39f0fcaa0b07fcbd8f592fc0"
+    },
+    {
+      "time": "18:16",
+      "title": "欧州為替:ドル・円は続落、ドル全面安 18:16 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/a9bf4f895ab42660adfea865d797e486bad1782c"
+    },
+    {
+      "time": "18:15",
+      "title": "日経平均テクニカル:急反落、短期デッドクロス出現 18:15 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/0d5e096357e81bacfeef7211d5f536b81a699881"
+    },
+    {
+      "time": "18:06",
+      "title": "〔シドニー株式〕大幅反落＝豪政府による経済成長率予想を引き下げで（11日） 18:06 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/5110935ad188f556a06c179b0b353f58a3c0d36e"
+    },
+    {
+      "time": "18:02",
+      "title": "〔ソウル株式〕反落＝FRBの追加利上げ見通しで（11日） 18:02 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/9c2710b14ef07fb7d8c0ec858a3633b6c8ad6724"
+    },
+    {
+      "time": "17:53",
+      "title": "アジア株市況-上海総合指数は反落　AI投資への不安強まる 17:53 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/71ded3cbf93c55e2caf3c42052794e82e1904a3d"
+    },
+    {
+      "time": "17:53",
+      "title": "欧州株市況-大幅安　独DAXは2%超下落　エネルギー株や銀行株に売り 17:53 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/cdf95d819f85d0d0cdc27b9637d0adca2d816dd4"
+    },
+    {
+      "time": "17:42",
+      "title": "欧州主要株価指数一覧 17:42 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/6ca61ca245ccf5b408a635fa4ab94dd2a0c0e173"
+    },
+    {
+      "time": "17:41",
+      "title": "２２５オプション・コール（期近・１２月１１日・権利行使価格５万８０００円） 17:41 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/c8e0f504b1247fe2107fbd427d337eca1a8672bd"
+    },
+    {
+      "time": "17:41",
+      "title": "２２５オプション・プット（期近・１２月１１日・権利行使価格５万７０００円） 17:41 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/ba38d56667dc77557e78084d37a2e3bcddc6ff42"
+    },
+    {
+      "time": "17:41",
+      "title": "２２５先物ミニ・日々手口情報（期近・１２月１１日） 17:41 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/e89ca0ac6c23e7882656c9607dc3ec0b756c5998"
+    },
+    {
+      "time": "17:41",
+      "title": "２２５先物ラージ・日々手口情報（期近・１２月１１日） 17:41 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/79bda01ad17aa3f02b59fbf82ca85af83beae5b6"
+    },
+    {
       "time": "17:33",
       "title": "[PTS]ナイトタイムセッション17時30分時点　上昇105銘柄・下落168銘柄（東証終値比） 17:33 株探ニュース",
       "url": "https://finance.yahoo.co.jp/news/detail/22891b038761119f7c519678b95b7efa7cf833bf"
@@ -1585,73 +1645,13 @@
       "time": "16:49",
       "title": "＜週末コメント＞　─ 来週の相場展望 ─　2026年12月11日 16:49 株探ニュース",
       "url": "https://finance.yahoo.co.jp/news/detail/c9f4113eea67368f097010b13303ef1bf192ae5d"
-    },
-    {
-      "time": "16:49",
-      "title": "＜マ-ケット日報＞　2026年12月11日 16:49 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/0646a0d0b103d6e22dd2e68e0fc2570ce77fb998"
-    },
-    {
-      "time": "16:47",
-      "title": "東証グロ-ス指数は大幅反落、AI不安でリスク回避ムード/グロース市況 16:47 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/ea876115bc757c0f0423f92ca551af4c6b76ee17"
-    },
-    {
-      "time": "16:43",
-      "title": "空売り集計（11日）46.3%に上昇　日経平均は2249円安 16:43 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/b5d3656c4a63135bcbbe47d123623dde040de53f"
-    },
-    {
-      "time": "16:35",
-      "title": "今晩のＮＹ株の読み筋＝ＡＩ懸念くすぶり神経質な展開か 16:35 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/161cd11c1d898b19d54da2ebff6ef5b1a7e0caa2"
-    },
-    {
-      "time": "16:35",
-      "title": "日経VI:大幅に上昇、AI不安強まる 16:35 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/b693f0338bef14edd2e579b20ad2c69273c97c76"
-    },
-    {
-      "time": "16:34",
-      "title": "１１日の米国債券市場見通し＝リスク回避の動き継続か 16:34 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/0563d6eb535b24fe58d3434071cb9e5f88e78ad8"
-    },
-    {
-      "time": "16:33",
-      "title": "[PTS]デイタイムセッション終了　15時30分以降の上昇1460銘柄・下落1078銘柄（東証終値比） 16:33 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/bc18f7d067083da5a6b2212334ff8591b55b060e"
-    },
-    {
-      "time": "16:33",
-      "title": "AI関連株中心に幅広く売られ、57000円台へ下落【クロージング】 16:33 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/43c2c3a76ef0cc87a1c4cbfaa399317c814526ce"
-    },
-    {
-      "time": "16:32",
-      "title": "大引け:先行き不透明感再燃で/先物ＯＰ市場ウォッチ 16:32 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/98a14a175b07b3d202b5287e1f238175205cb806"
-    },
-    {
-      "time": "16:30",
-      "title": "東証グロース市場250指数先物概況:リスク回避姿勢が強まり大幅反落 16:30 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/fc98d9fb78a34e0c2100abb9877b9ee4e9fbaaef"
-    },
-    {
-      "time": "16:30",
-      "title": "東証グロース市場250指数先物概況:リスク回避姿勢が強まり大幅反落/先物ＯＰ市場ウォッチ 16:30 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/f3f180ab217c22fa39469f8b035624ff0b3d069d"
-    },
-    {
-      "time": "16:26",
-      "title": "【↓】日経平均 大引け｜ 急反落、AI・半導体を中心に売り優勢 (12月11日) 16:26 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/2d10cb5d3cd215465b93c1cced21599d4127da24"
     }
   ],
   "diagnostics": [
     "OK Playwright地合い指標取得(v36): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 57,564.61 (-2,249.43 / -3.76%)",
     "OK YahooAPI[東証グロース250ETF]: 537.30 (-12.70 / -2.31%)",
-    "OK YahooAPI[ドル / 円]: 161.06 (-0.46 / -0.29%)"
+    "OK YahooAPI[ドル / 円]: 161.05 (-0.47 / -0.29%)"
   ],
   "breadth": {
     "advancers": 173,
