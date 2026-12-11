@@ -1,8 +1,8 @@
 {
   "patchVersion": 36,
   "dateLabel": "2026年12月11日(金) の相場",
-  "updatedAt": "2026-12-11 18:29 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/11 18:29)",
+  "updatedAt": "2026-12-11 19:50 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/11 19:50)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.05",
-      "change": "-0.47",
-      "pct": -0.29,
+      "value": "161.19",
+      "change": "-0.34",
+      "pct": -0.21,
       "series": [
         161.53,
         161.56,
@@ -70,11 +70,11 @@
         161.61,
         161.68,
         161.57,
-        161.53,
+        161.54,
         161.45,
         161.21,
         161.1,
-        161.05
+        161.19
       ]
     }
   ],
@@ -447,14 +447,13 @@
       ]
     },
     "perEps": {
-      "date": "2026-12-10",
-      "per": 15.33,
-      "eps": 3902,
-      "pbr": 1.78,
-      "divYield": 1.99,
-      "earningsYield": 6.52,
+      "date": "2026-12-11",
+      "per": 14.86,
+      "eps": 3874,
+      "pbr": 1.72,
+      "divYield": 2.06,
+      "earningsYield": 6.73,
       "series": [
-        17.26,
         16.79,
         17.07,
         17.07,
@@ -493,7 +492,8 @@
         15.34,
         15.34,
         15.24,
-        15.33
+        15.33,
+        14.86
       ]
     },
     "ntRatio": {
@@ -1547,6 +1547,41 @@
   ],
   "news": [
     {
+      "time": "19:43",
+      "title": "〔ロンドン外為〕円上昇、161円台前半（11日午前10時） 19:43 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/e8d9c4859e7584aaab26609e0ae57c66d9c55d3a"
+    },
+    {
+      "time": "19:40",
+      "title": "本日の【新規公開(IPO)】公開価格決定 (11日大引け後 発表分) 19:40 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/36aeb20297dc7211d546843c1ef04831f54189d3"
+    },
+    {
+      "time": "19:19",
+      "title": "欧州為替:ドル・円は下げ渋り、ドル売りは継続 19:19 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/8986c79f656e3c70c74291cda96d01668c01378e"
+    },
+    {
+      "time": "19:17",
+      "title": "〔中国・香港株式〕下落＝党重要会議は「空振り」（11日） 19:17 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/85b4785621bd50fab1303d97d81db9bee417caa7"
+    },
+    {
+      "time": "19:09",
+      "title": "日米ともに継続利上げへの警戒感が当面の相場の重しに/来週の相場見通し 19:09 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/c46bfd62515db952163d655b8518e5111f341bb9"
+    },
+    {
+      "time": "19:08",
+      "title": "大証ナイト19時7分時点、57690円で推移/先物ＯＰ市場ウォッチ 19:08 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/7e76c6305209a2a70f14bc2bff6f751404264654"
+    },
+    {
+      "time": "18:40",
+      "title": "本日の【増資・売り出し】銘柄　(11日大引け後 発表分) 18:40 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/83b918594ec5e017a5b92883cb14ad396ed9938e"
+    },
+    {
       "time": "18:21",
       "title": "2026年12月11日公表の日経225先物証拠金/先物ＯＰ市場ウォッチ 18:21 フィスコ",
       "url": "https://finance.yahoo.co.jp/news/detail/0a8221842b64862b39f0fcaa0b07fcbd8f592fc0"
@@ -1610,48 +1645,13 @@
       "time": "17:33",
       "title": "[PTS]ナイトタイムセッション17時30分時点　上昇105銘柄・下落168銘柄（東証終値比） 17:33 株探ニュース",
       "url": "https://finance.yahoo.co.jp/news/detail/22891b038761119f7c519678b95b7efa7cf833bf"
-    },
-    {
-      "time": "17:25",
-      "title": "欧米為替見通し:ドル・円は底堅い値動きか、円買い先行もドル買い地合いは変わらず 17:25 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/ea684785c780a79286b17cdfa9a9b7222939a3f8"
-    },
-    {
-      "time": "17:17",
-      "title": "〔香港外為〕ドル、午後3時現在161円43～47銭（11日） 17:17 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/2ee2df429ba340662e1db43cdf02f6703b3a85a3"
-    },
-    {
-      "time": "17:16",
-      "title": "〔東京外為〕ドル、161円台前半に小幅上昇＝利食いで値を削る（11日午後5時） 17:16 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/be3e94b7abcb474b68d1208123c167a40ee646b0"
-    },
-    {
-      "time": "17:16",
-      "title": "東京為替:ドル・円は反落、夕方にかけて下げ幅拡大 17:16 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/83e7733fd63a588bc1ea64e3d853cc5b0ec57b30"
-    },
-    {
-      "time": "17:02",
-      "title": "225ナイト・セッションは日中終値比330円安の57430円で開始/先物ＯＰ市場ウォッチ 17:02 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/62dee3c83f710f425bd5b7a6e090f65e290d4614"
-    },
-    {
-      "time": "16:59",
-      "title": "明日の戦略-押し目買いは入らず2000円を超える下落、来週は神経質な展開か 16:59 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/1a0087ad58ec2b50456f47463c744923a46af8d9"
-    },
-    {
-      "time": "16:49",
-      "title": "＜週末コメント＞　─ 来週の相場展望 ─　2026年12月11日 16:49 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/c9f4113eea67368f097010b13303ef1bf192ae5d"
     }
   ],
   "diagnostics": [
     "OK Playwright地合い指標取得(v36): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 57,564.61 (-2,249.43 / -3.76%)",
     "OK YahooAPI[東証グロース250ETF]: 537.30 (-12.70 / -2.31%)",
-    "OK YahooAPI[ドル / 円]: 161.05 (-0.47 / -0.29%)"
+    "OK YahooAPI[ドル / 円]: 161.19 (-0.34 / -0.21%)"
   ],
   "breadth": {
     "advancers": 173,
