@@ -405,7 +405,6 @@ def fetch_with_playwright_indicators():
             for cols in rows:
                 pl_v = parse_float(cols[pl_idx], 999.0) if (pl_idx is not None and pl_idx < len(cols)) else 999.0
                 if pl_v == 999.0:
-                    # フォールバック: -40% ~ +5% の範囲の列を探す
                     for c in cols[1:]:
                         if "%" in c or (-40.0 <= parse_float(c, 999.0) <= 5.0 and "." in c):
                             pl_v = parse_float(c, 999.0)
@@ -413,7 +412,6 @@ def fetch_with_playwright_indicators():
                 buy_v = parse_float(cols[buy_idx], 0.0) if (buy_idx is not None and buy_idx < len(cols)) else 0.0
                 sell_v = parse_float(cols[sell_idx], 0.0) if (sell_idx is not None and sell_idx < len(cols)) else 0.0
                 rat_v = parse_float(cols[rat_idx], 0.0) if (rat_idx is not None and rat_idx < len(cols)) else 0.0
-                # 百万円単位（例: 5,343,200）なら億円へ変換
                 if buy_v > 500000:
                     buy_v = buy_v / 100.0
                 if sell_v > 200000:
@@ -446,18 +444,18 @@ def fetch_with_playwright_indicators():
             if rows:
                 cur = rows[0]
                 col_map = [
-                    ("海外投資家", find_col(headers, ["海外"])),
+                    ("海外投資家", find_col(headers, ["海外", "外国人", "外人"])),
                     ("個人", find_col(headers, ["個人"])),
-                    ("投資信託", find_col(headers, ["投信", "投資信託"])),
-                    ("信託銀行", find_col(headers, ["信託"])),
-                    ("証券自己", find_col(headers, ["証券", "自己"])),
+                    ("投資信託", find_col(headers, ["投資信託", "投信"])),
+                    ("信託銀行", find_col(headers, ["信託銀行", "信託"], exclude=["投資信託"])),
+                    ("事業法人", find_col(headers, ["事業法人", "事業"])),
+                    ("証券自己", find_col(headers, ["証券自己", "証券", "自己"])),
                 ]
                 raw_items = []
                 for label, idx in col_map:
                     if idx is not None and idx < len(cur):
                         raw_items.append((label, parse_float(cur[idx], 0.0)))
                 if raw_items:
-                    # 最大絶対値が50,000を超える場合は百万円単位と判断し、100で割って億円に変換
                     max_abs = max(abs(v) for _, v in raw_items)
                     scale = 100.0 if max_abs > 50000 else 1.0
                     out["investorFlows"] = {
