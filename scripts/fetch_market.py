@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v35)
-- Playwright (Chromium) ＋ ヘッダー列名自動認識により、地合い全10指標＋投資部門別売買を正確に抽出
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v36)
+- Playwright (Chromium) ＋ colspan対応ヘッダー列名自動認識により、地合い全10指標＋投資部門別売買を正確に抽出
 - 百万円→億円の単位自動補正、NT倍率専用ページ(nt.php)対応
 - 大型株 好材料決算ピックアップ・大量保有・月次・各種東証プライムランキング（全％補完）
 """
@@ -234,7 +234,11 @@ def fetch_with_playwright_indicators():
                 trs = tbl.select("tr")
                 headers, data_rows = [], []
                 for tr in trs:
-                    cols = [normalize_symbols(c.get_text(" ", strip=True)) for c in tr.select("th, td")]
+                    cols = []
+                    for c in tr.select("th, td"):
+                        txt = normalize_symbols(c.get_text(" ", strip=True))
+                        span = int(c.get("colspan") or 1)
+                        cols.extend([txt] * span)
                     if not cols:
                         continue
                     if date_re.match(cols[0]):
@@ -439,12 +443,12 @@ def fetch_with_playwright_indicators():
                     "series": [x["pl"] for x in reversed(sy_list[:30])],
                 }
 
-            # 7. 投資部門別売買（shutai.php：ヘッダー自動認識＋百万円→億円換算）
+            # 7. 投資部門別売買（shutai.php：colspan対応ヘッダー自動認識＋百万円→億円換算）
             headers, rows, _ = read_data_table(page, "https://nikkei225jp.com/data/shutai.php")
             if rows:
                 cur = rows[0]
                 col_map = [
-                    ("海外投資家", find_col(headers, ["海外", "外国人", "外人"])),
+                    ("海外投資家", find_col(headers, ["海外", "外国", "外人", "外資"])),
                     ("個人", find_col(headers, ["個人"])),
                     ("投資信託", find_col(headers, ["投資信託", "投信"])),
                     ("信託銀行", find_col(headers, ["信託銀行", "信託"], exclude=["投資信託"])),
@@ -467,7 +471,7 @@ def fetch_with_playwright_indicators():
     except Exception as e:
         log_diag(f"WARN Playwright全体失敗: {e}")
 
-    log_diag(f"OK Playwright地合い指標取得(v35): {list(out.keys())}")
+    log_diag(f"OK Playwright地合い指標取得(v36): {list(out.keys())}")
     return out, topix_pw
 
 
@@ -906,7 +910,7 @@ def main():
     sentiment = compute_sentiment_indicators(nk, topix, breadth, high_total, low_total, prev.get("sentiment"), pw_ext)
 
     payload = {
-        "patchVersion": 35,
+        "patchVersion": 36,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -927,7 +931,7 @@ def main():
         payload["breadth"] = breadth
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {out_path} ({payload['updatedAt']}) v35 sentiment={list(sentiment.keys())}")
+    print(f"Saved {out_path} ({payload['updatedAt']}) v36 sentiment={list(sentiment.keys())}")
 
 
 if __name__ == "__main__":
