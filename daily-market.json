@@ -1,8 +1,8 @@
 {
   "patchVersion": 36,
   "dateLabel": "2026年12月11日(金) の相場",
-  "updatedAt": "2026-12-11 15:49 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/11 15:49)",
+  "updatedAt": "2026-12-11 16:09 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/11 16:09)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.43",
-      "change": "-0.09",
-      "pct": -0.06,
+      "value": "161.38",
+      "change": "-0.15",
+      "pct": -0.09,
       "series": [
         161.53,
         161.48,
@@ -74,7 +74,7 @@
         161.68,
         161.62,
         161.53,
-        161.43
+        161.38
       ]
     }
   ],
@@ -180,7 +180,7 @@
       "lows": 36,
       "diff": -24,
       "prevHighs": 12,
-      "prevLows": 33,
+      "prevLows": 36,
       "series": [
         26,
         -22,
@@ -245,8 +245,8 @@
         121.42,
         108.6
       ],
-      "advancers": 276,
-      "decliners": 1222
+      "advancers": 173,
+      "decliners": 1339
     },
     "marginBalance": {
       "date": "2026-12-04",
@@ -349,12 +349,11 @@
       ]
     },
     "nikkeiVI": {
-      "date": "2026-12-10",
-      "value": 32.0,
-      "change": -3.0,
+      "date": "2026-12-11",
+      "value": 38.0,
+      "change": 6.0,
       "status": "不安心理が強い(30以上)",
       "series": [
-        28.0,
         36.0,
         32.0,
         31.0,
@@ -393,7 +392,8 @@
         36.0,
         34.0,
         35.0,
-        32.0
+        32.0,
+        38.0
       ]
     },
     "shortRatio": {
@@ -506,162 +506,148 @@
   "sectors": [
     {
       "name": "空運業",
-      "pct": 0.57
+      "pct": 1.06
     },
     {
       "name": "水産・農林業",
-      "pct": 0.21
-    },
-    {
-      "name": "電気・ガス",
-      "pct": -0.17
-    },
-    {
-      "name": "輸送用機器",
-      "pct": -0.25
+      "pct": -0.01
     },
     {
       "name": "陸運業",
-      "pct": -0.32
+      "pct": -0.52
     },
     {
-      "name": "建設業",
-      "pct": -0.54
-    },
-    {
-      "name": "倉庫・運輸",
-      "pct": -0.79
+      "name": "輸送用機器",
+      "pct": -0.57
     },
     {
       "name": "不動産業",
-      "pct": -0.84
+      "pct": -0.65
+    },
+    {
+      "name": "建設業",
+      "pct": -0.93
+    },
+    {
+      "name": "電気・ガス",
+      "pct": -1.15
     },
     {
       "name": "食料品",
-      "pct": -0.95
+      "pct": -1.23
     },
     {
-      "name": "鉱業",
-      "pct": -1.05
-    },
-    {
-      "name": "パルプ・紙",
-      "pct": -1.06
-    },
-    {
-      "name": "精密機器",
-      "pct": -1.31
-    },
-    {
-      "name": "鉄鋼",
-      "pct": -1.58
-    },
-    {
-      "name": "卸売業",
-      "pct": -1.63
+      "name": "倉庫・運輸",
+      "pct": -1.51
     },
     {
       "name": "情報・通信業",
-      "pct": -1.66
+      "pct": -1.51
     },
     {
-      "name": "保険業",
-      "pct": -1.7
+      "name": "パルプ・紙",
+      "pct": -1.57
+    },
+    {
+      "name": "精密機器",
+      "pct": -1.62
     },
     {
       "name": "ゴム製品",
-      "pct": -1.89
+      "pct": -1.88
     },
     {
-      "name": "その他金融業",
-      "pct": -1.93
+      "name": "鉄鋼",
+      "pct": -2.05
     },
     {
-      "name": "海運業",
-      "pct": -2.02
+      "name": "鉱業",
+      "pct": -2.26
+    },
+    {
+      "name": "保険業",
+      "pct": -2.26
     },
     {
       "name": "医薬品",
-      "pct": -2.03
+      "pct": -2.28
     },
     {
-      "name": "金属製品",
-      "pct": -2.1
-    },
-    {
-      "name": "石油・石炭",
-      "pct": -2.13
-    },
-    {
-      "name": "機械",
-      "pct": -2.16
+      "name": "卸売業",
+      "pct": -2.54
     },
     {
       "name": "小売業",
-      "pct": -2.18
+      "pct": -2.58
+    },
+    {
+      "name": "金属製品",
+      "pct": -2.61
+    },
+    {
+      "name": "その他金融業",
+      "pct": -2.71
+    },
+    {
+      "name": "機械",
+      "pct": -2.92
     },
     {
       "name": "繊維製品",
-      "pct": -2.57
-    },
-    {
-      "name": "証券・商品",
-      "pct": -2.69
+      "pct": -3.03
     },
     {
       "name": "その他製品",
-      "pct": -2.81
-    },
-    {
-      "name": "化学",
-      "pct": -2.89
+      "pct": -3.33
     },
     {
       "name": "ガラス・土石",
-      "pct": -2.9
+      "pct": -3.41
+    },
+    {
+      "name": "石油・石炭",
+      "pct": -3.52
+    },
+    {
+      "name": "化学",
+      "pct": -3.53
+    },
+    {
+      "name": "海運業",
+      "pct": -3.58
+    },
+    {
+      "name": "証券・商品",
+      "pct": -3.58
     },
     {
       "name": "電気機器",
-      "pct": -3.22
+      "pct": -3.98
     },
     {
       "name": "銀行業",
-      "pct": -3.45
-    },
-    {
-      "name": "サービス業",
-      "pct": -4.59
+      "pct": -4.42
     },
     {
       "name": "非鉄金属",
-      "pct": -4.91
+      "pct": -5.68
+    },
+    {
+      "name": "サービス業",
+      "pct": -5.93
     }
   ],
   "goodEarnings": [
     {
       "code": "",
-      "name": "【決算速報】ソフトウェア",
+      "name": "【決算速報】巴工業",
       "tags": [
         "上方修正",
         "増配"
       ],
-      "time": "15:46",
-      "title": "【決算速報】ソフトウェア、今期経常は16%増で2期ぶり最高益、前期配当を30円増額・今期は20円増配へ 15:46 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/7598cb444dc8c558b90424af1bb5857b61070bec",
-      "marketCap": 0.0,
-      "marketCapLabel": "",
-      "price": "",
-      "pct": 0.0
-    },
-    {
-      "code": "",
-      "name": "【決算速報】東洋ドライ",
-      "tags": [
-        "上方修正"
-      ],
-      "time": "15:46",
-      "title": "【決算速報】東洋ドライ、今期配当を2円増額修正 15:46 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/0364e46b9d0fea11e953cfb6bf856ad7e34f5338",
+      "time": "16:01",
+      "title": "【決算速報】巴工業、今期経常は7%増で7期連続最高益、前期配当を3円増額・今期は3円増配へ 16:01 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/8585fca5150f59755859f56a7b253048776449cc",
       "marketCap": 0.0,
       "marketCapLabel": "",
       "price": "",
@@ -1577,13 +1563,23 @@
   ],
   "news": [
     {
+      "time": "16:01",
+      "title": "抵抗線・支持線(大引け)/先物ＯＰ市場ウォッチ 16:01 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/3ecbee1c18e8c3fdffd65a7495346400a9e2a408"
+    },
+    {
+      "time": "15:35",
+      "title": "本日の【業種】騰落ランキング ＝ 大引け　【上昇トップ】空運業　【下落トップ】サービス業 [15:35] 15:50 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/46fce84f7f346774b35de1debf1a93ff2eb10d1d"
+    },
+    {
       "time": "15:49",
       "title": "大引け概況-日経平均は大幅反落　ベステラが後場急騰 15:49 トレーダーズ・ウェブ",
       "url": "https://finance.yahoo.co.jp/news/detail/5873349610ebaedd8da0501068b9111eb52a0116"
     },
     {
       "time": "15:44",
-      "title": "〔東京株式〕5万8000円割れ＝AI関連中心に売り広がる（11日） 15:44 時事通信",
+      "title": "〔東京株式〕5万8000円割れ＝AI関連中心に売り広がる（11日）☆差替 15:44 時事通信",
       "url": "https://finance.yahoo.co.jp/news/detail/b8c2c55e5d46ea69c052232c4fdf245a15cba863"
     },
     {
@@ -1665,28 +1661,18 @@
       "time": "15:32",
       "title": "豪ドルTWI＝60.9（0.0） 15:32 フィスコ",
       "url": "https://finance.yahoo.co.jp/news/detail/1cf0a27e3c48ee8ec287422425f1fd7c8b42f906"
-    },
-    {
-      "time": "15:32",
-      "title": "日経平均、2249円43銭安の5万7564円61銭で終了＝東京株式 15:32 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/5fdcb06a8acdc54e387b7557e759e20d2063f1db"
-    },
-    {
-      "time": "15:31",
-      "title": "引けのインデックス売買 /先物ＯＰ市場ウォッチ 15:31 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/ec4cc966ceecb29eb6f78d65a5dfda45fd6d378d"
     }
   ],
   "diagnostics": [
     "OK Playwright地合い指標取得(v36): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 57,564.61 (-2,249.43 / -3.76%)",
     "OK YahooAPI[東証グロース250ETF]: 537.30 (-12.70 / -2.31%)",
-    "OK YahooAPI[ドル / 円]: 161.43 (-0.09 / -0.06%)"
+    "OK YahooAPI[ドル / 円]: 161.38 (-0.15 / -0.09%)"
   ],
   "breadth": {
-    "advancers": 276,
-    "decliners": 1222,
-    "unchanged": 47,
+    "advancers": 173,
+    "decliners": 1339,
+    "unchanged": 33,
     "turnoverTrillion": "対象: 1,545銘柄"
   }
 }
