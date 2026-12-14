@@ -1,8 +1,8 @@
 {
-  "patchVersion": 39,
+  "patchVersion": 40,
   "dateLabel": "2026年12月14日(月) の相場",
-  "updatedAt": "2026-12-14 18:10 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/14 18:10)",
+  "updatedAt": "2026-12-14 18:17 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/14 18:17)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.84",
-      "change": "+0.47",
-      "pct": 0.29,
+      "value": "161.86",
+      "change": "+0.49",
+      "pct": 0.3,
       "series": [
         161.44,
         161.42,
@@ -74,7 +74,7 @@
         161.58,
         161.65,
         161.72,
-        161.84
+        161.86
       ]
     }
   ],
@@ -200,11 +200,11 @@
     },
     "touraku": {
       "date": "2026-12-14",
-      "r6": 126.56,
-      "change": 17.96,
-      "r25": 206.0,
-      "r15": 113.21,
-      "r10": 129.6,
+      "r6": 127.15,
+      "change": 18.55,
+      "r25": 192.0,
+      "r15": 113.42,
+      "r10": 130.01,
       "status": "値上がり優勢",
       "series": [
         109.1,
@@ -246,7 +246,7 @@
         113.35,
         121.42,
         108.6,
-        126.56
+        127.15
       ],
       "advancers": 1323,
       "decliners": 191
@@ -1595,40 +1595,34 @@
   ],
   "news": [
     {
+      "time": "18:15",
+      "title": "【Yahoo】śó•ÁĶĆŚĻ≥ŚĚá„ÉÜ„āĮ„Éč„āę„ÉęÔľöŚ§ßŚĻÖŚŹćÁôļ„ÄĀšłä„Éí„ā≤25śó•Á∑ö„ĀęŚĪä„Āč„Āö 18:15 „Éē„ā£„āĻ„ā≥",
+      "url": "https://finance.yahoo.co.jp/news/detail/21b10e8ff827e84fdaec972358c4b7add23d756e",
+      "source": "Yahoo"
+    },
+    {
       "time": "18:02",
-      "title": "【Yahoo】〔中国・香港株式〕堅調＝当局が市場安定にコミット（14日） 18:02 時事通信",
+      "title": "【Yahoo】„ÄĒšł≠ŚõĹ„ÉĽť¶ôśłĮś†™ŚľŹ„ÄēŚ†ÖŤ™ŅÔľĚŚĹďŚĪÄ„ĀĆŚłāŚ†īŚģČŚģö„Āę„ā≥„Éü„ÉÉ„ÉąÔľą14śó•ÔľČ 18:02 śôāšļčťÄöšŅ°",
       "url": "https://finance.yahoo.co.jp/news/detail/2f61f2dddb17a27cbfd39223748f49a0255a5205",
       "source": "Yahoo"
     },
     {
       "time": "17:54",
-      "title": "【Yahoo】225オプション・コール（期近・12月14日・権利行使価格5万9500円） 17:54 ウエルスアドバイザー",
+      "title": "【Yahoo】ÔľíÔľíÔľē„ā™„Éó„ā∑„Éß„É≥„ÉĽ„ā≥„Éľ„ÉęÔľąśúüŤŅĎ„ÉĽÔľĎÔľíśúąÔľĎÔľĒśó•„ÉĽś®©Śą©Ť°ĆšĹŅšĺ°ś†ľÔľēšłáÔľôÔľēÔľźÔľźŚÜÜÔľČ 17:54 „ā¶„ā®„Éę„āĻ„āĘ„ÉČ„Éź„ā§„ā∂„Éľ",
       "url": "https://finance.yahoo.co.jp/news/detail/b16a8b858710195a7baec418504809f5a4f5f5b5",
       "source": "Yahoo"
     },
     {
-      "time": "17:54",
-      "title": "【Yahoo】225オプション・プット（期近・12月14日・権利行使価格5万8000円） 17:54 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/49430c75fe9142b55744ac63d0bb272bfa0d1498",
-      "source": "Yahoo"
+      "time": "16:33",
+      "title": "【日経】ソフトバンクG株が急反発 米オープンAIのIPO報道が追い風（14日の株式市場）",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE83eXJUbDJNOHJtU1lGT1lXMWVyNkRUd0VldU41YW5tbFFubnJ3dFVvT0poLS1YZEM2S1VVOHljZkNoQ2FwVXB5bjE3WEp4TmNWMVU0cThpeFRwS0lseFdUeFpQMmJVM243SDEweg?oc=5",
+      "source": "日経"
     },
     {
-      "time": "17:53",
-      "title": "【Yahoo】225先物ミニ・日々手口情報（期近・12月14日） 17:53 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/d25c80c1fe6cbe4e3fd2ca32c06baaecdbc34687",
-      "source": "Yahoo"
-    },
-    {
-      "time": "17:52",
-      "title": "【Yahoo】225先物ラージ・日々手口情報（期近・12月14日） 17:52 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/589711cce6fe328aff14f41f2e4910472a864174",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:59",
-      "title": "【株探】【↑】日経平均 大引け｜ 大幅反発、AI・半導体関連中心に切り返す (12月14日)",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4zb01rRDRuTmVsM1VNbnZScEVYR1ZYeFV1bTJmLU5HZ20zYlJrRUpMRDQ2X1UzekU4S1ZON291c2R4dHd4VDFIQk1mcmNUSzVDMG1fNG9fVTBEYnBrV0pmSQ?oc=5",
-      "source": "株探"
+      "time": "16:06",
+      "title": "【日経】メタのフェイスブックで障害 インスタやAI「Muse」でも報告相次ぐ",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4yXzBXV1Y0T3JnMzZYNGxoR2RlUGVzbDBfVU9PVGg4UGlsaHlERl9WRV9jRWNkYXQyRmpIZUlzOFJmT1FpMXRMZTlUWkxncjlsZVd6cV9FdFR6UUlkblBaSUxsdlJ3cjdFV3k2dw?oc=5",
+      "source": "日経"
     },
     {
       "time": "15:54",
@@ -1643,10 +1637,10 @@
       "source": "株探"
     },
     {
-      "time": "12:28",
-      "title": "【株探】日経平均は大幅反発、アドバンテとファーストリテの2銘柄で約415円押し上げ",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE04RThyTmpDUldvY1Y4b3FySDQ2Q25TaWk2S1p3UWcxelMyWTN5MGUwNl9EWjk3RU55MXJPR1g2U244OENlSjFTSXl4Q3JSa3FRU3djX0pWRmczM19qczhOMDJn?oc=5",
-      "source": "株探"
+      "time": "12:47",
+      "title": "【日経】アンソロピック株安い、米時間外取引で 「オープンAIがIPO楽観」報道",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE90akVIUGRzTWtfX2FJLVpETEZwT05VWndpSDFPQW94RGFqVnlMVjBWMEZHXzQ0U0NRX2pxbGpDMTd0RldhUDgxa1dOOTNUX1EzOEJXNVpfLS11cmdFbG5wNHQzM19qb3hJYmpPNg?oc=5",
+      "source": "日経"
     },
     {
       "time": "12:02",
@@ -1661,34 +1655,16 @@
       "source": "日経"
     },
     {
-      "time": "11:50",
-      "title": "【日経】東証前引け 日経平均は反発 AI関連に買い戻し 日銀短観も支え",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9fWlFGaGRjNHFjdTJUWkpELVY2eElicTdwY1JTVW83OUU2TGowTFZFSjRqTWlvWW4yajl2WFNhZ0pNVXFkeS1RMzlfeWxKT0ZiUEcxNWNEaExBa2lrTXpvQzFGS29zdENjTlp0bg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "11:39",
-      "title": "【日経】日経平均前引け 反発 1207円高の5万8771円",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE04MFdNWDY0VzJGV2NzN0xOd05TajJCSUlhSkprT0Y4SEZUbDBQNmR2RXVQV2JPNGxOamUtS3ZTSUJBVV9OdmJTN3BaLWdQcWxsVnV6UGhlbktWQ05ISGdlVkRtbFo2a1NvM1Y1Tg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "10:08",
-      "title": "【株探】オービスは急伸、27年10月期大幅増益・増配へ",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5lOWxYN0FRTDFIMldnZlliYWNmMDRnN19vX2FMUXZERFdKUWlzdzdSRWtfeDhoWVhZUHdmRUpibzhDWFlWMklCNmtfRHlENzdCWkdQSUc5NFJZSmd4N3JRVw?oc=5",
-      "source": "株探"
-    },
-    {
-      "time": "09:09",
-      "title": "【日経】日経平均、反発で始まる 一時900円高 米ハイテク株高が支え",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1GMThBcUREQzU2SzJfSGMyQU5iZmdXMUxUVVZocmJxSVN1aVN3TEpIZGZVV0JVamgxNVBoaTZqYU9ZOU1VejhBam0yTVN6cWZ5c2NNN2pDbS1QRVFBYmk5dThCd3ljZG45LUVXTQ?oc=5",
-      "source": "日経"
-    },
-    {
       "time": "07:47",
       "title": "【株探】伊藤智洋が読む「日経平均株価・短期シナリオ」 (12月14日記）",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBDcG9OZktRd2pQNThkbm5CdnlmQWE4UU80NEtNUWVfUG9Ta25sbWRiTEJ0c0t6MUNFdUZOOFNJZzU5cGc1UllZQ1oySGdUc2R5dzlMVm9iZnp6TFh0d2tsSg?oc=5",
       "source": "株探"
+    },
+    {
+      "time": "07:47",
+      "title": "【世界情勢】米国株、老衰よりもFRBが左右 ゴールドマン3割安が示唆する政策エラー",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5vakYwbnJNSjZpbUM4bE9EM29qRlNHMWR6SnIzZ19YTi1WQXFQR21maUlaUDVPRGpCRU5nVFRyX29UcmUwdU10N0dLS3hRZFc1SEc3VFBEbGhZWFNEck1XVlJ4NEg0VVdVV2NVaQ?oc=5",
+      "source": "世界情勢"
     },
     {
       "time": "06:55",
@@ -1698,9 +1674,33 @@
     },
     {
       "time": "05:00",
-      "title": "【日経】日経平均7万円台回復にらむ 2027年の証券各社予想、非AIで利益成長",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MQmROSHVNQ0JJdGpnNmNBLTg2M0hqNGxFbnBlNnlaOXZaRlNjNnNMTWpPVnJEOXRjMUQ2X2ZCXzBjTFpSQi1WWTlIbjlMU09HUVd3RlJIQXlUOEZ2bWQ5MXoxRGxGbTdUTDdZUg?oc=5",
-      "source": "日経"
+      "title": "【世界情勢】NISAで米国株、個別株は成長枠・ETFはつみたて枠で",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1RWWE1dTVVUWFTdWw4MXltdTdjOE9Zd0ozOFBzUU9YejA0dG52Y2c0a3dzbnYxdXA2eThMMTlEVnctX2NlMGxYLVZmMEVFWEpIVmJhd1pzR3BwY08xbGlWT201d2NlMzhzSW1PWg?oc=5",
+      "source": "世界情勢"
+    },
+    {
+      "time": "05:00",
+      "title": "【世界情勢】G20首脳「トランプ後の米国」見極め レームダックに期待と懸念交錯",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5fYnZXUHRTdzFXLVBoLUM4U1dlWTJnYjRyd2cwWHRoSVRSMTFlWWxON3pTekpHSElSNmRjLTdvRnRCX2JiTkxQbEYxbUJQQW1md3drNzg4X2NSY1ZCWUZrYTZwUWNpVUJCcjd1Sw?oc=5",
+      "source": "世界情勢"
+    },
+    {
+      "time": "12/13 16:00",
+      "title": "【世界情勢】高市早苗首相、トランプ氏に安保強化を説明へ 訪米控え防衛費駆け込み表明",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE93QTFEaGJPLWszaWQ3OXpfUkxDMUZsUkx5RUhiMmVBR0lVbG15LTZaRFBCdmtRTUMySkhUTzZyRzdWUEJJUjdOZktKSW5LT2lTZFlCNUQtRGNELWR5YlQyRlJsdEJSdXdPSUtKdQ?oc=5",
+      "source": "世界情勢"
+    },
+    {
+      "time": "12/13 14:11",
+      "title": "【世界情勢】トランプ氏「ゼレンスキー氏が停戦を妨害」、声荒らげ非難 FT報道",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5WbEVIRHRVcUdENnhpMDduMUNpdWRGdmlPR0h6Mm1QNFpISE14aU9VMExubVIxVmc0NnBMNFB6M2l3RE9aSGtvQWtVTi1hMUprUWItczBMZ2gwQzBVS0c4Q280ZEJWeC1VVmRpTA?oc=5",
+      "source": "世界情勢"
+    },
+    {
+      "time": "12/13 12:47",
+      "title": "【世界情勢】米つなぎ予算が成立、トランプ氏が署名 新たな期限は27年3月19日",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBBUTR0Q1d0U3dPNmpQaVJPZVM2LVN2MVlUOGdXTW1jamsxdjFlWk9GZXkxakoxU19PeC1GVVBuYzRMMk5IaE0yQVNVUXRoQVIwaU9VRTRrWUdxVEdEWmFyQUZQM0tJaWlRbUdIVQ?oc=5",
+      "source": "世界情勢"
     },
     {
       "time": "12/13 09:15",
@@ -1709,52 +1709,53 @@
       "source": "株探"
     },
     {
+      "time": "05/16 10:57",
+      "title": "【Bloomberg】NVDA: ｴﾇﾋﾞﾃﾞｨｱ Stock Price Quote - NASDAQ GS - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9TYW5ONjVWNmZ3LTRIVko4YlZsSUlNN0dMMlBzN0tpaTY3N3J6QUdBLUd2OE5DRDJIcWwzYVBpZXRRZ0trMVYtOXJSQ25qSlRBUUFtS241aktCckFOUXo4?oc=5",
+      "source": "Bloomberg"
+    },
+    {
       "time": "03/17 09:33",
       "title": "【Bloomberg】ACWI Quote - iｼｪｱｰｽﾞMSCI ACWI ETF Fund - Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5PbF94RlR4QV93N2lKTC01RUs1Rm9GUmpHWEpWTExDdDNrZ1RLbDlZd3d1QUFKcF80RHZkbWRsTlM4eFJFVjhKWnA1ZFZYNmgzOHhkZ09CaGk5VE5NTFoxLU5ZYTFrZkpsOWlZalVYN0dOTmRo?oc=5",
       "source": "Bloomberg"
     },
     {
-      "time": "03/31 03:25",
-      "title": "【Bloomberg】JAPANESE YEN (JPY) Spot Rate",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1PbjNHVVlsZ0xVZ1pZVVdfdGoweEJiR1poZF90RVc1Y1llOTkwOGZYWmFkcTFBdVBlTHMyUDh0bUlKcEp3MHNFWVNuT1RMTV9ZbW1B?oc=5",
+      "time": "11/20 08:25",
+      "title": "【Bloomberg】PYRGF: PyroGenesis Inc Stock Price Quote - OTC US - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5YU2VBLUFra0hvVE5ZTzNuYzVweEVYbXZENGtnSjNlazV6NEloMV9nSlc2Z2NPcC1LTC1pak0zRmhEN2lMMndRNHlMdGFXSi1ZZ25MVg?oc=5",
       "source": "Bloomberg"
     },
     {
-      "time": "03/23 09:02",
-      "title": "【Bloomberg】ML: ﾐｼｭﾗﾝ Stock Price Quote - EN Paris - Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5iVFBVaktxVVpnWFJ0Ynd1NkMzV0ZvTkFJeGhkR1h6U1NFbnlHMEYwMVhKYTYxbFVSajdlNzRDS1FTYTA3dW5Uc1dvTFFYQWxH?oc=5",
-      "source": "Bloomberg"
+      "time": "12/02 20:30",
+      "title": "【マクロ・日銀】CTFRF10Y Analysis - ﾌﾗﾝｽ国債 - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE80VXA5ZHFXN0E0Qk4tWktzY2F3TkVob0ktWWNzRXJmVUIzSlVLczdwcC0xVEJ1ekduMEhBQzNXdXYzVnRxajRuYVk2bTlacVlXbnRGcnE2V1Iydw?oc=5",
+      "source": "マクロ・日銀"
     },
     {
-      "time": "03/23 08:52",
-      "title": "【Bloomberg】USD to EUR Exchange Rate",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9uWm1tYXJJdGxMNzR6SG02bDVDZ3VNMEVjano1NkcxWXdBWVV3WV9pTk9CSFQ0VEotMkV2YzltMW5kYlFHZmRNMUNuLWw3ZGEzZHZZclNTYw?oc=5",
-      "source": "Bloomberg"
+      "time": "05/15 00:48",
+      "title": "【マクロ・日銀】JPY to TWD Exchange Rate",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1hX0Q5V1JUa2lkOE9weERfeDMtSDhlNVhPRThfUWJZYWRiVlZjVjNTUWFmYjZNanlQcDAtRVJYTkhlXzBWeVJuNmdwUVQ5VV9WYVphRllvNA?oc=5",
+      "source": "マクロ・日銀"
     },
     {
-      "time": "03/23 08:49",
-      "title": "【Bloomberg】JPY to CNY Exchange Rate",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBSX3Q2Rk14YVdUbXhxRlp2V05iVnl6NjhNdFhqalN0UkhnVTNmc2xDQ0JXN05GVVVXdk1zZkZpS2FaQ085R3A3Y05iRURuZVpVdjl6WVMxTQ?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "03/23 08:40",
-      "title": "【Bloomberg】CAD to USD Exchange Rate",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9Vb1dsYUZRZ3I4WWZ3d0x2d2lnYnlLNlFKdzBHbmJzQ1p3TFdqOW44YVFMRHNSTnZCZW1iVmwxTEE5UlNzM05IRTRMazk1bHE2empadW1iZw?oc=5",
-      "source": "Bloomberg"
+      "time": "04/15 11:55",
+      "title": "【マクロ・日銀】DOLLAR INDEX SPOT (DXY) Spot Rate",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBoNldyUlpFdy1pVlVCZmRfRkVsczFnTWdGd0pFaGhOOGVQT3pnVUxlQ0NCT0VHSl9LSzBxenNOS3hDZ194ZTJ3eW9OTHdyQ1ZtQ05R?oc=5",
+      "source": "マクロ・日銀"
     }
   ],
   "diagnostics": [
     "OK 投資部門別(2026/12/04): [{'name': '海外投資家', 'valueOku': -5957}, {'name': '個人', 'valueOku': -3339}, {'name': '投資信託', 'valueOku': -2601}, {'name': '信託銀行', 'valueOku': -3674}, {'name': '証券自己', 'valueOku': 1072}]",
-    "OK Playwright地合い指標取得(v39): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
+    "OK Playwright地合い指標取得(v40): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 58,683.56 (+1,118.95 / +1.94%)",
     "OK YahooAPI[東証グロース250ETF]: 549.00 (+11.70 / +2.18%)",
-    "OK YahooAPI[ドル / 円]: 161.84 (+0.47 / +0.29%)",
-    "OK ニュース[日経]: 7件",
-    "OK ニュース[株探]: 7件",
-    "OK ニュース[Bloomberg]: 6件",
-    "OK ニュース[Reuters]: 0件",
+    "OK YahooAPI[ドル / 円]: 161.86 (+0.49 / +0.30%)",
+    "OK ニュース[マクロ・日銀]: 6件",
+    "OK ニュース[世界情勢]: 6件",
+    "OK ニュース[日経]: 6件",
+    "OK ニュース[Bloomberg]: 5件",
+    "OK ニュース[株探]: 4件",
     "OK TDnet取得: 好材料決算=4件 / 月次=12件"
   ],
   "breadth": {
