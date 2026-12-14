@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v39)
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v40)
+- 相場ニュース：マクロ・日銀、世界情勢、日経、Bloomberg、株探＋Yahooから内容のわかる重要ニュースのみ厳選
 - TDnet（東証適時開示）から好材料決算・月次速報を直接取得し、PDF本文から具体的な数字を自動抜粋
-- 相場ニュース：日経・株探・Bloomberg・Reuters・Yahoo!ファイナンスの5ソース統合（内容不明なまとめ記事を除外）
 - Playwright (Chromium) により地合い全10指標＋投資部門別売買（海外投資家〜証券自己）を正確に抽出
 - 大量保有・各種東証プライムランキング（全％補完）
 """
@@ -479,7 +479,7 @@ def fetch_with_playwright_indicators():
     except Exception as e:
         log_diag(f"WARN Playwright全体失敗: {e}")
 
-    log_diag(f"OK Playwright地合い指標取得(v39): {list(out.keys())}")
+    log_diag(f"OK Playwright地合い指標取得(v40): {list(out.keys())}")
     return out, topix_pw
 
 
@@ -587,7 +587,6 @@ def summarize_tdnet_pdf(pdf_text: str, mode: str = "earnings") -> tuple:
         summary = " / ".join(picked)
         return (summary[:120] + "…") if len(summary) > 120 else summary, yoy
 
-    # earnings モード
     picked = []
     for ln in lines:
         if re.search(r"\d", ln) and any(k in ln for k in ("上方修正", "増配", "配当", "上限", "取得価額", "億円", "百万円", "営業利益", "経常利益", "純利益", "%")):
@@ -635,7 +634,6 @@ def fetch_tdnet_disclosures(now_jst: datetime):
             if not code or len(code) != 4:
                 continue
 
-            # 1. 好材料決算候補（上方修正・増配・自社株買い）
             tags = []
             if any(k in title for k in ("上方修正", "増額", "業績予想の修正")):
                 tags.append("上方修正")
@@ -660,7 +658,6 @@ def fetch_tdnet_disclosures(now_jst: datetime):
                 })
                 continue
 
-            # 2. 月次速報候補
             if any(k in title for k in ("月次", "既存店", "売上高", "売上速報", "営業概況")) and not any(ng in title for ng in ("訂正", "説明資料")):
                 seen_urls.add(pdf_url)
                 monthly_cands.append({
@@ -672,10 +669,8 @@ def fetch_tdnet_disclosures(now_jst: datetime):
                     "url": pdf_url,
                 })
 
-    # PDFから具体的な数字を抜粋＋時価総額・株価補完（並列実行）
     def enrich_earning(item):
         pdf_txt = extract_pdf_text(item["url"], max_pages=2)
-        # 「業績予想の修正」で本文が下方修正のみなら除外フラグ
         if "業績予想の修正" in item["title"] and "上方修正" not in item["title"]:
             if any(w in pdf_txt for w in ("下方修正", "減額")) and not any(w in pdf_txt for w in ("上方修正", "増額")):
                 return None
@@ -708,13 +703,16 @@ def fetch_tdnet_disclosures(now_jst: datetime):
     return final_e, enriched_m
 
 
-# --- 複数ソース相場ニュース（内容不明なまとめ記事を除外） ---
+# --- 複数ソース相場ニュース（マクロ経済・世界情勢・超大型ニュースを優先、手口やまとめ記事を除外） ---
 
 NEWS_EXCLUDE_KEYWORDS = (
     "話題株ピックアップ", "【夕刊】", "【朝刊】", "【昼刊】", "【特集】",
     "動いた株・できた株", "本日の【", "明日の", "今週の", "来週の",
     "ダイジェスト", "まとめ", "一覧", "ランキング", "スケジュール",
     "注目トピックス", "材料株", "前場の注目", "後場の注目",
+    "225オプション", "225先物", "先物ミニ", "手口情報", "権利行使価格",
+    "ウエルスアドバイザー", "出来高変化率", "PTS", "銘柄レーダー",
+    "きょうの株価材料", "テクニカル", "レーティング", "目標株価",
 )
 
 
@@ -723,17 +721,18 @@ def is_informative_headline(title: str) -> bool:
         return False
     if any(ng in title for ng in NEWS_EXCLUDE_KEYWORDS):
         return False
-    if title.count("、") >= 3 and not re.search(r"(\d|円|%|増|減|高|安|上|下|修正|増配|自社株|利上げ|利下げ|決算)", title):
+    if title.count("、") >= 3 and not re.search(r"(\d|円|%|増|減|高|安|上|下|修正|増配|自社株|利上げ|利下げ|決算|金利|関税)", title):
         return False
     return True
 
 
 def fetch_multi_source_news(yahoo_news):
     sources = [
-        ("日経", "site:nikkei.com (日経平均 OR 東証 OR 決算 OR 増配 OR 自社株買い) when:2d", 7),
-        ("株探", "site:kabutan.jp (日経平均 OR 上方修正 OR 増配 OR 自社株買い OR 急伸 OR 急落) when:2d", 7),
-        ("Bloomberg", "site:bloomberg.co.jp (日本株 OR 日経平均 OR 東証 OR 円相場 OR 日銀) when:2d", 6),
-        ("Reuters", "site:jp.reuters.com (東京株式 OR 日経平均 OR 東証 OR マーケット) when:2d", 5),
+        ("マクロ・日銀", "site:bloomberg.co.jp OR site:jp.reuters.com (日銀 OR FRB OR FOMC OR 利上げ OR 利下げ OR CPI OR GDP OR 金利 OR 為替) when:2d", 6),
+        ("世界情勢", "site:nikkei.com OR site:jp.reuters.com OR site:bloomberg.co.jp (関税 OR トランプ OR 中国経済 OR 中東 OR ウクライナ OR G20 OR 米国株) when:2d", 6),
+        ("日経", "site:nikkei.com (日経平均 OR 東証 OR 決算 OR 増配 OR 自社株買い OR M&A OR 半導体 OR AI) when:2d", 6),
+        ("Bloomberg", "site:bloomberg.co.jp (日本株 OR 日経平均 OR トヨタ OR ソフトバンク OR ソニー OR エヌビディア OR 大型買収) when:2d", 5),
+        ("株探", "site:kabutan.jp (日経平均 OR 上方修正 OR 増配 OR 自社株買い) when:2d", 4),
     ]
     now_jst = datetime.now(JST)
     collected = []
@@ -805,7 +804,7 @@ def fetch_multi_source_news(yahoo_news):
             "_ts": ts,
         })
         y_count += 1
-        if y_count >= 5:
+        if y_count >= 3:
             break
 
     collected.sort(key=lambda x: x.get("_ts", 0.0), reverse=True)
@@ -1152,7 +1151,6 @@ def main():
     if not breadth and prev.get("breadth"):
         breadth = prev["breadth"]
 
-    # TDnet から好材料決算・月次速報を直接取得（PDF数字抜粋付き）
     tdnet_earnings, tdnet_monthly = fetch_tdnet_disclosures(now)
     good_earnings = tdnet_earnings if tdnet_earnings else fetch_yahoo_fallback_good_earnings()
     monthly = tdnet_monthly if tdnet_monthly else yahoo_monthly
@@ -1180,7 +1178,7 @@ def main():
     sentiment = compute_sentiment_indicators(nk, topix, breadth, high_total, low_total, prev.get("sentiment"), pw_ext)
 
     payload = {
-        "patchVersion": 39,
+        "patchVersion": 40,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -1201,7 +1199,7 @@ def main():
         payload["breadth"] = breadth
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {out_path} ({payload['updatedAt']}) v39 earnings={len(good_earnings)} monthly={len(monthly)} news={len(multi_news)}")
+    print(f"Saved {out_path} ({payload['updatedAt']}) v40 earnings={len(good_earnings)} monthly={len(monthly)} news={len(multi_news)}")
 
 
 if __name__ == "__main__":
