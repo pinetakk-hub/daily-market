@@ -1,8 +1,8 @@
 {
   "patchVersion": 39,
   "dateLabel": "2026年12月14日(月) の相場",
-  "updatedAt": "2026-12-14 18:07 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/14 18:07)",
+  "updatedAt": "2026-12-14 18:10 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/14 18:10)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.79",
-      "change": "+0.42",
-      "pct": 0.26,
+      "value": "161.84",
+      "change": "+0.47",
+      "pct": 0.29,
       "series": [
         161.44,
         161.42,
@@ -74,7 +74,7 @@
         161.58,
         161.65,
         161.72,
-        161.79
+        161.84
       ]
     }
   ],
@@ -1643,15 +1643,9 @@
       "source": "株探"
     },
     {
-      "time": "14:11",
-      "title": "【日経】東証14時 日経平均は上昇一服 5万9000円接近で戻り待ちの売り",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5wSjF5Y1c4S2FySEVTRGpXa2NBdlJZY083M0hBQ0dYMVRXMlFTUEtzSWsyVTY4c1JscHVhdnQ3b0xwalBqNFNLRlZXRWdBbmhnZW9KaFRZREdsOU5ZRUh3eXpoZ2daazUwTjBSeA?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "12:32",
-      "title": "【株探】東京株式（後場寄り付き）＝日経平均株価は前場終値比で伸び悩む",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9oeWZESHdyajVnVHFQNVJxRXpQT245WTNONHplWXBpamFodFdCTUFKWmNpSWtWaXFDSDB3bEFSbFJUUDF4NG9fMVhjMkk1OHpEMTJfTk9jektsdVRVd0tETg?oc=5",
+      "time": "12:28",
+      "title": "【株探】日経平均は大幅反発、アドバンテとファーストリテの2銘柄で約415円押し上げ",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE04RThyTmpDUldvY1Y4b3FySDQ2Q25TaWk2S1p3UWcxelMyWTN5MGUwNl9EWjk3RU55MXJPR1g2U244OENlSjFTSXl4Q3JSa3FRU3djX0pWRmczM19qczhOMDJn?oc=5",
       "source": "株探"
     },
     {
@@ -1679,9 +1673,9 @@
       "source": "日経"
     },
     {
-      "time": "10:01",
-      "title": "【株探】10時の日経平均は1200円高の5万8765円、アドテストが216.83円押し上げ",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1fQ1BvRFlHVkFmYlE3VGQ4OVFkTEprSGFSUk5hQ3h4ZlZfOTd6U3Z2UTlTVDdCRzk4YlhXTWd1RE1ueUl1RDVNUExXdDY1SnJEUmVkTHVTMk1oQ1JETTh3eA?oc=5",
+      "time": "10:08",
+      "title": "【株探】オービスは急伸、27年10月期大幅増益・増配へ",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5lOWxYN0FRTDFIMldnZlliYWNmMDRnN19vX2FMUXZERFdKUWlzdzdSRWtfeDhoWVhZUHdmRUpibzhDWFlWMklCNmtfRHlENzdCWkdQSUc5NFJZSmd4N3JRVw?oc=5",
       "source": "株探"
     },
     {
@@ -1703,6 +1697,12 @@
       "source": "株探"
     },
     {
+      "time": "05:00",
+      "title": "【日経】日経平均7万円台回復にらむ 2027年の証券各社予想、非AIで利益成長",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MQmROSHVNQ0JJdGpnNmNBLTg2M0hqNGxFbnBlNnlaOXZaRlNjNnNMTWpPVnJEOXRjMUQ2X2ZCXzBjTFpSQi1WWTlIbjlMU09HUVd3RlJIQXlUOEZ2bWQ5MXoxRGxGbTdUTDdZUg?oc=5",
+      "source": "日経"
+    },
+    {
       "time": "12/13 09:15",
       "title": "【株探】【杉村富生の短期相場観測】 ─アクティビスト、自社株買いが市場を救う！",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE14M2tiQXQtbThXQWZVVkdUNXlkaEhKWXFCWFZfaW1MSm5oMWYzZTYzR2t4VmxsekhHTV9tS0lUS0dkbXJreUJhbV9aQjBlMWdfOXRkYlJlRG5UejMyRDhJcA?oc=5",
@@ -1715,15 +1715,15 @@
       "source": "Bloomberg"
     },
     {
-      "time": "12/02 20:30",
-      "title": "【Bloomberg】CTFRF10Y Analysis - ﾌﾗﾝｽ国債 - Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE80VXA5ZHFXN0E0Qk4tWktzY2F3TkVob0ktWWNzRXJmVUIzSlVLczdwcC0xVEJ1ekduMEhBQzNXdXYzVnRxajRuYVk2bTlacVlXbnRGcnE2V1Iydw?oc=5",
+      "time": "03/31 03:25",
+      "title": "【Bloomberg】JAPANESE YEN (JPY) Spot Rate",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1PbjNHVVlsZ0xVZ1pZVVdfdGoweEJiR1poZF90RVc1Y1llOTkwOGZYWmFkcTFBdVBlTHMyUDh0bUlKcEp3MHNFWVNuT1RMTV9ZbW1B?oc=5",
       "source": "Bloomberg"
     },
     {
-      "time": "04/21 03:44",
-      "title": "【Bloomberg】Gold (XAU) Spot Rate",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5yTnl5dm5xcmhSOWFRSmxuWDI5ZkRzOWs5bDFTdkxjaFdkUjhVMDFPSzVHYXVTZVB1NUd6c2RtSFQyV3BrYng3akxwaG1mM1dZNjV3?oc=5",
+      "time": "03/23 09:02",
+      "title": "【Bloomberg】ML: ﾐｼｭﾗﾝ Stock Price Quote - EN Paris - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5iVFBVaktxVVpnWFJ0Ynd1NkMzV0ZvTkFJeGhkR1h6U1NFbnlHMEYwMVhKYTYxbFVSajdlNzRDS1FTYTA3dW5Uc1dvTFFYQWxH?oc=5",
       "source": "Bloomberg"
     },
     {
@@ -1750,7 +1750,7 @@
     "OK Playwright地合い指標取得(v39): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 58,683.56 (+1,118.95 / +1.94%)",
     "OK YahooAPI[東証グロース250ETF]: 549.00 (+11.70 / +2.18%)",
-    "OK YahooAPI[ドル / 円]: 161.79 (+0.42 / +0.26%)",
+    "OK YahooAPI[ドル / 円]: 161.84 (+0.47 / +0.29%)",
     "OK ニュース[日経]: 7件",
     "OK ニュース[株探]: 7件",
     "OK ニュース[Bloomberg]: 6件",
