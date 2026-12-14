@@ -1,8 +1,8 @@
 {
-  "patchVersion": 38,
+  "patchVersion": 39,
   "dateLabel": "2026年12月14日(月) の相場",
-  "updatedAt": "2026-12-14 17:30 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/14 17:30)",
+  "updatedAt": "2026-12-14 17:56 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/14 17:56)",
   "indices": [
     {
       "code": "0000",
@@ -58,23 +58,23 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.72",
-      "change": "+0.35",
-      "pct": 0.22,
+      "value": "161.78",
+      "change": "+0.41",
+      "pct": 0.25,
       "series": [
         161.44,
-        161.41,
         161.42,
         161.48,
-        161.4,
-        161.38,
-        161.39,
-        161.38,
-        161.43,
-        161.4,
         161.41,
-        161.5,
-        161.72
+        161.39,
+        161.41,
+        161.4,
+        161.44,
+        161.58,
+        161.58,
+        161.65,
+        161.72,
+        161.78
       ]
     }
   ],
@@ -646,29 +646,163 @@
   ],
   "goodEarnings": [
     {
-      "code": "",
-      "name": "レーティング日報【最上位を継続+目標株価",
+      "code": "6134",
+      "name": "ＦＵＪＩ",
+      "tags": [
+        "自社株買い"
+      ],
+      "time": "16:00",
+      "title": "ＦＵＪＩ：自己株式の消却完了に関するお知らせ",
+      "detail": "（2） 消却した株式の総数 1,921,500株（ 発行済株式総数（自己株式を除く）に対する割合 2.18%）",
+      "url": "https://www.release.tdnet.info/inbs/140120261210594296.pdf",
+      "marketCap": 494206000000.0,
+      "marketCapLabel": "4,942億円",
+      "price": "5,052.0",
+      "pct": 2.98
+    },
+    {
+      "code": "8392",
+      "name": "大分銀",
+      "tags": [
+        "自社株買い"
+      ],
+      "time": "12:00",
+      "title": "大分銀：自己株式の消却完了に関するお知らせ",
+      "detail": "（消却前の発行済株式総数に対する割合1.52%）",
+      "url": "https://www.release.tdnet.info/inbs/140120261211594960.pdf",
+      "marketCap": 162037000000.0,
+      "marketCapLabel": "1,620億円",
+      "price": "2,065.0",
+      "pct": 0.49
+    },
+    {
+      "code": "4919",
+      "name": "ミルボン",
+      "tags": [
+        "自社株買い"
+      ],
+      "time": "17:40",
+      "title": "ミルボン：自己株式の消却に関するお知らせ",
+      "detail": "（消却前の発行済株式総数に対する割合 1.68%）",
+      "url": "https://www.release.tdnet.info/inbs/140120261214595837.pdf",
+      "marketCap": 122761000000.0,
+      "marketCapLabel": "1,228億円",
+      "price": "3,800.0",
+      "pct": 1.2
+    },
+    {
+      "code": "9166",
+      "name": "Ｇ-ＧＥＮＤＡ",
       "tags": [
         "上方修正"
       ],
-      "time": "17:00",
-      "title": "レーティング日報【最上位を継続+目標株価を増額】　(12月14日) 17:00 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/cee884ae849185eb00fe1e0e218ad27796fad399",
-      "marketCap": 0.0,
-      "marketCapLabel": "",
-      "price": "",
-      "pct": 0.0
+      "time": "15:30",
+      "title": "Ｇ-ＧＥＮＤＡ：通期業績予想の修正に関するお知らせ",
+      "detail": "なお、2026年3月 12日に公表いたしました配当予想につきましては、変更はありません。 / 調整後 EBITDA 30,000 24,000 ▲6,000 ▲20.0% 22,844",
+      "url": "https://www.release.tdnet.info/inbs/140120261214595968.pdf",
+      "marketCap": 109517000000.0,
+      "marketCapLabel": "1,095億円",
+      "price": "581.0",
+      "pct": 6.02
     }
   ],
   "activistHoldings": [],
   "monthlyReports": [
     {
-      "code": "----",
-      "name": "丸千代山岡家-急落　11月既存店売上高3.4%増",
-      "period": "11:24 配信",
-      "yoyPct": 3.4,
-      "summary": "丸千代山岡家-急落　11月既存店売上高3.4%増　前月比では伸び率鈍化〔DZH 個別株情報〕 11:24 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/bf44c6afa5d63ec6a2507d1d00d5c170bbbb868d"
+      "code": "2764",
+      "name": "ひらまつ",
+      "period": "17:00 TDnet",
+      "yoyPct": 0.0,
+      "summary": "ひらまつＩＲレポート（月次売上速報）｜2026 年 11 月度の月次売上（単体）の昨年対比増減率速報を、以下のとおりお知らせいたします。 / 2027 年3月期（2026 年4月～2027 年3月） 前年同月比（%）",
+      "url": "https://www.release.tdnet.info/inbs/140120261214596384.pdf"
+    },
+    {
+      "code": "3276",
+      "name": "ＪＰＭＣ",
+      "period": "16:00 TDnet",
+      "yoyPct": 0.0,
+      "summary": "2026年12月期 11月度月次情報",
+      "url": "https://www.release.tdnet.info/inbs/140120261214596083.pdf"
+    },
+    {
+      "code": "7177",
+      "name": "ＧＭＯＦＨＤ",
+      "period": "15:31 TDnet",
+      "yoyPct": 0.0,
+      "summary": "2026年11月の月次業績（速報）に関するお知らせ",
+      "url": "https://www.release.tdnet.info/inbs/140120261214596197.pdf"
+    },
+    {
+      "code": "2305",
+      "name": "スタジオアリス",
+      "period": "15:30 TDnet",
+      "yoyPct": 0.0,
+      "summary": "2026年11月の月次売上高等について｜2026年11月の月次売上高等について / 1.2026年11月の売上高・前年同月比（個別）",
+      "url": "https://www.release.tdnet.info/inbs/140120261124584575.pdf"
+    },
+    {
+      "code": "3179",
+      "name": "シュッピン",
+      "period": "15:30 TDnet",
+      "yoyPct": 0.0,
+      "summary": "2026年11月度月次情報のお知らせ｜2026年11月度 前年同月比（前月比）（注）1 / 売上高 2,978百万円 63.6%",
+      "url": "https://www.release.tdnet.info/inbs/140120261214596037.pdf"
+    },
+    {
+      "code": "3923",
+      "name": "ラクス",
+      "period": "15:30 TDnet",
+      "yoyPct": 0.0,
+      "summary": "2027年3月期月次売上高（11月度）のお知らせ｜2027年3月期月次売上高（11月度）のお知らせ / 2027年3月期の月次売上高（11月度）を下記の通りお知らせいたします。",
+      "url": "https://www.release.tdnet.info/inbs/140120261210594785.pdf"
+    },
+    {
+      "code": "556A",
+      "name": "Ｇ-犬猫生活",
+      "period": "15:30 TDnet",
+      "yoyPct": 0.0,
+      "summary": "2027年4月期　月次売上高及び自社EC定期会員数の対前年同月比に関するお知らせ｜2027年4月期 月次売上高及び自社 EC定期会員数の対前年同月比に関するお知らせ / 当社の 2027年4月期の月次売上高及び自社 EC定期会員数の対前年同月比について、下記のとおり",
+      "url": "https://www.release.tdnet.info/inbs/140120261207592790.pdf"
+    },
+    {
+      "code": "5888",
+      "name": "Ｇ-ダイワサイクル",
+      "period": "15:30 TDnet",
+      "yoyPct": 8.8,
+      "summary": "2027年1月期 11月度 売上速報に関するお知らせ｜2027年1月期11月度 売上速報に関するお知らせ / 1.2027年1月期 売上高 前年同月比（直営店のみ）",
+      "url": "https://www.release.tdnet.info/inbs/140120261214595788.pdf"
+    },
+    {
+      "code": "7685",
+      "name": "Ｇ-ＢＵＹＳＥＬＬ",
+      "period": "15:30 TDnet",
+      "yoyPct": 0.0,
+      "summary": "2026年11月セグメント別月次に関するお知らせ｜前年比 154% 148% 141% 127% 136% 116% 135% / 前年比 134% 161% 133% 139% 113%",
+      "url": "https://www.release.tdnet.info/inbs/140120261214596198.pdf"
+    },
+    {
+      "code": "7524",
+      "name": "マルシェ",
+      "period": "15:00 TDnet",
+      "yoyPct": 0.0,
+      "summary": "2026年11月度の月次料飲売上状況について｜(注) 1.「料飲売上」は、弊社の直営店舗での売上高を示しております。 / 2.「既存店」は、オープン月を含め 13ヶ月以上営業している店舗を示しております。",
+      "url": "https://www.release.tdnet.info/inbs/140120261214596173.pdf"
+    },
+    {
+      "code": "2991",
+      "name": "ランドネット",
+      "period": "14:00 TDnet",
+      "yoyPct": 0.0,
+      "summary": "2026年11月度　月次業績速報｜当社の不動産売買事業における2026年11月の取引件数は708件、業績は102億円(前年同月比で / +20%)となりました。",
+      "url": "https://www.release.tdnet.info/inbs/140120261214596064.pdf"
+    },
+    {
+      "code": "8705",
+      "name": "日産証券グループ",
+      "period": "11:30 TDnet",
+      "yoyPct": 0.0,
+      "summary": "2026年11月の月次業績等（速報）に関するお知らせ",
+      "url": "https://www.release.tdnet.info/inbs/140120261125586234.pdf"
     }
   ],
   "topGainers": [
@@ -1461,52 +1595,40 @@
   ],
   "news": [
     {
-      "time": "17:25",
-      "title": "【Yahoo】欧米為替見通し:ドル・円は伸び悩みか、ドル買い継続も米インフレ圧力を注視 17:25 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/d0e96399c0fe80309dc9ff17c6d06c7033771b1b",
+      "time": "17:54",
+      "title": "【Yahoo】225オプション・コール（期近・12月14日・権利行使価格5万9500円） 17:54 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/b16a8b858710195a7baec418504809f5a4f5f5b5",
       "source": "Yahoo"
     },
     {
-      "time": "17:21",
-      "title": "【Yahoo】東京為替:ドル・円は小じっかり、午後は堅調 17:21 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/9495db888b3df7f8de5a6d920d250938229db7eb",
+      "time": "17:54",
+      "title": "【Yahoo】225オプション・プット（期近・12月14日・権利行使価格5万8000円） 17:54 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/49430c75fe9142b55744ac63d0bb272bfa0d1498",
       "source": "Yahoo"
     },
     {
-      "time": "17:14",
-      "title": "【Yahoo】〔ソウル株式〕反発＝米株上昇で押し目買い（14日） 17:14 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/536b9faf88427ea0fde2e63d2d1b4b755ab11f41",
+      "time": "17:53",
+      "title": "【Yahoo】225先物ミニ・日々手口情報（期近・12月14日） 17:53 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/d25c80c1fe6cbe4e3fd2ca32c06baaecdbc34687",
       "source": "Yahoo"
     },
     {
-      "time": "17:05",
-      "title": "【株探】★本日の【サプライズ決算】速報 (12月14日)",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5MbV93REkzeGFPSnJJUjhUY1ZidllxdjFOQUZ5WHVMVlFDM2V0ajRkczB2RWZzcjBWOVNuYXJGeGR3aGIwN1pNdXZFMVROcHBRMXFCTnFydDY5b2tvejQ0TQ?oc=5",
+      "time": "17:52",
+      "title": "【Yahoo】225先物ラージ・日々手口情報（期近・12月14日） 17:52 ウエルスアドバイザー",
+      "url": "https://finance.yahoo.co.jp/news/detail/589711cce6fe328aff14f41f2e4910472a864174",
+      "source": "Yahoo"
+    },
+    {
+      "time": "17:51",
+      "title": "【Yahoo】アジア株市況-上海総合指数は反発　当局の市場安定化方針を好感 17:51 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/ab33d77cdedab87c37add5034553491a273e5185",
+      "source": "Yahoo"
+    },
+    {
+      "time": "16:59",
+      "title": "【株探】【↑】日経平均 大引け｜ 大幅反発、AI・半導体関連中心に切り返す (12月14日)",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4zb01rRDRuTmVsM1VNbnZScEVYR1ZYeFV1bTJmLU5HZ20zYlJrRUpMRDQ2X1UzekU4S1ZON291c2R4dHd4VDFIQk1mcmNUSzVDMG1fNG9fVTBEYnBrV0pmSQ?oc=5",
       "source": "株探"
-    },
-    {
-      "time": "17:13",
-      "title": "【Yahoo】大引け:買い一巡後はレンジ内でのもみ合い推移/先物ＯＰ市場ウォッチ 17:13 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/d4f456a9cbe5ff332bdfc37172ef0eb999725503",
-      "source": "Yahoo"
-    },
-    {
-      "time": "17:10",
-      "title": "【Yahoo】東証グロ-ス指数は大幅反発、材料株や直近IPO、バイオ株などに物色散見/グロース市況 17:10 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/951a0797ca2c204f0b1d9d4f1e1c318668336846",
-      "source": "Yahoo"
-    },
-    {
-      "time": "17:03",
-      "title": "【Yahoo】〔東京外為〕ドル、161円台後半＝終盤、買いフローで強含む（14日午後5時） 17:03 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/f36694b044feb3c0f80ef6180b025b45074a68fd",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:33",
-      "title": "【日経】ソフトバンクG株が急反発 米オープンAIのIPO報道が追い風（14日の株式市場）",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE83eXJUbDJNOHJtU1lGT1lXMWVyNkRUd0VldU41YW5tbFFubnJ3dFVvT0poLS1YZEM2S1VVOHljZkNoQ2FwVXB5bjE3WEp4TmNWMVU0cThpeFRwS0lseFdUeFpQMmJVM243SDEweg?oc=5",
-      "source": "日経"
     },
     {
       "time": "15:54",
@@ -1515,28 +1637,16 @@
       "source": "日経"
     },
     {
-      "time": "15:46",
-      "title": "【株探】話題株ピックアップ【夕刊】（3）:オービス、カルナバイオ、アンビスＨＤ",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBWQjVDWlJsUjVIeUZlc2t4RXhqTUljOWFJMGExMFl0eVA4dGUza0U1ZWRtZE1hcFA3emE3VjhTMlVxNkZoZkV2LWR4N1l1eXp5SHc?oc=5",
+      "time": "15:32",
+      "title": "【株探】日経平均14日大引け＝反発、1118円高の5万8683円",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5lNl9qZ2h0ZnRoWVZpUGswYVRXVldQei1hOE9iaHd5ZWVYcUc1WmdzNS02TVE3RlNtOUZ5OUMzSS1kQllZNG1IbXpNMnhJYmpvN2c?oc=5",
       "source": "株探"
     },
     {
-      "time": "15:44",
-      "title": "【株探】話題株ピックアップ【夕刊】（2）:東名、ＪＥＨ、ビジョン",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5CV19TZFJlZzV3MzdfcTRLc3hFMUhXY2t4R2pfb0RFZGdDQ19xdjBhdzlTODNBMFFESnVyY1RkWkloaVVOdVQ4SHFRaEJCNTFDSzJNZXdOblUxbnRNTEc4aQ?oc=5",
+      "time": "12:28",
+      "title": "【株探】日経平均は大幅反発、アドバンテとファーストリテの2銘柄で約415円押し上げ",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE04RThyTmpDUldvY1Y4b3FySDQ2Q25TaWk2S1p3UWcxelMyWTN5MGUwNl9EWjk3RU55MXJPR1g2U244OENlSjFTSXl4Q3JSa3FRU3djX0pWRmczM19qczhOMDJn?oc=5",
       "source": "株探"
-    },
-    {
-      "time": "15:42",
-      "title": "【株探】話題株ピックアップ【夕刊】（1）:ＪＣＲファ、東電ＨＤ、Ｄガレージ",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9PWTM5WHVjaHludUYweTZXd2R6QnZjV3BieC1WaEgzbXRVTjdjOVN2eGU4RDZlb0dBWDJ2TDY4dWwyS29ORE5CbEdEdmJWdDJhME1vR1ZCa0ZaZXoxd1pNMw?oc=5",
-      "source": "株探"
-    },
-    {
-      "time": "13:55",
-      "title": "【日経】半導体、「セミコン」盛況も株式市場と温度差 投資家関心は28年以降",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9nNndySlN5VVRqb0h4VVAyTmExM0djczZoX3JEYkRXTzU4R2pkQTNwbUZYWUdrYkpPdVFRUmNPNWl4S0JGMTB2RGIzWXM3THFiUEFMRlVpc2F3VWwtczF3RFFLdldrRFhPcHc0ZA?oc=5",
-      "source": "日経"
     },
     {
       "time": "12:02",
@@ -1557,15 +1667,45 @@
       "source": "日経"
     },
     {
+      "time": "11:39",
+      "title": "【日経】日経平均前引け 反発 1207円高の5万8771円",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE04MFdNWDY0VzJGV2NzN0xOd05TajJCSUlhSkprT0Y4SEZUbDBQNmR2RXVQV2JPNGxOamUtS3ZTSUJBVV9OdmJTN3BaLWdQcWxsVnV6UGhlbktWQ05ISGdlVkRtbFo2a1NvM1Y1Tg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "10:08",
+      "title": "【株探】オービスは急伸、27年10月期大幅増益・増配へ",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5lOWxYN0FRTDFIMldnZlliYWNmMDRnN19vX2FMUXZERFdKUWlzdzdSRWtfeDhoWVhZUHdmRUpibzhDWFlWMklCNmtfRHlENzdCWkdQSUc5NFJZSmd4N3JRVw?oc=5",
+      "source": "株探"
+    },
+    {
+      "time": "09:09",
+      "title": "【日経】日経平均、反発で始まる 一時900円高 米ハイテク株高が支え",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1GMThBcUREQzU2SzJfSGMyQU5iZmdXMUxUVVZocmJxSVN1aVN3TEpIZGZVV0JVamgxNVBoaTZqYU9ZOU1VejhBam0yTVN6cWZ5c2NNN2pDbS1QRVFBYmk5dThCd3ljZG45LUVXTQ?oc=5",
+      "source": "日経"
+    },
+    {
       "time": "07:47",
       "title": "【株探】伊藤智洋が読む「日経平均株価・短期シナリオ」 (12月14日記）",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBDcG9OZktRd2pQNThkbm5CdnlmQWE4UU80NEtNUWVfUG9Ta25sbWRiTEJ0c0t6MUNFdUZOOFNJZzU5cGc1UllZQ1oySGdUc2R5dzlMVm9iZnp6TFh0d2tsSg?oc=5",
       "source": "株探"
     },
     {
-      "time": "07:30",
-      "title": "【株探】今朝の注目ニュース！ ★リッジアイ、オービス、菊池製作などに注目！",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE00bXA0YV94LXRMczdHY2h2M1JiQUtoWTFnT3RMTDFBMXZuNGV6WUMwLWhqQTlUZi16LXFtZllfek4wMWZxcm1ULUtsb2VmV3o4b2pzYjVsM25MLXpJeGxUXw?oc=5",
+      "time": "06:55",
+      "title": "【株探】シカゴ日経平均先物 大取終値比 810円高 （12月11日）",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5PcVZtNERuamhFRnBESGxzaEQxLXYxR01TemVwaFBUZExPT1FIOVBlUE45M2c2SGhPTzMyYVAyUGlzdUtqUVVTU0hOUENkY3YyeXMxRTNialVQbmZDaE9Xag?oc=5",
+      "source": "株探"
+    },
+    {
+      "time": "05:00",
+      "title": "【日経】日経平均7万円台回復にらむ 2027年の証券各社予想、非AIで利益成長",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MQmROSHVNQ0JJdGpnNmNBLTg2M0hqNGxFbnBlNnlaOXZaRlNjNnNMTWpPVnJEOXRjMUQ2X2ZCXzBjTFpSQi1WWTlIbjlMU09HUVd3RlJIQXlUOEZ2bWQ5MXoxRGxGbTdUTDdZUg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "12/13 09:15",
+      "title": "【株探】【杉村富生の短期相場観測】 ─アクティビスト、自社株買いが市場を救う！",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE14M2tiQXQtbThXQWZVVkdUNXlkaEhKWXFCWFZfaW1MSm5oMWYzZTYzR2t4VmxsekhHTV9tS0lUS0dkbXJreUJhbV9aQjBlMWdfOXRkYlJlRG5UejMyRDhJcA?oc=5",
       "source": "株探"
     },
     {
@@ -1587,9 +1727,9 @@
       "source": "Bloomberg"
     },
     {
-      "time": "06/02 11:14",
-      "title": "【Bloomberg】KOSPI Quote - 韓国総合株価指数 - Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1RX3pacElQQUdWOERDR182SGwydFBaNWZKN05qVGZZX1hISmlmeTVqcjdGOExlWDk0ZlJycDhzenp5QUlib3VYU1JpUi1qekZpRHFGYnctYnlaNlhuUUNRM3FXQ2t0ZTVi?oc=5",
+      "time": "03/31 03:25",
+      "title": "【Bloomberg】JAPANESE YEN (JPY) Spot Rate",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1PbjNHVVlsZ0xVZ1pZVVdfdGoweEJiR1poZF90RVc1Y1llOTkwOGZYWmFkcTFBdVBlTHMyUDh0bUlKcEp3MHNFWVNuT1RMTV9ZbW1B?oc=5",
       "source": "Bloomberg"
     },
     {
@@ -1607,14 +1747,15 @@
   ],
   "diagnostics": [
     "OK 投資部門別(2026/12/04): [{'name': '海外投資家', 'valueOku': -5957}, {'name': '個人', 'valueOku': -3339}, {'name': '投資信託', 'valueOku': -2601}, {'name': '信託銀行', 'valueOku': -3674}, {'name': '証券自己', 'valueOku': 1072}]",
-    "OK Playwright地合い指標取得(v38): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
+    "OK Playwright地合い指標取得(v39): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 58,683.56 (+1,118.95 / +1.94%)",
     "OK YahooAPI[東証グロース250ETF]: 549.00 (+11.70 / +2.18%)",
-    "OK YahooAPI[ドル / 円]: 161.72 (+0.35 / +0.22%)",
-    "OK ニュース[日経]: 6件",
-    "OK ニュース[株探]: 6件",
+    "OK YahooAPI[ドル / 円]: 161.78 (+0.41 / +0.25%)",
+    "OK ニュース[日経]: 7件",
+    "OK ニュース[株探]: 7件",
     "OK ニュース[Bloomberg]: 6件",
-    "OK ニュース[Reuters]: 0件"
+    "OK ニュース[Reuters]: 0件",
+    "OK TDnet取得: 好材料決算=4件 / 月次=12件"
   ],
   "breadth": {
     "advancers": 1323,
