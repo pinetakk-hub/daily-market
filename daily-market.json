@@ -1,8 +1,8 @@
 {
-  "patchVersion": 36,
+  "patchVersion": 38,
   "dateLabel": "2026年12月14日(月) の相場",
-  "updatedAt": "2026-12-14 17:20 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/14 17:20)",
+  "updatedAt": "2026-12-14 17:30 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/14 17:30)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.69",
-      "change": "+0.32",
-      "pct": 0.2,
+      "value": "161.72",
+      "change": "+0.35",
+      "pct": 0.22,
       "series": [
         161.44,
         161.41,
@@ -74,7 +74,7 @@
         161.4,
         161.41,
         161.5,
-        161.69
+        161.72
       ]
     }
   ],
@@ -330,27 +330,6 @@
         -15.86
       ]
     },
-    "investorFlows": {
-      "date": "2026/12/04",
-      "items": [
-        {
-          "name": "個人",
-          "valueOku": 20
-        },
-        {
-          "name": "投資信託",
-          "valueOku": -5957
-        },
-        {
-          "name": "信託銀行",
-          "valueOku": -3674
-        },
-        {
-          "name": "事業法人",
-          "valueOku": -3339
-        }
-      ]
-    },
     "nikkeiVI": {
       "date": "2026-12-14",
       "value": 32.0,
@@ -504,6 +483,31 @@
       "value": 15.38,
       "change": 0.15,
       "prev": 15.23
+    },
+    "investorFlows": {
+      "date": "2026/12/04",
+      "items": [
+        {
+          "name": "海外投資家",
+          "valueOku": -5957
+        },
+        {
+          "name": "個人",
+          "valueOku": -3339
+        },
+        {
+          "name": "投資信託",
+          "valueOku": -2601
+        },
+        {
+          "name": "信託銀行",
+          "valueOku": -3674
+        },
+        {
+          "name": "証券自己",
+          "valueOku": 1072
+        }
+      ]
     }
   },
   "sectors": [
@@ -1457,111 +1461,160 @@
   ],
   "news": [
     {
+      "time": "17:25",
+      "title": "【Yahoo】欧米為替見通し:ドル・円は伸び悩みか、ドル買い継続も米インフレ圧力を注視 17:25 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/d0e96399c0fe80309dc9ff17c6d06c7033771b1b",
+      "source": "Yahoo"
+    },
+    {
+      "time": "17:21",
+      "title": "【Yahoo】東京為替:ドル・円は小じっかり、午後は堅調 17:21 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/9495db888b3df7f8de5a6d920d250938229db7eb",
+      "source": "Yahoo"
+    },
+    {
       "time": "17:14",
-      "title": "〔ソウル株式〕反発＝米株上昇で押し目買い（14日） 17:14 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/536b9faf88427ea0fde2e63d2d1b4b755ab11f41"
+      "title": "【Yahoo】〔ソウル株式〕反発＝米株上昇で押し目買い（14日） 17:14 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/536b9faf88427ea0fde2e63d2d1b4b755ab11f41",
+      "source": "Yahoo"
+    },
+    {
+      "time": "17:05",
+      "title": "【株探】★本日の【サプライズ決算】速報 (12月14日)",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5MbV93REkzeGFPSnJJUjhUY1ZidllxdjFOQUZ5WHVMVlFDM2V0ajRkczB2RWZzcjBWOVNuYXJGeGR3aGIwN1pNdXZFMVROcHBRMXFCTnFydDY5b2tvejQ0TQ?oc=5",
+      "source": "株探"
     },
     {
       "time": "17:13",
-      "title": "大引け:買い一巡後はレンジ内でのもみ合い推移/先物ＯＰ市場ウォッチ 17:13 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/d4f456a9cbe5ff332bdfc37172ef0eb999725503"
+      "title": "【Yahoo】大引け:買い一巡後はレンジ内でのもみ合い推移/先物ＯＰ市場ウォッチ 17:13 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/d4f456a9cbe5ff332bdfc37172ef0eb999725503",
+      "source": "Yahoo"
     },
     {
       "time": "17:10",
-      "title": "東証グロ-ス指数は大幅反発、材料株や直近IPO、バイオ株などに物色散見/グロース市況 17:10 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/951a0797ca2c204f0b1d9d4f1e1c318668336846"
+      "title": "【Yahoo】東証グロ-ス指数は大幅反発、材料株や直近IPO、バイオ株などに物色散見/グロース市況 17:10 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/951a0797ca2c204f0b1d9d4f1e1c318668336846",
+      "source": "Yahoo"
     },
     {
       "time": "17:03",
-      "title": "〔東京外為〕ドル、161円台後半＝終盤、買いフローで強含む（14日午後5時） 17:03 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/f36694b044feb3c0f80ef6180b025b45074a68fd"
-    },
-    {
-      "time": "17:02",
-      "title": "225ナイト・セッションは日中終値比120円高の59060円で開始/先物ＯＰ市場ウォッチ 17:02 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/69f0deaf8e2ae7e16e132cdac6e735c4ee66d26e"
-    },
-    {
-      "time": "16:59",
-      "title": "【↑】日経平均 大引け｜ 大幅反発、AI・半導体関連中心に切り返す (12月14日) 16:59 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/0ec8559b6b9f7a54ee2f3cd478fdfe5e12c440c3"
-    },
-    {
-      "time": "16:52",
-      "title": "AI関連株中心に買い戻しの動きが強まり、一時59000円台回復【クロージング】 16:52 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/92eef0311548d367c266b21debed4fe7f2edd8ce"
-    },
-    {
-      "time": "16:50",
-      "title": "明日の【信用規制・解除】銘柄 (14日大引け後 発表分) 16:50 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/439cd8376f255d55a67369e725bfd7fd15b62e06"
-    },
-    {
-      "time": "16:41",
-      "title": "空売り集計（14日）44.4%に低下　日経平均は反発 16:41 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/02f4a597676f5dcce75ed58a1de827402c062cee"
-    },
-    {
-      "time": "16:38",
-      "title": "＜マ-ケット日報＞　2026年12月14日 16:38 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/717f2a9893bfb0d1d1654af8b06d9dbcf6f09c6c"
-    },
-    {
-      "time": "16:35",
-      "title": "日経VI:大幅に低下、株価大幅高で警戒感が後退 16:35 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/cdce6e10d9d4fcbe7df68172a22c2df0e20025bb"
-    },
-    {
-      "time": "16:34",
-      "title": "〔香港外為〕ドル、午後3時現在161円57～61銭（14日） 16:34 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/3abd4209939bf3430a481ae2b3ab95ca7b89130d"
+      "title": "【Yahoo】〔東京外為〕ドル、161円台後半＝終盤、買いフローで強含む（14日午後5時） 17:03 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/f36694b044feb3c0f80ef6180b025b45074a68fd",
+      "source": "Yahoo"
     },
     {
       "time": "16:33",
-      "title": "[PTS]デイタイムセッション終了　15時30分以降の上昇878銘柄・下落1619銘柄（東証終値比） 16:33 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/c2fa217df4c8201551d84e5bbb4ba902f9de6cc0"
+      "title": "【日経】ソフトバンクG株が急反発 米オープンAIのIPO報道が追い風（14日の株式市場）",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE83eXJUbDJNOHJtU1lGT1lXMWVyNkRUd0VldU41YW5tbFFubnJ3dFVvT0poLS1YZEM2S1VVOHljZkNoQ2FwVXB5bjE3WEp4TmNWMVU0cThpeFRwS0lseFdUeFpQMmJVM243SDEweg?oc=5",
+      "source": "日経"
     },
     {
-      "time": "16:32",
-      "title": "明日の戦略-4桁上昇も買い一巡後は動意薄、上値追いには慎重姿勢 16:32 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/cee366558819a0efebefc4596fbd6a57f9fa0294"
+      "time": "15:54",
+      "title": "【日経】東証大引け 日経平均は反発 AI投資の持続性を警戒 売買代金は8カ月ぶり低水準",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5OdzMtazkzTWY5b0djWG82YUZuWXRSdU1RMjl6NjQyWjE1X1lQQlRrVVRRWDgwcmItQkhiS0JyNlo2M2dETXBnSThLbXdKNGhFNGJKN3VIWkFiN1J1dExBQjRWZHg2RF9FbXQ0UA?oc=5",
+      "source": "日経"
     },
     {
-      "time": "16:30",
-      "title": "今晩のＮＹ株の読み筋＝ハイテク株の動向やオラクル決算に注目 16:30 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/46f663be04c6f49b75520b1b3b8da551a3c3d2ca"
+      "time": "15:46",
+      "title": "【株探】話題株ピックアップ【夕刊】（3）:オービス、カルナバイオ、アンビスＨＤ",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBWQjVDWlJsUjVIeUZlc2t4RXhqTUljOWFJMGExMFl0eVA4dGUza0U1ZWRtZE1hcFA3emE3VjhTMlVxNkZoZkV2LWR4N1l1eXp5SHc?oc=5",
+      "source": "株探"
     },
     {
-      "time": "16:30",
-      "title": "東証グロース市場250指数先物概況:米半導体株高や国内長期金利安定で大幅反発/先物ＯＰ市場ウォッチ 16:30 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/98d6800ccec5c5ebedeb86ba240723042615ddff"
+      "time": "15:44",
+      "title": "【株探】話題株ピックアップ【夕刊】（2）:東名、ＪＥＨ、ビジョン",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5CV19TZFJlZzV3MzdfcTRLc3hFMUhXY2t4R2pfb0RFZGdDQ19xdjBhdzlTODNBMFFESnVyY1RkWkloaVVOdVQ4SHFRaEJCNTFDSzJNZXdOblUxbnRNTEc4aQ?oc=5",
+      "source": "株探"
     },
     {
-      "time": "16:30",
-      "title": "東証グロース市場250指数先物概況:米半導体株高や国内長期金利安定で大幅反発 16:30 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/81181db8873764726275c1670de5c85c22ea2177"
+      "time": "15:42",
+      "title": "【株探】話題株ピックアップ【夕刊】（1）:ＪＣＲファ、東電ＨＤ、Ｄガレージ",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9PWTM5WHVjaHludUYweTZXd2R6QnZjV3BieC1WaEgzbXRVTjdjOVN2eGU4RDZlb0dBWDJ2TDY4dWwyS29ORE5CbEdEdmJWdDJhME1vR1ZCa0ZaZXoxd1pNMw?oc=5",
+      "source": "株探"
     },
     {
-      "time": "16:27",
-      "title": "１４日の米国債券市場見通し＝上値は重いか 16:27 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/2f69247a085c50935ff241811aa7de89a81bc0f4"
+      "time": "13:55",
+      "title": "【日経】半導体、「セミコン」盛況も株式市場と温度差 投資家関心は28年以降",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9nNndySlN5VVRqb0h4VVAyTmExM0djczZoX3JEYkRXTzU4R2pkQTNwbUZYWUdrYkpPdVFRUmNPNWl4S0JGMTB2RGIzWXM3THFiUEFMRlVpc2F3VWwtczF3RFFLdldrRFhPcHc0ZA?oc=5",
+      "source": "日経"
     },
     {
-      "time": "16:18",
-      "title": "〔シドニー株式〕小幅続落＝金融株などが下げる（14日） 16:18 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/1364a499d82a9b5f38088a091fb7e0c285b28062"
+      "time": "12:02",
+      "title": "【日経】マイクロン株が高い、米時間外取引で 好決算期待の買いも",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9iVTZ6bFRpeUtBcnRPSURucDNNT1QyTjJ3aXg2X0wzNUNodzZZUXNWcU9FU2c0clFtQ1FqdGI3SWZoZklLQ1lDLWd0LUJtWFRPTzB0UzJHRnVuMzVobFZKMnFyX1YySmt2VklDUQ?oc=5",
+      "source": "日経"
     },
     {
-      "time": "16:17",
-      "title": "〔JPX貴金属〕金、NY高映し反発＝白金は先ぎり除き堅調（14日） 16:17 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/9b7d40834592e9a8cf4e3daf3ff2013bfd10d371"
+      "time": "11:58",
+      "title": "【日経】日経平均終値1118円高、AI株反発 キオクシアの信用買い残は重荷",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAxcVN3dldRWVNBWGxETmc3TjhrM2xzVjlMMm1pV2xJZHBBeFU2c0NrODB4bkxMVEhhVExaRTJMMXhaSkp2OEI0ZXRyUjl5Yi1uaUdNZmFnQkY4LWgxMmJxR1Y4ODE4aDF0N0d2Mw?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "11:50",
+      "title": "【日経】東証前引け 日経平均は反発 AI関連に買い戻し 日銀短観も支え",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9fWlFGaGRjNHFjdTJUWkpELVY2eElicTdwY1JTVW83OUU2TGowTFZFSjRqTWlvWW4yajl2WFNhZ0pNVXFkeS1RMzlfeWxKT0ZiUEcxNWNEaExBa2lrTXpvQzFGS29zdENjTlp0bg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "07:47",
+      "title": "【株探】伊藤智洋が読む「日経平均株価・短期シナリオ」 (12月14日記）",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBDcG9OZktRd2pQNThkbm5CdnlmQWE4UU80NEtNUWVfUG9Ta25sbWRiTEJ0c0t6MUNFdUZOOFNJZzU5cGc1UllZQ1oySGdUc2R5dzlMVm9iZnp6TFh0d2tsSg?oc=5",
+      "source": "株探"
+    },
+    {
+      "time": "07:30",
+      "title": "【株探】今朝の注目ニュース！ ★リッジアイ、オービス、菊池製作などに注目！",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE00bXA0YV94LXRMczdHY2h2M1JiQUtoWTFnT3RMTDFBMXZuNGV6WUMwLWhqQTlUZi16LXFtZllfek4wMWZxcm1ULUtsb2VmV3o4b2pzYjVsM25MLXpJeGxUXw?oc=5",
+      "source": "株探"
+    },
+    {
+      "time": "03/17 09:33",
+      "title": "【Bloomberg】ACWI Quote - iｼｪｱｰｽﾞMSCI ACWI ETF Fund - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5PbF94RlR4QV93N2lKTC01RUs1Rm9GUmpHWEpWTExDdDNrZ1RLbDlZd3d1QUFKcF80RHZkbWRsTlM4eFJFVjhKWnA1ZFZYNmgzOHhkZ09CaGk5VE5NTFoxLU5ZYTFrZkpsOWlZalVYN0dOTmRo?oc=5",
+      "source": "Bloomberg"
+    },
+    {
+      "time": "02/29 22:25",
+      "title": "【Bloomberg】04314243 Quote - 一歩先いく US ﾃｯｸ･ﾄｯﾌﾟ20ｲﾝﾃﾞ Fund - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5UdURfSmZiWGUwS2FldmNxT0UxdzdSV1NfQnFxVUpDWFk3dmhLV3JmdmdmS0VzRVRpVW9nQ3hnV245Sk43NFdUckpZbVE4QXVMZzNJRm1CZnA?oc=5",
+      "source": "Bloomberg"
+    },
+    {
+      "time": "04/23 20:31",
+      "title": "【Bloomberg】MGC/F: Millennium Group Corp Asia C Stock Price Quote - Bangkok - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9ScGktWEw1ZlVJRG1TemJ5M2l1YkJrTkROSWtiSnpMb09hTFk3VmVCbWw4MWtaTzhBeFdyT0hPUWtDci1FOUVWVTZncUtWVEotRGw5SQ?oc=5",
+      "source": "Bloomberg"
+    },
+    {
+      "time": "06/02 11:14",
+      "title": "【Bloomberg】KOSPI Quote - 韓国総合株価指数 - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1RX3pacElQQUdWOERDR182SGwydFBaNWZKN05qVGZZX1hISmlmeTVqcjdGOExlWDk0ZlJycDhzenp5QUlib3VYU1JpUi1qekZpRHFGYnctYnlaNlhuUUNRM3FXQ2t0ZTVi?oc=5",
+      "source": "Bloomberg"
+    },
+    {
+      "time": "03/23 09:02",
+      "title": "【Bloomberg】ML: ﾐｼｭﾗﾝ Stock Price Quote - EN Paris - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5iVFBVaktxVVpnWFJ0Ynd1NkMzV0ZvTkFJeGhkR1h6U1NFbnlHMEYwMVhKYTYxbFVSajdlNzRDS1FTYTA3dW5Uc1dvTFFYQWxH?oc=5",
+      "source": "Bloomberg"
+    },
+    {
+      "time": "03/23 08:49",
+      "title": "【Bloomberg】JPY to CNY Exchange Rate",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBSX3Q2Rk14YVdUbXhxRlp2V05iVnl6NjhNdFhqalN0UkhnVTNmc2xDQ0JXN05GVVVXdk1zZkZpS2FaQ085R3A3Y05iRURuZVpVdjl6WVMxTQ?oc=5",
+      "source": "Bloomberg"
     }
   ],
   "diagnostics": [
-    "OK Playwright地合い指標取得(v36): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
+    "OK 投資部門別(2026/12/04): [{'name': '海外投資家', 'valueOku': -5957}, {'name': '個人', 'valueOku': -3339}, {'name': '投資信託', 'valueOku': -2601}, {'name': '信託銀行', 'valueOku': -3674}, {'name': '証券自己', 'valueOku': 1072}]",
+    "OK Playwright地合い指標取得(v38): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 58,683.56 (+1,118.95 / +1.94%)",
     "OK YahooAPI[東証グロース250ETF]: 549.00 (+11.70 / +2.18%)",
-    "OK YahooAPI[ドル / 円]: 161.69 (+0.32 / +0.20%)"
+    "OK YahooAPI[ドル / 円]: 161.72 (+0.35 / +0.22%)",
+    "OK ニュース[日経]: 6件",
+    "OK ニュース[株探]: 6件",
+    "OK ニュース[Bloomberg]: 6件",
+    "OK ニュース[Reuters]: 0件"
   ],
   "breadth": {
     "advancers": 1323,
