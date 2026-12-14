@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v36)
-- Playwright (Chromium) ＋ colspan対応ヘッダー列名自動認識により、地合い全10指標＋投資部門別売買を正確に抽出
-- 百万円→億円の単位自動補正、NT倍率専用ページ(nt.php)対応
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v38)
+- 投資部門別売買（海外投資家・個人・投資信託・信託銀行・証券自己）の列ズレ・古いデータ残留を完全修正
+- 相場ニュース：日経・株探・Bloomberg・Reuters・Yahoo!ファイナンスの5ソース統合取得
+- Playwright (Chromium) により地合い全10指標を抽出
 - 大型株 好材料決算ピックアップ・大量保有・月次・各種東証プライムランキング（全％補完）
 """
 
 import json
 import re
 import time
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
+from email.utils import parsedate_to_datetime
 from pathlib import Path
+from urllib.parse import quote_plus
 
 import requests
 from bs4 import BeautifulSoup
@@ -52,7 +56,8 @@ def safe_get(url: str, sleep_sec: float = 0.35, timeout: int = 12, retries: int 
                 time.sleep(1.5)
                 continue
             res.raise_for_status()
-            if "json" not in (res.headers.get("Content-Type") or "").lower():
+            ctype = (res.headers.get("Content-Type") or "").lower()
+            if "json" not in ctype and "xml" not in ctype:
                 res.encoding = res.apparent_encoding or "utf-8"
             return res
         except Exception as e:
@@ -200,7 +205,6 @@ def fetch_daily_closes(symbol: str, range_str: str = "1y"):
 
 
 def find_col(headers, keywords, exclude=None):
-    """ヘッダー列名リストからキーワードに一致する列インデックスを返す"""
     exclude = exclude or []
     for idx, h in enumerate(headers):
         h_norm = h.replace(" ", "").replace(" ", "")
@@ -212,7 +216,6 @@ def find_col(headers, keywords, exclude=None):
 
 
 def fetch_with_playwright_indicators():
-    """Playwright (Chromium) でヘッダー自動認識しながら地合い全指標を取得"""
     out = {}
     topix_pw = None
     try:
@@ -223,10 +226,16 @@ def fetch_with_playwright_indicators():
 
     date_re = re.compile(r"^\d{2,4}[/-]\d{1,2}[/-]\d{1,2}|^\d{1,2}[/-]\d{1,2}")
 
-    def read_data_table(page, url: str):
+    def read_data_table(page, url: str, click_text: str = None):
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=20000)
-            page.wait_for_timeout(2200)
+            page.goto(url, wait_until="domcontentloaded", timeout=25000)
+            page.wait_for_timeout(2500)
+            if click_text:
+                try:
+                    page.get_by_text(click_text, exact=True).first.click(timeout=2000)
+                    page.wait_for_timeout(800)
+                except Exception:
+                    pass
             html = page.content()
             soup = BeautifulSoup(html, "html.parser")
             best_headers, best_rows = [], []
@@ -372,7 +381,7 @@ def fetch_with_playwright_indicators():
                     "series": [x["per"] for x in reversed(per_list[:40])],
                 }
 
-            # 5. NT倍率（専用ページ nt.php から直接取得）
+            # 5. NT倍率
             headers, rows, _ = read_data_table(page, "https://nikkei225jp.com/data/nt.php")
             nt_idx = find_col(headers, ["NT倍率", "NT"])
             tp_idx = find_col(headers, ["TOPIX"])
@@ -399,7 +408,7 @@ def fetch_with_playwright_indicators():
                     "prev": round(prev_nt, 2),
                 }
 
-            # 6. 信用残・信用評価損益率（sinyou.php）
+            # 6. 信用残・信用評価損益率
             headers, rows, _ = read_data_table(page, "https://nikkei225jp.com/data/sinyou.php")
             pl_idx = find_col(headers, ["評価損益", "損益率"])
             buy_idx = find_col(headers, ["買残", "買い残"], exclude=["前週比", "増減", "変化"])
@@ -443,22 +452,17 @@ def fetch_with_playwright_indicators():
                     "series": [x["pl"] for x in reversed(sy_list[:30])],
                 }
 
-            # 7. 投資部門別売買（shutai.php：colspan対応ヘッダー自動認識＋百万円→億円換算）
-            headers, rows, _ = read_data_table(page, "https://nikkei225jp.com/data/shutai.php")
+            # 7. 投資部門別売買（億円ボタンをクリックして5主体を確実に取得）
+            headers, rows, _ = read_data_table(page, "https://nikkei225jp.com/data/shutai.php", click_text="億円")
             if rows:
                 cur = rows[0]
-                col_map = [
-                    ("海外投資家", find_col(headers, ["海外", "外国", "外人", "外資"])),
-                    ("個人", find_col(headers, ["個人"])),
-                    ("投資信託", find_col(headers, ["投資信託", "投信"])),
-                    ("信託銀行", find_col(headers, ["信託銀行", "信託"], exclude=["投資信託"])),
-                    ("事業法人", find_col(headers, ["事業法人", "事業"])),
-                    ("証券自己", find_col(headers, ["証券自己", "証券", "自己"])),
-                ]
+                labels = ["海外投資家", "個人", "投資信託", "信託銀行", "証券自己"]
+                start_idx = 3 if len(cur) >= 8 else 1
                 raw_items = []
-                for label, idx in col_map:
-                    if idx is not None and idx < len(cur):
-                        raw_items.append((label, parse_float(cur[idx], 0.0)))
+                for i, lbl in enumerate(labels):
+                    idx = start_idx + i
+                    if idx < len(cur):
+                        raw_items.append((lbl, parse_float(cur[idx], 0.0)))
                 if raw_items:
                     max_abs = max(abs(v) for _, v in raw_items)
                     scale = 100.0 if max_abs > 50000 else 1.0
@@ -466,17 +470,23 @@ def fetch_with_playwright_indicators():
                         "date": cur[0],
                         "items": [{"name": lbl, "valueOku": int(round(v / scale))} for lbl, v in raw_items],
                     }
+                    log_diag(f"OK 投資部門別({cur[0]}): {out['investorFlows']['items']}")
 
             browser.close()
     except Exception as e:
         log_diag(f"WARN Playwright全体失敗: {e}")
 
-    log_diag(f"OK Playwright地合い指標取得(v36): {list(out.keys())}")
+    log_diag(f"OK Playwright地合い指標取得(v38): {list(out.keys())}")
     return out, topix_pw
 
 
 def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_total, prev_sentiment, pw_ext):
     sentiment = dict(prev_sentiment or {})
+    # 古いバージョンのズレた investorFlows（海外投資家がないもの）は破棄
+    old_flows = sentiment.get("investorFlows") or {}
+    if old_flows and not any(it.get("name") == "海外投資家" for it in (old_flows.get("items") or [])):
+        sentiment.pop("investorFlows", None)
+
     for k, v in (pw_ext or {}).items():
         if v:
             sentiment[k] = v
@@ -530,6 +540,79 @@ def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_t
         sentiment["touraku"]["decliners"] = int(breadth.get("decliners") or 0)
 
     return sentiment
+
+
+def fetch_multi_source_news(yahoo_news):
+    sources = [
+        ("日経", "site:nikkei.com (日経平均 OR 東証 OR 株式 OR 決算) when:2d", 6),
+        ("株探", "site:kabutan.jp (日経平均 OR 注目 OR 決算 OR 話題株) when:2d", 6),
+        ("Bloomberg", "site:bloomberg.co.jp (日本株 OR 日経平均 OR 東証 OR 円相場 OR 日銀) when:2d", 6),
+        ("Reuters", "site:jp.reuters.com (東京株式 OR 日経平均 OR 東証 OR マーケット) when:2d", 5),
+    ]
+    now_jst = datetime.now(JST)
+    collected = []
+    seen_titles = set()
+
+    for label, query, limit in sources:
+        rss_url = f"https://news.google.com/rss/search?q={quote_plus(query)}&hl=ja&gl=JP&ceid=JP:ja"
+        try:
+            res = safe_get(rss_url, sleep_sec=0.25, timeout=10)
+            root = ET.fromstring(res.content)
+            count = 0
+            for item in root.findall(".//item"):
+                raw_title = normalize_symbols((item.findtext("title") or "").strip())
+                link = (item.findtext("link") or "").strip()
+                pub = (item.findtext("pubDate") or "").strip()
+                if not raw_title or not link:
+                    continue
+                clean_title = re.sub(r"\s*-\s*[^-]+$", "", raw_title).strip()
+                if len(clean_title) < 8 or clean_title[:18] in seen_titles:
+                    continue
+                seen_titles.add(clean_title[:18])
+
+                ts = 0.0
+                time_str = "--:--"
+                if pub:
+                    try:
+                        dt = parsedate_to_datetime(pub).astimezone(JST)
+                        ts = dt.timestamp()
+                        time_str = dt.strftime("%H:%M") if dt.date() == now_jst.date() else dt.strftime("%m/%d %H:%M")
+                    except Exception:
+                        pass
+
+                collected.append({
+                    "time": time_str,
+                    "title": f"【{label}】{clean_title}",
+                    "url": link,
+                    "source": label,
+                    "_ts": ts,
+                })
+                count += 1
+                if count >= limit:
+                    break
+            log_diag(f"OK ニュース[{label}]: {count}件")
+        except Exception as e:
+            log_diag(f"WARN ニュース[{label}] 失敗: {e}")
+
+    y_count = 0
+    for yn in yahoo_news or []:
+        t = (yn.get("title") or "").strip()
+        if not t or t[:18] in seen_titles:
+            continue
+        seen_titles.add(t[:18])
+        collected.append({
+            "time": yn.get("time") or "--:--",
+            "title": f"【Yahoo】{t}",
+            "url": yn.get("url") or "",
+            "source": "Yahoo",
+            "_ts": now_jst.timestamp() - (y_count * 600),
+        })
+        y_count += 1
+        if y_count >= 6:
+            break
+
+    collected.sort(key=lambda x: x.get("_ts", 0.0), reverse=True)
+    return [{"time": x["time"], "title": x["title"], "url": x["url"], "source": x["source"]} for x in collected[:25]]
 
 
 def fetch_yahoo_jp_ranking(ranking_type: str, label: str, limit: int = 50, max_pages: int = 2):
@@ -880,7 +963,8 @@ def main():
     usdjpy = fetch_yahoo_api_index("JPY=X", "0950", "ドル / 円") or prev_indices.get("0950")
     indices = [x for x in (nk, topix, growth, usdjpy) if x]
 
-    news, sectors, breadth, monthly = fetch_yahoo_jp_news_and_sectors()
+    yahoo_news, sectors, breadth, monthly = fetch_yahoo_jp_news_and_sectors()
+    multi_news = fetch_multi_source_news(yahoo_news)
     if len(sectors) < 10 and prev.get("sectors"):
         sectors = prev["sectors"]
     if not breadth and prev.get("breadth"):
@@ -910,7 +994,7 @@ def main():
     sentiment = compute_sentiment_indicators(nk, topix, breadth, high_total, low_total, prev.get("sentiment"), pw_ext)
 
     payload = {
-        "patchVersion": 36,
+        "patchVersion": 38,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -924,14 +1008,14 @@ def main():
         "topLosers": losers if losers else prev.get("topLosers", []),
         "highLow": {"highTotal": high_total, "lowTotal": low_total, "highs": new_highs, "lows": new_lows},
         "turnoverTop": turnover_top if turnover_top else prev.get("turnoverTop", []),
-        "news": news if news else prev.get("news", []),
+        "news": multi_news if multi_news else prev.get("news", []),
         "diagnostics": DIAGNOSTICS[-25:],
     }
     if breadth:
         payload["breadth"] = breadth
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {out_path} ({payload['updatedAt']}) v36 sentiment={list(sentiment.keys())}")
+    print(f"Saved {out_path} ({payload['updatedAt']}) v38 news={len(multi_news)} sentiment={list(sentiment.keys())}")
 
 
 if __name__ == "__main__":
