@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v40)
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v41)
+- 騰落レシオの列ズレ修正（ヘッダー認識＋符号なし小数の厳密抽出で「値下がり銘柄数」の誤読を完全防止）
 - 相場ニュース：マクロ・日銀、世界情勢、日経、Bloomberg、株探＋Yahooから内容のわかる重要ニュースのみ厳選
 - TDnet（東証適時開示）から好材料決算・月次速報を直接取得し、PDF本文から具体的な数字を自動抜粋
 - Playwright (Chromium) により地合い全10指標＋投資部門別売買（海外投資家〜証券自己）を正確に抽出
@@ -270,14 +271,39 @@ def fetch_with_playwright_indicators():
             context = browser.new_context(user_agent=HEADERS["User-Agent"], locale="ja-JP")
             page = context.new_page()
 
-            # 1. 騰落レシオ
+            # 1. 騰落レシオ（ヘッダー認識＋符号なし小数の厳密抽出で「値下がり銘柄数」の誤読を防止）
             headers, rows, _ = read_data_table(page, "https://nikkei225jp.com/data/touraku.php")
             touraku_list = []
+            h_i25 = find_col(headers, ["25日"], exclude=["225", "変化"])
+            h_i15 = find_col(headers, ["15日"], exclude=["225", "変化"])
+            h_i10 = find_col(headers, ["10日"], exclude=["225", "変化"])
+            h_i6 = find_col(headers, ["6日"], exclude=["225", "変化"])
+            has_all_hdr = all(i is not None for i in (h_i25, h_i15, h_i10, h_i6))
+            dec_ratio_re = re.compile(r"^\d{2,3}\.\d{1,2}%?$")
+
             for cols in rows:
-                nums = [parse_float(c, -1.0) for c in cols[1:] if re.search(r"\d", c)]
-                valid = [x for x in nums if 20.0 <= x <= 300.0]
-                if len(valid) >= 4:
-                    touraku_list.append({"date": cols[0], "r25": valid[0], "r15": valid[1], "r10": valid[2], "r6": valid[3]})
+                r25 = r15 = r10 = r6 = None
+                if has_all_hdr and len(cols) >= len(headers):
+                    offset = len(cols) - len(headers)
+                    c25 = cols[h_i25 + offset].strip()
+                    c15 = cols[h_i15 + offset].strip()
+                    c10 = cols[h_i10 + offset].strip()
+                    c6 = cols[h_i6 + offset].strip()
+                    if all(dec_ratio_re.match(c) for c in (c25, c15, c10, c6)):
+                        r25, r15, r10, r6 = (parse_float(c) for c in (c25, c15, c10, c6))
+
+                if r6 is None:
+                    ratios = [
+                        parse_float(c)
+                        for c in cols[1:]
+                        if dec_ratio_re.match(c.strip()) and 10.0 <= parse_float(c, 0.0) <= 999.0
+                    ]
+                    if len(ratios) >= 4:
+                        r25, r15, r10, r6 = ratios[-4], ratios[-3], ratios[-2], ratios[-1]
+
+                if r6 is not None:
+                    touraku_list.append({"date": cols[0], "r25": r25, "r15": r15, "r10": r10, "r6": r6})
+
             if touraku_list:
                 cur = touraku_list[0]
                 prev_r = touraku_list[1]["r6"] if len(touraku_list) > 1 else cur["r6"]
@@ -291,6 +317,7 @@ def fetch_with_playwright_indicators():
                     "status": "値上がり優勢" if cur["r6"] >= 110 else ("値下がり優勢" if cur["r6"] <= 90 else "中立"),
                     "series": [x["r6"] for x in reversed(touraku_list[:40])],
                 }
+                log_diag(f"OK 騰落レシオ({cur['date']}): 6日={cur['r6']} 10日={cur['r10']} 15日={cur['r15']} 25日={cur['r25']}")
 
             # 2. 日経VI（恐怖指数）
             headers, rows, full_txt = read_data_table(page, "https://nikkei225jp.com/data/vix.php")
@@ -479,7 +506,7 @@ def fetch_with_playwright_indicators():
     except Exception as e:
         log_diag(f"WARN Playwright全体失敗: {e}")
 
-    log_diag(f"OK Playwright地合い指標取得(v40): {list(out.keys())}")
+    log_diag(f"OK Playwright地合い指標取得(v41): {list(out.keys())}")
     return out, topix_pw
 
 
@@ -1178,7 +1205,7 @@ def main():
     sentiment = compute_sentiment_indicators(nk, topix, breadth, high_total, low_total, prev.get("sentiment"), pw_ext)
 
     payload = {
-        "patchVersion": 40,
+        "patchVersion": 41,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -1199,7 +1226,7 @@ def main():
         payload["breadth"] = breadth
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {out_path} ({payload['updatedAt']}) v40 earnings={len(good_earnings)} monthly={len(monthly)} news={len(multi_news)}")
+    print(f"Saved {out_path} ({payload['updatedAt']}) v41 earnings={len(good_earnings)} monthly={len(monthly)} news={len(multi_news)}")
 
 
 if __name__ == "__main__":
