@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v38)
-- 投資部門別売買（海外投資家・個人・投資信託・信託銀行・証券自己）の列ズレ・古いデータ残留を完全修正
-- 相場ニュース：日経・株探・Bloomberg・Reuters・Yahoo!ファイナンスの5ソース統合取得
-- Playwright (Chromium) により地合い全10指標を抽出
-- 大型株 好材料決算ピックアップ・大量保有・月次・各種東証プライムランキング（全％補完）
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v39)
+- TDnet（東証適時開示）から好材料決算・月次速報を直接取得し、PDF本文から具体的な数字を自動抜粋
+- 相場ニュース：日経・株探・Bloomberg・Reuters・Yahoo!ファイナンスの5ソース統合（内容不明なまとめ記事を除外）
+- Playwright (Chromium) により地合い全10指標＋投資部門別売買（海外投資家〜証券自己）を正確に抽出
+- 大量保有・各種東証プライムランキング（全％補完）
 """
 
+import io
 import json
 import re
 import time
@@ -23,6 +24,7 @@ from bs4 import BeautifulSoup
 
 JST = timezone(timedelta(hours=9))
 WEEKDAYS_JA = ["月", "火", "水", "木", "金", "土", "日"]
+Z2H_DIGITS = str.maketrans("０１２３４５６７８９．", "0123456789.")
 
 HEADERS = {
     "User-Agent": (
@@ -57,7 +59,7 @@ def safe_get(url: str, sleep_sec: float = 0.35, timeout: int = 12, retries: int 
                 continue
             res.raise_for_status()
             ctype = (res.headers.get("Content-Type") or "").lower()
-            if "json" not in ctype and "xml" not in ctype:
+            if "json" not in ctype and "xml" not in ctype and "pdf" not in ctype:
                 res.encoding = res.apparent_encoding or "utf-8"
             return res
         except Exception as e:
@@ -72,6 +74,7 @@ def normalize_symbols(text: str) -> str:
         return ""
     return (
         str(text)
+        .translate(Z2H_DIGITS)
         .replace("＋", "+")
         .replace("－", "-")
         .replace("−", "-")
@@ -476,13 +479,12 @@ def fetch_with_playwright_indicators():
     except Exception as e:
         log_diag(f"WARN Playwright全体失敗: {e}")
 
-    log_diag(f"OK Playwright地合い指標取得(v38): {list(out.keys())}")
+    log_diag(f"OK Playwright地合い指標取得(v39): {list(out.keys())}")
     return out, topix_pw
 
 
 def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_total, prev_sentiment, pw_ext):
     sentiment = dict(prev_sentiment or {})
-    # 古いバージョンのズレた investorFlows（海外投資家がないもの）は破棄
     old_flows = sentiment.get("investorFlows") or {}
     if old_flows and not any(it.get("name") == "海外投資家" for it in (old_flows.get("items") or [])):
         sentiment.pop("investorFlows", None)
@@ -542,10 +544,194 @@ def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_t
     return sentiment
 
 
+# --- TDnet 適時開示＋PDF数字抽出 ---
+
+def extract_pdf_text(pdf_url: str, max_pages: int = 2) -> str:
+    if not pdf_url:
+        return ""
+    try:
+        from pypdf import PdfReader
+    except Exception:
+        return ""
+    try:
+        res = safe_get(pdf_url, sleep_sec=0.15, timeout=10, retries=0)
+        reader = PdfReader(io.BytesIO(res.content))
+        parts = []
+        for p in reader.pages[:max_pages]:
+            txt = p.extract_text() or ""
+            if txt:
+                parts.append(txt)
+        return normalize_symbols("\n".join(parts))
+    except Exception:
+        return ""
+
+
+def summarize_tdnet_pdf(pdf_text: str, mode: str = "earnings") -> tuple:
+    """PDF本文から具体的な数字を含む要点と、月次の場合は前年比％を抽出"""
+    if not pdf_text:
+        return "", 0.0
+    lines = [re.sub(r"\s+", " ", ln).strip() for ln in pdf_text.splitlines() if len(ln.strip()) >= 8]
+    if mode == "monthly":
+        yoy = 0.0
+        m_yoy = re.search(r"(?:既存店|全店)[^\n]{0,25}?(\d{2,3}(?:\.\d+)?)\s*%", pdf_text)
+        if m_yoy:
+            val = float(m_yoy.group(1))
+            yoy = round(val - 100.0, 1) if val >= 50.0 else round(val, 1)
+        picked = []
+        for ln in lines:
+            if re.search(r"\d", ln) and any(k in ln for k in ("既存店", "全店", "前年", "売上", "%")):
+                if not any(ng in ln for ng in ("問い合わせ先", "電話番号", "代表取締役")):
+                    picked.append(ln)
+                    if len(picked) >= 2:
+                        break
+        summary = " / ".join(picked)
+        return (summary[:120] + "…") if len(summary) > 120 else summary, yoy
+
+    # earnings モード
+    picked = []
+    for ln in lines:
+        if re.search(r"\d", ln) and any(k in ln for k in ("上方修正", "増配", "配当", "上限", "取得価額", "億円", "百万円", "営業利益", "経常利益", "純利益", "%")):
+            if not any(ng in ln for ng in ("問い合わせ先", "電話番号", "コード番号", "代表者")):
+                picked.append(ln)
+                if len(picked) >= 2:
+                    break
+    summary = " / ".join(picked)
+    return (summary[:120] + "…") if len(summary) > 120 else summary, 0.0
+
+
+def fetch_tdnet_disclosures(now_jst: datetime):
+    """TDnet当日一覧（最大5ページ＝500件）から好材料決算と月次速報を直接取得"""
+    date_str = now_jst.strftime("%Y%m%d")
+    earnings_cands, monthly_cands = [], []
+    seen_urls = set()
+
+    for page_no in range(1, 6):
+        url = f"https://www.release.tdnet.info/inbs/I_list_{page_no:03d}_{date_str}.html"
+        try:
+            res = safe_get(url, sleep_sec=0.25, timeout=10, retries=0)
+        except Exception:
+            break
+        soup = BeautifulSoup(res.text, "html.parser")
+        rows = soup.select("table#main-list-table tr") or soup.select("table tr")
+        if not rows:
+            break
+
+        for tr in rows:
+            a = tr.select_one("a[href$='.pdf']")
+            if not a:
+                continue
+            href = a.get("href", "").strip()
+            pdf_url = href if href.startswith("http") else f"https://www.release.tdnet.info/inbs/{href}"
+            if pdf_url in seen_urls:
+                continue
+
+            cols = [normalize_symbols(td.get_text(" ", strip=True)) for td in tr.select("td")]
+            if len(cols) < 4:
+                continue
+            time_str = cols[0][:5]
+            code = re.sub(r"[^0-9A-Z]", "", cols[1])[:4]
+            name = cols[2].strip()
+            title = normalize_symbols(a.get_text(" ", strip=True))
+            if not code or len(code) != 4:
+                continue
+
+            # 1. 好材料決算候補（上方修正・増配・自社株買い）
+            tags = []
+            if any(k in title for k in ("上方修正", "増額", "業績予想の修正")):
+                tags.append("上方修正")
+            if any(k in title for k in ("増配", "記念配", "特別配", "配当予想の修正")):
+                tags.append("増配")
+            if any(k in title for k in ("自己株式取得", "自己株式の取得", "自社株買い", "自己株式の消却")):
+                tags.append("自社株買い")
+            if tags and not any(ng in title for ng in ("下方修正", "減配", "無配", "中止", "終了", "取得状況")):
+                seen_urls.add(pdf_url)
+                earnings_cands.append({
+                    "code": code,
+                    "name": name,
+                    "tags": tags,
+                    "time": time_str,
+                    "title": f"{name}：{title}",
+                    "detail": "",
+                    "url": pdf_url,
+                    "marketCap": 0.0,
+                    "marketCapLabel": "",
+                    "price": "",
+                    "pct": 0.0,
+                })
+                continue
+
+            # 2. 月次速報候補
+            if any(k in title for k in ("月次", "既存店", "売上高", "売上速報", "営業概況")) and not any(ng in title for ng in ("訂正", "説明資料")):
+                seen_urls.add(pdf_url)
+                monthly_cands.append({
+                    "code": code,
+                    "name": name,
+                    "period": f"{time_str} TDnet",
+                    "yoyPct": 0.0,
+                    "summary": title,
+                    "url": pdf_url,
+                })
+
+    # PDFから具体的な数字を抜粋＋時価総額・株価補完（並列実行）
+    def enrich_earning(item):
+        pdf_txt = extract_pdf_text(item["url"], max_pages=2)
+        # 「業績予想の修正」で本文が下方修正のみなら除外フラグ
+        if "業績予想の修正" in item["title"] and "上方修正" not in item["title"]:
+            if any(w in pdf_txt for w in ("下方修正", "減額")) and not any(w in pdf_txt for w in ("上方修正", "増額")):
+                return None
+        detail, _ = summarize_tdnet_pdf(pdf_txt, mode="earnings")
+        item["detail"] = detail
+        meta = fetch_stock_meta_for_code(item["code"])
+        if meta:
+            item["marketCap"] = meta.get("marketCap", 0.0)
+            item["marketCapLabel"] = format_mcap_ja(item["marketCap"])
+            item["price"] = meta.get("price", "")
+            item["pct"] = meta.get("pct", 0.0)
+        return item
+
+    def enrich_monthly(item):
+        pdf_txt = extract_pdf_text(item["url"], max_pages=1)
+        detail, yoy = summarize_tdnet_pdf(pdf_txt, mode="monthly")
+        item["yoyPct"] = yoy
+        if detail:
+            item["summary"] = f"{item['summary']}｜{detail}"
+        return item
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        enriched_e = [x for x in ex.map(enrich_earning, earnings_cands[:20]) if x is not None]
+        enriched_m = list(ex.map(enrich_monthly, monthly_cands[:12]))
+
+    large_caps = [x for x in enriched_e if x["marketCap"] >= 1e11]
+    large_caps.sort(key=lambda x: x["marketCap"], reverse=True)
+    final_e = (large_caps if large_caps else enriched_e)[:15]
+    log_diag(f"OK TDnet取得: 好材料決算={len(final_e)}件 / 月次={len(enriched_m)}件")
+    return final_e, enriched_m
+
+
+# --- 複数ソース相場ニュース（内容不明なまとめ記事を除外） ---
+
+NEWS_EXCLUDE_KEYWORDS = (
+    "話題株ピックアップ", "【夕刊】", "【朝刊】", "【昼刊】", "【特集】",
+    "動いた株・できた株", "本日の【", "明日の", "今週の", "来週の",
+    "ダイジェスト", "まとめ", "一覧", "ランキング", "スケジュール",
+    "注目トピックス", "材料株", "前場の注目", "後場の注目",
+)
+
+
+def is_informative_headline(title: str) -> bool:
+    if not title or len(title) < 12:
+        return False
+    if any(ng in title for ng in NEWS_EXCLUDE_KEYWORDS):
+        return False
+    if title.count("、") >= 3 and not re.search(r"(\d|円|%|増|減|高|安|上|下|修正|増配|自社株|利上げ|利下げ|決算)", title):
+        return False
+    return True
+
+
 def fetch_multi_source_news(yahoo_news):
     sources = [
-        ("日経", "site:nikkei.com (日経平均 OR 東証 OR 株式 OR 決算) when:2d", 6),
-        ("株探", "site:kabutan.jp (日経平均 OR 注目 OR 決算 OR 話題株) when:2d", 6),
+        ("日経", "site:nikkei.com (日経平均 OR 東証 OR 決算 OR 増配 OR 自社株買い) when:2d", 7),
+        ("株探", "site:kabutan.jp (日経平均 OR 上方修正 OR 増配 OR 自社株買い OR 急伸 OR 急落) when:2d", 7),
         ("Bloomberg", "site:bloomberg.co.jp (日本株 OR 日経平均 OR 東証 OR 円相場 OR 日銀) when:2d", 6),
         ("Reuters", "site:jp.reuters.com (東京株式 OR 日経平均 OR 東証 OR マーケット) when:2d", 5),
     ]
@@ -566,7 +752,7 @@ def fetch_multi_source_news(yahoo_news):
                 if not raw_title or not link:
                     continue
                 clean_title = re.sub(r"\s*-\s*[^-]+$", "", raw_title).strip()
-                if len(clean_title) < 8 or clean_title[:18] in seen_titles:
+                if not is_informative_headline(clean_title) or clean_title[:18] in seen_titles:
                     continue
                 seen_titles.add(clean_title[:18])
 
@@ -597,18 +783,29 @@ def fetch_multi_source_news(yahoo_news):
     y_count = 0
     for yn in yahoo_news or []:
         t = (yn.get("title") or "").strip()
-        if not t or t[:18] in seen_titles:
+        if not is_informative_headline(t) or t[:18] in seen_titles:
             continue
         seen_titles.add(t[:18])
+        t_str = yn.get("time") or "--:--"
+        ts = now_jst.timestamp() - (y_count * 900)
+        m_hm = re.match(r"^(\d{1,2}):(\d{2})$", t_str)
+        if m_hm:
+            try:
+                dt = now_jst.replace(hour=int(m_hm.group(1)), minute=int(m_hm.group(2)), second=0, microsecond=0)
+                if dt > now_jst:
+                    dt = dt - timedelta(days=1)
+                ts = dt.timestamp()
+            except Exception:
+                pass
         collected.append({
-            "time": yn.get("time") or "--:--",
+            "time": t_str,
             "title": f"【Yahoo】{t}",
             "url": yn.get("url") or "",
             "source": "Yahoo",
-            "_ts": now_jst.timestamp() - (y_count * 600),
+            "_ts": ts,
         })
         y_count += 1
-        if y_count >= 6:
+        if y_count >= 5:
             break
 
     collected.sort(key=lambda x: x.get("_ts", 0.0), reverse=True)
@@ -760,9 +957,9 @@ def fetch_stock_meta_for_code(code: str):
     return meta_out
 
 
-def fetch_large_cap_good_earnings():
+def fetch_yahoo_fallback_good_earnings():
     candidates, seen = [], set()
-    for url in ("https://finance.yahoo.co.jp/news/kessan", "https://finance.yahoo.co.jp/news/kessan?page=2", "https://finance.yahoo.co.jp/news/stocks"):
+    for url in ("https://finance.yahoo.co.jp/news/kessan", "https://finance.yahoo.co.jp/news/stocks"):
         try:
             soup = BeautifulSoup(safe_get(url, sleep_sec=0.3, timeout=10).text, "html.parser")
             for a in soup.select("a[href*='/news/detail/']"):
@@ -785,25 +982,10 @@ def fetch_large_cap_good_earnings():
                 seen.add(full_url)
                 cm = re.search(r"[<＜【\[（(]([0-9A-Z]{4})[>＞】\]）)]", title)
                 tm = re.search(r"(\d{1,2}/\d{1,2}\s+\d{1,2}:\d{2}|\d{1,2}:\d{2})", a.parent.get_text(" ", strip=True) if a.parent else "")
-                candidates.append({"code": cm.group(1) if cm else "", "name": title.split("、")[0].split("が")[0][:20], "tags": tags, "time": tm.group(1) if tm else "", "title": title, "url": full_url, "marketCap": 0.0, "marketCapLabel": "", "price": "", "pct": 0.0})
+                candidates.append({"code": cm.group(1) if cm else "", "name": title.split("、")[0].split("が")[0][:20], "tags": tags, "time": tm.group(1) if tm else "", "title": title, "detail": "", "url": full_url, "marketCap": 0.0, "marketCapLabel": "", "price": "", "pct": 0.0})
         except Exception:
             continue
-
-    def enrich(item):
-        if item["code"]:
-            meta = fetch_stock_meta_for_code(item["code"])
-            if meta:
-                item["marketCap"] = meta.get("marketCap", 0.0)
-                item["marketCapLabel"] = format_mcap_ja(item["marketCap"])
-                item["price"] = meta.get("price", "")
-                item["pct"] = meta.get("pct", 0.0)
-        return item
-
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        enriched = list(ex.map(enrich, candidates[:30]))
-    large_caps = [x for x in enriched if x["marketCap"] >= 1e11]
-    large_caps.sort(key=lambda x: x["marketCap"], reverse=True)
-    return (large_caps if large_caps else enriched)[:15]
+    return candidates[:10]
 
 
 ACTIVIST_KEYWORDS = [
@@ -963,14 +1145,18 @@ def main():
     usdjpy = fetch_yahoo_api_index("JPY=X", "0950", "ドル / 円") or prev_indices.get("0950")
     indices = [x for x in (nk, topix, growth, usdjpy) if x]
 
-    yahoo_news, sectors, breadth, monthly = fetch_yahoo_jp_news_and_sectors()
+    yahoo_news, sectors, breadth, yahoo_monthly = fetch_yahoo_jp_news_and_sectors()
     multi_news = fetch_multi_source_news(yahoo_news)
     if len(sectors) < 10 and prev.get("sectors"):
         sectors = prev["sectors"]
     if not breadth and prev.get("breadth"):
         breadth = prev["breadth"]
 
-    good_earnings = fetch_large_cap_good_earnings()
+    # TDnet から好材料決算・月次速報を直接取得（PDF数字抜粋付き）
+    tdnet_earnings, tdnet_monthly = fetch_tdnet_disclosures(now)
+    good_earnings = tdnet_earnings if tdnet_earnings else fetch_yahoo_fallback_good_earnings()
+    monthly = tdnet_monthly if tdnet_monthly else yahoo_monthly
+
     activist_holdings = fetch_activist_holdings()
 
     gainers, _ = fetch_yahoo_jp_ranking("up", "値上がり率", limit=15, max_pages=1)
@@ -994,7 +1180,7 @@ def main():
     sentiment = compute_sentiment_indicators(nk, topix, breadth, high_total, low_total, prev.get("sentiment"), pw_ext)
 
     payload = {
-        "patchVersion": 38,
+        "patchVersion": 39,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -1015,7 +1201,7 @@ def main():
         payload["breadth"] = breadth
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {out_path} ({payload['updatedAt']}) v38 news={len(multi_news)} sentiment={list(sentiment.keys())}")
+    print(f"Saved {out_path} ({payload['updatedAt']}) v39 earnings={len(good_earnings)} monthly={len(monthly)} news={len(multi_news)}")
 
 
 if __name__ == "__main__":
