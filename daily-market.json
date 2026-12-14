@@ -1,8 +1,8 @@
 {
   "patchVersion": 40,
   "dateLabel": "2026年12月14日(月) の相場",
-  "updatedAt": "2026-12-14 18:17 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/14 18:17)",
+  "updatedAt": "2026-12-14 19:04 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/14 19:04)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.86",
-      "change": "+0.49",
-      "pct": 0.3,
+      "value": "161.91",
+      "change": "+0.54",
+      "pct": 0.33,
       "series": [
         161.44,
         161.42,
@@ -74,7 +74,7 @@
         161.58,
         161.65,
         161.72,
-        161.86
+        161.91
       ]
     }
   ],
@@ -429,14 +429,13 @@
       ]
     },
     "perEps": {
-      "date": "2026-12-11",
-      "per": 14.86,
-      "eps": 3874,
-      "pbr": 1.72,
-      "divYield": 2.06,
-      "earningsYield": 6.73,
+      "date": "2026-12-14",
+      "per": 15.01,
+      "eps": 3910,
+      "pbr": 1.74,
+      "divYield": 2.03,
+      "earningsYield": 6.66,
       "series": [
-        16.79,
         17.07,
         17.07,
         16.85,
@@ -475,7 +474,8 @@
         15.34,
         15.24,
         15.33,
-        14.86
+        14.86,
+        15.01
       ]
     },
     "ntRatio": {
@@ -1595,22 +1595,28 @@
   ],
   "news": [
     {
-      "time": "18:15",
-      "title": "【Yahoo】śó•ÁĶĆŚĻ≥ŚĚá„ÉÜ„āĮ„Éč„āę„ÉęÔľöŚ§ßŚĻÖŚŹćÁôļ„ÄĀšłä„Éí„ā≤25śó•Á∑ö„ĀęŚĪä„Āč„Āö 18:15 „Éē„ā£„āĻ„ā≥",
-      "url": "https://finance.yahoo.co.jp/news/detail/21b10e8ff827e84fdaec972358c4b7add23d756e",
+      "time": "18:33",
+      "title": "【Yahoo】〔新興株式〕グロース250、反発＝前週末下落の反動で買い 18:33 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/d7a791a06d709a7a0b5caa0e618e7671cbf040a6",
+      "source": "Yahoo"
+    },
+    {
+      "time": "18:20",
+      "title": "【Yahoo】欧州為替:ドル・円は堅調、162円を目指す展開 18:20 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/0ecbe46c2042f95bb07621f361ce88ddd4f2e5ce",
       "source": "Yahoo"
     },
     {
       "time": "18:02",
-      "title": "【Yahoo】„ÄĒšł≠ŚõĹ„ÉĽť¶ôśłĮś†™ŚľŹ„ÄēŚ†ÖŤ™ŅÔľĚŚĹďŚĪÄ„ĀĆŚłāŚ†īŚģČŚģö„Āę„ā≥„Éü„ÉÉ„ÉąÔľą14śó•ÔľČ 18:02 śôāšļčťÄöšŅ°",
+      "title": "【Yahoo】〔中国・香港株式〕堅調＝当局が市場安定にコミット（14日） 18:02 時事通信",
       "url": "https://finance.yahoo.co.jp/news/detail/2f61f2dddb17a27cbfd39223748f49a0255a5205",
       "source": "Yahoo"
     },
     {
-      "time": "17:54",
-      "title": "【Yahoo】ÔľíÔľíÔľē„ā™„Éó„ā∑„Éß„É≥„ÉĽ„ā≥„Éľ„ÉęÔľąśúüŤŅĎ„ÉĽÔľĎÔľíśúąÔľĎÔľĒśó•„ÉĽś®©Śą©Ť°ĆšĹŅšĺ°ś†ľÔľēšłáÔľôÔľēÔľźÔľźŚÜÜÔľČ 17:54 „ā¶„ā®„Éę„āĻ„āĘ„ÉČ„Éź„ā§„ā∂„Éľ",
-      "url": "https://finance.yahoo.co.jp/news/detail/b16a8b858710195a7baec418504809f5a4f5f5b5",
-      "source": "Yahoo"
+      "time": "16:59",
+      "title": "【株探】【↑】日経平均 大引け｜ 大幅反発、AI・半導体関連中心に切り返す (12月14日)",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4zb01rRDRuTmVsM1VNbnZScEVYR1ZYeFV1bTJmLU5HZ20zYlJrRUpMRDQ2X1UzekU4S1ZON291c2R4dHd4VDFIQk1mcmNUSzVDMG1fNG9fVTBEYnBrV0pmSQ?oc=5",
+      "source": "株探"
     },
     {
       "time": "16:33",
@@ -1655,6 +1661,12 @@
       "source": "日経"
     },
     {
+      "time": "10:01",
+      "title": "【株探】10時の日経平均は1200円高の5万8765円、アドテストが216.83円押し上げ",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1fQ1BvRFlHVkFmYlE3VGQ4OVFkTEprSGFSUk5hQ3h4ZlZfOTd6U3Z2UTlTVDdCRzk4YlhXTWd1RE1ueUl1RDVNUExXdDY1SnJEUmVkTHVTMk1oQ1JETTh3eA?oc=5",
+      "source": "株探"
+    },
+    {
       "time": "07:47",
       "title": "【株探】伊藤智洋が読む「日経平均株価・短期シナリオ」 (12月14日記）",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBDcG9OZktRd2pQNThkbm5CdnlmQWE4UU80NEtNUWVfUG9Ta25sbWRiTEJ0c0t6MUNFdUZOOFNJZzU5cGc1UllZQ1oySGdUc2R5dzlMVm9iZnp6TFh0d2tsSg?oc=5",
@@ -1667,21 +1679,15 @@
       "source": "世界情勢"
     },
     {
-      "time": "06:55",
-      "title": "【株探】シカゴ日経平均先物 大取終値比 810円高 （12月11日）",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5PcVZtNERuamhFRnBESGxzaEQxLXYxR01TemVwaFBUZExPT1FIOVBlUE45M2c2SGhPTzMyYVAyUGlzdUtqUVVTU0hOUENkY3YyeXMxRTNialVQbmZDaE9Xag?oc=5",
-      "source": "株探"
+      "time": "05:00",
+      "title": "【世界情勢】G20首脳「トランプ後の米国」見極め レームダックに期待と懸念交錯",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5fYnZXUHRTdzFXLVBoLUM4U1dlWTJnYjRyd2cwWHRoSVRSMTFlWWxON3pTekpHSElSNmRjLTdvRnRCX2JiTkxQbEYxbUJQQW1md3drNzg4X2NSY1ZCWUZrYTZwUWNpVUJCcjd1Sw?oc=5",
+      "source": "世界情勢"
     },
     {
       "time": "05:00",
       "title": "【世界情勢】NISAで米国株、個別株は成長枠・ETFはつみたて枠で",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1RWWE1dTVVUWFTdWw4MXltdTdjOE9Zd0ozOFBzUU9YejA0dG52Y2c0a3dzbnYxdXA2eThMMTlEVnctX2NlMGxYLVZmMEVFWEpIVmJhd1pzR3BwY08xbGlWT201d2NlMzhzSW1PWg?oc=5",
-      "source": "世界情勢"
-    },
-    {
-      "time": "05:00",
-      "title": "【世界情勢】G20首脳「トランプ後の米国」見極め レームダックに期待と懸念交錯",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5fYnZXUHRTdzFXLVBoLUM4U1dlWTJnYjRyd2cwWHRoSVRSMTFlWWxON3pTekpHSElSNmRjLTdvRnRCX2JiTkxQbEYxbUJQQW1md3drNzg4X2NSY1ZCWUZrYTZwUWNpVUJCcjd1Sw?oc=5",
       "source": "世界情勢"
     },
     {
@@ -1703,12 +1709,6 @@
       "source": "世界情勢"
     },
     {
-      "time": "12/13 09:15",
-      "title": "【株探】【杉村富生の短期相場観測】 ─アクティビスト、自社株買いが市場を救う！",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE14M2tiQXQtbThXQWZVVkdUNXlkaEhKWXFCWFZfaW1MSm5oMWYzZTYzR2t4VmxsekhHTV9tS0lUS0dkbXJreUJhbV9aQjBlMWdfOXRkYlJlRG5UejMyRDhJcA?oc=5",
-      "source": "株探"
-    },
-    {
       "time": "05/16 10:57",
       "title": "【Bloomberg】NVDA: ｴﾇﾋﾞﾃﾞｨｱ Stock Price Quote - NASDAQ GS - Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9TYW5ONjVWNmZ3LTRIVko4YlZsSUlNN0dMMlBzN0tpaTY3N3J6QUdBLUd2OE5DRDJIcWwzYVBpZXRRZ0trMVYtOXJSQ25qSlRBUUFtS241aktCckFOUXo4?oc=5",
@@ -1721,21 +1721,15 @@
       "source": "Bloomberg"
     },
     {
-      "time": "11/20 08:25",
-      "title": "【Bloomberg】PYRGF: PyroGenesis Inc Stock Price Quote - OTC US - Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5YU2VBLUFra0hvVE5ZTzNuYzVweEVYbXZENGtnSjNlazV6NEloMV9nSlc2Z2NPcC1LTC1pak0zRmhEN2lMMndRNHlMdGFXSi1ZZ25MVg?oc=5",
-      "source": "Bloomberg"
-    },
-    {
       "time": "12/02 20:30",
       "title": "【マクロ・日銀】CTFRF10Y Analysis - ﾌﾗﾝｽ国債 - Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE80VXA5ZHFXN0E0Qk4tWktzY2F3TkVob0ktWWNzRXJmVUIzSlVLczdwcC0xVEJ1ekduMEhBQzNXdXYzVnRxajRuYVk2bTlacVlXbnRGcnE2V1Iydw?oc=5",
       "source": "マクロ・日銀"
     },
     {
-      "time": "05/15 00:48",
-      "title": "【マクロ・日銀】JPY to TWD Exchange Rate",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1hX0Q5V1JUa2lkOE9weERfeDMtSDhlNVhPRThfUWJZYWRiVlZjVjNTUWFmYjZNanlQcDAtRVJYTkhlXzBWeVJuNmdwUVQ5VV9WYVphRllvNA?oc=5",
+      "time": "04/21 03:44",
+      "title": "【マクロ・日銀】Gold (XAU) Spot Rate",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5yTnl5dm5xcmhSOWFRSmxuWDI5ZkRzOWs5bDFTdkxjaFdkUjhVMDFPSzVHYXVTZVB1NUd6c2RtSFQyV3BrYng3akxwaG1mM1dZNjV3?oc=5",
       "source": "マクロ・日銀"
     },
     {
@@ -1743,6 +1737,12 @@
       "title": "【マクロ・日銀】DOLLAR INDEX SPOT (DXY) Spot Rate",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBoNldyUlpFdy1pVlVCZmRfRkVsczFnTWdGd0pFaGhOOGVQT3pnVUxlQ0NCT0VHSl9LSzBxenNOS3hDZ194ZTJ3eW9OTHdyQ1ZtQ05R?oc=5",
       "source": "マクロ・日銀"
+    },
+    {
+      "time": "03/31 03:25",
+      "title": "【Bloomberg】JAPANESE YEN (JPY) Spot Rate",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1PbjNHVVlsZ0xVZ1pZVVdfdGoweEJiR1poZF90RVc1Y1llOTkwOGZYWmFkcTFBdVBlTHMyUDh0bUlKcEp3MHNFWVNuT1RMTV9ZbW1B?oc=5",
+      "source": "Bloomberg"
     }
   ],
   "diagnostics": [
@@ -1750,7 +1750,7 @@
     "OK Playwright地合い指標取得(v40): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 58,683.56 (+1,118.95 / +1.94%)",
     "OK YahooAPI[東証グロース250ETF]: 549.00 (+11.70 / +2.18%)",
-    "OK YahooAPI[ドル / 円]: 161.86 (+0.49 / +0.30%)",
+    "OK YahooAPI[ドル / 円]: 161.91 (+0.54 / +0.33%)",
     "OK ニュース[マクロ・日銀]: 6件",
     "OK ニュース[世界情勢]: 6件",
     "OK ニュース[日経]: 6件",
