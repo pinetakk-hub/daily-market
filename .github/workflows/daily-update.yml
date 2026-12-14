@@ -32,8 +32,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install requests beautifulsoup4 playwright
-          playwright install chromium
+          pip install requests beautifulsoup4 playwright pypdf
+          playwright install --with-deps chromium
 
       - name: Fetch latest JP market data
         run: python scripts/fetch_market.py
