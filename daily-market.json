@@ -1,8 +1,8 @@
 {
   "patchVersion": 36,
   "dateLabel": "2026年12月14日(月) の相場",
-  "updatedAt": "2026-12-14 17:12 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/14 17:12)",
+  "updatedAt": "2026-12-14 17:20 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/14 17:20)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.65",
-      "change": "+0.28",
-      "pct": 0.18,
+      "value": "161.69",
+      "change": "+0.32",
+      "pct": 0.2,
       "series": [
         161.44,
         161.41,
@@ -74,7 +74,7 @@
         161.4,
         161.41,
         161.5,
-        161.65
+        161.69
       ]
     }
   ],
@@ -179,8 +179,8 @@
       "highs": 21,
       "lows": 15,
       "diff": 6,
-      "prevHighs": 20,
-      "prevLows": 12,
+      "prevHighs": 21,
+      "prevLows": 15,
       "series": [
         26,
         -22,
@@ -1457,6 +1457,21 @@
   ],
   "news": [
     {
+      "time": "17:14",
+      "title": "〔ソウル株式〕反発＝米株上昇で押し目買い（14日） 17:14 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/536b9faf88427ea0fde2e63d2d1b4b755ab11f41"
+    },
+    {
+      "time": "17:13",
+      "title": "大引け:買い一巡後はレンジ内でのもみ合い推移/先物ＯＰ市場ウォッチ 17:13 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/d4f456a9cbe5ff332bdfc37172ef0eb999725503"
+    },
+    {
+      "time": "17:10",
+      "title": "東証グロ-ス指数は大幅反発、材料株や直近IPO、バイオ株などに物色散見/グロース市況 17:10 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/951a0797ca2c204f0b1d9d4f1e1c318668336846"
+    },
+    {
       "time": "17:03",
       "title": "〔東京外為〕ドル、161円台後半＝終盤、買いフローで強含む（14日午後5時） 17:03 時事通信",
       "url": "https://finance.yahoo.co.jp/news/detail/f36694b044feb3c0f80ef6180b025b45074a68fd"
@@ -1540,28 +1555,13 @@
       "time": "16:17",
       "title": "〔JPX貴金属〕金、NY高映し反発＝白金は先ぎり除き堅調（14日） 16:17 時事通信",
       "url": "https://finance.yahoo.co.jp/news/detail/9b7d40834592e9a8cf4e3daf3ff2013bfd10d371"
-    },
-    {
-      "time": "16:16",
-      "title": "東京為替:ドル・円は小じっかり、午後は小高い 16:16 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/7f103f72ad37db43a0b8cb73311483c3a9f43950"
-    },
-    {
-      "time": "16:09",
-      "title": "〔JPXゴム〕RSS、小幅まちまち＝上海ゴムは軟調（14日） 16:09 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/bc60f38ce6d897fe65d00eb55f31dd8a71e4087f"
-    },
-    {
-      "time": "16:08",
-      "title": "〔JPXエネルギー〕ドバイ原油、大幅続落＝地政学リスク後退受け（14日） 16:08 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/2cafa6f1c5d763c03a6778284edc5c48604f0642"
     }
   ],
   "diagnostics": [
     "OK Playwright地合い指標取得(v36): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 58,683.56 (+1,118.95 / +1.94%)",
     "OK YahooAPI[東証グロース250ETF]: 549.00 (+11.70 / +2.18%)",
-    "OK YahooAPI[ドル / 円]: 161.65 (+0.28 / +0.18%)"
+    "OK YahooAPI[ドル / 円]: 161.69 (+0.32 / +0.20%)"
   ],
   "breadth": {
     "advancers": 1323,
