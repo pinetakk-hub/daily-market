@@ -30,7 +30,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
-    /* スクロールバーを細く目立たなくする */
     .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
     .thin-scroll::-webkit-scrollbar-track { background: transparent; }
     .thin-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
@@ -201,7 +200,7 @@
             <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">大型株 好材料決算</h2>
             <span id="earningsCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-50 dark:bg-red-950/60 text-market-up tabular-nums">0件</span>
           </div>
-          <span class="text-[10px] text-slate-400">上方修正・増配・自社株買い</span>
+          <span class="text-[10px] text-slate-400">TDnet・上方修正/増配/自社株買い</span>
         </div>
         <div id="goodEarningsList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[420px] overflow-y-auto thin-scroll pr-1"></div>
       </section>
@@ -326,7 +325,7 @@
 
   <!-- フッター -->
   <footer class="border-t border-slate-200/80 dark:border-slate-800/80 mt-14 py-6 text-center text-[11px] text-slate-500 dark:text-slate-400">
-    <p class="font-medium">今日の相場まとめ v38（レイアウト刷新・複数ソースニュース対応版）</p>
+    <p class="font-medium">今日の相場まとめ v39（TDnet PDF抜粋・複数ソースニュース対応版）</p>
     <p class="mt-1">※ 本ツールのデータは情報提供を目的としており、投資勧誘を目的としたものではありません。</p>
   </footer>
 
@@ -381,11 +380,11 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    const PATCH_VERSION = 38;
+    const PATCH_VERSION = 39;
     const STORAGE_KEYS = {
-      theme: 'jp_market_theme_v38',
-      autoConfig: 'jp_market_autoconfig_v38',
-      cachedData: 'jp_market_cache_v38'
+      theme: 'jp_market_theme_v39',
+      autoConfig: 'jp_market_autoconfig_v39',
+      cachedData: 'jp_market_cache_v39'
     };
     const SCHEDULED_SLOTS_JST = ['09:35', '11:50', '15:50', '16:45', '18:15'];
     const DEFAULT_REMOTE_JSON_URLS = [
@@ -868,6 +867,7 @@
               <span class="text-[10px] font-mono text-slate-400">${escapeHtml(item.time || '')}</span>
             </div>
             <div class="text-xs font-bold text-slate-900 dark:text-slate-100 leading-snug">${escapeHtml(item.title)}</div>
+            ${item.detail ? `<div class="text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 rounded-lg px-2.5 py-1.5 leading-relaxed tabular-nums">${escapeHtml(item.detail)}</div>` : ''}
             ${item.price ? `
               <div class="flex items-center gap-2 tabular-nums text-[11px] font-bold">
                 <span class="text-slate-700 dark:text-slate-300">${escapeHtml(item.price)}円</span>
