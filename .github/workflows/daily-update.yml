@@ -2,13 +2,15 @@ name: Daily JP Market Data Update
 
 on:
   schedule:
-    - cron: '20 0 * * 1-5'
-    - cron: '40 2 * * 1-5'
-    - cron: '5 6 * * 1-5'
-    - cron: '35 6 * * 1-5'
-    - cron: '50 6 * * 1-5'
-    - cron: '45 7 * * 1-5'
-    - cron: '15 9 * * 1-5'
+    - cron: '17 0 * * 1-5'   # 09:17 JST (寄付き後)
+    - cron: '37 2 * * 1-5'   # 11:37 JST (前引け後)
+    - cron: '12 4 * * 1-5'   # 13:12 JST (後場寄り後)
+    - cron: '07 6 * * 1-5'   # 15:07 JST (大引け前・15時開示)
+    - cron: '32 6 * * 1-5'   # 15:32 JST (大引け直後・15:30開示 → 15:35頃反映)
+    - cron: '41 6 * * 1-5'   # 15:41 JST (15:45必達バックアップ)
+    - cron: '03 7 * * 1-5'   # 16:03 JST (16時開示反映)
+    - cron: '33 7 * * 1-5'   # 16:33 JST (夕方更新)
+    - cron: '12 9 * * 1-5'   # 18:12 JST (引け後開示まとめ)
   workflow_dispatch:
 
 concurrency:
@@ -21,6 +23,7 @@ permissions:
 jobs:
   update-market-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -43,4 +46,13 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add daily-market.json
-          git diff --staged --quiet || (git commit -m "chore: update daily market data" && git pull --rebase && git push)
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update daily market data"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin main && break
+            echo "Push retry $i..."
+            sleep 3
+          done
