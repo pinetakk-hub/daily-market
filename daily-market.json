@@ -1,8 +1,8 @@
 {
-  "patchVersion": 43,
+  "patchVersion": 44,
   "dateLabel": "2026年12月15日(火) の相場",
-  "updatedAt": "2026-12-15 16:40 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/15 16:40)",
+  "updatedAt": "2026-12-15 16:50 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/15 16:50)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.86",
-      "change": "+0.15",
-      "pct": 0.09,
+      "value": "161.78",
+      "change": "+0.07",
+      "pct": 0.04,
       "series": [
         161.82,
         161.92,
@@ -74,7 +74,7 @@
         161.8,
         161.84,
         161.81,
-        161.86
+        161.78
       ]
     }
   ],
@@ -179,8 +179,8 @@
       "highs": 45,
       "lows": 18,
       "diff": 27,
-      "prevHighs": 42,
-      "prevLows": 16,
+      "prevHighs": 45,
+      "prevLows": 18,
       "series": [
         26,
         -22,
@@ -1117,8 +1117,7 @@
       "summary": "2026年11月度　月次概況（速報）に関するお知らせ",
       "url": "https://www.release.tdnet.info/inbs/140120261211595593.pdf",
       "marketCap": 24876000000.0,
-      "marketCapLabel": "249億円",
-      "pct": 0.14
+      "marketCapLabel": "249億円"
     },
     {
       "code": "3979",
@@ -1128,8 +1127,7 @@
       "summary": "2026年11月 月次IRレポート (NJSS月次情報含む)",
       "url": "https://www.release.tdnet.info/inbs/140120261215596745.pdf",
       "marketCap": 12300000000.0,
-      "marketCapLabel": "123億円",
-      "pct": -0.67
+      "marketCapLabel": "123億円"
     },
     {
       "code": "7585",
@@ -1150,8 +1148,7 @@
       "summary": "当社グループ月次連結営業収益に関するお知らせ（2026年11月度　速報版）｜前年同期比 111.0% 110.1% 110.7% 111.6% 111.2% 108.9% / 前年同期比 111.0% 110.6% 110.6% 110.9% 110.9% 110.6%",
       "url": "https://www.release.tdnet.info/inbs/140120261215596959.pdf",
       "marketCap": 10315000000.0,
-      "marketCapLabel": "103億円",
-      "pct": 1.18
+      "marketCapLabel": "103億円"
     },
     {
       "code": "9979",
@@ -1161,8 +1158,7 @@
       "summary": "2026年11月の月次売上状況について",
       "url": "https://www.release.tdnet.info/inbs/140120261215596624.pdf",
       "marketCap": 21856000000.0,
-      "marketCapLabel": "219億円",
-      "pct": 0.98
+      "marketCapLabel": "219億円"
     },
     {
       "code": "3733",
@@ -1172,8 +1168,7 @@
       "summary": "2027年10月期　11月度月次売上高等に関するお知らせ｜2027年 10月期 11月度月次売上高等に関するお知らせ / 1.月次売上高の推移",
       "url": "https://www.release.tdnet.info/inbs/140120261210594583.pdf",
       "marketCap": 75625000000.0,
-      "marketCapLabel": "756億円",
-      "pct": 7.82
+      "marketCapLabel": "756億円"
     },
     {
       "code": "3983",
@@ -1183,8 +1178,7 @@
       "summary": "2026年12月期 月次情報のお知らせ（11月度）",
       "url": "https://www.release.tdnet.info/inbs/140120261214596348.pdf",
       "marketCap": 27410000000.0,
-      "marketCapLabel": "274億円",
-      "pct": 1.8
+      "marketCapLabel": "274億円"
     },
     {
       "code": "4374",
@@ -1205,8 +1199,7 @@
       "summary": "2026年12月期11月度の月次連結売上高（速報）に関するお知らせ｜2026年12月期11月度の月次連結売上高（速報）に関するお知らせ / 2026年12月期11月度の月次連結売上高（速報）について、下記のとおりお知らせいたします。",
       "url": "https://www.release.tdnet.info/inbs/140120261214595884.pdf",
       "marketCap": 64328000000.0,
-      "marketCapLabel": "643億円",
-      "pct": -1.98
+      "marketCapLabel": "643億円"
     },
     {
       "code": "7649",
@@ -1226,230 +1219,174 @@
       "summary": "11月度　月次売上高前年同月比（速報値）に関するお知らせ｜2,856 2,808 +47 +2% 25,463 21,057 +4,405 +21% / 683 660 +23 +3% 5,606 8,278 -2,672 -32%",
       "url": "https://www.release.tdnet.info/inbs/140120261215597013.pdf",
       "marketCap": 98217000000.0,
-      "marketCapLabel": "982億円",
-      "pct": -0.3
+      "marketCapLabel": "982億円"
     }
   ],
   "topGainers": [
     {
-      "code": "4475",
-      "name": "ＨＥＮＮＧＥ",
+      "code": "5821",
+      "name": "平河ヒューテック",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "3,565",
+      "pct": 3.78,
+      "turnoverOku": 0,
+      "marketCap": 62843000000.0,
+      "marketCapLabel": "628億円"
+    },
+    {
+      "code": "6464",
+      "name": "ツバキ・ナカシマ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "170",
+      "pct": 3.66,
+      "turnoverOku": 0,
+      "marketCap": 7072000000.0,
+      "marketCapLabel": "71億円"
+    },
+    {
+      "code": "8070",
+      "name": "東京産業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,281",
+      "pct": 3.39,
+      "turnoverOku": 0,
+      "marketCap": 36737000000.0,
+      "marketCapLabel": "367億円"
+    },
+    {
+      "code": "2148",
+      "name": "アイティメディア",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,379",
+      "pct": 3.37,
+      "turnoverOku": 0,
+      "marketCap": 29234000000.0,
+      "marketCapLabel": "292億円"
+    },
+    {
+      "code": "7236",
+      "name": "ティラド",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,531",
+      "pct": 3.31,
+      "turnoverOku": 0,
+      "marketCap": 90329000000.0,
+      "marketCapLabel": "903億円"
+    },
+    {
+      "code": "9519",
+      "name": "レノバ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "635",
+      "pct": 3.25,
+      "turnoverOku": 0,
+      "marketCap": 57974000000.0,
+      "marketCapLabel": "580億円"
+    },
+    {
+      "code": "6050",
+      "name": "イー・ガーディアン",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,059",
+      "pct": 3.12,
+      "turnoverOku": 0,
+      "marketCap": 12638000000.0,
+      "marketCapLabel": "126億円"
+    },
+    {
+      "code": "4275",
+      "name": "カーリット",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,602",
+      "pct": 3.09,
+      "turnoverOku": 0,
+      "marketCap": 36751000000.0,
+      "marketCapLabel": "368億円"
+    },
+    {
+      "code": "7554",
+      "name": "幸楽苑",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,348",
+      "pct": 2.98,
+      "turnoverOku": 0,
+      "marketCap": 28082000000.0,
+      "marketCapLabel": "281億円"
+    },
+    {
+      "code": "2585",
+      "name": "ライフドリンクカンパニー",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,319",
+      "pct": 2.97,
+      "turnoverOku": 0,
+      "marketCap": 69023000000.0,
+      "marketCapLabel": "690億円"
+    },
+    {
+      "code": "9790",
+      "name": "福井コンピュータホールディングス",
       "market": "P",
       "sector": "東証プライム",
       "price": "3,290",
-      "pct": 12.75,
+      "pct": 2.97,
       "turnoverOku": 0,
-      "marketCap": 111770000000.0,
-      "marketCapLabel": "1,118億円"
+      "marketCap": 68103000000.0,
+      "marketCapLabel": "681億円"
     },
     {
-      "code": "3968",
-      "name": "セグエグループ",
+      "code": "9900",
+      "name": "サガミホールディングス",
       "market": "P",
       "sector": "東証プライム",
-      "price": "943",
-      "pct": 8.89,
+      "price": "1,425",
+      "pct": 2.89,
       "turnoverOku": 0,
-      "marketCap": 35046000000.0,
-      "marketCapLabel": "350億円"
+      "marketCap": 86360000000.0,
+      "marketCapLabel": "864億円"
     },
     {
-      "code": "4968",
-      "name": "荒川化学工業",
+      "code": "9740",
+      "name": "ＣＳＰ",
       "market": "P",
       "sector": "東証プライム",
-      "price": "2,216",
-      "pct": 8.68,
+      "price": "2,975",
+      "pct": 2.83,
       "turnoverOku": 0,
-      "marketCap": 45766000000.0,
-      "marketCapLabel": "458億円"
+      "marketCap": 44080000000.0,
+      "marketCapLabel": "441億円"
     },
     {
-      "code": "4462",
-      "name": "石原ケミカル",
+      "code": "3854",
+      "name": "アイル",
       "market": "P",
       "sector": "東証プライム",
-      "price": "2,728",
-      "pct": 7.49,
+      "price": "2,271",
+      "pct": 2.81,
       "turnoverOku": 0,
-      "marketCap": 41339000000.0,
-      "marketCapLabel": "413億円"
+      "marketCap": 56872000000.0,
+      "marketCapLabel": "569億円"
     },
     {
-      "code": "3539",
-      "name": "ＪＭホールディングス",
+      "code": "6200",
+      "name": "インソース",
       "market": "P",
       "sector": "東証プライム",
-      "price": "1,697",
-      "pct": 7.0,
+      "price": "625",
+      "pct": 2.8,
       "turnoverOku": 0,
-      "marketCap": 86477000000.0,
-      "marketCapLabel": "865億円"
-    },
-    {
-      "code": "3788",
-      "name": "ＧＭＯグローバルサイン・ホールディングス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,516",
-      "pct": 6.84,
-      "turnoverOku": 0,
-      "marketCap": 29420000000.0,
-      "marketCapLabel": "294億円"
-    },
-    {
-      "code": "6027",
-      "name": "弁護士ドットコム",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "4,115",
-      "pct": 6.06,
-      "turnoverOku": 0,
-      "marketCap": 94100000000.0,
-      "marketCapLabel": "941億円"
-    },
-    {
-      "code": "4187",
-      "name": "大阪有機化学工業",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "5,020",
-      "pct": 5.57,
-      "turnoverOku": 0,
-      "marketCap": 112498000000.0,
-      "marketCapLabel": "1,125億円"
-    },
-    {
-      "code": "4092",
-      "name": "日本化学工業",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "4,400",
-      "pct": 5.14,
-      "turnoverOku": 0,
-      "marketCap": 39260000000.0,
-      "marketCapLabel": "393億円"
-    },
-    {
-      "code": "4819",
-      "name": "デジタルガレージ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,890",
-      "pct": 4.94,
-      "turnoverOku": 0,
-      "marketCap": 90749000000.0,
-      "marketCapLabel": "907億円"
-    },
-    {
-      "code": "3694",
-      "name": "オプティム",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "385",
-      "pct": 4.9,
-      "turnoverOku": 0,
-      "marketCap": 21020000000.0,
-      "marketCapLabel": "210億円"
-    },
-    {
-      "code": "3915",
-      "name": "テラスカイ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,109",
-      "pct": 4.61,
-      "turnoverOku": 0,
-      "marketCap": 27245000000.0,
-      "marketCapLabel": "272億円"
-    },
-    {
-      "code": "2326",
-      "name": "デジタルアーツ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "6,600",
-      "pct": 4.6,
-      "turnoverOku": 0,
-      "marketCap": 93278000000.0,
-      "marketCapLabel": "933億円"
-    },
-    {
-      "code": "4228",
-      "name": "積水化成品工業",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "758",
-      "pct": 4.55,
-      "turnoverOku": 0,
-      "marketCap": 35617000000.0,
-      "marketCapLabel": "356億円"
-    },
-    {
-      "code": "4053",
-      "name": "Ｓｕｎ　Ａｓｔｅｒｉｓｋ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "595",
-      "pct": 4.39,
-      "turnoverOku": 0,
-      "marketCap": 23858000000.0,
-      "marketCapLabel": "239億円"
-    },
-    {
-      "code": "3921",
-      "name": "ネオジャパン",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,774",
-      "pct": 4.05,
-      "turnoverOku": 0,
-      "marketCap": 24991000000.0,
-      "marketCapLabel": "250億円"
-    },
-    {
-      "code": "3040",
-      "name": "ソリトンシステムズ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "3,000",
-      "pct": 3.99,
-      "turnoverOku": 0,
-      "marketCap": 59217000000.0,
-      "marketCapLabel": "592億円"
-    },
-    {
-      "code": "3661",
-      "name": "エムアップホールディングス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "982",
-      "pct": 3.92,
-      "turnoverOku": 0,
-      "marketCap": 71679000000.0,
-      "marketCapLabel": "717億円"
-    },
-    {
-      "code": "6196",
-      "name": "ストライクグループ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,973",
-      "pct": 3.84,
-      "turnoverOku": 0,
-      "marketCap": 113663000000.0,
-      "marketCapLabel": "1,137億円"
-    },
-    {
-      "code": "9742",
-      "name": "アイネス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,580",
-      "pct": 3.82,
-      "turnoverOku": 0,
-      "marketCap": 53922000000.0,
-      "marketCapLabel": "539億円"
+      "marketCap": 50965000000.0,
+      "marketCapLabel": "510億円"
     },
     {
       "code": "6740",
@@ -1463,6 +1400,83 @@
       "marketCapLabel": "1,501億円"
     },
     {
+      "code": "4475",
+      "name": "ＨＥＮＮＧＥ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "3,290",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 111770000000.0,
+      "marketCapLabel": "1,118億円"
+    },
+    {
+      "code": "3968",
+      "name": "セグエグループ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "943",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 35046000000.0,
+      "marketCapLabel": "350億円"
+    },
+    {
+      "code": "4968",
+      "name": "荒川化学工業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,216",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 45766000000.0,
+      "marketCapLabel": "458億円"
+    },
+    {
+      "code": "4462",
+      "name": "石原ケミカル",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,728",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 41339000000.0,
+      "marketCapLabel": "413億円"
+    },
+    {
+      "code": "3539",
+      "name": "ＪＭホールディングス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,697",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 86477000000.0,
+      "marketCapLabel": "865億円"
+    },
+    {
+      "code": "3788",
+      "name": "ＧＭＯグローバルサイン・ホールディングス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,516",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 29420000000.0,
+      "marketCapLabel": "294億円"
+    },
+    {
+      "code": "6027",
+      "name": "弁護士ドットコム",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "4,115",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 94100000000.0,
+      "marketCapLabel": "941億円"
+    },
+    {
       "code": "446A",
       "name": "ノースサンド",
       "market": "P",
@@ -1472,6 +1486,61 @@
       "turnoverOku": 0,
       "marketCap": 211485000000.0,
       "marketCapLabel": "2,115億円"
+    },
+    {
+      "code": "4187",
+      "name": "大阪有機化学工業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "5,020",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 112498000000.0,
+      "marketCapLabel": "1,125億円"
+    },
+    {
+      "code": "4092",
+      "name": "日本化学工業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "4,400",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 39260000000.0,
+      "marketCapLabel": "393億円"
+    },
+    {
+      "code": "4819",
+      "name": "デジタルガレージ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,890",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 90749000000.0,
+      "marketCapLabel": "907億円"
+    },
+    {
+      "code": "3694",
+      "name": "オプティム",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "385",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 21020000000.0,
+      "marketCapLabel": "210億円"
+    },
+    {
+      "code": "3915",
+      "name": "テラスカイ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,109",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 27245000000.0,
+      "marketCapLabel": "272億円"
     },
     {
       "code": "4004",
@@ -1485,6 +1554,28 @@
       "marketCapLabel": "2.67兆円"
     },
     {
+      "code": "2326",
+      "name": "デジタルアーツ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "6,600",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 93278000000.0,
+      "marketCapLabel": "933億円"
+    },
+    {
+      "code": "4228",
+      "name": "積水化成品工業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "758",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 35617000000.0,
+      "marketCapLabel": "356億円"
+    },
+    {
       "code": "9501",
       "name": "東京電力ホールディングス",
       "market": "P",
@@ -1496,26 +1587,70 @@
       "marketCapLabel": "7,405億円"
     },
     {
-      "code": "5821",
-      "name": "平河ヒューテック",
+      "code": "4053",
+      "name": "Ｓｕｎ　Ａｓｔｅｒｉｓｋ",
       "market": "P",
       "sector": "東証プライム",
-      "price": "3,565",
+      "price": "595",
       "pct": 0.0,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 23858000000.0,
+      "marketCapLabel": "239億円"
     },
     {
-      "code": "6464",
-      "name": "ツバキ・ナカシマ",
+      "code": "3921",
+      "name": "ネオジャパン",
       "market": "P",
       "sector": "東証プライム",
-      "price": "170",
+      "price": "1,774",
       "pct": 0.0,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 24991000000.0,
+      "marketCapLabel": "250億円"
+    },
+    {
+      "code": "3040",
+      "name": "ソリトンシステムズ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "3,000",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 59217000000.0,
+      "marketCapLabel": "592億円"
+    },
+    {
+      "code": "3661",
+      "name": "エムアップホールディングス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "982",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 71679000000.0,
+      "marketCapLabel": "717億円"
+    },
+    {
+      "code": "6196",
+      "name": "ストライクグループ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,973",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 113663000000.0,
+      "marketCapLabel": "1,137億円"
+    },
+    {
+      "code": "9742",
+      "name": "アイネス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,580",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 53922000000.0,
+      "marketCapLabel": "539億円"
     },
     {
       "code": "4099",
@@ -1540,17 +1675,6 @@
       "marketCapLabel": "2,657億円"
     },
     {
-      "code": "8070",
-      "name": "東京産業",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,281",
-      "pct": 0.0,
-      "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
       "code": "2120",
       "name": "ＬＩＦＵＬＬ",
       "market": "P",
@@ -1558,19 +1682,8 @@
       "price": "276",
       "pct": 0.0,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "2148",
-      "name": "アイティメディア",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,379",
-      "pct": 0.0,
-      "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 37147000000.0,
+      "marketCapLabel": "371億円"
     },
     {
       "code": "4847",
@@ -1580,19 +1693,8 @@
       "price": "1,731",
       "pct": 0.0,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "7236",
-      "name": "ティラド",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,531",
-      "pct": 0.0,
-      "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 45595000000.0,
+      "marketCapLabel": "456億円"
     },
     {
       "code": "4483",
@@ -1604,17 +1706,6 @@
       "turnoverOku": 0,
       "marketCap": 226792000000.0,
       "marketCapLabel": "2,268億円"
-    },
-    {
-      "code": "9519",
-      "name": "レノバ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "635",
-      "pct": 0.0,
-      "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
     },
     {
       "code": "8174",
@@ -1639,17 +1730,6 @@
       "marketCapLabel": "3,245億円"
     },
     {
-      "code": "6050",
-      "name": "イー・ガーディアン",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,059",
-      "pct": 0.0,
-      "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
       "code": "3156",
       "name": "レスター",
       "market": "P",
@@ -1661,17 +1741,6 @@
       "marketCapLabel": "1,394億円"
     },
     {
-      "code": "4275",
-      "name": "カーリット",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,602",
-      "pct": 0.0,
-      "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
       "code": "4718",
       "name": "早稲田アカデミー",
       "market": "P",
@@ -1679,8 +1748,8 @@
       "price": "3,045",
       "pct": 0.0,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 57893000000.0,
+      "marketCapLabel": "579億円"
     },
     {
       "code": "4373",
@@ -1701,132 +1770,11 @@
       "price": "787",
       "pct": 0.0,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "7554",
-      "name": "幸楽苑",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,348",
-      "pct": 0.0,
-      "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "2585",
-      "name": "ライフドリンクカンパニー",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,319",
-      "pct": 0.0,
-      "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "9790",
-      "name": "福井コンピュータホールディングス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "3,290",
-      "pct": 0.0,
-      "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "9900",
-      "name": "サガミホールディングス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,425",
-      "pct": 0.0,
-      "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "9740",
-      "name": "ＣＳＰ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,975",
-      "pct": 0.0,
-      "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "3854",
-      "name": "アイル",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,271",
-      "pct": 0.0,
-      "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "6200",
-      "name": "インソース",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "625",
-      "pct": 0.0,
-      "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 24833000000.0,
+      "marketCapLabel": "248億円"
     }
   ],
   "topLosers": [
-    {
-      "code": "3179",
-      "name": "シュッピン",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "846",
-      "pct": -20.79,
-      "turnoverOku": 0,
-      "marketCap": 18066000000.0,
-      "marketCapLabel": "181億円"
-    },
-    {
-      "code": "6535",
-      "name": "アイモバイル",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "420",
-      "pct": -16.17,
-      "turnoverOku": 0,
-      "marketCap": 24422000000.0,
-      "marketCapLabel": "244億円"
-    },
-    {
-      "code": "3962",
-      "name": "チェンジホールディングス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "675",
-      "pct": -13.46,
-      "turnoverOku": 0,
-      "marketCap": 49850000000.0,
-      "marketCapLabel": "498億円"
-    },
-    {
-      "code": "7095",
-      "name": "Ｍａｃｂｅｅ　Ｐｌａｎｅｔ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "813",
-      "pct": -12.3,
-      "turnoverOku": 0,
-      "marketCap": 11914000000.0,
-      "marketCapLabel": "119億円"
-    },
     {
       "code": "4813",
       "name": "ＡＣＣＥＳＳ",
@@ -1850,39 +1798,6 @@
       "marketCapLabel": "94億円"
     },
     {
-      "code": "6533",
-      "name": "Ｏｒｃｈｅｓｔｒａ　Ｈｏｌｄｉｎｇｓ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,136",
-      "pct": -3.87,
-      "turnoverOku": 0,
-      "marketCap": 21433000000.0,
-      "marketCapLabel": "214億円"
-    },
-    {
-      "code": "6986",
-      "name": "双葉電子工業",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "575",
-      "pct": -3.2,
-      "turnoverOku": 0,
-      "marketCap": 24395000000.0,
-      "marketCapLabel": "244億円"
-    },
-    {
-      "code": "9621",
-      "name": "建設技術研究所",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "3,025",
-      "pct": -3.2,
-      "turnoverOku": 0,
-      "marketCap": 85662000000.0,
-      "marketCapLabel": "857億円"
-    },
-    {
       "code": "7034",
       "name": "プロレド・パートナーズ",
       "market": "P",
@@ -1894,70 +1809,48 @@
       "marketCapLabel": "28億円"
     },
     {
-      "code": "6238",
-      "name": "フリュー",
+      "code": "3179",
+      "name": "シュッピン",
       "market": "P",
       "sector": "東証プライム",
-      "price": "1,673",
-      "pct": -3.07,
+      "price": "846",
+      "pct": 0.0,
       "turnoverOku": 0,
-      "marketCap": 47339000000.0,
-      "marketCapLabel": "473億円"
+      "marketCap": 18066000000.0,
+      "marketCapLabel": "181億円"
     },
     {
-      "code": "8079",
-      "name": "正栄食品工業",
+      "code": "6535",
+      "name": "アイモバイル",
       "market": "P",
       "sector": "東証プライム",
-      "price": "4,020",
-      "pct": -2.9,
+      "price": "420",
+      "pct": 0.0,
       "turnoverOku": 0,
-      "marketCap": 68742000000.0,
-      "marketCapLabel": "687億円"
+      "marketCap": 24422000000.0,
+      "marketCapLabel": "244億円"
     },
     {
-      "code": "6524",
-      "name": "湖北工業",
+      "code": "3962",
+      "name": "チェンジホールディングス",
       "market": "P",
       "sector": "東証プライム",
-      "price": "4,140",
-      "pct": -2.82,
+      "price": "675",
+      "pct": 0.0,
       "turnoverOku": 0,
-      "marketCap": 107640000000.0,
-      "marketCapLabel": "1,076億円"
+      "marketCap": 49850000000.0,
+      "marketCapLabel": "498億円"
     },
     {
-      "code": "6330",
-      "name": "東洋エンジニアリング",
+      "code": "7095",
+      "name": "Ｍａｃｂｅｅ　Ｐｌａｎｅｔ",
       "market": "P",
       "sector": "東証プライム",
-      "price": "1,844",
-      "pct": -2.69,
+      "price": "813",
+      "pct": 0.0,
       "turnoverOku": 0,
-      "marketCap": 108480000000.0,
-      "marketCapLabel": "1,085億円"
-    },
-    {
-      "code": "3182",
-      "name": "オイシックス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,720",
-      "pct": -2.49,
-      "turnoverOku": 0,
-      "marketCap": 63537000000.0,
-      "marketCapLabel": "635億円"
-    },
-    {
-      "code": "8343",
-      "name": "秋田銀行",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,144",
-      "pct": -2.47,
-      "turnoverOku": 0,
-      "marketCap": 103496000000.0,
-      "marketCapLabel": "1,035億円"
+      "marketCap": 11914000000.0,
+      "marketCapLabel": "119億円"
     },
     {
       "code": "4506",
@@ -2002,6 +1895,17 @@
       "turnoverOku": 0,
       "marketCap": 2296882000000.0,
       "marketCapLabel": "2.30兆円"
+    },
+    {
+      "code": "6533",
+      "name": "Ｏｒｃｈｅｓｔｒａ　Ｈｏｌｄｉｎｇｓ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,136",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 21433000000.0,
+      "marketCapLabel": "214億円"
     },
     {
       "code": "5838",
@@ -2114,6 +2018,28 @@
       "marketCapLabel": "1.13兆円"
     },
     {
+      "code": "6986",
+      "name": "双葉電子工業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "575",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 24395000000.0,
+      "marketCapLabel": "244億円"
+    },
+    {
+      "code": "9621",
+      "name": "建設技術研究所",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "3,025",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 85662000000.0,
+      "marketCapLabel": "857億円"
+    },
+    {
       "code": "6460",
       "name": "セガサミーホールディングス",
       "market": "P",
@@ -2147,6 +2073,17 @@
       "marketCapLabel": "2.85兆円"
     },
     {
+      "code": "6238",
+      "name": "フリュー",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,673",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 47339000000.0,
+      "marketCapLabel": "473億円"
+    },
+    {
       "code": "7013",
       "name": "ＩＨＩ",
       "market": "P",
@@ -2167,6 +2104,17 @@
       "turnoverOku": 0,
       "marketCap": 1304744000000.0,
       "marketCapLabel": "1.30兆円"
+    },
+    {
+      "code": "8079",
+      "name": "正栄食品工業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "4,020",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 68742000000.0,
+      "marketCapLabel": "687億円"
     },
     {
       "code": "9843",
@@ -2224,6 +2172,17 @@
       "marketCapLabel": "17.0兆円"
     },
     {
+      "code": "6524",
+      "name": "湖北工業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "4,140",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 107640000000.0,
+      "marketCapLabel": "1,076億円"
+    },
+    {
       "code": "6871",
       "name": "日本マイクロニクス",
       "market": "P",
@@ -2266,6 +2225,17 @@
       "turnoverOku": 0,
       "marketCap": 185750000000.0,
       "marketCapLabel": "1,858億円"
+    },
+    {
+      "code": "6330",
+      "name": "東洋エンジニアリング",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,844",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 108480000000.0,
+      "marketCapLabel": "1,085億円"
     },
     {
       "code": "1515",
@@ -2332,6 +2302,28 @@
       "turnoverOku": 0,
       "marketCap": 206672000000.0,
       "marketCapLabel": "2,067億円"
+    },
+    {
+      "code": "3182",
+      "name": "オイシックス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,720",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 63537000000.0,
+      "marketCapLabel": "635億円"
+    },
+    {
+      "code": "8343",
+      "name": "秋田銀行",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,144",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 103496000000.0,
+      "marketCapLabel": "1,035億円"
     }
   ],
   "highLow": {
@@ -2355,7 +2347,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "276",
-        "pct": 3.37,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 37147000000.0,
         "marketCapLabel": "371億円"
@@ -2366,7 +2358,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "4,095",
-        "pct": 0.49,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 68189000000.0,
         "marketCapLabel": "682億円"
@@ -2388,7 +2380,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "2,165",
-        "pct": 0.32,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 49122000000.0,
         "marketCapLabel": "491億円"
@@ -2399,7 +2391,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "4,225",
-        "pct": -0.12,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 103865000000.0,
         "marketCapLabel": "1,039億円"
@@ -2410,7 +2402,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,704",
-        "pct": 0.29,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 51206000000.0,
         "marketCapLabel": "512億円"
@@ -2421,7 +2413,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,583",
-        "pct": 0.06,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 42407000000.0,
         "marketCapLabel": "424億円"
@@ -2432,7 +2424,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "2,328",
-        "pct": 2.24,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 64137000000.0,
         "marketCapLabel": "641億円"
@@ -2443,7 +2435,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "572",
-        "pct": -0.52,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 102817000000.0,
         "marketCapLabel": "1,028億円"
@@ -2465,7 +2457,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,585",
-        "pct": -2.22,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 69042000000.0,
         "marketCapLabel": "690億円"
@@ -2476,7 +2468,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "943",
-        "pct": 8.89,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 35046000000.0,
         "marketCapLabel": "350億円"
@@ -2487,7 +2479,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,316",
-        "pct": -0.15,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 73140000000.0,
         "marketCapLabel": "731億円"
@@ -2498,7 +2490,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "758",
-        "pct": 4.55,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 35617000000.0,
         "marketCapLabel": "356億円"
@@ -2520,7 +2512,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "3,290",
-        "pct": 12.75,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 111770000000.0,
         "marketCapLabel": "1,118億円"
@@ -2553,7 +2545,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "3,045",
-        "pct": 3.05,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 57893000000.0,
         "marketCapLabel": "579億円"
@@ -2564,7 +2556,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "2,092",
-        "pct": 1.55,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 42973000000.0,
         "marketCapLabel": "430億円"
@@ -2575,7 +2567,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,731",
-        "pct": 3.34,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 45595000000.0,
         "marketCapLabel": "456億円"
@@ -2608,7 +2600,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "787",
-        "pct": 3.01,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 24833000000.0,
         "marketCapLabel": "248億円"
@@ -2619,7 +2611,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,967",
-        "pct": -0.05,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 64345000000.0,
         "marketCapLabel": "643億円"
@@ -2630,7 +2622,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "2,827",
-        "pct": 1.29,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 35652000000.0,
         "marketCapLabel": "357億円"
@@ -2641,7 +2633,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "827",
-        "pct": 0.98,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 50116000000.0,
         "marketCapLabel": "501億円"
@@ -2652,7 +2644,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,973",
-        "pct": 3.84,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 113663000000.0,
         "marketCapLabel": "1,137億円"
@@ -2663,7 +2655,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "3,730",
-        "pct": 0.95,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 36927000000.0,
         "marketCapLabel": "369億円"
@@ -2696,7 +2688,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,581",
-        "pct": 1.48,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 37387000000.0,
         "marketCapLabel": "374億円"
@@ -2718,10 +2710,10 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,348",
-        "pct": 0.0,
+        "pct": 2.98,
         "turnoverOku": 0,
-        "marketCap": 0.0,
-        "marketCapLabel": ""
+        "marketCap": 28082000000.0,
+        "marketCapLabel": "281億円"
       },
       {
         "code": "7683",
@@ -2729,10 +2721,10 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,511",
-        "pct": 0.0,
+        "pct": -0.07,
         "turnoverOku": 0,
-        "marketCap": 0.0,
-        "marketCapLabel": ""
+        "marketCap": 28837000000.0,
+        "marketCapLabel": "288億円"
       },
       {
         "code": "7844",
@@ -2742,8 +2734,8 @@
         "price": "678",
         "pct": 0.0,
         "turnoverOku": 0,
-        "marketCap": 0.0,
-        "marketCapLabel": ""
+        "marketCap": 38790000000.0,
+        "marketCapLabel": "388億円"
       },
       {
         "code": "7860",
@@ -2751,10 +2743,10 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,459",
-        "pct": 0.0,
+        "pct": 0.55,
         "turnoverOku": 0,
-        "marketCap": 0.0,
-        "marketCapLabel": ""
+        "marketCap": 67248000000.0,
+        "marketCapLabel": "672億円"
       },
       {
         "code": "7867",
@@ -2784,10 +2776,10 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,613",
-        "pct": 0.0,
+        "pct": 0.37,
         "turnoverOku": 0,
-        "marketCap": 0.0,
-        "marketCapLabel": ""
+        "marketCap": 37047000000.0,
+        "marketCapLabel": "370億円"
       },
       {
         "code": "9601",
@@ -2852,7 +2844,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,350",
-        "pct": 0.9,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 41419000000.0,
         "marketCapLabel": "414億円"
@@ -2863,7 +2855,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "846",
-        "pct": -20.79,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 18066000000.0,
         "marketCapLabel": "181億円"
@@ -2874,7 +2866,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,111",
-        "pct": -0.18,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 25825000000.0,
         "marketCapLabel": "258億円"
@@ -2885,7 +2877,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "675",
-        "pct": -13.46,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 49850000000.0,
         "marketCapLabel": "498億円"
@@ -2918,7 +2910,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "578",
-        "pct": -0.17,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 76981000000.0,
         "marketCapLabel": "770億円"
@@ -2940,7 +2932,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "420",
-        "pct": -16.17,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 24422000000.0,
         "marketCapLabel": "244億円"
@@ -2951,7 +2943,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "813",
-        "pct": -12.3,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 11914000000.0,
         "marketCapLabel": "119億円"
@@ -3017,7 +3009,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,336",
-        "pct": 1.06,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 70288000000.0,
         "marketCapLabel": "703億円"
@@ -3028,7 +3020,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "80",
-        "pct": -2.44,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 13418000000.0,
         "marketCapLabel": "134億円"
@@ -3524,6 +3516,16 @@
       "source": "日経"
     },
     {
+      "time": "15:39",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "日経平均終値485円安 銀行株が弱気相場入り、三菱UFJが7カ月ぶり安値",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1CS1h6QktSc0k3Uk1OMFR2TWx4OFhWX0dZcXFNZmI4TldrNE8tY1FPNDl3SzRkb1BDUU0xSXBYd0RvSHRmMl9TXzZUUy1WVF9qUXFMdTZEaDNBZXJteUM3Yy0xUGFuRnNydkFOYg?oc=5",
+      "source": "日経"
+    },
+    {
       "time": "15:35",
       "tags": [
         "日本株",
@@ -3571,12 +3573,13 @@
       "source": "日経"
     },
     {
-      "time": "12:59",
+      "time": "11:40",
       "tags": [
-        "日本株"
+        "日本株",
+        "マクロ"
       ],
-      "title": "東証後場寄り 日経平均は引き続き安い アジア株安も重荷",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9XZzhvbU00SkRMc25xeExaNS1MZi1fOGVTdDUyaG1vZW9kOEN1S3l4M2FEZEJPNUZ2WUFraTlFV09DaEpiSXdjcUNwcW5teDBFNmxlWFBJeUR4OE9wc0xqenNVY0tmcE5Wd0o3dQ?oc=5",
+      "title": "日経平均前引け 反落 382円安の5万8300円",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE12MC1hN1lZYnZ6OWpCa0RaMHhJSHhOSFVoWEtTdmk4S1ZVdVEydjBybVpEc3VxVUU2Vmpjb2dGalVhMWh4bUZJZ202d2JCV1R0eDZyQTRyM0FyWnA0ZE9ORG82SlJxREdsak9scQ?oc=5",
       "source": "日経"
     },
     {
@@ -3596,159 +3599,6 @@
       "title": "伊藤智洋が読む「日経平均株価・短期シナリオ」 (12月14日記）",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBDcG9OZktRd2pQNThkbm5CdnlmQWE4UU80NEtNUWVfUG9Ta25sbWRiTEJ0c0t6MUNFdUZOOFNJZzU5cGc1UllZQ1oySGdUc2R5dzlMVm9iZnp6TFh0d2tsSg?oc=5",
       "source": "株探"
-    },
-    {
-      "time": "08/14 20:30",
-      "tags": [
-        "米国株"
-      ],
-      "title": "2631: 山東天岳先進 Stock Price Quote - Hong Kong - Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9iY1hGVC1BcExDcXdnbUlfV1ZpWE40NWY4YnFDRzkxR0x0WlpoM0p3M2tkV1FzWW9yVnczV0ZwbEFBZDFyYXhwWmdEX2NyNzFvMVlv?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "02/26 02:24",
-      "tags": [
-        "日本株"
-      ],
-      "title": "2097: Mixue Group Stock Price Quote - Hong Kong - Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5YVDNsUjY2TVZ4Z1ZIYk56ZFB1NnZjVmlzWUx0a19jRkluRG9abXpQT09uQU83ZzlnT2VsNmpLb2F2VGxlMGdycnNkbjZ2MTBhd1hZ?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "09/08 16:17",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "6645.T - | Stock Price & Latest News",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNdzRHVEVRaWNJdXUzYjlFS0x2d2RMZ0ZvQmdhSTk2dHVpZUlQeEFqa0ZvWlp6QU45TDRyX0h0d1dxYV9VTEVhSXZUcmV1blFrNjBzeGVEU1JVc0hiNTd2aTB5RDZUYjE4UXBEYVdPRlFSOG1NV2dmLUI2cWJ6YXQ1SA?oc=5",
-      "source": "Reuters"
-    },
-    {
-      "time": "06/02 11:14",
-      "tags": [
-        "日本株"
-      ],
-      "title": "KOSPI Quote - 韓国総合株価指数 - Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1RX3pacElQQUdWOERDR182SGwydFBaNWZKN05qVGZZX1hISmlmeTVqcjdGOExlWDk0ZlJycDhzenp5QUlib3VYU1JpUi1qekZpRHFGYnctYnlaNlhuUUNRM3FXQ2t0ZTVi?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "06/25 22:43",
-      "tags": [
-        "米国株"
-      ],
-      "title": "GLDM Quote - SPDR Gold MiniShares Trust Fund - Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBRRlgtZ3hEbjkzeUVZcENDbFBOWTBFbUVYNWpseUVNaWtxQnFUZzYzMjU5dHJERVVkaElKc0k4VEJrNHNiZ0wxSTlxY1RrYlBVOFN3?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "05/15 00:48",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "JPY to TWD Exchange Rate",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1hX0Q5V1JUa2lkOE9weERfeDMtSDhlNVhPRThfUWJZYWRiVlZjVjNTUWFmYjZNanlQcDAtRVJYTkhlXzBWeVJuNmdwUVQ5VV9WYVphRllvNA?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "04/21 03:44",
-      "tags": [
-        "米国株"
-      ],
-      "title": "Gold (XAU) Spot Rate",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5yTnl5dm5xcmhSOWFRSmxuWDI5ZkRzOWs5bDFTdkxjaFdkUjhVMDFPSzVHYXVTZVB1NUd6c2RtSFQyV3BrYng3akxwaG1mM1dZNjV3?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "04/20 23:31",
-      "tags": [
-        "日本株"
-      ],
-      "title": "JPY to BRL Exchange Rate",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1JZmdFVWc3UzBXd1VFMThEbDF1aG1LbFJieVlKNHRGc0dFNmhQbXZaRF9HRDV4VWt4M2tiVjh1dGxXWElzZmpCSTZBUEIxU21ONHo0MlNyNA?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "04/19 09:39",
-      "tags": [
-        "日本株"
-      ],
-      "title": "TPNBNK Quote - TOPIX銀行業指数 - Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBIYXpSa3A4M21ZcENSZEhtbmpKQTlwRWttWGlYNWRXb29lbDVlZ1BjSlNLTFlVRXk2ZVd3WWN0a2gzal8yemw0cERkQ2FVdlpPTFNKUWxfTQ?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "04/15 11:55",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "DOLLAR INDEX SPOT (DXY) Spot Rate",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBoNldyUlpFdy1pVlVCZmRfRkVsczFnTWdGd0pFaGhOOGVQT3pnVUxlQ0NCT0VHSl9LSzBxenNOS3hDZ194ZTJ3eW9OTHdyQ1ZtQ05R?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "03/31 03:25",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "JAPANESE YEN (JPY) Spot Rate",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1PbjNHVVlsZ0xVZ1pZVVdfdGoweEJiR1poZF90RVc1Y1llOTkwOGZYWmFkcTFBdVBlTHMyUDh0bUlKcEp3MHNFWVNuT1RMTV9ZbW1B?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "03/24 19:14",
-      "tags": [
-        "米国株"
-      ],
-      "title": "2317: 鴻海精密工業[ﾎﾝﾊｲ･ﾌﾟﾚｼｼﾞｮﾝ･ｲ Stock Price Quote - Taiwan - Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1peVNPRzUxZnE2bjFoa0NvM0FGWkVyZVBXMHVuem5UQUIyRWQyWjd2MDJqMzB3YjRKcHhTQWNaUlBWSERDVHRYbmJsMTJVZm5fMzBB?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "03/24 07:34",
-      "tags": [
-        "日本株"
-      ],
-      "title": "CSL: CSＬ Stock Price Quote - ASE - Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBKNElFVDRhME94U1VHSW9VRkl6NEg4WXdsaURreDN4M1VMWFBnWkxfT1MxazljNkJzV1hacnlhV0ljOTNfMWRYT1VYaGtEdl9BVHc?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "03/23 12:23",
-      "tags": [
-        "米国株"
-      ],
-      "title": "MC: LVMHﾓｴﾍﾈｼｰ･ﾙｲｳﾞｨﾄﾝ Stock Price Quote - EN Paris - Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1aTHRfN3J5Yk15Y1d6TWYtNTZjc09Td3FFVlFVUl9iSXMtRDhFVHVJd181a3EtcmFrLUJ5WEFRUHJaQTBFaDdmek55ckRaLUc4?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "03/23 08:48",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "JPY to KRW Exchange Rate",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1UZWxqQWtGTUppamVYNG80MHMxdU5tNHRNZURUMklOYUFvZ1ZCOVBYbzQ2b1dDRGJkY19jVHdodkRRRUxXN09EVzdBLUNQUWNUbHdJQ2RzNA?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "03/23 08:45",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "JPY to HKD Exchange Rate",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBrZzRlVlZ5U2hrRXBwSXlqWnMzODQ2bmFZUVVwRGRFNi1oOTF4VzNpMlI4UnNaalVCRnlpNVN5LVBMMTBxODlXWHB6cG9zaFZxYmZza0J6NA?oc=5",
-      "source": "Bloomberg"
-    },
-    {
-      "time": "03/23 08:36",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "USD to AUD Exchange Rate",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9NNGk5Z0FJeERJa0RveWxlTjIyQUZ3VlFyRVJoUTVWRllfY3djeGZYNklRS1JYQm9xWWVQcXY1WFdjamhWRUFaY25heG1pN3VYNlFCTVhKSQ?oc=5",
-      "source": "Bloomberg"
     }
   ],
   "mcapCache": {
@@ -4664,7 +4514,9 @@
     "6027": 94100000000,
     "2326": 93278000000,
     "4819": 90749000000,
+    "7236": 90329000000,
     "3539": 86477000000,
+    "9900": 86360000000,
     "9621": 85662000000,
     "4996": 76981000000,
     "3733": 75625000000,
@@ -4672,35 +4524,50 @@
     "3661": 71679000000,
     "9247": 70288000000,
     "3932": 69042000000,
+    "2585": 69023000000,
     "8079": 68742000000,
     "2207": 68189000000,
+    "9790": 68103000000,
     "4343": 67662000000,
+    "7860": 67248000000,
     "6062": 64345000000,
     "6627": 64328000000,
     "3371": 64137000000,
     "3182": 63537000000,
+    "5821": 62843000000,
     "3040": 59217000000,
+    "9519": 57974000000,
     "4718": 57893000000,
+    "3854": 56872000000,
     "9742": 53922000000,
     "2908": 51206000000,
+    "6200": 50965000000,
     "6099": 50116000000,
     "3962": 49850000000,
     "2594": 49122000000,
     "6238": 47339000000,
     "4968": 45766000000,
     "4847": 45595000000,
+    "9740": 44080000000,
     "4725": 42973000000,
     "2910": 42407000000,
     "262A": 41419000000,
     "4462": 41339000000,
     "4092": 39260000000,
+    "7844": 38790000000,
     "7482": 37387000000,
     "2120": 37147000000,
+    "8158": 37047000000,
     "6706": 36927000000,
+    "4275": 36751000000,
+    "8070": 36737000000,
     "6070": 35652000000,
     "4228": 35617000000,
     "3968": 35046000000,
     "3788": 29420000000,
+    "2148": 29234000000,
+    "7683": 28837000000,
+    "7554": 28082000000,
     "3983": 27410000000,
     "3915": 27245000000,
     "3193": 25825000000,
@@ -4715,17 +4582,18 @@
     "3694": 21020000000,
     "3179": 18066000000,
     "9424": 13418000000,
+    "6050": 12638000000,
     "3979": 12300000000,
     "7095": 11914000000,
     "9145": 10315000000
   },
   "diagnostics": [
     "OK 時価総額ランキング一括取得: 900社ロード",
-    "OK Playwright地合い指標取得(v43): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
+    "OK Playwright地合い指標取得(v44): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 58,198.21 (-485.35 / -0.83%)",
     "OK YahooAPI[東証グロース250ETF]: 542.40 (-6.60 / -1.20%)",
-    "OK YahooAPI[ドル / 円]: 161.86 (+0.15 / +0.09%)",
-    "OK ニュース統合: 30件",
+    "OK YahooAPI[ドル / 円]: 161.78 (+0.07 / +0.04%)",
+    "OK ニュース統合(v44): 14件",
     "OK TDnetトピック(1,000億以上): 20社 / カテゴリ=7 / 月次=12件"
   ],
   "breadth": {
