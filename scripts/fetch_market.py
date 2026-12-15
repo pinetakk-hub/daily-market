@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v43)
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v44)
+- 相場ニュース：Bloombergの株価/為替レートページ(Quote/Exchange Rate)・英語ページ・古い記事(84時間超)を完全除外
 - 時価総額ランキング一括取得＋キャッシュにより、全セクション（トピック/大幅高安/新高安/売買代金/月次）へ時価総額を高速付与
 - 今日のトピック：時価総額1,000億円以上のTDnet適時開示を10カテゴリ分類（フロント側で1,000億/5,000億/1兆を即切替）
-- 相場ニュース：日本株・米国株・マクロのカテゴリタグ自動付与（まとめ・先物手口等を除外）
 - Playwright (Chromium) により地合い全10指標（騰落レシオ列ズレ防止済）＋投資部門別売買（海外投資家〜証券自己）を抽出
 """
 
@@ -153,7 +153,6 @@ def find_col(headers, keywords, exclude=None):
 # --- 時価総額ランキング一括取得（上位900社＝約1,000億円以上を高速ロード） ---
 
 def fetch_mcap_map_from_yahoo(max_pages: int = 18):
-    """Yahoo!ファイナンス時価総額上位ランキングから1,000億円以上の全銘柄を一括取得"""
     loaded = 0
     for page in range(1, max_pages + 1):
         url = f"https://finance.yahoo.co.jp/stocks/ranking/marketCapitalHigh?market=all&page={page}"
@@ -198,7 +197,6 @@ def fetch_mcap_map_from_yahoo(max_pages: int = 18):
                 seen_page.add(code)
                 page_items.append({"code": code, "name": name, "marketCap": mcap_yen, "price": price_str, "pct": round(pct_val, 2), "market": mkt})
 
-        # 1ページ目の先頭が10兆円未満ならパース不正とみなしてHTMLテーブルへフォールバック
         if page == 1 and page_items and page_items[0]["marketCap"] < 1e13:
             page_items = []
             seen_page = set()
@@ -228,7 +226,6 @@ def fetch_mcap_map_from_yahoo(max_pages: int = 18):
                     elif mc_col is not None and mc_col < len(tds):
                         val = parse_float(tds[mc_col], 0.0)
                     else:
-                        # 末尾側のカンマ付き大きな整数（百万円）を探索
                         for t in reversed(tds):
                             if "%" in t or code in t or ":" in t:
                                 continue
@@ -275,7 +272,6 @@ def fetch_mcap_map_from_yahoo(max_pages: int = 18):
             }
             loaded += 1
 
-        # 最下位が800億円を下回ったら1,000億円以上は網羅完了なので打ち切り
         if page_items[-1]["marketCap"] < 8e10:
             break
 
@@ -638,7 +634,7 @@ def fetch_with_playwright_indicators():
     except Exception as e:
         log_diag(f"WARN Playwright全体失敗: {e}")
 
-    log_diag(f"OK Playwright地合い指標取得(v43): {list(out.keys())}")
+    log_diag(f"OK Playwright地合い指標取得(v44): {list(out.keys())}")
     return out, topix_pw
 
 
@@ -766,7 +762,6 @@ def fetch_stock_meta_for_code(code: str, need_price: bool = True, need_mcap: boo
 
 
 def attach_mcap_and_pct(items, max_fetch_missing: int = 35):
-    """ランキング・月次リストに時価総額と騰落率を高速付与"""
     if not items:
         return items
 
@@ -922,7 +917,6 @@ def summarize_tdnet_pdf(pdf_text: str, mode: str = "earnings") -> tuple:
 
 
 def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
-    """TDnet当日一覧（最大10ページ）から『今日のトピック（時価総額1,000億円以上）』と『月次（全規模）』を取得"""
     date_str = now_jst.strftime("%Y%m%d")
     raw_disclosures = []
     monthly_all = []
@@ -987,7 +981,6 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
                     "url": pdf_url,
                 })
 
-    # 時価総額ランキング一括取得が失敗した場合のみ未登録銘柄を個別取得（上限50社）
     unique_codes = list({r["code"] for r in raw_disclosures})
     if mcap_loaded_count < 300:
         missing = [c for c in unique_codes if not (META_CACHE.get(c) or {}).get("marketCap")][:50]
@@ -995,16 +988,13 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
             with ThreadPoolExecutor(max_workers=8) as ex:
                 list(ex.map(lambda c: fetch_stock_meta_for_code(c, need_price=True, need_mcap=True), missing))
 
-    # 時価総額1,000億円以上の開示をすべて保持（フロント側で1,000億/5,000億/1兆を即切替）
     target_recs = [r for r in raw_disclosures if (META_CACHE.get(r["code"]) or {}).get("marketCap", 0.0) >= 1e11]
 
-    # 対象銘柄の最新株価・騰落率が欠けていれば補完
     need_pr_codes = list({r["code"] for r in target_recs if not (META_CACHE.get(r["code"]) or {}).get("price")})[:40]
     if need_pr_codes:
         with ThreadPoolExecutor(max_workers=8) as ex:
             list(ex.map(lambda c: fetch_stock_meta_for_code(c, need_price=True, need_mcap=False), need_pr_codes))
 
-    # 時価総額が大きい順に上位35件のPDFから数字を抜粋（実行時間短縮）
     target_recs.sort(key=lambda r: (META_CACHE.get(r["code"]) or {}).get("marketCap", 0.0), reverse=True)
 
     def attach_pdf_detail(rec):
@@ -1100,7 +1090,7 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
     return topics_payload, monthly_all
 
 
-# --- 複数ソース相場ニュース（日本株・米国株・マクロのタグ自動分類） ---
+# --- 複数ソース相場ニュース（日本株・米国株・マクロのタグ自動分類・レート/英語ページ完全除外） ---
 
 NEWS_EXCLUDE_KEYWORDS = (
     "話題株ピックアップ", "【夕刊】", "【朝刊】", "【昼刊】", "【特集】",
@@ -1110,6 +1100,12 @@ NEWS_EXCLUDE_KEYWORDS = (
     "225オプション", "225先物", "先物ミニ", "手口情報", "権利行使価格",
     "ウエルスアドバイザー", "出来高変化率", "PTS", "銘柄レーダー",
     "きょうの株価材料", "テクニカル", "レーティング", "目標株価",
+    "株価チャート", "リアルタイムチャート", "銘柄情報",
+)
+
+NEWS_EXCLUDE_LOWER = (
+    "stock price", "price quote", "quote", "exchange rate",
+    "currency", "bloomberg.com", "market cap", "ticker",
 )
 
 US_NEWS_KW = (
@@ -1149,6 +1145,23 @@ def is_informative_headline(title: str) -> bool:
         return False
     if any(ng in title for ng in NEWS_EXCLUDE_KEYWORDS):
         return False
+    low = title.lower()
+    if any(ng in low for ng in NEWS_EXCLUDE_LOWER):
+        return False
+    # 半角カタカナ（Bloombergの銘柄クオートページ等）を除外
+    if re.search(r"[ｦ-ﾟ]", title):
+        return False
+    # 英語の通貨ペア表記（"JPY to KRW" 等）を除外
+    if re.search(r"\b[A-Z]{3}\s+to\s+[A-Z]{3}\b", title):
+        return False
+    # 日本語（ひらがな・漢字）が6文字未満の見出しは英語ページ・単語羅列とみなして除外
+    ja_chars = len(re.findall(r"[ぁ-ん一-龥]", title))
+    if ja_chars < 6:
+        return False
+    # 英字が全体の半分以上を占める見出しを除外
+    ascii_letters = len(re.findall(r"[A-Za-z]", title))
+    if ascii_letters > len(title) * 0.45:
+        return False
     if title.count("、") >= 3 and not re.search(r"(\d|円|%|増|減|高|安|上|下|修正|増配|自社株|利上げ|利下げ|決算|金利|関税)", title):
         return False
     return True
@@ -1156,14 +1169,15 @@ def is_informative_headline(title: str) -> bool:
 
 def fetch_multi_source_news(yahoo_news):
     sources = [
-        ("Bloomberg", "マクロ", "site:bloomberg.co.jp (日銀 OR 財務相 OR 国債 OR 為替 OR ドル OR FRB OR 金利 OR 成長率) when:2d", 7),
-        ("Bloomberg", "米国株", "site:bloomberg.co.jp (米国株 OR 米 OR ゴールドマン OR AI OR 半導体 OR 株価急落 OR 株価急伸) when:2d", 6),
-        ("Bloomberg", "日本株", "site:bloomberg.co.jp (日本市況 OR 日本株 OR 日経平均 OR 東証) when:2d", 5),
-        ("日経", "日本株", "site:nikkei.com (日経平均 OR 東証 OR 米国株 OR 関税 OR 日銀 OR 半導体 OR AI OR 決算) when:2d", 6),
-        ("Reuters", "マクロ", "site:jp.reuters.com (東京株式 OR 米国株式 OR 日銀 OR FRB OR 為替 OR 関税) when:2d", 5),
+        ("Bloomberg", "マクロ", "site:bloomberg.co.jp/news (日銀 OR 財務相 OR 国債 OR 為替 OR ドル OR FRB OR 金利 OR 成長率) -Quote -\"Exchange Rate\" when:2d", 7),
+        ("Bloomberg", "米国株", "site:bloomberg.co.jp/news (米国株 OR 米 OR ゴールドマン OR AI OR 半導体 OR 株価急落 OR 株価急伸) -Quote when:2d", 6),
+        ("Bloomberg", "日本株", "site:bloomberg.co.jp/news (日本市況 OR 日本株 OR 日経平均 OR 東証) -Quote when:2d", 5),
+        ("日経", "日本株", "site:nikkei.com (日経平均 OR 東証 OR 米国株 OR 関税 OR 日銀 OR 半導体 OR AI OR 決算) when:2d", 7),
+        ("Reuters", "マクロ", "site:jp.reuters.com (東京株式 OR 米国株式 OR 日銀 OR FRB OR 為替 OR 関税) when:2d", 6),
         ("株探", "日本株", "site:kabutan.jp (日経平均 OR 上方修正 OR 増配 OR 自社株買い) when:2d", 4),
     ]
     now_jst = datetime.now(JST)
+    max_age_sec = 84 * 3600  # 3.5日以上古い記事・レートページを強制除外
     collected = []
     seen_titles = set()
 
@@ -1177,23 +1191,25 @@ def fetch_multi_source_news(yahoo_news):
                 raw_title = normalize_symbols((item.findtext("title") or "").strip())
                 link = (item.findtext("link") or "").strip()
                 pub = (item.findtext("pubDate") or "").strip()
-                if not raw_title or not link:
+                if not raw_title or not link or not pub:
                     continue
+                # 末尾の媒体名（" - Bloomberg" 等）を除去
                 clean_title = re.sub(r"\s*-\s*[^-]+$", "", raw_title).strip()
+                clean_title = re.sub(r"\s*-\s*(?:Bloomberg|Reuters|日本経済新聞|株探)$", "", clean_title, flags=re.I).strip()
                 key = re.sub(r"\s+", "", clean_title)[:18]
                 if not is_informative_headline(clean_title) or key in seen_titles:
                     continue
-                seen_titles.add(key)
 
-                ts = 0.0
-                time_str = "--:--"
-                if pub:
-                    try:
-                        dt = parsedate_to_datetime(pub).astimezone(JST)
-                        ts = dt.timestamp()
-                        time_str = dt.strftime("%H:%M") if dt.date() == now_jst.date() else dt.strftime("%m/%d %H:%M")
-                    except Exception:
-                        pass
+                try:
+                    dt = parsedate_to_datetime(pub).astimezone(JST)
+                    ts = dt.timestamp()
+                except Exception:
+                    continue
+                if (now_jst.timestamp() - ts) > max_age_sec:
+                    continue
+
+                seen_titles.add(key)
+                time_str = dt.strftime("%H:%M") if dt.date() == now_jst.date() else dt.strftime("%m/%d %H:%M")
 
                 collected.append({
                     "time": time_str,
@@ -1240,7 +1256,7 @@ def fetch_multi_source_news(yahoo_news):
             break
 
     collected.sort(key=lambda x: x.get("_ts", 0.0), reverse=True)
-    log_diag(f"OK ニュース統合: {len(collected[:30])}件")
+    log_diag(f"OK ニュース統合(v44): {len(collected[:30])}件")
     return [
         {"time": x["time"], "tags": x["tags"], "title": x["title"], "url": x["url"], "source": x["source"]}
         for x in collected[:30]
@@ -1338,7 +1354,6 @@ def fetch_yahoo_jp_ranking(ranking_type: str, label: str, limit: int = 50, max_p
 
 
 def merge_large_cap_movers(gainers, losers):
-    """時価総額1,000億円以上の値動き銘柄を大幅高安リストへ自動マージ（大型株の取りこぼし防止）"""
     g_codes = {x["code"] for x in gainers}
     l_codes = {x["code"] for x in losers}
     for code, m in META_CACHE.items():
@@ -1517,7 +1532,6 @@ def main():
     prev = load_previous_json(out_path)
     prev_indices = {i.get("code"): i for i in (prev.get("indices") or []) if isinstance(i, dict)}
 
-    # 前回の時価総額キャッシュを引き継ぎ
     for code, mc in (prev.get("mcapCache") or {}).items():
         if re.match(r"^[0-9A-Z]{4}$", str(code)) and isinstance(mc, (int, float)) and mc > 0:
             META_CACHE[code] = {"name": "", "marketCap": float(mc), "price": "", "pct": 0.0, "market": "P"}
@@ -1525,20 +1539,15 @@ def main():
     now = datetime.now(JST)
     w = WEEKDAYS_JA[now.weekday()]
 
-    # 1. 時価総額ランキング一括取得（約900社＝1,000億円以上を高速ロード）
     mcap_loaded = fetch_mcap_map_from_yahoo(max_pages=18)
-
-    # 2. Playwright で地合い全指標を取得
     pw_ext, topix_pw = fetch_with_playwright_indicators()
 
-    # 3. 主要指数・為替
     nk = fetch_yahoo_api_index("^N225", "0000", "日経平均株価") or prev_indices.get("0000")
     topix = topix_pw or fetch_yahoo_api_index("^TOPX", "0010", "TOPIX") or fetch_yahoo_api_index("1306.T", "0010", "TOPIX連動ETF") or prev_indices.get("0010")
     growth = fetch_yahoo_api_index("2516.T", "0012", "東証グロース250ETF") or prev_indices.get("0012")
     usdjpy = fetch_yahoo_api_index("JPY=X", "0950", "ドル / 円") or prev_indices.get("0950")
     indices = [x for x in (nk, topix, growth, usdjpy) if x]
 
-    # 4. ニュース・業種・騰落銘柄数
     yahoo_news, sectors, breadth, yahoo_monthly = fetch_yahoo_jp_news_and_sectors()
     multi_news = fetch_multi_source_news(yahoo_news)
     if len(sectors) < 10 and prev.get("sectors"):
@@ -1546,7 +1555,6 @@ def main():
     if not breadth and prev.get("breadth"):
         breadth = prev["breadth"]
 
-    # 5. TDnet トピック（1,000億円以上）＆ 月次（全規模）
     topics, tdnet_monthly = fetch_tdnet_topics_and_monthly(now, mcap_loaded)
     if not topics.get("categories") and prev.get("topics") and prev.get("topics", {}).get("categories") and now.hour < 11:
         topics = prev["topics"]
@@ -1554,7 +1562,6 @@ def main():
     monthly = tdnet_monthly if tdnet_monthly else attach_mcap_and_pct(yahoo_monthly, max_fetch_missing=10)
     activist_holdings = fetch_activist_holdings()
 
-    # 6. ランキング各種（時価総額・騰落率を全件補完＋大型株の値動き銘柄をマージ）
     gainers, _ = fetch_yahoo_jp_ranking("up", "値上がり率", limit=50, max_pages=1)
     losers, _ = fetch_yahoo_jp_ranking("down", "値下がり率", limit=50, max_pages=1)
     new_highs, high_total = fetch_yahoo_jp_ranking("yearToDateHigh", "年初来高値", limit=60, max_pages=2)
@@ -1576,7 +1583,6 @@ def main():
 
     sentiment = compute_sentiment_indicators(nk, topix, breadth, high_total, low_total, prev.get("sentiment"), pw_ext)
 
-    # 時価総額キャッシュ（100億円以上を最大1,500社保存）
     mcap_cache_out = {
         c: int(round(m["marketCap"]))
         for c, m in sorted(META_CACHE.items(), key=lambda kv: kv[1].get("marketCap", 0.0), reverse=True)[:1500]
@@ -1584,7 +1590,7 @@ def main():
     }
 
     payload = {
-        "patchVersion": 43,
+        "patchVersion": 44,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -1606,7 +1612,7 @@ def main():
         payload["breadth"] = breadth
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {out_path} ({payload['updatedAt']}) v43 topics={topics.get('totalCount', 0)} gainers={len(gainers)} mcapCache={len(mcap_cache_out)}")
+    print(f"Saved {out_path} ({payload['updatedAt']}) v44 topics={topics.get('totalCount', 0)} news={len(multi_news)}")
 
 
 if __name__ == "__main__":
