@@ -1,8 +1,8 @@
 {
   "patchVersion": 45,
   "dateLabel": "2026年12月16日(水) の相場",
-  "updatedAt": "2026-12-16 16:34 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/16 16:34)",
+  "updatedAt": "2026-12-16 16:39 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/16 16:39)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "162.05",
-      "change": "+0.28",
-      "pct": 0.17,
+      "value": "162.03",
+      "change": "+0.26",
+      "pct": 0.16,
       "series": [
         161.75,
         161.82,
@@ -74,7 +74,7 @@
         161.99,
         162.02,
         161.99,
-        162.05
+        162.03
       ]
     }
   ],
@@ -385,14 +385,13 @@
       ]
     },
     "shortRatio": {
-      "date": "2026-12-15",
-      "value": 43.9,
-      "change": -0.5,
-      "reg": 35.2,
-      "noreg": 8.7,
+      "date": "2026-12-16",
+      "value": 43.8,
+      "change": -0.1,
+      "reg": 34.6,
+      "noreg": 9.2,
       "status": "高水準(40%以上)",
       "series": [
-        39.3,
         41.3,
         39.9,
         43.2,
@@ -431,7 +430,8 @@
         43.7,
         46.4,
         44.4,
-        43.9
+        43.9,
+        43.8
       ]
     },
     "perEps": {
@@ -906,8 +906,8 @@
       "price": "51",
       "pct": 4.08,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 1911000000.0,
+      "marketCapLabel": "19億円"
     },
     {
       "code": "4847",
@@ -1458,8 +1458,8 @@
       "price": "114",
       "pct": -4.2,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 6145000000.0,
+      "marketCapLabel": "61億円"
     },
     {
       "code": "2930",
@@ -2378,8 +2378,8 @@
         "price": "111",
         "pct": -0.89,
         "turnoverOku": 0,
-        "marketCap": 0.0,
-        "marketCapLabel": ""
+        "marketCap": 9301000000.0,
+        "marketCapLabel": "93億円"
       },
       {
         "code": "3660",
@@ -2477,8 +2477,8 @@
         "price": "213",
         "pct": 0.0,
         "turnoverOku": 0,
-        "marketCap": 0.0,
-        "marketCapLabel": ""
+        "marketCap": 8512000000.0,
+        "marketCapLabel": "85億円"
       },
       {
         "code": "5019",
@@ -2543,8 +2543,8 @@
         "price": "71",
         "pct": -1.39,
         "turnoverOku": 0,
-        "marketCap": 0.0,
-        "marketCapLabel": ""
+        "marketCap": 4304000000.0,
+        "marketCapLabel": "43億円"
       },
       {
         "code": "7095",
@@ -3289,30 +3289,30 @@
   ],
   "news": [
     {
-      "time": "16:30",
+      "time": "16:39",
       "tags": [
         "日本株"
       ],
-      "title": "東証グロース市場250指数先物概況:続落も米中半導体分野の協力報道で下げ幅を縮小/先物ＯＰ市場ウォッチ 16:30 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/e784d0df7b7337b797d723715ec053e0f1013616",
+      "title": "〔シドニー株式〕4日続落＝銀行株の売りなどが重し（16日） 16:39 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/2f7d5fb09db47406aa16d9a42035c05e2860a05b",
       "source": "Yahoo"
     },
     {
-      "time": "16:21",
+      "time": "16:37",
       "tags": [
         "日本株"
       ],
-      "title": "〔JPX貴金属〕金、NY相場安眺めて続落＝白金はまちまち（16日） 16:21 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/29f68eadb5d7cf85289af3544f23736812243168",
+      "title": "〔新興株式〕グロース250、続落＝買い意欲強まらず（16日） 16:37 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/1b21223d9ee17767e568c7d227f6888102cca5cb",
       "source": "Yahoo"
     },
     {
-      "time": "16:20",
+      "time": "16:37",
       "tags": [
-        "日本株"
+        "米国株"
       ],
-      "title": "大引け:朝安後は急速に切り返す/先物ＯＰ市場ウォッチ 16:20 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/ed15aa403e132dbf6e7e5e92e7e73a455808c87a",
+      "title": "米中の半導体協力報道で、AI関連株の一角に買い戻し【クロージング】 16:37 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/027c329467d68326250688238fffadfdb4671000",
       "source": "Yahoo"
     },
     {
@@ -4483,7 +4483,7 @@
     "OK Playwright地合い指標取得(v45): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 58,033.11 (-165.10 / -0.28%)",
     "OK YahooAPI[東証グロース250ETF]: 535.20 (-7.20 / -1.33%)",
-    "OK YahooAPI[ドル / 円]: 162.05 (+0.28 / +0.17%)",
+    "OK YahooAPI[ドル / 円]: 162.03 (+0.26 / +0.16%)",
     "OK ニュース統合(v45): 14件",
     "OK TDnet走査(2p): トピック=9社 / 月次(全件)=1件"
   ],
