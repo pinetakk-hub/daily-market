@@ -1,8 +1,8 @@
 {
   "patchVersion": 45,
   "dateLabel": "2026年12月16日(水) の相場",
-  "updatedAt": "2026-12-16 11:53 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/16 11:53)",
+  "updatedAt": "2026-12-16 12:18 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/16 12:18)",
   "indices": [
     {
       "code": "0000",
@@ -55,9 +55,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.90",
-      "change": "+0.13",
-      "pct": 0.08,
+      "value": "161.93",
+      "change": "+0.17",
+      "pct": 0.1,
       "series": [
         161.75,
         161.79,
@@ -70,7 +70,8 @@
         161.76,
         161.81,
         161.89,
-        161.9
+        161.87,
+        161.93
       ]
     }
   ],
@@ -175,8 +176,8 @@
       "highs": 14,
       "lows": 56,
       "diff": -42,
-      "prevHighs": 12,
-      "prevLows": 55,
+      "prevHighs": 14,
+      "prevLows": 56,
       "series": [
         26,
         -22,
@@ -791,17 +792,6 @@
   ],
   "topGainers": [
     {
-      "code": "4022",
-      "name": "ラサ工業",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,405",
-      "pct": 2.11,
-      "turnoverOku": 0,
-      "marketCap": 55808000000.0,
-      "marketCapLabel": "558億円"
-    },
-    {
       "code": "8798",
       "name": "アドバンスクリエイト",
       "market": "P",
@@ -822,72 +812,6 @@
       "turnoverOku": 0,
       "marketCap": 2880000000.0,
       "marketCapLabel": "29億円"
-    },
-    {
-      "code": "6387",
-      "name": "サムコ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "6,320",
-      "pct": 1.94,
-      "turnoverOku": 0,
-      "marketCap": 50831000000.0,
-      "marketCapLabel": "508億円"
-    },
-    {
-      "code": "6914",
-      "name": "オプテックスグループ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "3,020",
-      "pct": 1.79,
-      "turnoverOku": 0,
-      "marketCap": 113962000000.0,
-      "marketCapLabel": "1,140億円"
-    },
-    {
-      "code": "9552",
-      "name": "クオンツ総研ホールディングス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,073",
-      "pct": 1.61,
-      "turnoverOku": 0,
-      "marketCap": 54433000000.0,
-      "marketCapLabel": "544億円"
-    },
-    {
-      "code": "6258",
-      "name": "平田機工",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "3,410",
-      "pct": 1.49,
-      "turnoverOku": 0,
-      "marketCap": 110035000000.0,
-      "marketCapLabel": "1,100億円"
-    },
-    {
-      "code": "7537",
-      "name": "丸文",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,154",
-      "pct": 1.32,
-      "turnoverOku": 0,
-      "marketCap": 60422000000.0,
-      "marketCapLabel": "604億円"
-    },
-    {
-      "code": "6272",
-      "name": "レオン自動機",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,473",
-      "pct": 1.31,
-      "turnoverOku": 0,
-      "marketCap": 41821000000.0,
-      "marketCapLabel": "418億円"
     },
     {
       "code": "212A",
@@ -1088,6 +1012,17 @@
       "marketCapLabel": "556億円"
     },
     {
+      "code": "4022",
+      "name": "ラサ工業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,405",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 55808000000.0,
+      "marketCapLabel": "558億円"
+    },
+    {
       "code": "590A",
       "name": "ギフティグループ",
       "market": "P",
@@ -1121,6 +1056,17 @@
       "marketCapLabel": "2,156億円"
     },
     {
+      "code": "6387",
+      "name": "サムコ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "6,320",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 50831000000.0,
+      "marketCapLabel": "508億円"
+    },
+    {
       "code": "1963",
       "name": "日揮ホールディングス",
       "market": "P",
@@ -1141,6 +1087,17 @@
       "turnoverOku": 0,
       "marketCap": 124538000000.0,
       "marketCapLabel": "1,245億円"
+    },
+    {
+      "code": "6914",
+      "name": "オプテックスグループ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "3,020",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 113962000000.0,
+      "marketCapLabel": "1,140億円"
     },
     {
       "code": "3922",
@@ -1176,6 +1133,17 @@
       "marketCapLabel": "2,979億円"
     },
     {
+      "code": "9552",
+      "name": "クオンツ総研ホールディングス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,073",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 54433000000.0,
+      "marketCapLabel": "544億円"
+    },
+    {
       "code": "429A",
       "name": "テクセンドフォトマスク",
       "market": "P",
@@ -1185,6 +1153,17 @@
       "turnoverOku": 0,
       "marketCap": 271839000000.0,
       "marketCapLabel": "2,718億円"
+    },
+    {
+      "code": "6258",
+      "name": "平田機工",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "3,410",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 110035000000.0,
+      "marketCapLabel": "1,100億円"
     },
     {
       "code": "7826",
@@ -1275,6 +1254,28 @@
       "marketCapLabel": "1,076億円"
     },
     {
+      "code": "7537",
+      "name": "丸文",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,154",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 60422000000.0,
+      "marketCapLabel": "604億円"
+    },
+    {
+      "code": "6272",
+      "name": "レオン自動機",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,473",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 41821000000.0,
+      "marketCapLabel": "418億円"
+    },
+    {
       "code": "7611",
       "name": "ハイデイ日高",
       "market": "P",
@@ -1342,17 +1343,6 @@
     }
   ],
   "topLosers": [
-    {
-      "code": "3315",
-      "name": "日本コークス工業",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "89",
-      "pct": -4.3,
-      "turnoverOku": 0,
-      "marketCap": 26909000000.0,
-      "marketCapLabel": "269億円"
-    },
     {
       "code": "2930",
       "name": "北の達人コーポレーション",
@@ -1583,6 +1573,17 @@
       "turnoverOku": 0,
       "marketCap": 762319000000.0,
       "marketCapLabel": "7,623億円"
+    },
+    {
+      "code": "3315",
+      "name": "日本コークス工業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "89",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 26909000000.0,
+      "marketCapLabel": "269億円"
     },
     {
       "code": "6440",
@@ -2433,7 +2434,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "694",
-        "pct": -1.14,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 31030000000.0,
         "marketCapLabel": "310億円"
@@ -2499,7 +2500,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "2,238",
-        "pct": -2.19,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 26053000000.0,
         "marketCapLabel": "261億円"
@@ -2521,7 +2522,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "719",
-        "pct": -1.24,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 78808000000.0,
         "marketCapLabel": "788億円"
@@ -2565,7 +2566,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "2,041",
-        "pct": -1.21,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 110724000000.0,
         "marketCapLabel": "1,107億円"
@@ -2609,7 +2610,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "956",
-        "pct": -1.85,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 71642000000.0,
         "marketCapLabel": "716億円"
@@ -2653,7 +2654,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "905",
-        "pct": -2.37,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 72274000000.0,
         "marketCapLabel": "723億円"
@@ -2664,7 +2665,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "4,555",
-        "pct": -1.51,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 74507000000.0,
         "marketCapLabel": "745億円"
@@ -3115,32 +3116,43 @@
   ],
   "news": [
     {
-      "time": "11:42",
+      "time": "12:16",
       "tags": [
-        "日本株"
+        "米国株",
+        "マクロ"
       ],
-      "title": "〔東京株式〕大幅安＝幅広い業種に売り（16日前場）☆差替 11:42 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/c9cd39e172bf8db91765e4397916448b15db36b9",
+      "title": "米追加利上げへの警戒感から一時1300円超安/後場の投資戦略 12:16 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/ff6b29e4503d9f407f80056990ab768492cbe3c8",
       "source": "Yahoo"
     },
     {
-      "time": "11:33",
+      "time": "12:13",
       "tags": [
-        "日本株"
+        "マクロ"
       ],
-      "title": "東証グロース（前引け）＝値下がり優勢、セルシードが一時S高 11:33 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/a65a1186cc966aff12743410ed6fdcf671d9a465",
+      "title": "〔東京外為〕ドル、161円台後半＝米長期金利上昇で強含み（16日正午） 12:13 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/74b4802f3a705ad26f8fdb85f434b8b631fa3f0b",
       "source": "Yahoo"
     },
     {
-      "time": "11:33",
+      "time": "12:10",
       "tags": [
         "日本株",
         "マクロ"
       ],
-      "title": "日経平均前場引け:前日比713.43円安の57484.78円 11:33 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/916c1a270c36ac1e9c0202eb88d964e0d1c929b3",
+      "title": "日経平均は大幅続落、米追加利上げへの警戒感から一時1300円超安/ランチタイムコメント 12:10 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/936cd44f36daeb378a145289fc9f9b39b6644cd5",
       "source": "Yahoo"
+    },
+    {
+      "time": "11:37",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "日経平均前引け 続落 713円安の5万7484円",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE01R2JGQ3h6NjNONXl1OTdQWGlkSXNTcWtOSFNaN1lJMVVFbDZsZmpNVFhhMXpIWlhPM040ZGQ1czVYbjlEMVV5bFJlUkFIalB4YjFMOWJZYXV4ZzlUNU1GNHBQLUh1b2w1T1FjTA?oc=5",
+      "source": "日経"
     },
     {
       "time": "11:15",
@@ -3149,6 +3161,15 @@
       ],
       "title": "NVIDIA半導体密輸で起訴の中国企業トップが辞任、「個人的理由で」",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5HNzRqaEZyZDFXTG1tcExWZVI0RlRzeVZSV2xsRDlNeFZHTTkxZDk3cUVSREEwc1A4VzRPdGZnOWFyd0s1alo2NjFxVkMwb2JDd1M4aUNFQ1VLRXhncXNBSmhrQ2FWRVRSRUJtRw?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "11:00",
+      "tags": [
+        "日本株"
+      ],
+      "title": "AI需要でDRAM価格が「意外な逆転」 先端品の生産優先、汎用品が高騰",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1OUGk3clF5VE0zYkNHSW5NNVJHMkNiUWxJRFVMbkN2cFRLT0JvbElCQ2lyZ3NMdUo5N0dsY1Z0emFzb1lWMEZCbmEzN1pKWUVvOFlxMWttTnZyNXhQOEtwbnhVRWpycF8xOEc1Mw?oc=5",
       "source": "日経"
     },
     {
@@ -3161,6 +3182,16 @@
       "source": "日経"
     },
     {
+      "time": "09:08",
+      "tags": [
+        "日本株",
+        "米国株"
+      ],
+      "title": "日経平均、続落で始まる 米株安が重荷、下げ幅1000円",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE80SjJQZUJJeWpyZTM2RHg0SUkybXVEZFhKNDlldE5xTGUzVGtJU2tRZFZmaDUzdnllN2hHbjFmQU9lR1BBSlpxR2JuOF9IVmoyUEpjdjdUSENGRlZJd09uc1hBZGFYZURyWGVlcQ?oc=5",
+      "source": "日経"
+    },
+    {
       "time": "08:08",
       "tags": [
         "日本株"
@@ -3170,49 +3201,21 @@
       "source": "株探"
     },
     {
-      "time": "07:57",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "シカゴ日本株先物概況・15日 日経平均先物は535円安の5万7690円",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5tX2ViVjRyMGFmNmsyNnNwMHdfZUhyN2lqM25INTVGRF9zZzlQUG9XaERPb0EzU19SYWpqbzZrdkp4bDBFWXR1MWE1ckd4ejZyeHlYRkxvNW51SXB2cjJNWGtlSVdZMVdCQVd1cg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "07:24",
+      "time": "08:02",
       "tags": [
         "米国株"
       ],
-      "title": "社員のAI利用、上位・中位企業で8倍差 OpenAIは1日370万円分も",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBTZ1JJSDFacEQ5YlBtUkl0V3dPTlZmczlpUDJISkJKRU5DektrTGtDR0lrRzhHMnJPaWxLVVdwazFFWmtPN05uQ0pySHBRODZwMENmTXR2bXhacVdhY0s5UFBIN1U2VzFhNHhJMw?oc=5",
+      "title": "OpenAI、27年早期IPO観測 成長戦略などに課題",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9FeUpka3MwbnFvOTIyZDQ0VGYwTDFsV1hULXczU1JfeHVxNFRKTWNtV2ZRSEYxME55SXd5aWNrVldOVW50c1htRkU2bmN2aFlROEN4MWtMZlUwaFItUUdQSUxDNW1JbWE5M1BIUg?oc=5",
       "source": "日経"
     },
     {
-      "time": "06:12",
+      "time": "06:04",
       "tags": [
-        "マクロ"
+        "米国株"
       ],
-      "title": "G20首脳宣言、AI管理「各国に主権」 規制緩和で経済成長促進",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1LN3FoLWEybFFMQkN2SUxhTU1HaFNMcGUyWjZ0dnhYRWRqNmZJNE1kdzU2OG12TmRnM2dQblpaWFpOXzZBLWFFTFZsbjljRElYcUQzUzdfT2h3b3ZUeXh6MVgtMU1hbmN4bFAtWg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "05:00",
-      "tags": [
-        "日本株"
-      ],
-      "title": "AIエージェント暴走、他人の予約キャンセルも 防止へ権限管理必須",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE53aVFmQVhzdV8wVlRNQ2VVdzlVQkFRWmstdXI3UUZqNGJ6eVhSNkN6TkxkekRJZDA3ZVpUVDNtLThTVXJybUc2YlN4cW5XQThMNWxwM2xHUDFMTURoMmhORGRVbXBUbEhRbnpVOA?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "04:33",
-      "tags": [
-        "日本株"
-      ],
-      "title": "NVIDIA、米規制準拠のAI半導体の対中輸出停止 ロイター報道",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9nRmZSeUx2eHR0Zk9TdVYtLU1Pd0NNekN4VHRQc25IbGNVdXg2U2NjczZTUS1oaHdvWG5hMzc2d3NVTmJDZm02c2ZOYkxQczhKcm9rM2NxUVhLWGRGM0s2TlE2QXNDbXpUWGF3YQ?oc=5",
+      "title": "トランプ氏、国際的なAI規制「断固拒否」 中国は各国に連携呼びかけ",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBBNVhaTzZNdTdZSEhMX3BYOGZPWGhFcXMxaHhZSWRQbVpydEVQMkFuSGVmcVFnd2lLR05jalplRDZIYlYxWjJVZFBxdkNzbXRqQk53dUZ0TzAtNzhtaDV3WVNKUlc0VHlhdlNSRw?oc=5",
       "source": "日経"
     },
     {
@@ -4289,7 +4292,7 @@
     "OK Playwright地合い指標取得(v45): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 57,484.78 (-713.43 / -1.23%)",
     "OK YahooAPI[東証グロース250ETF]: 531.00 (-11.40 / -2.10%)",
-    "OK YahooAPI[ドル / 円]: 161.90 (+0.13 / +0.08%)",
+    "OK YahooAPI[ドル / 円]: 161.93 (+0.17 / +0.10%)",
     "OK ニュース統合(v45): 14件",
     "OK TDnet走査(1p): トピック=0社 / 月次(全件)=0件"
   ],
