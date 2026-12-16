@@ -1,8 +1,8 @@
 {
   "patchVersion": 45,
   "dateLabel": "2026年12月16日(水) の相場",
-  "updatedAt": "2026-12-16 16:39 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/16 16:39)",
+  "updatedAt": "2026-12-16 16:56 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/16 16:56)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "162.03",
-      "change": "+0.26",
-      "pct": 0.16,
+      "value": "162.08",
+      "change": "+0.31",
+      "pct": 0.19,
       "series": [
         161.75,
         161.82,
@@ -74,7 +74,7 @@
         161.99,
         162.02,
         161.99,
-        162.03
+        162.08
       ]
     }
   ],
@@ -3289,30 +3289,30 @@
   ],
   "news": [
     {
-      "time": "16:39",
+      "time": "16:52",
       "tags": [
         "日本株"
       ],
-      "title": "〔シドニー株式〕4日続落＝銀行株の売りなどが重し（16日） 16:39 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/2f7d5fb09db47406aa16d9a42035c05e2860a05b",
+      "title": "空売り集計（16日）43.7%に低下　日経平均は続落 16:52 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/588ecd59a0fb373b69d6d38660854ea45fd7032f",
       "source": "Yahoo"
     },
     {
-      "time": "16:37",
+      "time": "16:45",
       "tags": [
         "日本株"
       ],
-      "title": "〔新興株式〕グロース250、続落＝買い意欲強まらず（16日） 16:37 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/1b21223d9ee17767e568c7d227f6888102cca5cb",
+      "title": "東証グロ-ス指数は続落、朝安の後に下げ渋る展開/グロース市況 16:45 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/bb12ec2fff931ec70f0efe6c22290f25c60dd506",
       "source": "Yahoo"
     },
     {
-      "time": "16:37",
+      "time": "16:43",
       "tags": [
-        "米国株"
+        "日本株"
       ],
-      "title": "米中の半導体協力報道で、AI関連株の一角に買い戻し【クロージング】 16:37 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/027c329467d68326250688238fffadfdb4671000",
+      "title": "＜マ-ケット日報＞　2026年12月16日 16:43 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/56fbe532b081abf2b853b30786ca3d7ce53b8b9e",
       "source": "Yahoo"
     },
     {
@@ -4483,7 +4483,7 @@
     "OK Playwright地合い指標取得(v45): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 58,033.11 (-165.10 / -0.28%)",
     "OK YahooAPI[東証グロース250ETF]: 535.20 (-7.20 / -1.33%)",
-    "OK YahooAPI[ドル / 円]: 162.03 (+0.26 / +0.16%)",
+    "OK YahooAPI[ドル / 円]: 162.08 (+0.31 / +0.19%)",
     "OK ニュース統合(v45): 14件",
     "OK TDnet走査(2p): トピック=9社 / 月次(全件)=1件"
   ],
