@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v44)
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v45)
+- 月次開示の取りこぼしを完全解消（TDnet最大30ページ走査・件数カット撤廃・受注/KPI/稼働率/残高/◯月度等の網羅判定）
 - 相場ニュース：Bloombergの株価/為替レートページ(Quote/Exchange Rate)・英語ページ・古い記事(84時間超)を完全除外
 - 時価総額ランキング一括取得＋キャッシュにより、全セクション（トピック/大幅高安/新高安/売買代金/月次）へ時価総額を高速付与
 - 今日のトピック：時価総額1,000億円以上のTDnet適時開示を10カテゴリ分類（フロント側で1,000億/5,000億/1兆を即切替）
@@ -634,7 +635,7 @@ def fetch_with_playwright_indicators():
     except Exception as e:
         log_diag(f"WARN Playwright全体失敗: {e}")
 
-    log_diag(f"OK Playwright地合い指標取得(v44): {list(out.keys())}")
+    log_diag(f"OK Playwright地合い指標取得(v45): {list(out.keys())}")
     return out, topix_pw
 
 
@@ -797,7 +798,7 @@ def attach_mcap_and_pct(items, max_fetch_missing: int = 35):
     return items
 
 
-# --- TDnet 適時開示＋「今日のトピック（時価総額1,000億円以上を保存）」＋PDF数字抽出 ---
+# --- TDnet 適時開示＋月次網羅判定＋「今日のトピック」＋PDF数字抽出 ---
 
 TOPIC_CATEGORIES = [
     ("buyback", "自社株買い", "取得決定・ToSTNeT・消却"),
@@ -812,11 +813,55 @@ TOPIC_CATEGORIES = [
     ("index_other", "指数・市場変更・優待", "市場区分変更・株主優待"),
 ]
 
+MONTHLY_EXCLUDE_KW = (
+    "訂正", "自己株式", "自社株", "決算短信", "四半期", "通期決算",
+    "株主総会", "配当", "業績予想", "新株予約権", "行使状況", "転換社債",
+    "人事", "役員", "ETF", "ETN", "分配金", "基準価額", "日々", "信託財産",
+    "上場廃止", "公募", "売出", "借入", "資産の取得", "資産の譲渡",
+)
+
+MONTHLY_DIRECT_KW = (
+    "月次", "既存店", "全店売上", "月度売上", "月間売上", "月別売上",
+    "月間実績", "月間KPI", "マンスリーレポート", "マンスリー・レポート",
+    "売上高速報", "売上速報", "営業概況", "月間データ", "月間業績",
+    "月間受注", "月間販売", "月間稼働", "月間取扱", "月間取引",
+)
+
+MONTHLY_METRIC_KW = (
+    "売上", "業績", "営業", "受注", "販売", "実績", "速報", "概況",
+    "推移", "報告", "KPI", "稼働", "取扱高", "取引高", "流通総額",
+    "GMV", "ARR", "預かり資産", "運用資産", "残高", "契約", "顧客数",
+    "会員数", "店舗", "来店", "客数", "客単価", "輸送", "出荷",
+    "生産", "成約", "売買代金", "入居率", "RevPAR", "レブパー", "ホテル",
+)
+
+MONTH_PREFIX_RE = re.compile(r"(?:20\d{2}年)?\s*(?:1[0-2]|[1-9])月(?:度|分|の)")
+MONTH_DIRECT_METRIC_RE = re.compile(
+    r"(?:20\d{2}年)?\s*(?:1[0-2]|[1-9])月\s*(?:度|分|の)?\s*"
+    r"(?:売上|業績|営業|受注|販売|実績|速報|概況|推移|KPI|稼働|取扱|取引|流通|残高|契約|入居|輸送|出荷|生産|成約|店舗)"
+)
+
+
+def is_monthly_disclosure(title: str) -> bool:
+    """TDnet表題が月次開示かどうかを漏れなく・誤検出少なく判定"""
+    if not title:
+        return False
+    if any(ng in title for ng in MONTHLY_EXCLUDE_KW):
+        return False
+    if any(k in title for k in MONTHLY_DIRECT_KW):
+        return True
+    if MONTH_DIRECT_METRIC_RE.search(title):
+        return True
+    if MONTH_PREFIX_RE.search(title) and any(k in title for k in MONTHLY_METRIC_KW):
+        return True
+    return False
+
 
 def classify_tdnet_disclosure(title: str):
-    if not title or any(ng in title for ng in ("訂正", "説明資料", "質疑応答", "書き起こし")):
+    if not title or any(ng in title for ng in ("訂正", "質疑応答", "書き起こし")):
         return None, "", False
 
+    # 1. 自社株買い（月次より先に判定し「11月の自己株式取得状況」を正しく自社株買いへ分類）
     if any(k in title for k in ("自己株式", "自社株")):
         if "消却" in title:
             return "buyback", "消却", False
@@ -828,6 +873,14 @@ def classify_tdnet_disclosure(title: str):
             return "buyback", "ToSTNeT", False
         if any(k in title for k in ("取得に係る事項", "取得に関するお知らせ", "取得枠", "自社株買い")):
             return "buyback", "取得決定", False
+        return None, "", False
+
+    # 2. 月次（「補足説明資料」付きの月次も落とさないよう「説明資料」除外より前に判定）
+    if is_monthly_disclosure(title):
+        return "monthly", "月次", False
+
+    # 以降は通常の説明資料を除外
+    if "説明資料" in title:
         return None, "", False
 
     if any(k in title for k in ("決算短信", "四半期決算", "通期決算", "決算発表予定", "決算の開示予定")):
@@ -855,9 +908,6 @@ def classify_tdnet_disclosure(title: str):
         tag = "TOB" if any(k in title for k in ("公開買付", "TOB")) else ("提携" if "提携" in title else "M&A")
         return "ma", tag, False
 
-    if any(k in title for k in ("月次", "既存店", "月度売上", "売上高速報", "売上速報", "営業概況")):
-        return "monthly", "月次", False
-
     if any(k in title for k in ("株主優待", "市場区分", "プライム市場", "上場維持基準")):
         tag = "優待" if "優待" in title else "市場変更"
         return "index_other", tag, False
@@ -873,7 +923,7 @@ def extract_pdf_text(pdf_url: str, max_pages: int = 2) -> str:
     except Exception:
         return ""
     try:
-        res = safe_get(pdf_url, sleep_sec=0.1, timeout=9, retries=0)
+        res = safe_get(pdf_url, sleep_sec=0.08, timeout=9, retries=0)
         reader = PdfReader(io.BytesIO(res.content))
         parts = []
         for p in reader.pages[:max_pages]:
@@ -891,19 +941,31 @@ def summarize_tdnet_pdf(pdf_text: str, mode: str = "earnings") -> tuple:
     lines = [re.sub(r"\s+", " ", ln).strip() for ln in pdf_text.splitlines() if len(ln.strip()) >= 8]
     if mode == "monthly":
         yoy = 0.0
-        m_yoy = re.search(r"(?:既存店|全店)[^\n]{0,25}?(\d{2,3}(?:\.\d+)?)\s*%", pdf_text)
+        norm_for_yoy = pdf_text.replace("▲", "-").replace("△", "-")
+        # 1) 既存店・全店・前年同月比の直後のパーセント（例: 105.2% → +5.2%, +5.2% → +5.2%, -3.1% → -3.1%）
+        m_yoy = re.search(
+            r"(?:既存店|全店|前年同月比|前年比|YoY)[^\n]{0,30}?([+-]?\d{1,3}(?:\.\d+)?)\s*%",
+            norm_for_yoy,
+            re.I,
+        )
         if m_yoy:
-            val = float(m_yoy.group(1))
-            yoy = round(val - 100.0, 1) if val >= 50.0 else round(val, 1)
+            raw_s = m_yoy.group(1)
+            val = float(raw_s)
+            if raw_s.startswith(("+", "-")):
+                yoy = round(val, 1)
+            elif 50.0 <= val <= 300.0:
+                yoy = round(val - 100.0, 1)
+            elif -99.0 < val < 50.0:
+                yoy = round(val, 1)
         picked = []
         for ln in lines:
-            if re.search(r"\d", ln) and any(k in ln for k in ("既存店", "全店", "前年", "売上", "%")):
-                if not any(ng in ln for ng in ("問い合わせ先", "電話番号", "代表取締役")):
+            if re.search(r"\d", ln) and any(k in ln for k in ("既存店", "全店", "前年", "売上", "受注", "稼働", "残高", "取扱", "%")):
+                if not any(ng in ln for ng in ("問い合わせ先", "電話番号", "代表取締役", "コード番号")):
                     picked.append(ln)
                     if len(picked) >= 2:
                         break
         summary = " / ".join(picked)
-        return (summary[:110] + "…") if len(summary) > 110 else summary, yoy
+        return (summary[:115] + "…") if len(summary) > 115 else summary, yoy
 
     picked = []
     for ln in lines:
@@ -917,26 +979,31 @@ def summarize_tdnet_pdf(pdf_text: str, mode: str = "earnings") -> tuple:
 
 
 def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
+    """TDnet当日一覧を最大30ページ（3,000件）走査し、月次は全件漏れなく取得"""
     date_str = now_jst.strftime("%Y%m%d")
     raw_disclosures = []
     monthly_all = []
     seen_urls = set()
+    scanned_pages = 0
 
-    for page_no in range(1, 11):
+    for page_no in range(1, 31):
         url = f"https://www.release.tdnet.info/inbs/I_list_{page_no:03d}_{date_str}.html"
         try:
-            res = safe_get(url, sleep_sec=0.18, timeout=10, retries=0)
+            res = safe_get(url, sleep_sec=0.14, timeout=10, retries=0)
         except Exception:
             break
         soup = BeautifulSoup(res.text, "html.parser")
         rows = soup.select("table#main-list-table tr") or soup.select("table tr")
         if not rows:
             break
+        scanned_pages += 1
+        found_pdf_in_page = False
 
         for tr in rows:
             a = tr.select_one("a[href$='.pdf']")
             if not a:
                 continue
+            found_pdf_in_page = True
             href = a.get("href", "").strip()
             pdf_url = href if href.startswith("http") else f"https://www.release.tdnet.info/inbs/{href}"
             if pdf_url in seen_urls:
@@ -971,7 +1038,7 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
             }
             raw_disclosures.append(rec)
 
-            if cat_id == "monthly" and len(monthly_all) < 15:
+            if cat_id == "monthly":
                 monthly_all.append({
                     "code": code,
                     "name": name,
@@ -981,13 +1048,24 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
                     "url": pdf_url,
                 })
 
-    unique_codes = list({r["code"] for r in raw_disclosures})
+        if not found_pdf_in_page:
+            break
+
+    # 月次開示銘柄の未登録時価総額を優先補完（トピック側1,000億円以上の取りこぼしも防止）
+    monthly_missing_codes = list({m["code"] for m in monthly_all if not (META_CACHE.get(m["code"]) or {}).get("marketCap")})[:60]
+    if monthly_missing_codes:
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            list(ex.map(lambda c: fetch_stock_meta_for_code(c, need_price=True, need_mcap=True), monthly_missing_codes))
+
+    # 時価総額ランキング一括取得が失敗した場合のフォールバック
     if mcap_loaded_count < 300:
+        unique_codes = list({r["code"] for r in raw_disclosures})
         missing = [c for c in unique_codes if not (META_CACHE.get(c) or {}).get("marketCap")][:50]
         if missing:
             with ThreadPoolExecutor(max_workers=8) as ex:
                 list(ex.map(lambda c: fetch_stock_meta_for_code(c, need_price=True, need_mcap=True), missing))
 
+    # 時価総額1,000億円以上のトピック対象を抽出
     target_recs = [r for r in raw_disclosures if (META_CACHE.get(r["code"]) or {}).get("marketCap", 0.0) >= 1e11]
 
     need_pr_codes = list({r["code"] for r in target_recs if not (META_CACHE.get(r["code"]) or {}).get("price")})[:40]
@@ -1009,6 +1087,7 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
         head_recs = list(ex.map(attach_pdf_detail, target_recs[:35]))
     target_recs = head_recs + target_recs[35:]
 
+    # 月次（全規模）：最大40件までPDF抜粋を実行し、41件目以降もリストから落とさず全件保持
     def enrich_monthly(item):
         pdf_txt = extract_pdf_text(item["url"], max_pages=1)
         detail, yoy = summarize_tdnet_pdf(pdf_txt, mode="monthly")
@@ -1017,9 +1096,10 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
             item["summary"] = f"{item['summary']}｜{detail}"
         return item
 
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        monthly_all = list(ex.map(enrich_monthly, monthly_all[:12]))
-    monthly_all = attach_mcap_and_pct(monthly_all, max_fetch_missing=12)
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        enriched_m_head = list(ex.map(enrich_monthly, monthly_all[:40]))
+    monthly_all = enriched_m_head + monthly_all[40:]
+    monthly_all = attach_mcap_and_pct(monthly_all, max_fetch_missing=60)
 
     categories_out = []
     empty_categories = []
@@ -1086,7 +1166,7 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
         "categories": categories_out,
         "emptyCategories": empty_categories,
     }
-    log_diag(f"OK TDnetトピック(1,000億以上): {total_topic_companies}社 / カテゴリ={len(categories_out)} / 月次={len(monthly_all)}件")
+    log_diag(f"OK TDnet走査({scanned_pages}p): トピック={total_topic_companies}社 / 月次(全件)={len(monthly_all)}件")
     return topics_payload, monthly_all
 
 
@@ -1148,17 +1228,13 @@ def is_informative_headline(title: str) -> bool:
     low = title.lower()
     if any(ng in low for ng in NEWS_EXCLUDE_LOWER):
         return False
-    # 半角カタカナ（Bloombergの銘柄クオートページ等）を除外
     if re.search(r"[ｦ-ﾟ]", title):
         return False
-    # 英語の通貨ペア表記（"JPY to KRW" 等）を除外
     if re.search(r"\b[A-Z]{3}\s+to\s+[A-Z]{3}\b", title):
         return False
-    # 日本語（ひらがな・漢字）が6文字未満の見出しは英語ページ・単語羅列とみなして除外
     ja_chars = len(re.findall(r"[ぁ-ん一-龥]", title))
     if ja_chars < 6:
         return False
-    # 英字が全体の半分以上を占める見出しを除外
     ascii_letters = len(re.findall(r"[A-Za-z]", title))
     if ascii_letters > len(title) * 0.45:
         return False
@@ -1177,7 +1253,7 @@ def fetch_multi_source_news(yahoo_news):
         ("株探", "日本株", "site:kabutan.jp (日経平均 OR 上方修正 OR 増配 OR 自社株買い) when:2d", 4),
     ]
     now_jst = datetime.now(JST)
-    max_age_sec = 84 * 3600  # 3.5日以上古い記事・レートページを強制除外
+    max_age_sec = 84 * 3600
     collected = []
     seen_titles = set()
 
@@ -1193,7 +1269,6 @@ def fetch_multi_source_news(yahoo_news):
                 pub = (item.findtext("pubDate") or "").strip()
                 if not raw_title or not link or not pub:
                     continue
-                # 末尾の媒体名（" - Bloomberg" 等）を除去
                 clean_title = re.sub(r"\s*-\s*[^-]+$", "", raw_title).strip()
                 clean_title = re.sub(r"\s*-\s*(?:Bloomberg|Reuters|日本経済新聞|株探)$", "", clean_title, flags=re.I).strip()
                 key = re.sub(r"\s+", "", clean_title)[:18]
@@ -1256,7 +1331,7 @@ def fetch_multi_source_news(yahoo_news):
             break
 
     collected.sort(key=lambda x: x.get("_ts", 0.0), reverse=True)
-    log_diag(f"OK ニュース統合(v44): {len(collected[:30])}件")
+    log_diag(f"OK ニュース統合(v45): {len(collected[:30])}件")
     return [
         {"time": x["time"], "tags": x["tags"], "title": x["title"], "url": x["url"], "source": x["source"]}
         for x in collected[:30]
@@ -1479,7 +1554,7 @@ def fetch_yahoo_jp_news_and_sectors():
                     fisco_sector_urls.append(href)
                 if len(news_items) < 20:
                     news_items.append({"time": time_str, "title": title, "url": href})
-                if any(k in title for k in ("月次", "既存店", "全店売上", "月度売上")) and len(monthly_reports) < 10:
+                if any(k in title for k in ("月次", "既存店", "全店売上", "月度売上")) and len(monthly_reports) < 15:
                     cm = re.search(r"[<＜【\[]([0-9A-Z]{4})[>＞】\]]", title)
                     yoy_m = re.search(r"([+-]?\d+(?:\.\d+)?)\s*%", title)
                     monthly_reports.append({"code": cm.group(1) if cm else "----", "name": title.split("、")[0][:24], "period": (time_str + " 配信").strip(), "yoyPct": float(yoy_m.group(1)) if yoy_m else 0.0, "summary": title, "url": href})
@@ -1559,7 +1634,7 @@ def main():
     if not topics.get("categories") and prev.get("topics") and prev.get("topics", {}).get("categories") and now.hour < 11:
         topics = prev["topics"]
 
-    monthly = tdnet_monthly if tdnet_monthly else attach_mcap_and_pct(yahoo_monthly, max_fetch_missing=10)
+    monthly = tdnet_monthly if tdnet_monthly else attach_mcap_and_pct(yahoo_monthly, max_fetch_missing=15)
     activist_holdings = fetch_activist_holdings()
 
     gainers, _ = fetch_yahoo_jp_ranking("up", "値上がり率", limit=50, max_pages=1)
@@ -1590,7 +1665,7 @@ def main():
     }
 
     payload = {
-        "patchVersion": 44,
+        "patchVersion": 45,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -1612,7 +1687,7 @@ def main():
         payload["breadth"] = breadth
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {out_path} ({payload['updatedAt']}) v44 topics={topics.get('totalCount', 0)} news={len(multi_news)}")
+    print(f"Saved {out_path} ({payload['updatedAt']}) v45 topics={topics.get('totalCount', 0)} monthly={len(monthly)} news={len(multi_news)}")
 
 
 if __name__ == "__main__":
