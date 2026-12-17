@@ -1,8 +1,8 @@
 {
   "patchVersion": 45,
   "dateLabel": "2026年12月17日(木) の相場",
-  "updatedAt": "2026-12-17 17:22 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/17 17:22)",
+  "updatedAt": "2026-12-17 18:56 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/17 18:56)",
   "indices": [
     {
       "code": "0000",
@@ -58,22 +58,23 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "162.10",
-      "change": "-0.05",
-      "pct": -0.03,
+      "value": "161.97",
+      "change": "-0.18",
+      "pct": -0.11,
       "series": [
         162.15,
-        162.08,
-        162.08,
+        162.09,
         162.07,
-        162.06,
-        162.13,
+        162.12,
         162.11,
-        162.15,
-        162.13,
+        162.14,
         162.1,
-        162.1,
-        162.1
+        162.08,
+        162.09,
+        162.16,
+        162.06,
+        162.08,
+        161.97
       ]
     }
   ],
@@ -209,11 +210,11 @@
     },
     "touraku": {
       "date": "2026-12-17",
-      "r6": 104.04,
-      "change": 5.43,
+      "r6": 104.06,
+      "change": 5.45,
       "r25": 97.64,
-      "r15": 115.36,
-      "r10": 94.57,
+      "r15": 115.37,
+      "r10": 94.58,
       "status": "中立",
       "series": [
         94.72,
@@ -255,7 +256,7 @@
         111.39,
         117.98,
         98.61,
-        104.04
+        104.06
       ],
       "advancers": 915,
       "decliners": 578
@@ -438,14 +439,13 @@
       ]
     },
     "perEps": {
-      "date": "2026-12-16",
-      "per": 14.73,
-      "eps": 3940,
-      "pbr": 1.71,
-      "divYield": 2.06,
-      "earningsYield": 6.79,
+      "date": "2026-12-17",
+      "per": 15.03,
+      "eps": 3976,
+      "pbr": 1.74,
+      "divYield": 2.02,
+      "earningsYield": 6.65,
       "series": [
-        16.85,
         17.0,
         16.78,
         16.65,
@@ -484,7 +484,8 @@
         14.86,
         15.01,
         14.88,
-        14.73
+        14.73,
+        15.03
       ]
     },
     "ntRatio": {
@@ -906,7 +907,14 @@
       "月次"
     ]
   },
-  "activistHoldings": [],
+  "activistHoldings": [
+    {
+      "time": "17:30",
+      "title": "宝ＨＤの株主総会、株主提案の人事賛成が全て45%超え＝報告書 17:30 ロイター",
+      "url": "https://finance.yahoo.co.jp/news/detail/d1f1a00bf4c7961f34a5b5f0c10bc7b0da6d3cfd",
+      "source": "Yahoo!ファイナンス"
+    }
+  ],
   "monthlyReports": [
     {
       "code": "6238",
@@ -2915,31 +2923,49 @@
   ],
   "news": [
     {
-      "time": "17:08",
+      "time": "18:23",
       "tags": [
-        "マクロ"
+        "日本株"
       ],
-      "title": "〔東京外為〕ドル、162円台前半＝終盤も日銀待ちで小動き（17日午後5時） 17:08 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/3800a2fa58e63290a0a49b085a0e6955831ef9d6",
+      "title": "〔中国・香港株式〕中国横ばい、米中半導体協力期待で＝香港下落（17日） 18:23 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/af9430d13f85abbc8b7d6b99f9d9251301683768",
       "source": "Yahoo"
     },
     {
-      "time": "17:03",
+      "time": "18:15",
       "tags": [
         "マクロ"
       ],
-      "title": "東京為替:ドル・円は伸び悩み、午後も上値は重い 17:03 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/2e0c5efeefe2c881ae9474b46050de675df68363",
+      "title": "欧州為替:ドル・円は下げ渋り、欧州通貨は上昇一服 18:15 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/a5a3589920eca5c6cb5acc2e606f301cdd2aba35",
       "source": "Yahoo"
     },
     {
-      "time": "17:02",
+      "time": "18:11",
       "tags": [
-        "マクロ"
+        "日本株"
       ],
-      "title": "225ナイト・セッションは日中終値比50円安の59850円で開始/先物ＯＰ市場ウォッチ 17:02 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/26f210ffc1d271bc0a1b48ac026cdaa972873066",
+      "title": "〔ソウル株式〕上昇＝AI関連投資で心理改善（17日） 18:11 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/59cc50312f1ac12b363b3cf740c88f5ff281b25b",
       "source": "Yahoo"
+    },
+    {
+      "time": "16:39",
+      "tags": [
+        "日本株"
+      ],
+      "title": "【↑】日経平均 大引け｜ 大幅反発、AI・半導体関連中心に買い優勢 (12月17日)",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9ZdUlpZXBzcGRhclRMUTNXeml0M00wb29uUkpmMnEzQzJiNFRRRkE1Q1JNaFhVT3RKLVF1ZGM1a0dVQ28zQUYtNjVtWC1lbmhyNTROS3JrQUoxREt3UHdBRA?oc=5",
+      "source": "株探"
+    },
+    {
+      "time": "16:30",
+      "tags": [
+        "日本株"
+      ],
+      "title": "キオクシアが続伸、米半導体株高やマイクロン契約追い風（17日の株式市場）",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ERm5DeEY5M3FGYlJUcDMxMjFxMFgzMFYtNXB5WTNSZlRycUxFcFJERFA0UUV5b0R5TFczQlFyQUFXNXVBV3hiRktFd1cxbFNKWjJTZWt1WDV0TTFBTmFwaVQ2bV9XcUs5RlNRVg?oc=5",
+      "source": "日経"
     },
     {
       "time": "15:48",
@@ -2961,14 +2987,13 @@
       "source": "株探"
     },
     {
-      "time": "15:32",
+      "time": "15:14",
       "tags": [
-        "日本株",
-        "マクロ"
+        "日本株"
       ],
-      "title": "日経平均17日大引け＝3日ぶり反発、1732円高の5万9765円",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1IVWNnVEVCSmEzc2VyYmI3RzQ3VmRranR6QjMwb091Nl9SMlFSV3p5UmJhbUFhbU9CeHpwbHk3c09BOVZ0bDFDM1RqRHB3ZnRNOE1GRmUxR0ZlS1BIRXpfRA?oc=5",
-      "source": "株探"
+      "title": "中国メモリー大手CXMT、ZTEに3%出資 AI計算基盤の開発で協力",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9PWnZhMlI2UmVSbWxFZ0Y1ZlFoUFg3TVJlS1R1UTd1d1ZoRGhpMDQwNkJRdjZUNDlSN3Q0aHIwZGM1Unp2cl9sUW1wNDh5bzRPQXl6V0hieThmTlY0dlhGTVc5bG10aHBfUGdOeQ?oc=5",
+      "source": "日経"
     },
     {
       "time": "14:14",
@@ -2989,16 +3014,6 @@
       "source": "日経"
     },
     {
-      "time": "11:52",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "東証前引け 日経平均は大幅反発 AI半導体が全面高、一時1500円高",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB5T1lDWTJBb1h0NnUyX0ROZHF6LXVpUFVMTDM0WS1STExlUUh0dDBTVkQzejF3b1ZyTzBvbW40Z011bVdSempjTE1ndGRHN0htbDRHVy1aVE81SU1jOXozNlFKZ2lhUDJxR2g4Tg?oc=5",
-      "source": "日経"
-    },
-    {
       "time": "11:46",
       "tags": [
         "日本株",
@@ -3006,16 +3021,6 @@
       ],
       "title": "日経平均終値1732円高、AI半導体に買い優勢 年末ラリーに弾み",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5zcllSVGdfWnJSdlFrTmtMd0Q4b2ZWNXk3ekhxQ3VBak1YYURvbFpLS0xIeTZMN0FoOExwQzBVQmlqNVFiMWVUMDBoX041SHFuODJONkVjUFpySHhVSWFTd0ZUejFYbVlkalpxSg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "11:40",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "日経平均前引け 反発 1491円高の5万9525円",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1ZcDY5N2RRdlB3Q0dJa2dKczJLZGRrZERLcEN0VGc4ZGNQRW03X0hQRURUN01pUmw1cXlpZlFwbmhRaXRGb0dQWk1aNUN1MkFXUTNBMjB1VkZQUGtSMHJ0aVhIZ0ZpZmJFa1RfMw?oc=5",
       "source": "日経"
     },
     {
@@ -4150,7 +4155,7 @@
     "OK Playwright地合い指標取得(v45): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 59,765.96 (+1,732.85 / +2.99%)",
     "OK YahooAPI[東証グロース250ETF]: 547.30 (+12.10 / +2.26%)",
-    "OK YahooAPI[ドル / 円]: 162.10 (-0.05 / -0.03%)",
+    "OK YahooAPI[ドル / 円]: 161.97 (-0.18 / -0.11%)",
     "OK ニュース統合(v45): 14件",
     "OK TDnet走査(2p): トピック=10社 / 月次(全件)=2件"
   ],
