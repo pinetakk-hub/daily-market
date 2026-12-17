@@ -1,8 +1,8 @@
 {
   "patchVersion": 45,
   "dateLabel": "2026年12月17日(木) の相場",
-  "updatedAt": "2026-12-17 16:40 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/17 16:40)",
+  "updatedAt": "2026-12-17 16:56 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/17 16:56)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "162.08",
-      "change": "-0.07",
-      "pct": -0.04,
+      "value": "162.13",
+      "change": "-0.01",
+      "pct": -0.01,
       "series": [
         162.15,
         162.08,
@@ -74,7 +74,7 @@
         162.1,
         162.1,
         162.1,
-        162.08
+        162.13
       ]
     }
   ],
@@ -2890,30 +2890,30 @@
   ],
   "news": [
     {
-      "time": "16:38",
+      "time": "16:51",
       "tags": [
         "日本株"
       ],
-      "title": "＜マ-ケット日報＞　2026年12月17日 16:38 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/1686ef05699d462a53f44ce46fe3946e676a8655",
+      "title": "〔シドニー株式〕ほぼ横ばい＝雇用統計で株高期待後退（17日） 16:51 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/c2cd807dbda41a402044db5fe29ed658dcde32dc",
       "source": "Yahoo"
     },
     {
-      "time": "16:37",
+      "time": "16:45",
       "tags": [
         "日本株"
       ],
-      "title": "AI半導体関連株中心に買い戻され59000円台回復【クロージング】 16:37 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/0c1c82dd7271d4892df6d7f3dde8b2a8ba90ea5b",
+      "title": "空売り集計（17日）42.5%に低下　日経平均は3日ぶり反発 16:45 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/e0baf8d291305b6eea8a5bb924aed704dc0340e8",
       "source": "Yahoo"
     },
     {
-      "time": "16:35",
+      "time": "16:42",
       "tags": [
         "日本株"
       ],
-      "title": "日経VI:大幅に低下、イベント控え取引時間中は警戒感継続 16:35 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/86156231707ec9a3e5df3283998deac600790c10",
+      "title": "東証グロ-ス指数は大幅に3日ぶり反発、AI・半導体株高で安心感/グロース市況 16:42 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/ae1ff3454672fd85bfcb79231914505ab90b5e2b",
       "source": "Yahoo"
     },
     {
@@ -2956,6 +2956,15 @@
       "source": "株探"
     },
     {
+      "time": "15:14",
+      "tags": [
+        "日本株"
+      ],
+      "title": "中国メモリー大手CXMT、ZTEに3%出資 AI計算基盤の開発で協力",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9PWnZhMlI2UmVSbWxFZ0Y1ZlFoUFg3TVJlS1R1UTd1d1ZoRGhpMDQwNkJRdjZUNDlSN3Q0aHIwZGM1Unp2cl9sUW1wNDh5bzRPQXl6V0hieThmTlY0dlhGTVc5bG10aHBfUGdOeQ?oc=5",
+      "source": "日経"
+    },
+    {
       "time": "14:14",
       "tags": [
         "日本株"
@@ -2991,15 +3000,6 @@
       ],
       "title": "日経平均終値1732円高、AI半導体に買い優勢 年末ラリーに弾み",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5zcllSVGdfWnJSdlFrTmtMd0Q4b2ZWNXk3ekhxQ3VBak1YYURvbFpLS0xIeTZMN0FoOExwQzBVQmlqNVFiMWVUMDBoX041SHFuODJONkVjUFpySHhVSWFTd0ZUejFYbVlkalpxSg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "11:33",
-      "tags": [
-        "日本株"
-      ],
-      "title": "盗難トラックに320億円のNVIDIA半導体 米カリフォルニアで警察回収",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xeUJMZVBKb3VRaE9UUkl4VnRpTmNoU2tJMFFtNkVNMHB0WjFDNVhlRjB2WDZ6Y2VNR0RXQXBjdUIxZXltc2pVOUNMdnc4OFFnMUtmcUU1SU05LUJUUGJvRWVVWDRRUzVOVkc0WQ?oc=5",
       "source": "日経"
     },
     {
@@ -4125,7 +4125,7 @@
     "OK Playwright地合い指標取得(v45): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 59,765.96 (+1,732.85 / +2.99%)",
     "OK YahooAPI[東証グロース250ETF]: 547.30 (+12.10 / +2.26%)",
-    "OK YahooAPI[ドル / 円]: 162.08 (-0.07 / -0.04%)",
+    "OK YahooAPI[ドル / 円]: 162.13 (-0.01 / -0.01%)",
     "OK ニュース統合(v45): 14件",
     "OK TDnet走査(2p): トピック=9社 / 月次(全件)=2件"
   ],
