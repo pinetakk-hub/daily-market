@@ -1,8 +1,8 @@
 {
   "patchVersion": 45,
   "dateLabel": "2026年12月17日(木) の相場",
-  "updatedAt": "2026-12-17 16:36 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/17 16:36)",
+  "updatedAt": "2026-12-17 16:40 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/17 16:40)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "162.07",
+      "value": "162.08",
       "change": "-0.07",
-      "pct": -0.05,
+      "pct": -0.04,
       "series": [
         162.15,
         162.08,
@@ -74,7 +74,7 @@
         162.1,
         162.1,
         162.1,
-        162.07
+        162.08
       ]
     }
   ],
@@ -1481,28 +1481,6 @@
       "marketCapLabel": ""
     },
     {
-      "code": "3491",
-      "name": "ＧＡ　ｔｅｃｈｎｏｌｏｇｉｅｓ",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,400",
-      "pct": -2.17,
-      "turnoverOku": 0,
-      "marketCap": 57475000000.0,
-      "marketCapLabel": "575億円"
-    },
-    {
-      "code": "7606",
-      "name": "ＴＡＢＡＹＡホールディングス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,416",
-      "pct": -2.03,
-      "turnoverOku": 0,
-      "marketCap": 71034000000.0,
-      "marketCapLabel": "710億円"
-    },
-    {
       "code": "8798",
       "name": "アドバンスクリエイト",
       "market": "P",
@@ -1512,17 +1490,6 @@
       "turnoverOku": 0,
       "marketCap": 1873000000.0,
       "marketCapLabel": "19億円"
-    },
-    {
-      "code": "2491",
-      "name": "バリューコマース",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "414",
-      "pct": -1.9,
-      "turnoverOku": 0,
-      "marketCap": 14271000000.0,
-      "marketCapLabel": "143億円"
     },
     {
       "code": "7238",
@@ -1778,6 +1745,17 @@
       "marketCapLabel": "8,613億円"
     },
     {
+      "code": "3491",
+      "name": "ＧＡ　ｔｅｃｈｎｏｌｏｇｉｅｓ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,400",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 57475000000.0,
+      "marketCapLabel": "575億円"
+    },
+    {
       "code": "6027",
       "name": "弁護士ドットコム",
       "market": "P",
@@ -1866,6 +1844,17 @@
       "marketCapLabel": "1.69兆円"
     },
     {
+      "code": "7606",
+      "name": "ＴＡＢＡＹＡホールディングス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,416",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 71034000000.0,
+      "marketCapLabel": "710億円"
+    },
+    {
       "code": "3880",
       "name": "大王製紙",
       "market": "P",
@@ -1941,6 +1930,17 @@
       "turnoverOku": 0,
       "marketCap": 15377000000.0,
       "marketCapLabel": "154億円"
+    },
+    {
+      "code": "2491",
+      "name": "バリューコマース",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "414",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 14271000000.0,
+      "marketCapLabel": "143億円"
     },
     {
       "code": "5011",
@@ -2439,7 +2439,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,726",
-        "pct": -1.03,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 50697000000.0,
         "marketCapLabel": "507億円"
@@ -2890,30 +2890,30 @@
   ],
   "news": [
     {
+      "time": "16:38",
+      "tags": [
+        "日本株"
+      ],
+      "title": "＜マ-ケット日報＞　2026年12月17日 16:38 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/1686ef05699d462a53f44ce46fe3946e676a8655",
+      "source": "Yahoo"
+    },
+    {
+      "time": "16:37",
+      "tags": [
+        "日本株"
+      ],
+      "title": "AI半導体関連株中心に買い戻され59000円台回復【クロージング】 16:37 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/0c1c82dd7271d4892df6d7f3dde8b2a8ba90ea5b",
+      "source": "Yahoo"
+    },
+    {
       "time": "16:35",
       "tags": [
         "日本株"
       ],
       "title": "日経VI:大幅に低下、イベント控え取引時間中は警戒感継続 16:35 フィスコ",
       "url": "https://finance.yahoo.co.jp/news/detail/86156231707ec9a3e5df3283998deac600790c10",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:30",
-      "tags": [
-        "日本株"
-      ],
-      "title": "東証グロース市場250指数先物概況:投資家心理が安定し3日ぶりに反発 16:30 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/f3aba70a67dd5792499543fb313f60a72b24cc42",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:21",
-      "tags": [
-        "日本株"
-      ],
-      "title": "〔香港外為〕ドル、午後3時現在162円13～19銭（17日） 16:21 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/49e3f66b0169c4503e1bf236a5ca181a578a18d7",
       "source": "Yahoo"
     },
     {
@@ -4125,7 +4125,7 @@
     "OK Playwright地合い指標取得(v45): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 59,765.96 (+1,732.85 / +2.99%)",
     "OK YahooAPI[東証グロース250ETF]: 547.30 (+12.10 / +2.26%)",
-    "OK YahooAPI[ドル / 円]: 162.07 (-0.07 / -0.05%)",
+    "OK YahooAPI[ドル / 円]: 162.08 (-0.07 / -0.04%)",
     "OK ニュース統合(v45): 14件",
     "OK TDnet走査(2p): トピック=9社 / 月次(全件)=2件"
   ],
