@@ -1,8 +1,8 @@
 {
   "patchVersion": 45,
   "dateLabel": "2026年12月17日(木) の相場",
-  "updatedAt": "2026-12-17 15:56 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/17 15:56)",
+  "updatedAt": "2026-12-17 16:36 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/17 16:36)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "162.15",
-      "change": "+0.01",
-      "pct": 0.0,
+      "value": "162.07",
+      "change": "-0.07",
+      "pct": -0.05,
       "series": [
         162.15,
         162.08,
@@ -74,7 +74,7 @@
         162.1,
         162.1,
         162.1,
-        162.15
+        162.07
       ]
     }
   ],
@@ -179,8 +179,8 @@
       "highs": 20,
       "lows": 19,
       "diff": 1,
-      "prevHighs": 18,
-      "prevLows": 18,
+      "prevHighs": 20,
+      "prevLows": 19,
       "series": [
         26,
         -22,
@@ -389,14 +389,13 @@
       ]
     },
     "shortRatio": {
-      "date": "2026-12-16",
-      "value": 43.8,
-      "change": -0.1,
-      "reg": 34.6,
-      "noreg": 9.2,
+      "date": "2026-12-17",
+      "value": 42.5,
+      "change": -1.3,
+      "reg": 33.5,
+      "noreg": 9.0,
       "status": "高水準(40%以上)",
       "series": [
-        41.3,
         39.9,
         43.2,
         39.6,
@@ -435,7 +434,8 @@
         46.4,
         44.4,
         43.9,
-        43.8
+        43.8,
+        42.5
       ]
     },
     "perEps": {
@@ -656,7 +656,7 @@
   ],
   "topics": {
     "minMcapLabel": "時価総額1,000億円以上",
-    "totalCount": 7,
+    "totalCount": 9,
     "categories": [
       {
         "id": "buyback",
@@ -774,6 +774,33 @@
         "statusOnly": []
       },
       {
+        "id": "split",
+        "label": "株式分割",
+        "sub": "株式分割・株式併合",
+        "count": 1,
+        "companies": [
+          {
+            "code": "9706",
+            "name": "日空ビル",
+            "market": "P",
+            "marketCap": 595851000000.0,
+            "marketCapLabel": "5,959億円",
+            "price": "100",
+            "pct": 0.0,
+            "disclosures": [
+              {
+                "time": "今日 16:30",
+                "tag": "分割",
+                "title": "株主優待制度の拡充及び株式分割後の新たな株主優待制度に関するお知らせ",
+                "detail": "",
+                "url": "https://www.release.tdnet.info/inbs/140120261217598299.pdf"
+              }
+            ]
+          }
+        ],
+        "statusOnly": []
+      },
+      {
         "id": "ma",
         "label": "M&A・TOB・提携",
         "sub": "子会社化・TOB・業務提携",
@@ -817,6 +844,33 @@
           }
         ],
         "statusOnly": []
+      },
+      {
+        "id": "index_other",
+        "label": "指数・市場変更・優待",
+        "sub": "市場区分変更・株主優待",
+        "count": 1,
+        "companies": [
+          {
+            "code": "9706",
+            "name": "日空ビル",
+            "market": "P",
+            "marketCap": 595851000000.0,
+            "marketCapLabel": "5,959億円",
+            "price": "100",
+            "pct": 0.0,
+            "disclosures": [
+              {
+                "time": "今日 16:30",
+                "tag": "優待",
+                "title": "株主優待「株主ご優待券」ご利用店舗拡大に関するお知らせ",
+                "detail": "す。「株主ご優待割引券（10%割引券）」はご利用いただけません。",
+                "url": "https://www.release.tdnet.info/inbs/140120261217598297.pdf"
+              }
+            ]
+          }
+        ],
+        "statusOnly": []
       }
     ],
     "emptyCategories": [
@@ -824,13 +878,21 @@
       "業績修正",
       "増資・売出し",
       "大量保有(5%ルール)",
-      "株式分割",
-      "月次",
-      "指数・市場変更・優待"
+      "月次"
     ]
   },
   "activistHoldings": [],
   "monthlyReports": [
+    {
+      "code": "6238",
+      "name": "フリュー",
+      "period": "16:00 TDnet",
+      "yoyPct": 0.0,
+      "summary": "2026年11月度 月次概況（速報）のお知らせ｜売上高（百万円） 4,070 3,318 4,481 4,846 3,947 4,126 4,313 4,927 34,028 / 2027 年3月期月次実績 前年同月比(%)",
+      "url": "https://www.release.tdnet.info/inbs/140120261217598066.pdf",
+      "marketCap": 47339000000.0,
+      "marketCapLabel": "473億円"
+    },
     {
       "code": "9941",
       "name": "太洋物産",
@@ -852,8 +914,8 @@
       "price": "183",
       "pct": 7.65,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 7613000000.0,
+      "marketCapLabel": "76億円"
     },
     {
       "code": "4847",
@@ -1404,8 +1466,8 @@
       "price": "244",
       "pct": -4.31,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 2735000000.0,
+      "marketCapLabel": "27億円"
     },
     {
       "code": "1773",
@@ -1426,8 +1488,8 @@
       "price": "1,400",
       "pct": -2.17,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 57475000000.0,
+      "marketCapLabel": "575億円"
     },
     {
       "code": "7606",
@@ -1437,8 +1499,8 @@
       "price": "2,416",
       "pct": -2.03,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 71034000000.0,
+      "marketCapLabel": "710億円"
     },
     {
       "code": "8798",
@@ -1448,8 +1510,8 @@
       "price": "50",
       "pct": -1.96,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 1873000000.0,
+      "marketCapLabel": "19億円"
     },
     {
       "code": "2491",
@@ -1459,8 +1521,8 @@
       "price": "414",
       "pct": -1.9,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 14271000000.0,
+      "marketCapLabel": "143億円"
     },
     {
       "code": "7238",
@@ -2192,8 +2254,8 @@
         "price": "567",
         "pct": -1.39,
         "turnoverOku": 0,
-        "marketCap": 0.0,
-        "marketCapLabel": ""
+        "marketCap": 7611000000.0,
+        "marketCapLabel": "76億円"
       },
       {
         "code": "2461",
@@ -2379,8 +2441,8 @@
         "price": "1,726",
         "pct": -1.03,
         "turnoverOku": 0,
-        "marketCap": 0.0,
-        "marketCapLabel": ""
+        "marketCap": 50697000000.0,
+        "marketCapLabel": "507億円"
       }
     ]
   },
@@ -2828,31 +2890,70 @@
   ],
   "news": [
     {
-      "time": "15:53",
+      "time": "16:35",
       "tags": [
         "日本株"
       ],
-      "title": "抵抗線・支持線(大引け)/先物ＯＰ市場ウォッチ 15:53 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/8dd9ae0631006eb2ae629db5116d998658929a7c",
+      "title": "日経VI:大幅に低下、イベント控え取引時間中は警戒感継続 16:35 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/86156231707ec9a3e5df3283998deac600790c10",
       "source": "Yahoo"
     },
     {
-      "time": "15:51",
+      "time": "16:30",
       "tags": [
         "日本株"
       ],
-      "title": "大引け概況-日経平均は3日ぶり大幅反発　後場も買いが続いて高値引け 15:51 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/3ddc385022164f7cdb184fa9aedc3ac596028f55",
+      "title": "東証グロース市場250指数先物概況:投資家心理が安定し3日ぶりに反発 16:30 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/f3aba70a67dd5792499543fb313f60a72b24cc42",
       "source": "Yahoo"
     },
     {
-      "time": "15:45",
+      "time": "16:21",
       "tags": [
         "日本株"
       ],
-      "title": "【投資部門別売買動向】 海外投資家が7週連続の売り越し、個人は3週ぶりに買い越し (12月第2週) [速報] 15:45 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/37f01f341c52b86afc757ee3f087abea1df02bae",
+      "title": "〔香港外為〕ドル、午後3時現在162円13～19銭（17日） 16:21 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/49e3f66b0169c4503e1bf236a5ca181a578a18d7",
       "source": "Yahoo"
+    },
+    {
+      "time": "15:48",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "東証大引け 日経平均は3日ぶり反発 1732円高 AI半導体が全面高",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9EdFJHcjltLUNCclFOdGh2RkUxMDJOTUdkTHBQbW1vM3ZESmE5SU5sckFDNi1hcU5DYlF6RmFOYTZZdkZRdU55Z1gtVVMwRUNCQjVaRjdiN2RucjJOS3VZZ0lBWENyMmEtYjdPQg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "15:36",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "日経平均大引け 3日ぶり反発 1732円高の5万9765円",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfWFFvN3U1Unl2ZXJDV2NSOWt6V3BIekkxTU9RT0JwSjM4OWN2Y2ZjZ00xX2IyX2V2dDVOMENuaUN0aEt2ODNEZ1IzX0F1MHVpbExfejRsVVhxa2pHNkFsblp1cGkxYzhtSGR1Ng?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "15:35",
+      "tags": [
+        "日本株"
+      ],
+      "title": "ＥＡＪ、今期経常を30%上方修正、未定だった配当は6円増配",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5VX3pNZVRNaGlydVZZS09acGFtZTFlUUF6RTdJbFBfaFY4cXNjN0l1Z3FZYW1BeU1YSFZNYm9ZRFB4RHhQZnViMVdQeWliT290U3c?oc=5",
+      "source": "株探"
+    },
+    {
+      "time": "15:32",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "日経平均17日大引け＝3日ぶり反発、1732円高の5万9765円",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1IVWNnVEVCSmEzc2VyYmI3RzQ3VmRranR6QjMwb091Nl9SMlFSV3p5UmJhbUFhbU9CeHpwbHk3c09BOVZ0bDFDM1RqRHB3ZnRNOE1GRmUxR0ZlS1BIRXpfRA?oc=5",
+      "source": "株探"
     },
     {
       "time": "14:14",
@@ -2873,15 +2974,6 @@
       "source": "日経"
     },
     {
-      "time": "12:32",
-      "tags": [
-        "日本株"
-      ],
-      "title": "東京株式（後場寄り付き）＝日経平均株価は前場終値比で横ばい圏",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE93SHU3QlJqT3c3eEtzMTFiSGV1VTg1bkpFV25ReWxCYjhyUUFHN1ZxRnhWWUwxRlJFS3Jja0dpa1VkYm4zcjlkSUVQQXR5bU1hV3liakdjZ3QzMDg4UExCVw?oc=5",
-      "source": "株探"
-    },
-    {
       "time": "11:52",
       "tags": [
         "日本株",
@@ -2897,18 +2989,8 @@
         "日本株",
         "マクロ"
       ],
-      "title": "日経平均午前1491円高、AI半導体に買い優勢 年末ラリーに弾み",
+      "title": "日経平均終値1732円高、AI半導体に買い優勢 年末ラリーに弾み",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5zcllSVGdfWnJSdlFrTmtMd0Q4b2ZWNXk3ekhxQ3VBak1YYURvbFpLS0xIeTZMN0FoOExwQzBVQmlqNVFiMWVUMDBoX041SHFuODJONkVjUFpySHhVSWFTd0ZUejFYbVlkalpxSg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "11:40",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "日経平均前引け 反発 1491円高の5万9525円",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1ZcDY5N2RRdlB3Q0dJa2dKczJLZGRrZERLcEN0VGc4ZGNQRW03X0hQRURUN01pUmw1cXlpZlFwbmhRaXRGb0dQWk1aNUN1MkFXUTNBMjB1VkZQUGtSMHJ0aVhIZ0ZpZmJFa1RfMw?oc=5",
       "source": "日経"
     },
     {
@@ -2918,16 +3000,6 @@
       ],
       "title": "盗難トラックに320億円のNVIDIA半導体 米カリフォルニアで警察回収",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xeUJMZVBKb3VRaE9UUkl4VnRpTmNoU2tJMFFtNkVNMHB0WjFDNVhlRjB2WDZ6Y2VNR0RXQXBjdUIxZXltc2pVOUNMdnc4OFFnMUtmcUU1SU05LUJUUGJvRWVVWDRRUzVOVkc0WQ?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "10:13",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "東証10時 日経平均は一段高 AI半導体に買い続く、一時1100円高",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE44cVZEcFFBM0JqMEpMSzNuV1VBbGlSeDFiZWg1WWZqOFhfT0JoUE9BdVQ3QWp4YVJUYVJwVWg0bllBUEJaVFZ5OHZwbnpvNWZBXzR3YnBFampveW1KNVBtX25xdkdvUENUSkxXUQ?oc=5",
       "source": "日経"
     },
     {
@@ -2946,16 +3018,6 @@
       ],
       "title": "【↓】日経平均 大引け｜ 続落、一時大幅安もAI関連の一角に買い戻し (12月16日)",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE0yTFloVWFBbUtTS2V0bjRFbkRfU2hWRnhYQzU1TlZmZzNuYzZrMVl5LVZjbW51Y2hxLU90c1hRNGpHTklWRl9UejBWSFJnQ2tGV1E?oc=5",
-      "source": "株探"
-    },
-    {
-      "time": "12/16 15:32",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "日経平均16日大引け＝続落、165円安の5万8033円",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE00cENLYmJNT0VNOGVmNkpoaGlJMGxFY0E5eVQ2NXg0ZVFSR0RhQVN4WTVSTFpuUjVRRHZ4TE5qWGJDTkZMVGxXVDNTN0Y1QUw0UjQ0Z2V4Q3V2WC1XaEJWbQ?oc=5",
       "source": "株探"
     }
   ],
@@ -3923,6 +3985,7 @@
     "9603": 72274000000,
     "3661": 71679000000,
     "8715": 71642000000,
+    "7606": 71034000000,
     "9247": 70288000000,
     "3932": 69042000000,
     "2585": 69023000000,
@@ -3948,6 +4011,7 @@
     "3040": 59217000000,
     "9519": 57974000000,
     "4718": 57893000000,
+    "3491": 57475000000,
     "1419": 57350000000,
     "3854": 56872000000,
     "4022": 55808000000,
@@ -3962,6 +4026,7 @@
     "6200": 50965000000,
     "5262": 50889000000,
     "6387": 50831000000,
+    "9946": 50697000000,
     "7447": 50591000000,
     "6099": 50116000000,
     "3962": 49850000000,
@@ -4044,6 +4109,7 @@
     "3548": 17091000000,
     "2930": 15377000000,
     "3415": 15078000000,
+    "2491": 14271000000,
     "5535": 13640000000,
     "1873": 13520000000,
     "9424": 13418000000,
@@ -4059,9 +4125,9 @@
     "OK Playwright地合い指標取得(v45): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 59,765.96 (+1,732.85 / +2.99%)",
     "OK YahooAPI[東証グロース250ETF]: 547.30 (+12.10 / +2.26%)",
-    "OK YahooAPI[ドル / 円]: 162.15 (+0.01 / +0.00%)",
+    "OK YahooAPI[ドル / 円]: 162.07 (-0.07 / -0.05%)",
     "OK ニュース統合(v45): 14件",
-    "OK TDnet走査(2p): トピック=7社 / 月次(全件)=1件"
+    "OK TDnet走査(2p): トピック=9社 / 月次(全件)=2件"
   ],
   "breadth": {
     "advancers": 915,
