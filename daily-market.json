@@ -1,8 +1,8 @@
 {
   "patchVersion": 45,
   "dateLabel": "2026年12月17日(木) の相場",
-  "updatedAt": "2026-12-17 16:56 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/17 16:56)",
+  "updatedAt": "2026-12-17 17:22 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/17 17:22)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "162.13",
-      "change": "-0.01",
-      "pct": -0.01,
+      "value": "162.10",
+      "change": "-0.05",
+      "pct": -0.03,
       "series": [
         162.15,
         162.08,
@@ -73,8 +73,7 @@
         162.13,
         162.1,
         162.1,
-        162.1,
-        162.13
+        162.1
       ]
     }
   ],
@@ -656,7 +655,7 @@
   ],
   "topics": {
     "minMcapLabel": "時価総額1,000億円以上",
-    "totalCount": 9,
+    "totalCount": 10,
     "categories": [
       {
         "id": "buyback",
@@ -774,6 +773,33 @@
         "statusOnly": []
       },
       {
+        "id": "guidance",
+        "label": "業績修正",
+        "sub": "上方修正・下方修正・差異",
+        "count": 1,
+        "companies": [
+          {
+            "code": "8111",
+            "name": "ゴルドウイン",
+            "market": "P",
+            "marketCap": 293159000000.0,
+            "marketCapLabel": "2,932億円",
+            "price": "100",
+            "pct": 0.0,
+            "disclosures": [
+              {
+                "time": "今日 17:00",
+                "tag": "業績修正",
+                "title": "通期業績予想の修正及び中期経営計画（数値目標）の取り下げに関するお知らせ",
+                "detail": "増 減 率（%） △4.6 △11.8 △13.5 △13.5 / 売上高 営業利益 経常利益 当期純利益 1株当たり 当期純利益",
+                "url": "https://www.release.tdnet.info/inbs/140120261217598685.pdf"
+              }
+            ]
+          }
+        ],
+        "statusOnly": []
+      },
+      {
         "id": "split",
         "label": "株式分割",
         "sub": "株式分割・株式併合",
@@ -875,7 +901,6 @@
     ],
     "emptyCategories": [
       "配当(増配・減配)",
-      "業績修正",
       "増資・売出し",
       "大量保有(5%ルール)",
       "月次"
@@ -2890,30 +2915,30 @@
   ],
   "news": [
     {
-      "time": "16:51",
+      "time": "17:08",
       "tags": [
-        "日本株"
+        "マクロ"
       ],
-      "title": "〔シドニー株式〕ほぼ横ばい＝雇用統計で株高期待後退（17日） 16:51 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/c2cd807dbda41a402044db5fe29ed658dcde32dc",
+      "title": "〔東京外為〕ドル、162円台前半＝終盤も日銀待ちで小動き（17日午後5時） 17:08 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/3800a2fa58e63290a0a49b085a0e6955831ef9d6",
       "source": "Yahoo"
     },
     {
-      "time": "16:45",
+      "time": "17:03",
       "tags": [
-        "日本株"
+        "マクロ"
       ],
-      "title": "空売り集計（17日）42.5%に低下　日経平均は3日ぶり反発 16:45 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/e0baf8d291305b6eea8a5bb924aed704dc0340e8",
+      "title": "東京為替:ドル・円は伸び悩み、午後も上値は重い 17:03 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/2e0c5efeefe2c881ae9474b46050de675df68363",
       "source": "Yahoo"
     },
     {
-      "time": "16:42",
+      "time": "17:02",
       "tags": [
-        "日本株"
+        "マクロ"
       ],
-      "title": "東証グロ-ス指数は大幅に3日ぶり反発、AI・半導体株高で安心感/グロース市況 16:42 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/ae1ff3454672fd85bfcb79231914505ab90b5e2b",
+      "title": "225ナイト・セッションは日中終値比50円安の59850円で開始/先物ＯＰ市場ウォッチ 17:02 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/26f210ffc1d271bc0a1b48ac026cdaa972873066",
       "source": "Yahoo"
     },
     {
@@ -2924,16 +2949,6 @@
       ],
       "title": "東証大引け 日経平均は3日ぶり反発 1732円高 AI半導体が全面高",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9EdFJHcjltLUNCclFOdGh2RkUxMDJOTUdkTHBQbW1vM3ZESmE5SU5sckFDNi1hcU5DYlF6RmFOYTZZdkZRdU55Z1gtVVMwRUNCQjVaRjdiN2RucjJOS3VZZ0lBWENyMmEtYjdPQg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "15:36",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "日経平均大引け 3日ぶり反発 1732円高の5万9765円",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfWFFvN3U1Unl2ZXJDV2NSOWt6V3BIekkxTU9RT0JwSjM4OWN2Y2ZjZ00xX2IyX2V2dDVOMENuaUN0aEt2ODNEZ1IzX0F1MHVpbExfejRsVVhxa2pHNkFsblp1cGkxYzhtSGR1Ng?oc=5",
       "source": "日経"
     },
     {
@@ -2954,15 +2969,6 @@
       "title": "日経平均17日大引け＝3日ぶり反発、1732円高の5万9765円",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1IVWNnVEVCSmEzc2VyYmI3RzQ3VmRranR6QjMwb091Nl9SMlFSV3p5UmJhbUFhbU9CeHpwbHk3c09BOVZ0bDFDM1RqRHB3ZnRNOE1GRmUxR0ZlS1BIRXpfRA?oc=5",
       "source": "株探"
-    },
-    {
-      "time": "15:14",
-      "tags": [
-        "日本株"
-      ],
-      "title": "中国メモリー大手CXMT、ZTEに3%出資 AI計算基盤の開発で協力",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9PWnZhMlI2UmVSbWxFZ0Y1ZlFoUFg3TVJlS1R1UTd1d1ZoRGhpMDQwNkJRdjZUNDlSN3Q0aHIwZGM1Unp2cl9sUW1wNDh5bzRPQXl6V0hieThmTlY0dlhGTVc5bG10aHBfUGdOeQ?oc=5",
-      "source": "日経"
     },
     {
       "time": "14:14",
@@ -3000,6 +3006,25 @@
       ],
       "title": "日経平均終値1732円高、AI半導体に買い優勢 年末ラリーに弾み",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5zcllSVGdfWnJSdlFrTmtMd0Q4b2ZWNXk3ekhxQ3VBak1YYURvbFpLS0xIeTZMN0FoOExwQzBVQmlqNVFiMWVUMDBoX041SHFuODJONkVjUFpySHhVSWFTd0ZUejFYbVlkalpxSg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "11:40",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "日経平均前引け 反発 1491円高の5万9525円",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1ZcDY5N2RRdlB3Q0dJa2dKczJLZGRrZERLcEN0VGc4ZGNQRW03X0hQRURUN01pUmw1cXlpZlFwbmhRaXRGb0dQWk1aNUN1MkFXUTNBMjB1VkZQUGtSMHJ0aVhIZ0ZpZmJFa1RfMw?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "11:33",
+      "tags": [
+        "日本株"
+      ],
+      "title": "盗難トラックに320億円のNVIDIA半導体 米カリフォルニアで警察回収",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xeUJMZVBKb3VRaE9UUkl4VnRpTmNoU2tJMFFtNkVNMHB0WjFDNVhlRjB2WDZ6Y2VNR0RXQXBjdUIxZXltc2pVOUNMdnc4OFFnMUtmcUU1SU05LUJUUGJvRWVVWDRRUzVOVkc0WQ?oc=5",
       "source": "日経"
     },
     {
@@ -4125,9 +4150,9 @@
     "OK Playwright地合い指標取得(v45): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 59,765.96 (+1,732.85 / +2.99%)",
     "OK YahooAPI[東証グロース250ETF]: 547.30 (+12.10 / +2.26%)",
-    "OK YahooAPI[ドル / 円]: 162.13 (-0.01 / -0.01%)",
+    "OK YahooAPI[ドル / 円]: 162.10 (-0.05 / -0.03%)",
     "OK ニュース統合(v45): 14件",
-    "OK TDnet走査(2p): トピック=9社 / 月次(全件)=2件"
+    "OK TDnet走査(2p): トピック=10社 / 月次(全件)=2件"
   ],
   "breadth": {
     "advancers": 915,
