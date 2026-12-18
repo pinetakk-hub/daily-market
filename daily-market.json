@@ -1,8 +1,8 @@
 {
   "patchVersion": 46,
   "dateLabel": "2026年12月18日(金) の相場",
-  "updatedAt": "2026-12-18 15:57 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/18 15:57)",
+  "updatedAt": "2026-12-18 16:41 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/18 16:41)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.14",
-      "change": "-0.31",
-      "pct": -0.19,
+      "value": "161.24",
+      "change": "-0.21",
+      "pct": -0.13,
       "series": [
         161.53,
         161.53,
@@ -74,7 +74,7 @@
         161.06,
         161.06,
         160.83,
-        161.14
+        161.24
       ]
     }
   ],
@@ -180,7 +180,7 @@
       "lows": 26,
       "diff": -10,
       "prevHighs": 16,
-      "prevLows": 24,
+      "prevLows": 26,
       "series": [
         26,
         -22,
@@ -393,14 +393,13 @@
       ]
     },
     "shortRatio": {
-      "date": "2026-12-17",
-      "value": 42.5,
-      "change": -1.3,
-      "reg": 33.5,
-      "noreg": 9.0,
+      "date": "2026-12-18",
+      "value": 40.5,
+      "change": -2.0,
+      "reg": 33.3,
+      "noreg": 7.2,
       "status": "高水準(40%以上)",
       "series": [
-        39.9,
         43.2,
         39.6,
         40.4,
@@ -439,7 +438,8 @@
         44.4,
         43.9,
         43.8,
-        42.5
+        42.5,
+        40.5
       ]
     },
     "perEps": {
@@ -660,13 +660,13 @@
   ],
   "topics": {
     "minMcapLabel": "時価総額1,000億円以上",
-    "totalCount": 13,
+    "totalCount": 18,
     "categories": [
       {
         "id": "buyback",
         "label": "自社株買い",
         "sub": "取得決定・ToSTNeT・消却",
-        "count": 4,
+        "count": 6,
         "companies": [
           {
             "code": "8031",
@@ -714,6 +714,13 @@
             "pct": 0.0,
             "disclosures": [
               {
+                "time": "今日 16:30",
+                "tag": "ToSTNeT",
+                "title": "自己株式立会外買付取引（ToSTNeT-3）による自己株式の買付に関するお知らせ",
+                "detail": "取得する株式の総数 997,700株（上限） / （発行済株式総数（自己株式を除く）に対する割合0.43%）",
+                "url": "https://www.release.tdnet.info/inbs/140120261218599562.pdf"
+              },
+              {
                 "time": "今日 15:00",
                 "tag": "取得決定",
                 "title": "自己株式取得に係る事項の決定に関するお知らせ",
@@ -739,6 +746,42 @@
                 "url": "https://www.release.tdnet.info/inbs/140120261218599234.pdf"
               }
             ]
+          },
+          {
+            "code": "4045",
+            "name": "東亜合",
+            "market": "P",
+            "marketCap": 195858000000.0,
+            "marketCapLabel": "1,959億円",
+            "price": "100",
+            "pct": 0.0,
+            "disclosures": [
+              {
+                "time": "今日 16:30",
+                "tag": "消却",
+                "title": "自己株式の消却に関するお知らせ",
+                "detail": "1.消却する株式の種類 当社普通株式 / 2.消却する株式の数 1,000,000株",
+                "url": "https://www.release.tdnet.info/inbs/140120261218599193.pdf"
+              }
+            ]
+          },
+          {
+            "code": "1926",
+            "name": "ライト工",
+            "market": "P",
+            "marketCap": 181163000000.0,
+            "marketCapLabel": "1,812億円",
+            "price": "100",
+            "pct": 0.0,
+            "disclosures": [
+              {
+                "time": "今日 16:00",
+                "tag": "消却",
+                "title": "自己株式の消却株式数に関するお知らせ",
+                "detail": "1.消却する株式の種類 当社普通株式 / 2.消却する株式の数 7,040,800株",
+                "url": "https://www.release.tdnet.info/inbs/140120261218598898.pdf"
+              }
+            ]
           }
         ],
         "statusOnly": []
@@ -747,7 +790,7 @@
         "id": "offering",
         "label": "増資・売出し",
         "sub": "公募・第三者割当・新株予約権など",
-        "count": 1,
+        "count": 2,
         "companies": [
           {
             "code": "9983",
@@ -764,6 +807,24 @@
                 "title": "株式報酬型ストックオプション（新株予約権）の発行内容確定に関するお知らせ",
                 "detail": "",
                 "url": "https://www.release.tdnet.info/inbs/140120261218599147.pdf"
+              }
+            ]
+          },
+          {
+            "code": "4704",
+            "name": "トレンド",
+            "market": "P",
+            "marketCap": 1105232000000.0,
+            "marketCapLabel": "1.11兆円",
+            "price": "100",
+            "pct": 0.0,
+            "disclosures": [
+              {
+                "time": "今日 16:15",
+                "tag": "増資等",
+                "title": "ストックオプション（新株予約権）の発行内容確定に関するお知らせ",
+                "detail": "",
+                "url": "https://www.release.tdnet.info/inbs/140120261217598872.pdf"
               }
             ]
           }
@@ -801,7 +862,7 @@
         "id": "ma",
         "label": "M&A・TOB・提携",
         "sub": "子会社化・TOB・業務提携",
-        "count": 4,
+        "count": 5,
         "companies": [
           {
             "code": "6723",
@@ -854,6 +915,31 @@
                 "title": "完全子会社の吸収合併（簡易合併）に関するお知らせ",
                 "detail": "Limited 10.07% / シャープ株式会社 100%",
                 "url": "https://www.release.tdnet.info/inbs/140120261218599390.pdf"
+              }
+            ]
+          },
+          {
+            "code": "2602",
+            "name": "日清オイリオ",
+            "market": "P",
+            "marketCap": 199438000000.0,
+            "marketCapLabel": "1,994億円",
+            "price": "100",
+            "pct": 0.0,
+            "disclosures": [
+              {
+                "time": "今日 16:00",
+                "tag": "M&A",
+                "title": "Boyd Station, LLC の持分取得（子会社化）に関するお知らせ",
+                "detail": "社」）の持分の 80%を取得し、対象会社を当社の連結子会社とすること（以下「本買収」）を決 / 創業家が持分の 20%を継続して保有する予定です。当社は、創業家との協働により事業の円滑な",
+                "url": "https://www.release.tdnet.info/inbs/140120261217598585.pdf"
+              },
+              {
+                "time": "今日 16:00",
+                "tag": "M&A",
+                "title": "イタリアにおける子会社の増資（連結子会社化・特定子会社化）および食用油脂加工工場の新設に関するお知らせ",
+                "detail": "(7) 大株主および持株比率 Intercontinental Specialty Fats Sdn. Bhd. 100% / 資本関係 当社は、当社の連結子会社である ISF を通じて、当該会社 の持分の 100%を間接保有して…",
+                "url": "https://www.release.tdnet.info/inbs/140120261217598611.pdf"
               }
             ]
           },
@@ -927,7 +1013,7 @@
         "id": "index_other",
         "label": "指数・市場変更・優待",
         "sub": "市場区分変更・株主優待",
-        "count": 1,
+        "count": 2,
         "companies": [
           {
             "code": "3231",
@@ -946,6 +1032,24 @@
                 "url": "https://www.release.tdnet.info/inbs/140120261218599344.pdf"
               }
             ]
+          },
+          {
+            "code": "7337",
+            "name": "ひろぎんＨＤ",
+            "market": "P",
+            "marketCap": 588520000000.0,
+            "marketCapLabel": "5,885億円",
+            "price": "100",
+            "pct": 0.0,
+            "disclosures": [
+              {
+                "time": "今日 16:00",
+                "tag": "優待",
+                "title": "株主優待制度における「ひろしま美術館招待券」進呈の一時休止について",
+                "detail": "5,000株未満 5,000円相当 店頭表示金利 +0.10% - 10口 / 5,000株以上 15,000円相当 店頭表示金利 +0.30% - 50口",
+                "url": "https://www.release.tdnet.info/inbs/140120261218599136.pdf"
+              }
+            ]
           }
         ],
         "statusOnly": []
@@ -960,6 +1064,17 @@
   },
   "activistHoldings": [],
   "monthlyReports": [
+    {
+      "code": "7865",
+      "name": "ピープル",
+      "period": "16:30 TDnet",
+      "yoyPct": 0.0,
+      "summary": "ピープル株式会社 2027年1月期11月度 月次業績ハイライト｜◆ 11 月度（2026 年 10 月 21 日～2026 年 11 月 20 日）月次売上高 / 国内販売 209,008 千円 265,431 千円 127.0%",
+      "url": "https://www.release.tdnet.info/inbs/140120261218599028.pdf",
+      "pct": 0.42,
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
     {
       "code": "2154",
       "name": "オープンアップＧ",
@@ -987,9 +1102,9 @@
       "yoyPct": 0.0,
       "summary": "事業KPI　2027年9月期　11月度月次情報",
       "url": "https://www.release.tdnet.info/inbs/140120261217598453.pdf",
-      "marketCap": 4127000000.0,
-      "marketCapLabel": "41億円",
-      "pct": 0.16
+      "pct": 0.16,
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     }
   ],
   "topGainers": [
@@ -1001,8 +1116,8 @@
       "price": "307",
       "pct": 3.72,
       "turnoverOku": 0,
-      "marketCap": 8941000000.0,
-      "marketCapLabel": "89億円"
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     },
     {
       "code": "6464",
@@ -1012,41 +1127,8 @@
       "price": "188",
       "pct": 2.73,
       "turnoverOku": 0,
-      "marketCap": 7821000000.0,
-      "marketCapLabel": "78億円"
-    },
-    {
-      "code": "6306",
-      "name": "日工",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,011",
-      "pct": 2.54,
-      "turnoverOku": 0,
-      "marketCap": 40440000000.0,
-      "marketCapLabel": "404億円"
-    },
-    {
-      "code": "2471",
-      "name": "エスプール",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "209",
-      "pct": 2.45,
-      "turnoverOku": 0,
-      "marketCap": 16513000000.0,
-      "marketCapLabel": "165億円"
-    },
-    {
-      "code": "9511",
-      "name": "沖縄電力",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "1,138",
-      "pct": 2.43,
-      "turnoverOku": 0,
-      "marketCap": 64784000000.0,
-      "marketCapLabel": "648億円"
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     },
     {
       "code": "4847",
@@ -1456,6 +1538,17 @@
       "marketCapLabel": "9,803億円"
     },
     {
+      "code": "6306",
+      "name": "日工",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,011",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 40440000000.0,
+      "marketCapLabel": "404億円"
+    },
+    {
       "code": "4385",
       "name": "メルカリ",
       "market": "P",
@@ -1487,6 +1580,28 @@
       "turnoverOku": 0,
       "marketCap": 35046000000.0,
       "marketCapLabel": "350億円"
+    },
+    {
+      "code": "2471",
+      "name": "エスプール",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "209",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 16513000000.0,
+      "marketCapLabel": "165億円"
+    },
+    {
+      "code": "9511",
+      "name": "沖縄電力",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "1,138",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 64784000000.0,
+      "marketCapLabel": "648億円"
     },
     {
       "code": "6651",
@@ -1553,8 +1668,8 @@
       "price": "46",
       "pct": -8.0,
       "turnoverOku": 0,
-      "marketCap": 1724000000.0,
-      "marketCapLabel": "17億円"
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     },
     {
       "code": "3656",
@@ -1564,8 +1679,8 @@
       "price": "104",
       "pct": -6.31,
       "turnoverOku": 0,
-      "marketCap": 8714000000.0,
-      "marketCapLabel": "87億円"
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     },
     {
       "code": "3903",
@@ -1575,8 +1690,8 @@
       "price": "109",
       "pct": -3.54,
       "turnoverOku": 0,
-      "marketCap": 5875000000.0,
-      "marketCapLabel": "59億円"
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     },
     {
       "code": "7034",
@@ -1586,8 +1701,8 @@
       "price": "237",
       "pct": -2.87,
       "turnoverOku": 0,
-      "marketCap": 2656000000.0,
-      "marketCapLabel": "27億円"
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     },
     {
       "code": "6619",
@@ -1597,8 +1712,8 @@
       "price": "71",
       "pct": -2.74,
       "turnoverOku": 0,
-      "marketCap": 4304000000.0,
-      "marketCapLabel": "43億円"
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     },
     {
       "code": "6723",
@@ -2385,8 +2500,8 @@
         "price": "104",
         "pct": -6.31,
         "turnoverOku": 0,
-        "marketCap": 8714000000.0,
-        "marketCapLabel": "87億円"
+        "marketCap": 0.0,
+        "marketCapLabel": ""
       },
       {
         "code": "4251",
@@ -2405,7 +2520,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "2,242",
-        "pct": -1.67,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 38440000000.0,
         "marketCapLabel": "384億円"
@@ -2416,7 +2531,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,517",
-        "pct": -0.26,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 68111000000.0,
         "marketCapLabel": "681億円"
@@ -2429,8 +2544,8 @@
         "price": "237",
         "pct": -2.87,
         "turnoverOku": 0,
-        "marketCap": 2656000000.0,
-        "marketCapLabel": "27億円"
+        "marketCap": 0.0,
+        "marketCapLabel": ""
       },
       {
         "code": "7095",
@@ -2528,8 +2643,8 @@
         "price": "46",
         "pct": -8.0,
         "turnoverOku": 0,
-        "marketCap": 1724000000.0,
-        "marketCapLabel": "17億円"
+        "marketCap": 0.0,
+        "marketCapLabel": ""
       },
       {
         "code": "9603",
@@ -3010,31 +3125,41 @@
   ],
   "news": [
     {
-      "time": "15:58",
+      "time": "16:41",
       "tags": [
         "日本株"
       ],
-      "title": "〔新興株式〕グロース250、横ばい＝利食いが重し（18日） 15:58 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/01965f6504999bf0bcc79e7ec757b54a1447ffc7",
+      "title": "〔シドニー株式〕上昇＝金融株の押し目買いで（18日） 16:41 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/d9edcf2c4761a7314bb4437225293ea1e67c3ef8",
       "source": "Yahoo"
     },
     {
-      "time": "15:55",
+      "time": "16:41",
       "tags": [
         "日本株"
       ],
-      "title": "抵抗線・支持線(大引け)/先物ＯＰ市場ウォッチ 15:55 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/b1b3cd8d7ce3ffda2bc9ce8aa67e69f001aa9c7e",
+      "title": "空売り集計（18日）40.5%に低下　日経平均は続伸 16:41 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/874905b256a4d0d02aaf969a32dbce788cc39edb",
       "source": "Yahoo"
     },
     {
-      "time": "15:50",
+      "time": "16:39",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "東証グロ-ス指数は小幅反落、買い先行するが日銀総裁の会見前に様子見ムード強まる/グロース市況 16:39 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/a15cb65d4319aff6e247fb2c3a0409b8dd8254d6",
+      "source": "Yahoo"
+    },
+    {
+      "time": "16:19",
       "tags": [
         "日本株"
       ],
-      "title": "大引け概況-日経平均は大幅続伸　アスクルが急伸 15:50 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/49e76c25da49c0ca2bdd1fd7e9cc64668f25c9ca",
-      "source": "Yahoo"
+      "title": "【↑】日経平均 大引け｜ 続伸、AI・半導体関連が買われ6万円台回復 (12月18日)",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5rZk9hUW5XMElvQkZ6V1Q5X3dhNmNXeEk0NE9OZnlvMVc2WVRWMnRXakJuS1VZa1JRd0lJaUxJaHpSd25CY3Ytdm0waHRwN2R4MkdReXMtcU9jb3l0NUFLdQ?oc=5",
+      "source": "株探"
     },
     {
       "time": "15:36",
@@ -3083,15 +3208,6 @@
       "title": "円160円台に上昇 日銀利上げ決定、「タカ派」継続の思惑",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1lemIyS3o1MmViRmtCMnVJQWJzUGt2SjY3YTJNbVVFZHJCMlJsQ18yclBaU2dDS1NzV1VRX3B1REc5YV9ldm9Bc1FvMW01Qi1nQV8yemhHTmZMYm1LbUxidXF4N2xRdXNxNU95ZQ?oc=5",
       "source": "日経"
-    },
-    {
-      "time": "12:06",
-      "tags": [
-        "日本株"
-      ],
-      "title": "日経平均は続伸、米半導体株の急伸を受け60000円台を回復/ランチタイムコメント",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9oTnYzbll0VWNFN25QbnlIX0Z1TVpiMENzNFBrVkgxZ3dpbXhwS3dtYjlVYVpPOWxIektNbmdtdldRbzlDMmdjWEVkeWUyWDJ5T1ZLZ2dBdEdRSTZOX1BiZg?oc=5",
-      "source": "株探"
     },
     {
       "time": "11:53",
@@ -4280,9 +4396,9 @@
     "OK Playwright地合い指標取得(v46): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 60,482.35 (+716.39 / +1.20%)",
     "OK YahooAPI[東証グロース250ETF]: 547.20 (-0.10 / -0.02%)",
-    "OK YahooAPI[ドル / 円]: 161.14 (-0.31 / -0.19%)",
+    "OK YahooAPI[ドル / 円]: 161.24 (-0.21 / -0.13%)",
     "OK ニュース統合(v46): 14件",
-    "OK TDnet走査(3p): トピック=13社 / 月次(全件)=3件"
+    "OK TDnet走査(4p): トピック=18社 / 月次(全件)=4件"
   ],
   "breadth": {
     "advancers": 967,
