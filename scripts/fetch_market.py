@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v45)
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v46)
+- 東証33業種 騰落率：nikkei225jp.com/chart/gyoushu.php からPlaywrightで直接取得（ランキング＋変化率テーブル1日列の2段補完）
 - 月次開示の取りこぼしを完全解消（TDnet最大30ページ走査・件数カット撤廃・受注/KPI/稼働率/残高/◯月度等の網羅判定）
 - 相場ニュース：Bloombergの株価/為替レートページ(Quote/Exchange Rate)・英語ページ・古い記事(84時間超)を完全除外
 - 時価総額ランキング一括取得＋キャッシュにより、全セクション（トピック/大幅高安/新高安/売買代金/月次）へ時価総額を高速付与
@@ -37,6 +38,42 @@ HEADERS = {
     "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
     "Connection": "keep-alive",
 }
+
+SECTOR_ALIASES = [
+    ("水産・農林業", ["水産・農林業", "水産農林"]),
+    ("鉱業", ["鉱業"]),
+    ("建設業", ["建設業"]),
+    ("食料品", ["食料品"]),
+    ("繊維製品", ["繊維製品", "繊維業"]),
+    ("パルプ・紙", ["パルプ・紙", "パルプ紙"]),
+    ("化学", ["化学工業", "化学"]),
+    ("医薬品", ["医薬品"]),
+    ("石油・石炭", ["石油・石炭製品", "石油・石炭", "石油石炭"]),
+    ("ゴム製品", ["ゴム製品"]),
+    ("ガラス・土石", ["ガラス・土石製品", "ガラス・土石", "ガラス土石", "ガラス土"]),
+    ("鉄鋼", ["鉄鋼"]),
+    ("非鉄金属", ["非鉄金属"]),
+    ("金属製品", ["金属製品"]),
+    ("機械", ["機械"]),
+    ("電気機器", ["電気機器"]),
+    ("輸送用機器", ["輸送用機器", "輸送機器"]),
+    ("精密機器", ["精密機器"]),
+    ("その他製品", ["その他製品", "他製品"]),
+    ("電気・ガス", ["電気・ガス業", "電力・ガス業", "電気・ガス", "電気ガス"]),
+    ("陸運業", ["陸運業"]),
+    ("海運業", ["海運業"]),
+    ("空運業", ["空運業"]),
+    ("倉庫・運輸", ["倉庫・運輸関連業", "倉庫・運輸", "倉庫運輸"]),
+    ("情報・通信業", ["情報・通信業", "情報通信"]),
+    ("卸売業", ["卸売業"]),
+    ("小売業", ["小売業"]),
+    ("銀行業", ["銀行業"]),
+    ("証券・商品", ["証券・商品先物取引業", "証券・商品", "証券先物", "証券業"]),
+    ("保険業", ["保険業"]),
+    ("その他金融業", ["その他金融業", "他金融"]),
+    ("不動産業", ["不動産業"]),
+    ("サービス業", ["サービス業", "サービス"]),
+]
 
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
@@ -149,6 +186,108 @@ def find_col(headers, keywords, exclude=None):
         if any(kw in h_norm for kw in keywords):
             return idx
     return None
+
+
+def match_sector_canonical(text: str, exact: bool = False):
+    """テキストから東証33業種の統一名称を特定（exact=False時は一意に1業種のみ該当する場合だけ返す）"""
+    t = normalize_symbols(text).replace(" ", "").replace(" ", "").strip()
+    if not t:
+        return None
+    if exact:
+        for canonical, aliases in SECTOR_ALIASES:
+            if t in aliases:
+                return canonical
+        return None
+
+    matched = []
+    for canonical, aliases in SECTOR_ALIASES:
+        if any(a in t for a in aliases):
+            matched.append(canonical)
+    if len(matched) == 1:
+        return matched[0]
+    return None
+
+
+def parse_gyoushu_html(html: str):
+    """nikkei225jp.com/chart/gyoushu.php のHTMLから33業種騰落率を2段階で抽出"""
+    soup = BeautifulSoup(html, "html.parser")
+    found_rank = {}
+    found_table = {}
+
+    # 1. 「業種別株価指数 変化率」テーブル（1日・5日・1か月…）を特定し、1日列を抽出
+    multi_period_tables = set()
+    for tbl in soup.select("table"):
+        trs = tbl.select("tr")
+        headers = []
+        for tr in trs[:3]:
+            cols = [normalize_symbols(c.get_text(" ", strip=True)) for c in tr.select("th, td")]
+            if any("1日" in c for c in cols) and any("5日" in c or "1か月" in c for c in cols):
+                headers = cols
+                break
+        if not headers:
+            continue
+        multi_period_tables.add(tbl)
+        day1_idx = find_col(headers, ["1日"])
+        if day1_idx is None:
+            continue
+        for tr in trs:
+            cols = [normalize_symbols(c.get_text(" ", strip=True)) for c in tr.select("th, td")]
+            if len(cols) <= day1_idx:
+                continue
+            canonical = match_sector_canonical(cols[0], exact=True)
+            if not canonical:
+                continue
+            cell = cols[day1_idx].strip()
+            if not re.search(r"\d", cell):
+                continue
+            val = parse_float(cell, 999.0)
+            if -25.0 <= val <= 25.0:
+                found_table[canonical] = round(val, 2)
+
+    # 2. リアルタイム「33業種 指数ランキング」DOM要素から抽出（複数期間テーブルは除外）
+    pct_re = re.compile(r"([+-]?\d+(?:\.\d+)?)\s*%")
+    for el in soup.select("tr, li, div, a"):
+        if any(p in multi_period_tables for p in el.parents) or el in multi_period_tables:
+            continue
+        if el.name == "tr" and len(el.select("td, th")) >= 6:
+            continue
+        txt = normalize_symbols(el.get_text(" ", strip=True))
+        if not txt or len(txt) > 75 or "%" not in txt:
+            continue
+        pct_matches = pct_re.findall(txt)
+        if len(pct_matches) != 1:
+            continue
+        canonical = match_sector_canonical(txt, exact=False)
+        if not canonical or canonical in found_rank:
+            continue
+        val = float(pct_matches[0])
+        if -25.0 <= val <= 25.0:
+            found_rank[canonical] = round(val, 2)
+
+    # リアルタイムランキングを優先し、不足分を変化率テーブル(1日列)で補完
+    merged = dict(found_table)
+    merged.update(found_rank)
+
+    # 3. まだ20業種未満なら、ランキング見出し〜変化率一覧の区間テキストから行単位でフォールバック抽出
+    if len(merged) < 20:
+        full_txt = normalize_symbols(soup.get_text("\n", strip=True))
+        start_i = full_txt.find("33業種")
+        end_i = full_txt.find("業種別株価指数 変化率一覧")
+        sub_txt = full_txt[start_i:end_i] if (start_i != -1 and end_i > start_i) else full_txt
+        for canonical, aliases in SECTOR_ALIASES:
+            if canonical in merged:
+                continue
+            for alias in aliases:
+                m = re.search(rf"{re.escape(alias)}[^\n%]{{0,35}}?([+-]?\d+(?:\.\d+)?)\s*%", sub_txt)
+                if m:
+                    val = float(m.group(1))
+                    if -25.0 <= val <= 25.0:
+                        merged[canonical] = round(val, 2)
+                        break
+
+    result = [{"name": k, "pct": v} for k, v in merged.items()]
+    result.sort(key=lambda x: x["pct"], reverse=True)
+    return result
 
 
 # --- 時価総額ランキング一括取得（上位900社＝約1,000億円以上を高速ロード） ---
@@ -353,11 +492,12 @@ def fetch_daily_closes(symbol: str, range_str: str = "1y"):
 def fetch_with_playwright_indicators():
     out = {}
     topix_pw = None
+    sectors_pw = []
     try:
         from playwright.sync_api import sync_playwright
     except Exception as e:
         log_diag(f"WARN Playwright未導入: {e}")
-        return out, topix_pw
+        return out, topix_pw, sectors_pw
 
     date_re = re.compile(r"^\d{2,4}[/-]\d{1,2}[/-]\d{1,2}|^\d{1,2}[/-]\d{1,2}")
 
@@ -631,12 +771,35 @@ def fetch_with_playwright_indicators():
                         "items": [{"name": lbl, "valueOku": int(round(v / scale))} for lbl, v in raw_items],
                     }
 
+            # 8. 東証33業種 騰落率（nikkei225jp.com/chart/gyoushu.php から直接取得）
+            try:
+                page.goto("https://nikkei225jp.com/chart/gyoushu.php", wait_until="domcontentloaded", timeout=25000)
+                try:
+                    page.wait_for_load_state("networkidle", timeout=8000)
+                except Exception:
+                    pass
+                page.wait_for_timeout(2500)
+                sectors_pw = parse_gyoushu_html(page.content())
+                if len(sectors_pw) < 25:
+                    # 読み込み遅延時は「ランキングを再読み込み」ボタンを試行
+                    try:
+                        page.get_by_text("ランキングを再読み込み").first.click(timeout=2000)
+                        page.wait_for_timeout(2500)
+                        retry_sectors = parse_gyoushu_html(page.content())
+                        if len(retry_sectors) > len(sectors_pw):
+                            sectors_pw = retry_sectors
+                    except Exception:
+                        pass
+                log_diag(f"OK 東証33業種(gyoushu.php): {len(sectors_pw)}業種")
+            except Exception as e:
+                log_diag(f"WARN 東証33業種(gyoushu.php) 失敗: {e}")
+
             browser.close()
     except Exception as e:
         log_diag(f"WARN Playwright全体失敗: {e}")
 
-    log_diag(f"OK Playwright地合い指標取得(v45): {list(out.keys())}")
-    return out, topix_pw
+    log_diag(f"OK Playwright地合い指標取得(v46): {list(out.keys())}")
+    return out, topix_pw, sectors_pw
 
 
 def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_total, prev_sentiment, pw_ext):
@@ -843,7 +1006,6 @@ MONTH_DIRECT_METRIC_RE = re.compile(
 
 
 def is_monthly_disclosure(title: str) -> bool:
-    """TDnet表題が月次開示かどうかを漏れなく・誤検出少なく判定"""
     if not title:
         return False
     if any(ng in title for ng in MONTHLY_EXCLUDE_KW):
@@ -861,7 +1023,6 @@ def classify_tdnet_disclosure(title: str):
     if not title or any(ng in title for ng in ("訂正", "質疑応答", "書き起こし")):
         return None, "", False
 
-    # 1. 自社株買い（月次より先に判定し「11月の自己株式取得状況」を正しく自社株買いへ分類）
     if any(k in title for k in ("自己株式", "自社株")):
         if "消却" in title:
             return "buyback", "消却", False
@@ -875,11 +1036,9 @@ def classify_tdnet_disclosure(title: str):
             return "buyback", "取得決定", False
         return None, "", False
 
-    # 2. 月次（「補足説明資料」付きの月次も落とさないよう「説明資料」除外より前に判定）
     if is_monthly_disclosure(title):
         return "monthly", "月次", False
 
-    # 以降は通常の説明資料を除外
     if "説明資料" in title:
         return None, "", False
 
@@ -942,7 +1101,6 @@ def summarize_tdnet_pdf(pdf_text: str, mode: str = "earnings") -> tuple:
     if mode == "monthly":
         yoy = 0.0
         norm_for_yoy = pdf_text.replace("▲", "-").replace("△", "-")
-        # 1) 既存店・全店・前年同月比の直後のパーセント（例: 105.2% → +5.2%, +5.2% → +5.2%, -3.1% → -3.1%）
         m_yoy = re.search(
             r"(?:既存店|全店|前年同月比|前年比|YoY)[^\n]{0,30}?([+-]?\d{1,3}(?:\.\d+)?)\s*%",
             norm_for_yoy,
@@ -979,7 +1137,6 @@ def summarize_tdnet_pdf(pdf_text: str, mode: str = "earnings") -> tuple:
 
 
 def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
-    """TDnet当日一覧を最大30ページ（3,000件）走査し、月次は全件漏れなく取得"""
     date_str = now_jst.strftime("%Y%m%d")
     raw_disclosures = []
     monthly_all = []
@@ -1051,13 +1208,11 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
         if not found_pdf_in_page:
             break
 
-    # 月次開示銘柄の未登録時価総額を優先補完（トピック側1,000億円以上の取りこぼしも防止）
     monthly_missing_codes = list({m["code"] for m in monthly_all if not (META_CACHE.get(m["code"]) or {}).get("marketCap")})[:60]
     if monthly_missing_codes:
         with ThreadPoolExecutor(max_workers=8) as ex:
             list(ex.map(lambda c: fetch_stock_meta_for_code(c, need_price=True, need_mcap=True), monthly_missing_codes))
 
-    # 時価総額ランキング一括取得が失敗した場合のフォールバック
     if mcap_loaded_count < 300:
         unique_codes = list({r["code"] for r in raw_disclosures})
         missing = [c for c in unique_codes if not (META_CACHE.get(c) or {}).get("marketCap")][:50]
@@ -1065,7 +1220,6 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
             with ThreadPoolExecutor(max_workers=8) as ex:
                 list(ex.map(lambda c: fetch_stock_meta_for_code(c, need_price=True, need_mcap=True), missing))
 
-    # 時価総額1,000億円以上のトピック対象を抽出
     target_recs = [r for r in raw_disclosures if (META_CACHE.get(r["code"]) or {}).get("marketCap", 0.0) >= 1e11]
 
     need_pr_codes = list({r["code"] for r in target_recs if not (META_CACHE.get(r["code"]) or {}).get("price")})[:40]
@@ -1087,7 +1241,6 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
         head_recs = list(ex.map(attach_pdf_detail, target_recs[:35]))
     target_recs = head_recs + target_recs[35:]
 
-    # 月次（全規模）：最大40件までPDF抜粋を実行し、41件目以降もリストから落とさず全件保持
     def enrich_monthly(item):
         pdf_txt = extract_pdf_text(item["url"], max_pages=1)
         detail, yoy = summarize_tdnet_pdf(pdf_txt, mode="monthly")
@@ -1331,7 +1484,7 @@ def fetch_multi_source_news(yahoo_news):
             break
 
     collected.sort(key=lambda x: x.get("_ts", 0.0), reverse=True)
-    log_diag(f"OK ニュース統合(v45): {len(collected[:30])}件")
+    log_diag(f"OK ニュース統合(v46): {len(collected[:30])}件")
     return [
         {"time": x["time"], "tags": x["tags"], "title": x["title"], "url": x["url"], "source": x["source"]}
         for x in collected[:30]
@@ -1491,21 +1644,6 @@ def fetch_activist_holdings():
     return results[:15]
 
 
-SECTOR_ALIASES = [
-    ("水産・農林業", ["水産・農林業"]), ("鉱業", ["鉱業"]), ("建設業", ["建設業"]),
-    ("食料品", ["食料品"]), ("繊維製品", ["繊維製品", "繊維業"]), ("パルプ・紙", ["パルプ・紙"]),
-    ("化学", ["化学工業", "化学"]), ("医薬品", ["医薬品"]), ("石油・石炭", ["石油・石炭製品", "石油・石炭"]),
-    ("ゴム製品", ["ゴム製品"]), ("ガラス・土石", ["ガラス・土石製品", "ガラス・土石"]), ("鉄鋼", ["鉄鋼"]),
-    ("非鉄金属", ["非鉄金属"]), ("金属製品", ["金属製品"]), ("機械", ["機械"]),
-    ("電気機器", ["電気機器"]), ("輸送用機器", ["輸送用機器"]), ("精密機器", ["精密機器"]),
-    ("その他製品", ["その他製品"]), ("電気・ガス", ["電力・ガス業", "電気・ガス"]), ("陸運業", ["陸運業"]),
-    ("海運業", ["海運業"]), ("空運業", ["空運業"]), ("倉庫・運輸", ["倉庫・運輸関連業", "倉庫・運輸"]),
-    ("情報・通信業", ["情報・通信業"]), ("卸売業", ["卸売業"]), ("小売業", ["小売業"]),
-    ("銀行業", ["銀行業"]), ("証券・商品", ["証券・商品", "証券業"]), ("保険業", ["保険業"]),
-    ("その他金融業", ["その他金融業"]), ("不動産業", ["不動産業"]), ("サービス業", ["サービス業"]),
-]
-
-
 def parse_sectors_from_text(art_txt: str):
     found = []
     for canonical, aliases in SECTOR_ALIASES:
@@ -1615,7 +1753,7 @@ def main():
     w = WEEKDAYS_JA[now.weekday()]
 
     mcap_loaded = fetch_mcap_map_from_yahoo(max_pages=18)
-    pw_ext, topix_pw = fetch_with_playwright_indicators()
+    pw_ext, topix_pw, sectors_pw = fetch_with_playwright_indicators()
 
     nk = fetch_yahoo_api_index("^N225", "0000", "日経平均株価") or prev_indices.get("0000")
     topix = topix_pw or fetch_yahoo_api_index("^TOPX", "0010", "TOPIX") or fetch_yahoo_api_index("1306.T", "0010", "TOPIX連動ETF") or prev_indices.get("0010")
@@ -1623,10 +1761,16 @@ def main():
     usdjpy = fetch_yahoo_api_index("JPY=X", "0950", "ドル / 円") or prev_indices.get("0950")
     indices = [x for x in (nk, topix, growth, usdjpy) if x]
 
-    yahoo_news, sectors, breadth, yahoo_monthly = fetch_yahoo_jp_news_and_sectors()
+    yahoo_news, yahoo_sectors, breadth, yahoo_monthly = fetch_yahoo_jp_news_and_sectors()
     multi_news = fetch_multi_source_news(yahoo_news)
-    if len(sectors) < 10 and prev.get("sectors"):
-        sectors = prev["sectors"]
+
+    if len(sectors_pw) >= 15:
+        sectors = sectors_pw
+    elif len(yahoo_sectors) >= 15:
+        sectors = yahoo_sectors
+    else:
+        sectors = prev.get("sectors", [])
+
     if not breadth and prev.get("breadth"):
         breadth = prev["breadth"]
 
@@ -1665,7 +1809,7 @@ def main():
     }
 
     payload = {
-        "patchVersion": 45,
+        "patchVersion": 46,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -1687,7 +1831,7 @@ def main():
         payload["breadth"] = breadth
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {out_path} ({payload['updatedAt']}) v45 topics={topics.get('totalCount', 0)} monthly={len(monthly)} news={len(multi_news)}")
+    print(f"Saved {out_path} ({payload['updatedAt']}) v46 sectors={len(sectors)} topics={topics.get('totalCount', 0)} monthly={len(monthly)}")
 
 
 if __name__ == "__main__":
