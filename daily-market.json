@@ -1,8 +1,8 @@
 {
   "patchVersion": 46,
   "dateLabel": "2026年12月18日(金) の相場",
-  "updatedAt": "2026-12-18 17:23 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/18 17:23)",
+  "updatedAt": "2026-12-18 18:55 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/18 18:55)",
   "indices": [
     {
       "code": "0000",
@@ -58,23 +58,23 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.29",
-      "change": "-0.17",
-      "pct": -0.1,
+      "value": "161.49",
+      "change": "+0.04",
+      "pct": 0.02,
       "series": [
         161.53,
-        161.53,
-        161.27,
         161.32,
-        161.18,
-        161.07,
+        161.32,
+        161.16,
         161.12,
+        161.14,
         161.06,
-        161.08,
-        161.06,
-        161.06,
-        160.83,
-        161.29
+        160.88,
+        160.8,
+        161.12,
+        161.3,
+        161.28,
+        161.49
       ]
     }
   ],
@@ -443,14 +443,13 @@
       ]
     },
     "perEps": {
-      "date": "2026-12-17",
-      "per": 15.03,
-      "eps": 3976,
-      "pbr": 1.74,
-      "divYield": 2.02,
-      "earningsYield": 6.65,
+      "date": "2026-12-18",
+      "per": 15.17,
+      "eps": 3987,
+      "pbr": 1.76,
+      "divYield": 2.0,
+      "earningsYield": 6.59,
       "series": [
-        17.0,
         16.78,
         16.65,
         16.65,
@@ -489,7 +488,8 @@
         15.01,
         14.88,
         14.73,
-        15.03
+        15.03,
+        15.17
       ]
     },
     "ntRatio": {
@@ -3160,31 +3160,58 @@
   ],
   "news": [
     {
-      "time": "17:16",
+      "time": "18:38",
       "tags": [
         "マクロ"
       ],
-      "title": "〔東京外為〕ドル、161円台前半＝調整や日銀利上げで下落（18日午後5時） 17:16 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/9c07d7f27747cd3a07f8af7f35784d9960c0081b",
+      "title": "欧州為替:ドル・円は小じっかり、ドルに買戻し 18:38 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/13bd0e2fe54fe15d1c5f818f9ef7f4a294cb0def",
       "source": "Yahoo"
     },
     {
-      "time": "17:06",
+      "time": "18:30",
+      "tags": [
+        "日本株"
+      ],
+      "title": "〔中国・香港株式〕中国横ばい、慎重姿勢続く＝香港上昇（18日） 18:30 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/9fab735799d9a56230b6d720daa43d9dac019d4b",
+      "source": "Yahoo"
+    },
+    {
+      "time": "18:00",
       "tags": [
         "マクロ"
       ],
-      "title": "東京為替:ドル・円は下げ渋り、日銀総裁会見後にやや戻す 17:06 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/6ce7c5997c78efa6dec6acdd483e046a30d8fc5b",
+      "title": "日銀が1年で1%利上げ、高齢層は年14万円恩恵 現役世代はローン負担",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1xNVJzV0wwWnV1UHdNTzRHVHVPVlcwOXgtOEh2VVJfRmo3MF81OENuOG5NSlhrT0Z1b0tkeFpkUEJCejlveV8zb1VCUFZGaWdFX3p4VXh1UXc4dHU3TlYtQmFRdjlrLU4ybzR3Rw?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "17:55",
+      "tags": [
+        "日本株"
+      ],
+      "title": "アジア株市況-上海総合指数は4日ぶり反発　米ハイテク株高が支え 17:55 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/604b4648c2f7c96d8e4fe16b517e54c5f4414a8b",
       "source": "Yahoo"
     },
     {
       "time": "17:04",
       "tags": [
+        "マクロ"
+      ],
+      "title": "日銀利上げ、次で終わらずか 最終到達点上げや時期前倒し予想",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9wOG1icUVNa2ItTHhoMnplLW9FVkZrZGtqYThoZzR2ai1vUUVRZXlEVG8yWk1XWFpVZ3dBb2FQbXNvYnExOUpGOEktQjdJU0NrVUdVRDRXaXlzU2hzUVRCWDRsWngwSGJ4UzFkdA?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "17:01",
+      "tags": [
         "日本株"
       ],
-      "title": "〔ソウル株式〕横ばい＝週間では上昇（18日） 17:04 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/dd392a79b69421aed2d1ff219b0ded0fd6ff57c7",
-      "source": "Yahoo"
+      "title": "ノエトラ、AIモデル開発前倒し達成 米中の先端モデルには性能及ばず",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8tWFBpT096aVJCYkJoLThQNHdFejF4ZVk4NTF6U2lDYllyZ2h0OFZFSG0zcHdMTnEwUVAzLXNGMWh3NUs5TERVcGhWR3FjWmdwRUhVMl9uMHVqaXpRMVdyVE12VDZPOFA4Ty0tNA?oc=5",
+      "source": "日経"
     },
     {
       "time": "16:19",
@@ -3214,16 +3241,6 @@
       "source": "日経"
     },
     {
-      "time": "15:36",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "日経平均大引け 続伸 716円高の6万482円",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9Mb1ZRc3Q5b2JhYUE3aF9lX3I2SVhWUEdDa3JKTGZZMGg0TWczNDhlYU5YQ2doZ0RZajl1a3E4Y1R5NUtzSHRtRDd4TTVFVEZST3dsUkxRcDJwMnJPRUhTUVREdkRGQnpwc0Rodg?oc=5",
-      "source": "日経"
-    },
-    {
       "time": "15:12",
       "tags": [
         "日本株",
@@ -3238,19 +3255,9 @@
       "tags": [
         "日本株"
       ],
-      "title": "滋賀銀、自社株買いの実施を発表",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBKRTMtMjd5RUNLMDRla29VWHprMFczcmxxTTNsQWg4VXV3a2VjZmlMZmVHeXlqWGE2cmlXbXctZy14NFh3Zy03U0hBS016VjZPX3U5NFJFRXRVanhVN3M1cw?oc=5",
+      "title": "ウィルズ、今期経常を11%上方修正、配当も1円増額",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1iRjlYZ2lpZnNhc1NUcXZWYnJEeFFEOFZhRG5VWENOTk9TbTloYW9JNkVQTGQ0T2R1b0dhZ0ExbzgyNjY1TU9CbEpwVmNoZjVBQUE?oc=5",
       "source": "株探"
-    },
-    {
-      "time": "13:00",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "東証後場寄り 日経平均は強含み 日銀利上げ「予想通り」",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBGOUJtRDZWMEhLeTVqOUZEV3F0RWVwUjhia2o5NDNPMGRjNW5hM29hRW1DOUFmLXNmVXhMUlpPN3NsTjYyVWRqUUxsaV9Hcmt3dkR3S19xT1Iyb1ROckZfa2VZNHlXcFR6SXlRQw?oc=5",
-      "source": "日経"
     },
     {
       "time": "12:22",
@@ -3259,15 +3266,6 @@
       ],
       "title": "円160円台に上昇 日銀利上げ決定、「タカ派」継続の思惑",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1lemIyS3o1MmViRmtCMnVJQWJzUGt2SjY3YTJNbVVFZHJCMlJsQ18yclBaU2dDS1NzV1VRX3B1REc5YV9ldm9Bc1FvMW01Qi1nQV8yemhHTmZMYm1LbUxidXF4N2xRdXNxNU95ZQ?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "11:53",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "日銀、政策金利1.5%に引き上げ決定 37年ぶり年3回利上げ",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBuNU4tRHA4S0c0Q1RYamhNZl9UZ09kd2xnSkVzVUdEMHFuZ2ItSmtmNDE1STBzTWE0dkQtQno2SkE4VU04Umo0bm80QlZjbG1Jajd5QnZ5SlFYZGFJb3pYYV9RdXNaWnJ4UWFhMA?oc=5",
       "source": "日経"
     },
     {
@@ -4429,7 +4427,7 @@
     "OK Playwright地合い指標取得(v46): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 60,482.35 (+716.39 / +1.20%)",
     "OK YahooAPI[東証グロース250ETF]: 547.20 (-0.10 / -0.02%)",
-    "OK YahooAPI[ドル / 円]: 161.29 (-0.17 / -0.10%)",
+    "OK YahooAPI[ドル / 円]: 161.49 (+0.04 / +0.02%)",
     "OK ニュース統合(v46): 14件",
     "OK TDnet走査(4p): トピック=19社 / 月次(全件)=5件"
   ],
