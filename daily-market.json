@@ -1,8 +1,8 @@
 {
   "patchVersion": 46,
   "dateLabel": "2026年12月18日(金) の相場",
-  "updatedAt": "2026-12-18 16:58 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/18 16:58)",
+  "updatedAt": "2026-12-18 17:23 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/18 17:23)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.16",
-      "change": "-0.29",
-      "pct": -0.18,
+      "value": "161.29",
+      "change": "-0.17",
+      "pct": -0.1,
       "series": [
         161.53,
         161.53,
@@ -74,7 +74,7 @@
         161.06,
         161.06,
         160.83,
-        161.16
+        161.29
       ]
     }
   ],
@@ -660,13 +660,13 @@
   ],
   "topics": {
     "minMcapLabel": "時価総額1,000億円以上",
-    "totalCount": 18,
+    "totalCount": 19,
     "categories": [
       {
         "id": "buyback",
         "label": "自社株買い",
         "sub": "取得決定・ToSTNeT・消却",
-        "count": 6,
+        "count": 7,
         "companies": [
           {
             "code": "8031",
@@ -733,6 +733,24 @@
                 "title": "自己株式取得に係る事項の決定に関するお知らせ",
                 "detail": "取得し得る株式の総数 2,500,000株（上限） / （発行済株式総数（自己株式を除く）に対する割合1.08%）",
                 "url": "https://www.release.tdnet.info/inbs/140120261218599191.pdf"
+              }
+            ]
+          },
+          {
+            "code": "6135",
+            "name": "牧野フライス",
+            "market": "P",
+            "marketCap": 342913000000.0,
+            "marketCapLabel": "3,429億円",
+            "price": "100",
+            "pct": 0.0,
+            "disclosures": [
+              {
+                "time": "今日 17:15",
+                "tag": "取得状況",
+                "title": "自己株式の取得状況及び取得終了に関するお知らせ （会社法第165条第2項の規定による定款の定めに基づく自己株式の取得）",
+                "detail": "3.株式の取得価額の総額 643,042,700円 / （2）取得し得る株式の総数 2,075,000株(上限)",
+                "url": "https://www.release.tdnet.info/inbs/140120261130588229.pdf"
               }
             ]
           },
@@ -3142,31 +3160,30 @@
   ],
   "news": [
     {
-      "time": "16:41",
+      "time": "17:16",
       "tags": [
-        "日本株"
-      ],
-      "title": "〔シドニー株式〕上昇＝金融株の押し目買いで（18日） 16:41 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/d9edcf2c4761a7314bb4437225293ea1e67c3ef8",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:41",
-      "tags": [
-        "日本株"
-      ],
-      "title": "空売り集計（18日）40.5%に低下　日経平均は続伸 16:41 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/874905b256a4d0d02aaf969a32dbce788cc39edb",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:39",
-      "tags": [
-        "日本株",
         "マクロ"
       ],
-      "title": "東証グロ-ス指数は小幅反落、買い先行するが日銀総裁の会見前に様子見ムード強まる/グロース市況 16:39 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/a15cb65d4319aff6e247fb2c3a0409b8dd8254d6",
+      "title": "〔東京外為〕ドル、161円台前半＝調整や日銀利上げで下落（18日午後5時） 17:16 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/9c07d7f27747cd3a07f8af7f35784d9960c0081b",
+      "source": "Yahoo"
+    },
+    {
+      "time": "17:06",
+      "tags": [
+        "マクロ"
+      ],
+      "title": "東京為替:ドル・円は下げ渋り、日銀総裁会見後にやや戻す 17:06 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/6ce7c5997c78efa6dec6acdd483e046a30d8fc5b",
+      "source": "Yahoo"
+    },
+    {
+      "time": "17:04",
+      "tags": [
+        "日本株"
+      ],
+      "title": "〔ソウル株式〕横ばい＝週間では上昇（18日） 17:04 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/dd392a79b69421aed2d1ff219b0ded0fd6ff57c7",
       "source": "Yahoo"
     },
     {
@@ -4412,9 +4429,9 @@
     "OK Playwright地合い指標取得(v46): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 60,482.35 (+716.39 / +1.20%)",
     "OK YahooAPI[東証グロース250ETF]: 547.20 (-0.10 / -0.02%)",
-    "OK YahooAPI[ドル / 円]: 161.16 (-0.29 / -0.18%)",
+    "OK YahooAPI[ドル / 円]: 161.29 (-0.17 / -0.10%)",
     "OK ニュース統合(v46): 14件",
-    "OK TDnet走査(4p): トピック=18社 / 月次(全件)=5件"
+    "OK TDnet走査(4p): トピック=19社 / 月次(全件)=5件"
   ],
   "breadth": {
     "advancers": 967,
