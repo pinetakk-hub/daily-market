@@ -1,8 +1,8 @@
 {
   "patchVersion": 46,
   "dateLabel": "2026年12月21日(月) の相場",
-  "updatedAt": "2026-12-21 17:38 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/21 17:38)",
+  "updatedAt": "2026-12-21 19:09 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/21 19:09)",
   "indices": [
     {
       "code": "0000",
@@ -57,9 +57,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.52",
-      "change": "-0.26",
-      "pct": -0.16,
+      "value": "161.58",
+      "change": "-0.20",
+      "pct": -0.12,
       "series": [
         161.66,
         161.66,
@@ -73,7 +73,7 @@
         161.86,
         161.78,
         161.65,
-        161.52
+        161.58
       ]
     }
   ],
@@ -217,11 +217,11 @@
     },
     "touraku": {
       "date": "2026-12-21",
-      "r6": 149.81,
-      "change": 51.5,
+      "r6": 149.85,
+      "change": 51.54,
       "r25": 100.16,
-      "r15": 124.5,
-      "r10": 120.64,
+      "r15": 124.51,
+      "r10": 120.66,
       "status": "値上がり優勢",
       "series": [
         97.64,
@@ -263,7 +263,7 @@
         98.61,
         104.06,
         98.31,
-        149.81
+        149.85
       ],
       "advancers": 1098,
       "decliners": 395
@@ -446,14 +446,13 @@
       ]
     },
     "perEps": {
-      "date": "2026-12-18",
-      "per": 15.17,
-      "eps": 3987,
-      "pbr": 1.76,
-      "divYield": 2.0,
-      "earningsYield": 6.59,
+      "date": "2026-12-21",
+      "per": 15.45,
+      "eps": 3977,
+      "pbr": 1.79,
+      "divYield": 1.97,
+      "earningsYield": 6.47,
       "series": [
-        16.78,
         16.65,
         16.65,
         16.75,
@@ -492,7 +491,8 @@
         14.88,
         14.73,
         15.03,
-        15.17
+        15.17,
+        15.45
       ]
     },
     "ntRatio": {
@@ -892,7 +892,14 @@
       "指数・市場変更・優待"
     ]
   },
-  "activistHoldings": [],
+  "activistHoldings": [
+    {
+      "time": "18:22",
+      "title": "円債買い増しに着手、市場部門でも保有拡大へ＝三井住友ＦＧ社長 18:22 ロイター",
+      "url": "https://finance.yahoo.co.jp/news/detail/93cca97011973e8a6e838eb84aa39e71a6d2b17c",
+      "source": "Yahoo!ファイナンス"
+    }
+  ],
   "monthlyReports": [
     {
       "code": "9252",
@@ -921,8 +928,8 @@
       "yoyPct": 30.5,
       "summary": "2026年11月度　月次概況（速報）に関するお知らせ｜2026年 11月度における月次売上実績（速報、連結ベース）を、次のとおりご報告いたします。 / ・11月度の売上高につきましては約 354百万円となりました（前年同月比約 82百万円、約 30.5%の増収）。",
       "url": "https://www.release.tdnet.info/inbs/140120261221599800.pdf",
-      "marketCap": 4466000000.0,
-      "marketCapLabel": "45億円"
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     },
     {
       "code": "6045",
@@ -941,8 +948,8 @@
       "yoyPct": 0.0,
       "summary": "2027年5月期 月次売上（11月度）のお知らせ｜2027年5月期 月次売上高（11月度）のお知らせ / 1. グループ売上高",
       "url": "https://www.release.tdnet.info/inbs/140120261221599945.pdf",
-      "marketCap": 4810000000.0,
-      "marketCapLabel": "48億円"
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     },
     {
       "code": "7545",
@@ -961,9 +968,9 @@
       "yoyPct": -1.3,
       "summary": "月次業績速報 2026年11月｜2026年11月度の旅行事業における取扱高、バス事業における運行売上高、 / 前年比（%） 98.7% 102.8% 97.3% 96.2% 102.0% 112.1% 133.1% 114.6% 89.1% 99.9% 98.0…",
       "url": "https://www.release.tdnet.info/inbs/140120261218599662.pdf",
-      "marketCap": 9321000000.0,
-      "marketCapLabel": "93億円",
-      "pct": -0.14
+      "pct": -0.14,
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     },
     {
       "code": "3663",
@@ -1548,8 +1555,8 @@
       "price": "232",
       "pct": -2.11,
       "turnoverOku": 0,
-      "marketCap": 2600000000.0,
-      "marketCapLabel": "26億円"
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     },
     {
       "code": "6464",
@@ -1559,8 +1566,8 @@
       "price": "185",
       "pct": -1.6,
       "turnoverOku": 0,
-      "marketCap": 7696000000.0,
-      "marketCapLabel": "77億円"
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     },
     {
       "code": "2413",
@@ -2457,8 +2464,8 @@
         "price": "103",
         "pct": -0.96,
         "turnoverOku": 0,
-        "marketCap": 8631000000.0,
-        "marketCapLabel": "86億円"
+        "marketCap": 0.0,
+        "marketCapLabel": ""
       },
       {
         "code": "4996",
@@ -2479,8 +2486,8 @@
         "price": "232",
         "pct": -2.11,
         "turnoverOku": 0,
-        "marketCap": 2600000000.0,
-        "marketCapLabel": "26億円"
+        "marketCap": 0.0,
+        "marketCapLabel": ""
       },
       {
         "code": "7447",
@@ -2512,8 +2519,8 @@
         "price": "46",
         "pct": 0.0,
         "turnoverOku": 0,
-        "marketCap": 1724000000.0,
-        "marketCapLabel": "17億円"
+        "marketCap": 0.0,
+        "marketCapLabel": ""
       }
     ]
   },
@@ -2961,30 +2968,40 @@
   ],
   "news": [
     {
-      "time": "17:25",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "欧米為替見通し:ドル・円は伸び悩みか、米引き締め観測も為替介入に警戒 17:25 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/1ee479c509ccdb65d9b0148ee96e781b46b01c76",
-      "source": "Yahoo"
-    },
-    {
-      "time": "17:21",
+      "time": "19:07",
       "tags": [
         "日本株"
       ],
-      "title": "〔ソウル株式〕2%超上昇＝堅調な半導体輸出が背景（21日） 17:21 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/3cc4e014d76294ce58767379eb132c384c718695",
+      "title": "大証ナイト19時6分時点、61760円で推移/先物ＯＰ市場ウォッチ 19:07 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/930190f6cf0171b62889f8a328a0b7bdda27cc02",
       "source": "Yahoo"
     },
     {
-      "time": "17:19",
+      "time": "18:17",
       "tags": [
         "マクロ"
       ],
-      "title": "東京為替:ドル・円は伸び悩み、夕方にかけて失速 17:19 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/b53f64d1636b52b44ad15f234d52abad1fe860ba",
+      "title": "欧州為替:ドル・円は下げ一服、ドル売りは継続 18:17 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/63da54474a9ebd4ebf3f985ad28b284a2a6bc323",
+      "source": "Yahoo"
+    },
+    {
+      "time": "18:14",
+      "tags": [
+        "日本株",
+        "米国株"
+      ],
+      "title": "【↑】日経平均 大引け｜ 3日続伸、米株高を受けリスク選好の買い優勢 (12月21日)",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9FX2xaVlVpNlBVTUt2WFVKNEd1XzBvSldUYkxpcnJ4ZWx6VV80MHhJOXpjSC1KQlplNE55SGJuNDNzS1E4bjdTRjRXTGdvWDdtMWc?oc=5",
+      "source": "株探"
+    },
+    {
+      "time": "17:56",
+      "tags": [
+        "日本株"
+      ],
+      "title": "〔中国・香港株式〕堅調＝他市場の動きに追随（21日） 17:56 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/2c71e9569beae6d03facd426ac5b35a571450865",
       "source": "Yahoo"
     },
     {
@@ -3024,15 +3041,6 @@
       "title": "日経平均大引け 3日続伸 956円高の6万1438円",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ianZITF9fbHROczZGV3RLTklneEJVUnFtSzU1a0UtZ2g1MUoyOXVud0dZVVRwXzV2Q295NjF3c0VSZDFjMGpPbVlJS1pTWU1EOVcwa3dpNUdTQm5DRDNELWpYdWFKeS1iR3AyRA?oc=5",
       "source": "日経"
-    },
-    {
-      "time": "15:30",
-      "tags": [
-        "日本株"
-      ],
-      "title": "象印、前期経常を一転4%増益に上方修正",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4yNGZ3VGFaWVMzcTlGX0ZKVTUtS0s5emJRajc3ZGxXenhlbVV0dUlkQmVLR1FVeG5uTWxnbEpMZUtsU1lPMXRnV0VNZElfdFFFOFE?oc=5",
-      "source": "株探"
     },
     {
       "time": "15:21",
@@ -4262,7 +4270,7 @@
     "OK Playwright地合い指標取得(v46): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 61,438.76 (+956.41 / +1.58%)",
     "OK YahooAPI[東証グロース250ETF]: 561.00 (+13.80 / +2.52%)",
-    "OK YahooAPI[ドル / 円]: 161.52 (-0.26 / -0.16%)",
+    "OK YahooAPI[ドル / 円]: 161.58 (-0.20 / -0.12%)",
     "OK ニュース統合(v46): 14件",
     "OK TDnet走査(2p): トピック=9社 / 月次(全件)=8件"
   ],
