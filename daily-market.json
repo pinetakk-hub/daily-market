@@ -1,8 +1,8 @@
 {
   "patchVersion": 46,
   "dateLabel": "2026年12月21日(月) の相場",
-  "updatedAt": "2026-12-21 17:25 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/21 17:25)",
+  "updatedAt": "2026-12-21 17:38 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/21 17:38)",
   "indices": [
     {
       "code": "0000",
@@ -57,23 +57,23 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.66",
-      "change": "-0.11",
-      "pct": -0.07,
+      "value": "161.52",
+      "change": "-0.26",
+      "pct": -0.16,
       "series": [
         161.66,
-        161.61,
-        161.69,
+        161.66,
         161.65,
-        161.71,
-        161.74,
+        161.69,
         161.77,
+        161.73,
         161.78,
-        161.74,
+        161.84,
+        161.86,
+        161.86,
         161.78,
-        161.81,
-        161.83,
-        161.66
+        161.65,
+        161.52
       ]
     }
   ],
@@ -3044,15 +3044,6 @@
       "source": "日経"
     },
     {
-      "time": "14:20",
-      "tags": [
-        "日本株"
-      ],
-      "title": "東証14時 日経平均は一段高 トヨタなど自動車が高い",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5aNzFWSkpSWjFFNF9UbU9PRldUb3FCWkhLaENiS0prOFlBSDlONXh6V09NQ2hLLVRIZ1F3ZE9tWHZKemd0bmJwY1VLNW9LLVJpWTlOcnBwRTVPWjdOamo4ZHZLUVhWY2F4WHl0Mg?oc=5",
-      "source": "日経"
-    },
-    {
       "time": "14:16",
       "tags": [
         "日本株"
@@ -3068,6 +3059,15 @@
       ],
       "title": "KOKUSAI ELECTRIC株が続落 米で先端半導体の輸出規制強化法案可決",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9oakFzZW9lN3J6STBmMEpYTWM3VE1CVnhmd1NWRTdWQlV2ckNlSHF6bklLMHgzUXpXa2JyTURjMHBWNmxrNnd1bjljR0xxRnltb29URGxzTk9VYi1yOTZXVVlFdEgtLVdWNDlFZg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "12:40",
+      "tags": [
+        "日本株"
+      ],
+      "title": "AI半導体の輸出規制強化法案、米上院が可決 下院も21日採決へ",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBrS054WkNPU2R6b05GM0J0QVN2Z2M4YjZ6X05mcjdIRTlEYUVJazFZelhFcS1fbFdSSUZjNlJuMl9remVXNVJESDhvalRxZnpSNmRMQ0E1TWJwdmlOOGNWRG0xdDlqN1FwaFNMRg?oc=5",
       "source": "日経"
     },
     {
@@ -4262,7 +4262,7 @@
     "OK Playwright地合い指標取得(v46): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 61,438.76 (+956.41 / +1.58%)",
     "OK YahooAPI[東証グロース250ETF]: 561.00 (+13.80 / +2.52%)",
-    "OK YahooAPI[ドル / 円]: 161.66 (-0.11 / -0.07%)",
+    "OK YahooAPI[ドル / 円]: 161.52 (-0.26 / -0.16%)",
     "OK ニュース統合(v46): 14件",
     "OK TDnet走査(2p): トピック=9社 / 月次(全件)=8件"
   ],
