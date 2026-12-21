@@ -1,8 +1,8 @@
 {
   "patchVersion": 46,
   "dateLabel": "2026年12月21日(月) の相場",
-  "updatedAt": "2026-12-21 16:54 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/21 16:54)",
+  "updatedAt": "2026-12-21 17:25 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/21 17:25)",
   "indices": [
     {
       "code": "0000",
@@ -57,9 +57,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.72",
-      "change": "-0.06",
-      "pct": -0.04,
+      "value": "161.66",
+      "change": "-0.11",
+      "pct": -0.07,
       "series": [
         161.66,
         161.61,
@@ -73,7 +73,7 @@
         161.78,
         161.81,
         161.83,
-        161.72
+        161.66
       ]
     }
   ],
@@ -902,8 +902,7 @@
       "summary": "2026年11月度月次主要KPIに関するお知らせ｜当社の2026年11月度主要KPI「サービス種別ストック型売上」について、下記のとおりお知らせ / 1.サービス種別ストック型売上推移",
       "url": "https://www.release.tdnet.info/inbs/140120261221500243.pdf",
       "marketCap": 11243000000.0,
-      "marketCapLabel": "112億円",
-      "pct": -0.87
+      "marketCapLabel": "112億円"
     },
     {
       "code": "2780",
@@ -2962,31 +2961,40 @@
   ],
   "news": [
     {
-      "time": "16:50",
+      "time": "17:25",
       "tags": [
-        "日本株"
+        "マクロ"
       ],
-      "title": "東証グロ-ス指数は大幅反発、堅調ながら後場はこう着/グロース市況 16:50 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/f6df8122eff9386b0ebe4a351c9d633c170d995d",
+      "title": "欧米為替見通し:ドル・円は伸び悩みか、米引き締め観測も為替介入に警戒 17:25 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/1ee479c509ccdb65d9b0148ee96e781b46b01c76",
       "source": "Yahoo"
     },
     {
-      "time": "16:47",
+      "time": "17:21",
       "tags": [
         "日本株"
       ],
-      "title": "ソフトバンクGがけん引し61000円回復【クロージング】 16:47 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/d9ecb4e0eb94cbd0ba3f91c441b6e10cb918407a",
+      "title": "〔ソウル株式〕2%超上昇＝堅調な半導体輸出が背景（21日） 17:21 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/3cc4e014d76294ce58767379eb132c384c718695",
       "source": "Yahoo"
     },
     {
-      "time": "16:43",
+      "time": "17:19",
+      "tags": [
+        "マクロ"
+      ],
+      "title": "東京為替:ドル・円は伸び悩み、夕方にかけて失速 17:19 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/b53f64d1636b52b44ad15f234d52abad1fe860ba",
+      "source": "Yahoo"
+    },
+    {
+      "time": "16:00",
       "tags": [
         "日本株"
       ],
-      "title": "〔香港外為〕ドル、午後3時現在161円83～90銭（21日） 16:43 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/bcd0a542e2ae1ac9960ee60654520db9fdde76de",
-      "source": "Yahoo"
+      "title": "大和ハウス、建物の施工にフィジカルAI ソフトバンクと共同開発",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5aMVMwWlF6MFU1Qk5WakNWaGlzakxWTmNPU05ETGJZSVlrQ2tkV3VQN194cnY3WEhMVnJtek00YnBZbXdVNE1XVGdWMnk5dWZvdzFLU0F3SlViVi0zWDNlZE10cE9vb09CZ2xFXw?oc=5",
+      "source": "日経"
     },
     {
       "time": "15:52",
@@ -3003,7 +3011,7 @@
       "tags": [
         "日本株"
       ],
-      "title": "NVIDIA株が安い、時間外取引で 「米上院がAI半導体の輸出規制強化案可決」報道",
+      "title": "NVIDIA株が安い、米時間外取引で AI半導体の輸出規制強化法案可決",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFByc0pBYllQY3JhZmthU21sdEl4S2M1QlVUSXMzZWdOWFJ6N1k5MmZQQkFPX0tGblpNZ1VSaEpLVDRpSTE0RkJKTHBfOGFFUkpqWVlEVVQ0SVIzdndmblRTSjh5V2k1OVBTSjBZeQ?oc=5",
       "source": "日経"
     },
@@ -3018,12 +3026,12 @@
       "source": "日経"
     },
     {
-      "time": "15:31",
+      "time": "15:30",
       "tags": [
         "日本株"
       ],
-      "title": "ＧＭＯコマス、今期経常を2%上方修正、配当も1.26円増額",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5sMWJJVG0waFVTbVRJOER2RE9CdlAxb0xHa3owVTkzY3N6YmpfU2Y0QURLVFJ2WFllTGIzQkN3VG05MXA2dldVWXY0cG04N3VYbWc?oc=5",
+      "title": "象印、前期経常を一転4%増益に上方修正",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4yNGZ3VGFaWVMzcTlGX0ZKVTUtS0s5emJRajc3ZGxXenhlbVV0dUlkQmVLR1FVeG5uTWxnbEpMZUtsU1lPMXRnV0VNZElfdFFFOFE?oc=5",
       "source": "株探"
     },
     {
@@ -3045,6 +3053,15 @@
       "source": "日経"
     },
     {
+      "time": "14:16",
+      "tags": [
+        "日本株"
+      ],
+      "title": "日経平均VIは上昇、株価大幅高だが警戒感は継続",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5RNlROMmhiSi1CNVdFM0p4U2Z1eEZDYTVZUHNacDNzT3VhM2tzMVUzelVZQXdYQnQ3Z05iYWp5UWsyejJaYU1vT0Y5dUhadUp0VV9abHp0MDk5UkZUOXlaSg?oc=5",
+      "source": "株探"
+    },
+    {
       "time": "13:43",
       "tags": [
         "日本株"
@@ -3054,30 +3071,12 @@
       "source": "日経"
     },
     {
-      "time": "12:55",
-      "tags": [
-        "日本株"
-      ],
-      "title": "東証後場寄り 日経平均は再び強含む ソフトバンクGが一段高",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBKczZvUlFkOU9OMTdLX2c1UzZBZjhZZzl3THdIdUJRa1dubWlDWVFYc1dOQzdCRTVTUmFGWVVEb3Y5NnVCc183T19ScGJZQ0xsb19keldJYkRsQ1lJQXRHWXVjMUZxQ0JDazJESQ?oc=5",
-      "source": "日経"
-    },
-    {
       "time": "10:47",
       "tags": [
         "日本株"
       ],
       "title": "長栄---ストップ高買い気配、大幅な増配発表が買いインパクトに",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5fYmtIUlpMalgwSTUtXzRTU3Z0Y2d1STV1cTVERTBVRWxaTFZNRWM3czZva0xlQnRsQ0VscDhqSWRFMjJIWFpkTi1jVVpLbE9qR1E?oc=5",
-      "source": "株探"
-    },
-    {
-      "time": "10:13",
-      "tags": [
-        "日本株"
-      ],
-      "title": "マイクロアド---急騰、自社株買いの実施を発表",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1VNG5NTlNLenIxXzZPV2VIQXRFNWlPYkxVMDZFekZLekppZkRqRUVBX1hyUWRwWS1DcC0tU3kyTDlpMEZWZW5yZU0zRTc2WlNYTXc?oc=5",
       "source": "株探"
     },
     {
@@ -4263,7 +4262,7 @@
     "OK Playwright地合い指標取得(v46): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 61,438.76 (+956.41 / +1.58%)",
     "OK YahooAPI[東証グロース250ETF]: 561.00 (+13.80 / +2.52%)",
-    "OK YahooAPI[ドル / 円]: 161.72 (-0.06 / -0.04%)",
+    "OK YahooAPI[ドル / 円]: 161.66 (-0.11 / -0.07%)",
     "OK ニュース統合(v46): 14件",
     "OK TDnet走査(2p): トピック=9社 / 月次(全件)=8件"
   ],
