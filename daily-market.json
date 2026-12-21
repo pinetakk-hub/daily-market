@@ -1,8 +1,8 @@
 {
   "patchVersion": 46,
   "dateLabel": "2026年12月21日(月) の相場",
-  "updatedAt": "2026-12-21 16:21 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/21 16:21)",
+  "updatedAt": "2026-12-21 16:54 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/21 16:54)",
   "indices": [
     {
       "code": "0000",
@@ -57,9 +57,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.83",
-      "change": "+0.05",
-      "pct": 0.03,
+      "value": "161.72",
+      "change": "-0.06",
+      "pct": -0.04,
       "series": [
         161.66,
         161.61,
@@ -72,7 +72,8 @@
         161.74,
         161.78,
         161.81,
-        161.83
+        161.83,
+        161.72
       ]
     }
   ],
@@ -177,7 +178,7 @@
       "highs": 29,
       "lows": 10,
       "diff": 19,
-      "prevHighs": 28,
+      "prevHighs": 29,
       "prevLows": 10,
       "series": [
         26,
@@ -395,14 +396,13 @@
       ]
     },
     "shortRatio": {
-      "date": "2026-12-18",
-      "value": 40.5,
-      "change": -2.0,
-      "reg": 33.3,
-      "noreg": 7.2,
+      "date": "2026-12-21",
+      "value": 42.3,
+      "change": 1.8,
+      "reg": 34.2,
+      "noreg": 8.1,
       "status": "高水準(40%以上)",
       "series": [
-        43.2,
         39.6,
         40.4,
         41.3,
@@ -441,7 +441,8 @@
         43.9,
         43.8,
         42.5,
-        40.5
+        40.5,
+        42.3
       ]
     },
     "perEps": {
@@ -894,6 +895,17 @@
   "activistHoldings": [],
   "monthlyReports": [
     {
+      "code": "9252",
+      "name": "Ｇ-ラストワンマイル",
+      "period": "16:45 TDnet",
+      "yoyPct": 0.0,
+      "summary": "2026年11月度月次主要KPIに関するお知らせ｜当社の2026年11月度主要KPI「サービス種別ストック型売上」について、下記のとおりお知らせ / 1.サービス種別ストック型売上推移",
+      "url": "https://www.release.tdnet.info/inbs/140120261221500243.pdf",
+      "marketCap": 11243000000.0,
+      "marketCapLabel": "112億円",
+      "pct": -0.87
+    },
+    {
       "code": "2780",
       "name": "コメ兵ＨＤ",
       "period": "15:30 TDnet",
@@ -901,8 +913,7 @@
       "summary": "ブランド・ファッション事業の2027年3月期11月度月次に関するお知らせ｜前年同月比 151.5% 150.5% 130.5% 143.6% 125.4% 132.6% 117.7% 133.9% / 小 売 比 率 45.3% 45.8% 45.2% 45.4% 46.4% 43.3% 45.4% 4…",
       "url": "https://www.release.tdnet.info/inbs/140120261221599981.pdf",
       "marketCap": 36079000000.0,
-      "marketCapLabel": "361億円",
-      "pct": 2.56
+      "marketCapLabel": "361億円"
     },
     {
       "code": "3796",
@@ -922,8 +933,7 @@
       "summary": "2027年3月期11月度の月次売上高等のお知らせ｜202 7年3月期11月度 の月次 売上高等の お知らせ / 当社における2026年11月の連結ベースの取扱高、売上高(※1)、成果報酬型広告サービス事業におけるパ",
       "url": "https://www.release.tdnet.info/inbs/140120261211595655.pdf",
       "marketCap": 11908000000.0,
-      "marketCapLabel": "119億円",
-      "pct": 0.2
+      "marketCapLabel": "119億円"
     },
     {
       "code": "7370",
@@ -1532,17 +1542,6 @@
       "marketCapLabel": ""
     },
     {
-      "code": "6788",
-      "name": "日本トリム",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "5,070",
-      "pct": -2.69,
-      "turnoverOku": 0,
-      "marketCap": 43890000000.0,
-      "marketCapLabel": "439億円"
-    },
-    {
       "code": "7034",
       "name": "プロレド・パートナーズ",
       "market": "P",
@@ -1552,39 +1551,6 @@
       "turnoverOku": 0,
       "marketCap": 2600000000.0,
       "marketCapLabel": "26億円"
-    },
-    {
-      "code": "7979",
-      "name": "松風",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "2,164",
-      "pct": -1.73,
-      "turnoverOku": 0,
-      "marketCap": 77446000000.0,
-      "marketCapLabel": "774億円"
-    },
-    {
-      "code": "9887",
-      "name": "松屋フーズホールディングス",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "5,230",
-      "pct": -1.69,
-      "turnoverOku": 0,
-      "marketCap": 107714000000.0,
-      "marketCapLabel": "1,077億円"
-    },
-    {
-      "code": "4064",
-      "name": "日本カーバイド工業",
-      "market": "P",
-      "sector": "東証プライム",
-      "price": "4,110",
-      "pct": -1.67,
-      "turnoverOku": 0,
-      "marketCap": 38715000000.0,
-      "marketCapLabel": "387億円"
     },
     {
       "code": "6464",
@@ -1774,6 +1740,17 @@
       "marketCapLabel": "1.11兆円"
     },
     {
+      "code": "6788",
+      "name": "日本トリム",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "5,070",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 43890000000.0,
+      "marketCapLabel": "439億円"
+    },
+    {
       "code": "3863",
       "name": "日本製紙",
       "market": "P",
@@ -1961,6 +1938,17 @@
       "marketCapLabel": "979億円"
     },
     {
+      "code": "7979",
+      "name": "松風",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,164",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 77446000000.0,
+      "marketCapLabel": "774億円"
+    },
+    {
       "code": "2602",
       "name": "日清オイリオグループ",
       "market": "P",
@@ -1992,6 +1980,28 @@
       "turnoverOku": 0,
       "marketCap": 73072000000.0,
       "marketCapLabel": "731億円"
+    },
+    {
+      "code": "9887",
+      "name": "松屋フーズホールディングス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "5,230",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 107714000000.0,
+      "marketCapLabel": "1,077億円"
+    },
+    {
+      "code": "4064",
+      "name": "日本カーバイド工業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "4,110",
+      "pct": 0.0,
+      "turnoverOku": 0,
+      "marketCap": 38715000000.0,
+      "marketCapLabel": "387億円"
     },
     {
       "code": "3092",
@@ -2169,7 +2179,7 @@
         "market": "P",
         "sector": "東証プライム",
         "price": "1,318",
-        "pct": 3.7,
+        "pct": 0.0,
         "turnoverOku": 0,
         "marketCap": 58969000000.0,
         "marketCapLabel": "590億円"
@@ -2952,30 +2962,30 @@
   ],
   "news": [
     {
-      "time": "16:20",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "〔JPXエネルギー〕ドバイ原油、しっかり＝円安と中東情勢警戒（21日） 16:20 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/dedaa733de4718048baf2418e73e0eed80231256",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:15",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "東京為替:ドル・円は小じっかり、162円に接近 16:15 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/850461309cf9f1aca06b6765ad35df8edcebf2be",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:14",
+      "time": "16:50",
       "tags": [
         "日本株"
       ],
-      "title": "大引け:断続的な買いで持ち直す/先物ＯＰ市場ウォッチ 16:14 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/682057d1c2b2fcd9a65f19cc74526e43ca713ff3",
+      "title": "東証グロ-ス指数は大幅反発、堅調ながら後場はこう着/グロース市況 16:50 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/f6df8122eff9386b0ebe4a351c9d633c170d995d",
+      "source": "Yahoo"
+    },
+    {
+      "time": "16:47",
+      "tags": [
+        "日本株"
+      ],
+      "title": "ソフトバンクGがけん引し61000円回復【クロージング】 16:47 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/d9ecb4e0eb94cbd0ba3f91c441b6e10cb918407a",
+      "source": "Yahoo"
+    },
+    {
+      "time": "16:43",
+      "tags": [
+        "日本株"
+      ],
+      "title": "〔香港外為〕ドル、午後3時現在161円83～90銭（21日） 16:43 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/bcd0a542e2ae1ac9960ee60654520db9fdde76de",
       "source": "Yahoo"
     },
     {
@@ -2991,11 +3001,30 @@
     {
       "time": "15:42",
       "tags": [
-        "米国株"
+        "日本株"
       ],
-      "title": "エヌビディア株が安い、時間外取引で 「米上院がAI半導体の輸出規制強化案を可決」と伝わる",
+      "title": "NVIDIA株が安い、時間外取引で 「米上院がAI半導体の輸出規制強化案可決」報道",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFByc0pBYllQY3JhZmthU21sdEl4S2M1QlVUSXMzZWdOWFJ6N1k5MmZQQkFPX0tGblpNZ1VSaEpLVDRpSTE0RkJKTHBfOGFFUkpqWVlEVVQ0SVIzdndmblRTSjh5V2k1OVBTSjBZeQ?oc=5",
       "source": "日経"
+    },
+    {
+      "time": "15:35",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "日経平均大引け 3日続伸 956円高の6万1438円",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ianZITF9fbHROczZGV3RLTklneEJVUnFtSzU1a0UtZ2g1MUoyOXVud0dZVVRwXzV2Q295NjF3c0VSZDFjMGpPbVlJS1pTWU1EOVcwa3dpNUdTQm5DRDNELWpYdWFKeS1iR3AyRA?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "15:31",
+      "tags": [
+        "日本株"
+      ],
+      "title": "ＧＭＯコマス、今期経常を2%上方修正、配当も1.26円増額",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5sMWJJVG0waFVTbVRJOER2RE9CdlAxb0xHa3owVTkzY3N6YmpfU2Y0QURLVFJ2WFllTGIzQkN3VG05MXA2dldVWXY0cG04N3VYbWc?oc=5",
+      "source": "株探"
     },
     {
       "time": "15:21",
@@ -3016,15 +3045,6 @@
       "source": "日経"
     },
     {
-      "time": "14:16",
-      "tags": [
-        "日本株"
-      ],
-      "title": "日経平均VIは上昇、株価大幅高だが警戒感は継続",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5RNlROMmhiSi1CNVdFM0p4U2Z1eEZDYTVZUHNacDNzT3VhM2tzMVUzelVZQXdYQnQ3Z05iYWp5UWsyejJaYU1vT0Y5dUhadUp0VV9abHp0MDk5UkZUOXlaSg?oc=5",
-      "source": "株探"
-    },
-    {
       "time": "13:43",
       "tags": [
         "日本株"
@@ -3043,30 +3063,21 @@
       "source": "日経"
     },
     {
-      "time": "12:32",
+      "time": "10:47",
       "tags": [
         "日本株"
       ],
-      "title": "東京株式（後場寄り付き）＝日経平均株価は前場終値比で上げ幅広げる",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5yb2dCLUNDSkdrOEFubkpFRWlqN3Jpd2dMQi04Rm9ERUxKYXV5UXBCUkhxNEl4QjhFMEl5T1U4d0pVNEdjeWsxaWNlVlhSa2JITnc?oc=5",
+      "title": "長栄---ストップ高買い気配、大幅な増配発表が買いインパクトに",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5fYmtIUlpMalgwSTUtXzRTU3Z0Y2d1STV1cTVERTBVRWxaTFZNRWM3czZva0xlQnRsQ0VscDhqSWRFMjJIWFpkTi1jVVpLbE9qR1E?oc=5",
       "source": "株探"
     },
     {
-      "time": "12:14",
+      "time": "10:13",
       "tags": [
         "日本株"
       ],
-      "title": "マイクロン株が軟調、時間外取引で 決算発表後の売り継続",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBQN2NjaTNVVC1oeDUxVXc1YkxkSlZNakVTTFpmWmxNRmNRRGZqUkFybjRQUWRjVWM4NnV0N2huVldMdk5xRFlsTFVrT3dzaDZpTjl5TFpDRHRybEN0QmVnNVJQOGM3X3dYdnc4cA?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "09:21",
-      "tags": [
-        "日本株"
-      ],
-      "title": "アドベンチャに物色人気集中、今期の大幅増配予想を好感",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5FaTI2dzkyOGZGN3NGaXQtS3hkeHgxVGE1OHZ4SWVVUEFibGhJYlk2UTlJdTNITFhOSlBBUUFpT2hTbExoZWJXb1Y5b2ZNZ3lKaGc?oc=5",
+      "title": "マイクロアド---急騰、自社株買いの実施を発表",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1VNG5NTlNLenIxXzZPV2VIQXRFNWlPYkxVMDZFekZLekppZkRqRUVBX1hyUWRwWS1DcC0tU3kyTDlpMEZWZW5yZU0zRTc2WlNYTXc?oc=5",
       "source": "株探"
     },
     {
@@ -4242,6 +4253,7 @@
     "7686": 11985000000,
     "7095": 11914000000,
     "6045": 11908000000,
+    "9252": 11243000000,
     "9612": 10871000000,
     "9145": 10315000000
   },
@@ -4251,9 +4263,9 @@
     "OK Playwright地合い指標取得(v46): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 61,438.76 (+956.41 / +1.58%)",
     "OK YahooAPI[東証グロース250ETF]: 561.00 (+13.80 / +2.52%)",
-    "OK YahooAPI[ドル / 円]: 161.83 (+0.05 / +0.03%)",
+    "OK YahooAPI[ドル / 円]: 161.72 (-0.06 / -0.04%)",
     "OK ニュース統合(v46): 14件",
-    "OK TDnet走査(2p): トピック=9社 / 月次(全件)=7件"
+    "OK TDnet走査(2p): トピック=9社 / 月次(全件)=8件"
   ],
   "breadth": {
     "advancers": 1098,
