@@ -1,8 +1,8 @@
 {
   "patchVersion": 49,
   "dateLabel": "2026年12月22日(火) の相場",
-  "updatedAt": "2026-12-22 12:17 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/22 12:17)",
+  "updatedAt": "2026-12-22 12:25 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/22 12:25)",
   "indices": [
     {
       "code": "0000",
@@ -55,7 +55,7 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.72",
+      "value": "161.71",
       "change": "+0.06",
       "pct": 0.04,
       "series": [
@@ -71,12 +71,12 @@
         161.71,
         161.74,
         161.76,
-        161.72
+        161.71
       ]
     }
   ],
   "momentumTop5": {
-    "asOf": "12:17",
+    "asOf": "12:25",
     "totalScanned": 50,
     "clearedCount": 4,
     "items": [
@@ -258,8 +258,8 @@
       "highs": 37,
       "lows": 3,
       "diff": 34,
-      "prevHighs": 35,
-      "prevLows": 2,
+      "prevHighs": 37,
+      "prevLows": 3,
       "series": [
         26,
         -22,
@@ -2969,6 +2969,15 @@
   ],
   "news": [
     {
+      "time": "12:26",
+      "tags": [
+        "マクロ"
+      ],
+      "title": "東京為替:ドル・円は伸び悩み、節目付近の売りを意識 12:26 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/2b1a0fc3166123984b24a8a9bdc99eddcf269d36",
+      "source": "Yahoo"
+    },
+    {
       "time": "12:10",
       "tags": [
         "日本株"
@@ -2987,22 +2996,13 @@
       "source": "Yahoo"
     },
     {
-      "time": "12:04",
-      "tags": [
-        "日本株"
-      ],
-      "title": "〔東京外為〕ドル、161円台後半＝新規材料難からこう着（22日正午） 12:04 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/73e251ff38516116caa5faae4f6c4da802a5f348",
-      "source": "Yahoo"
-    },
-    {
-      "time": "11:47",
+      "time": "11:59",
       "tags": [
         "日本株",
         "マクロ"
       ],
-      "title": "日経平均株価、続伸 午前終値は50円高の6万1489円",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5GWTZTLWcyRU16aENkNzdOUWpOLTZrN0QyNmM5NWhjSDAxdVFiaWp5bUg0TmQxYktCT05QTnpJalpicFFrRDgzY2xwUGItY2ZCanN2VDRUamxlcHdvUmhZTEhYNUI2WHltb2p1LQ?oc=5",
+      "title": "日経平均午前50円高 底入れのサイン、年明けの上値に期待",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9GTzlaR0pwRDNFcHJtNHdvU1dhRXVYaXd5MkdoT0tsWWh5LXYyUUVDZGtNOS04aGFtbWlWN0RVOTAwM01iT2c3WDZtamR4LVRKdEZUeWpRR3k1YWFjMS0zQ2wwX2l3Ymx2MzZPUw?oc=5",
       "source": "日経"
     },
     {
@@ -3019,7 +3019,7 @@
       "tags": [
         "日本株"
       ],
-      "title": "福島廃炉工程の来夏改定、木原官房長官が検討指示 AIロボット活用へ",
+      "title": "福島廃炉工程27年夏改定、木原官房長官が検討指示 AIロボット活用へ",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE82VWtkaUhySnVlYzZEMXJXU2tXNkEzY0Fsd29wRkZseEQtY0plWjJidlh2YnVPdGxsdVptZWJnR3R5b1ZGaEsxc21FcDVoUFFPR1owR0ptMlNTUmtyUVN3b1p3N05kT3RTTk5YRA?oc=5",
       "source": "日経"
     },
@@ -3034,12 +3034,13 @@
       "source": "日経"
     },
     {
-      "time": "07:30",
+      "time": "09:07",
       "tags": [
-        "日本株"
+        "日本株",
+        "マクロ"
       ],
-      "title": "日経平均株価、米半導体株安が重荷（先読み株式相場）",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB4T1hqLTA0SFg0S1JRaXBnWXJSNXZjR0JPVjNnUmdRSTZHR1NENm5aeldEREJfZW1QQi1pTVVkN09vWXgwV0ZBQXRLZ2xSZWNwUDdRNnNsYkJrei1BeUpqVVpKMzVkMDlBNVgzZA?oc=5",
+      "title": "日経平均株価、続伸 午前終値は50円高の6万1489円",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5GWTZTLWcyRU16aENkNzdOUWpOLTZrN0QyNmM5NWhjSDAxdVFiaWp5bUg0TmQxYktCT05QTnpJalpicFFrRDgzY2xwUGItY2ZCanN2VDRUamxlcHdvUmhZTEhYNUI2WHltb2p1LQ?oc=5",
       "source": "日経"
     },
     {
@@ -4293,7 +4294,7 @@
     "OK Playwright地合い指標取得(v49): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 61,489.32 (+50.56 / +0.08%)",
     "OK YahooAPI[東証グロース250ETF]: 562.60 (+1.60 / +0.29%)",
-    "OK YahooAPI[ドル / 円]: 161.72 (+0.06 / +0.04%)",
+    "OK YahooAPI[ドル / 円]: 161.71 (+0.06 / +0.04%)",
     "OK ニュース統合(v49): 14件",
     "OK TDnet走査(1p): トピック=4社 / 月次=0件(増0/減0)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
@@ -4302,7 +4303,7 @@
     "OK ランキング[年初来安値]: 3件 (％取得済=0件)",
     "OK ランキング[売買代金]: 40件 (％取得済=40件)",
     "OK モメンタムTOP5: 対象50社 / クリア4件 / 1位=ピーエス・コンストラクション(59.4)",
-    "OK 前日比％全件補完(429対策済): 対象=28社 / 成功=28社"
+    "OK 前日比％全件補完(429対策済): 対象=29社 / 成功=29社"
   ],
   "breadth": {
     "advancers": 1074,
