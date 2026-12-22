@@ -1,8 +1,8 @@
 {
   "patchVersion": 50,
   "dateLabel": "2026年12月22日(火) の相場",
-  "updatedAt": "2026-12-22 16:45 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/22 16:45)",
+  "updatedAt": "2026-12-22 17:02 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/22 17:02)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.55",
-      "change": "-0.10",
-      "pct": -0.06,
+      "value": "161.51",
+      "change": "-0.14",
+      "pct": -0.09,
       "series": [
         161.7,
         161.76,
@@ -74,12 +74,12 @@
         161.64,
         161.62,
         161.54,
-        161.55
+        161.51
       ]
     }
   ],
   "momentumTop5": {
-    "asOf": "16:45",
+    "asOf": "17:02",
     "totalScanned": 50,
     "clearedCount": 20,
     "items": [
@@ -750,13 +750,13 @@
   ],
   "topics": {
     "minMcapLabel": "時価総額1,000億円以上",
-    "totalCount": 17,
+    "totalCount": 20,
     "categories": [
       {
         "id": "buyback",
         "label": "自社株買い",
         "sub": "取得決定・ToSTNeT・消却",
-        "count": 3,
+        "count": 4,
         "companies": [
           {
             "code": "9364",
@@ -795,6 +795,24 @@
             ]
           },
           {
+            "code": "3106",
+            "name": "クラボウ",
+            "market": "P",
+            "marketCap": 184110000000.0,
+            "marketCapLabel": "1,841億円",
+            "price": "2,166.0",
+            "pct": 0.74,
+            "disclosures": [
+              {
+                "time": "今日 17:00",
+                "tag": "ToSTNeT",
+                "title": "自己株式の取得及び自己株式立会外買付取引（ToSTNeT-3）による自己株式の買付けに関するお知らせ",
+                "detail": "（2）取得し得る株式の総数 3,800,000株（上限） / （発行済株式総数（自己株式を除く）に対する割合:5.00%）",
+                "url": "https://www.release.tdnet.info/inbs/140120261222500495.pdf"
+              }
+            ]
+          },
+          {
             "code": "1518",
             "name": "三井松島ＨＤ",
             "market": "P",
@@ -819,7 +837,7 @@
         "id": "earnings",
         "label": "決算発表",
         "sub": "決算短信・決算開示",
-        "count": 1,
+        "count": 2,
         "companies": [
           {
             "code": "4716",
@@ -836,6 +854,24 @@
                 "title": "2027年5月期第2四半期決算短信〔日本基準〕(非連結)",
                 "detail": "半期報告書提出予定日 2027年1月12日 配当支払開始予定日 - / （1）経営成績(累計) (%表示は、対前年中間期増減率)",
                 "url": "https://www.release.tdnet.info/inbs/140120261209594099.pdf"
+              }
+            ]
+          },
+          {
+            "code": "4272",
+            "name": "日化薬",
+            "market": "P",
+            "marketCap": 278218000000.0,
+            "marketCapLabel": "2,782億円",
+            "price": "1,871.0",
+            "pct": -0.05,
+            "disclosures": [
+              {
+                "time": "今日 17:00",
+                "tag": "決算",
+                "title": "2027年3月期第3四半期決算短信の開示延期に関するお知らせ",
+                "detail": "",
+                "url": "https://www.release.tdnet.info/inbs/140120261217598691.pdf"
               }
             ]
           }
@@ -927,8 +963,26 @@
         "id": "ma",
         "label": "M&A・TOB・提携",
         "sub": "子会社化・TOB・業務提携",
-        "count": 10,
+        "count": 11,
         "companies": [
+          {
+            "code": "2502",
+            "name": "アサヒ",
+            "market": "P",
+            "marketCap": 2724129000000.0,
+            "marketCapLabel": "2.72兆円",
+            "price": "1,791.0",
+            "pct": 0.7,
+            "disclosures": [
+              {
+                "time": "今日 17:00",
+                "tag": "M&A",
+                "title": "（開示事項の変更）Diageo社の東アフリカ事業の株式取得日程に関するお知らせ",
+                "detail": "Diageo plc（以下、Diageo社）の子会社が保有するDiageo Kenya Limited（以下、DKL）の株式100% / （DKLはEast African Breweries PLC の株式 65.00%を保有）…",
+                "url": "https://www.release.tdnet.info/inbs/140120261222500634.pdf"
+              }
+            ]
+          },
           {
             "code": "9202",
             "name": "ＡＮＡ",
@@ -1900,8 +1954,8 @@
       "price": "98",
       "pct": -4.85,
       "turnoverOku": 0,
-      "marketCap": 8212000000.0,
-      "marketCapLabel": "82億円"
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     },
     {
       "code": "6387",
@@ -2864,8 +2918,8 @@
         "price": "98",
         "pct": -4.85,
         "turnoverOku": 0,
-        "marketCap": 8212000000.0,
-        "marketCapLabel": "82億円"
+        "marketCap": 0.0,
+        "marketCapLabel": ""
       },
       {
         "code": "7034",
@@ -2875,8 +2929,8 @@
         "price": "228",
         "pct": -1.72,
         "turnoverOku": 0,
-        "marketCap": 2555000000.0,
-        "marketCapLabel": "26億円"
+        "marketCap": 0.0,
+        "marketCapLabel": ""
       },
       {
         "code": "7962",
@@ -3335,6 +3389,15 @@
   ],
   "news": [
     {
+      "time": "16:47",
+      "tags": [
+        "日本株"
+      ],
+      "title": "半導体関連株売りと内需ディフェンシブへの買いが交錯【クロージング】 16:47 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/bdda632975f9cb01a1abe0a66b41ba1a0151885c",
+      "source": "Yahoo"
+    },
+    {
       "time": "16:43",
       "tags": [
         "日本株"
@@ -3350,15 +3413,6 @@
       ],
       "title": "空売り集計（22日）42.8%に上昇　日経平均は4日ぶり反落 16:41 トレーダーズ・ウェブ",
       "url": "https://finance.yahoo.co.jp/news/detail/d608897f63cbf457412a492c9b58253024b0374c",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:40",
-      "tags": [
-        "日本株"
-      ],
-      "title": "＜マ-ケット日報＞　2026年12月22日 16:40 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/00848a9fef218ba10f8d1432dc869d73f7bf058c",
       "source": "Yahoo"
     },
     {
@@ -4662,9 +4716,9 @@
     "OK Playwright地合い指標取得(v49): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 61,013.60 (-425.16 / -0.69%)",
     "OK YahooAPI[東証グロース250ETF]: 552.70 (-8.30 / -1.48%)",
-    "OK YahooAPI[ドル / 円]: 161.55 (-0.10 / -0.06%)",
+    "OK YahooAPI[ドル / 円]: 161.51 (-0.14 / -0.09%)",
     "OK ニュース統合(v49): 14件",
-    "OK TDnet走査(3p): トピック=17社 / 月次=2件(増2/減0)",
+    "OK TDnet走査(3p): トピック=20社 / 月次=2件(増2/減0)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
     "OK ランキング[値下がり率]: 50件 (％取得済=50件)",
     "OK ランキング[年初来高値]: 41件 (％取得済=0件)",
