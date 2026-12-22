@@ -1,8 +1,8 @@
 {
   "patchVersion": 50,
   "dateLabel": "2026年12月22日(火) の相場",
-  "updatedAt": "2026-12-22 16:41 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/22 16:41)",
+  "updatedAt": "2026-12-22 16:45 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/22 16:45)",
   "indices": [
     {
       "code": "0000",
@@ -59,8 +59,8 @@
       "code": "0950",
       "name": "ドル / 円",
       "value": "161.55",
-      "change": "-0.11",
-      "pct": -0.07,
+      "change": "-0.10",
+      "pct": -0.06,
       "series": [
         161.7,
         161.76,
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "16:41",
+    "asOf": "16:45",
     "totalScanned": 50,
     "clearedCount": 20,
     "items": [
@@ -4662,7 +4662,7 @@
     "OK Playwright地合い指標取得(v49): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 61,013.60 (-425.16 / -0.69%)",
     "OK YahooAPI[東証グロース250ETF]: 552.70 (-8.30 / -1.48%)",
-    "OK YahooAPI[ドル / 円]: 161.55 (-0.11 / -0.07%)",
+    "OK YahooAPI[ドル / 円]: 161.55 (-0.10 / -0.06%)",
     "OK ニュース統合(v49): 14件",
     "OK TDnet走査(3p): トピック=17社 / 月次=2件(増2/減0)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
