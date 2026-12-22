@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>今日の相場まとめ | 日本株マーケットダッシュボード</title>
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -14,6 +15,11 @@
             sans: ['Inter', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'sans-serif'],
           },
           colors: {
+            brand: {
+              DEFAULT: '#1e5ba8',
+              dark: '#164684',
+              light: '#eff6ff',
+            },
             market: {
               up: '#dc2626',
               down: '#2563eb',
@@ -27,6 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* スクロールバー・数値等幅ユーティリティ */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
@@ -36,21 +43,24 @@
     .thin-scroll::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.6); }
   </style>
 </head>
-<body class="bg-[#f4f6f9] text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 min-h-screen antialiased selection:bg-blue-500/20">
+<body class="bg-[#f3f5f9] text-slate-900 dark:bg-[#090f1d] dark:text-slate-100 min-h-screen antialiased selection:bg-blue-500/20">
 
-  <!-- ヘッダー -->
-  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+  <!-- =====================================================================
+       ヘッダー（上段：タイトル＆操作 / 中段：全体フィルター / 下段：ナビ）
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+      <!-- 上段：ブランド・更新日時・アクションボタン -->
       <div class="flex flex-wrap items-center justify-between gap-3 py-2.5">
-        <!-- 左側：タイトルと更新日時 -->
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-1.5 h-9 rounded-full bg-gradient-to-b from-[#1e5ba8] to-blue-400 shrink-0"></div>
+          <div class="w-1.5 h-9 rounded-full bg-gradient-to-b from-[#1e5ba8] to-sky-400 shrink-0"></div>
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
                 今日の相場まとめ
               </h1>
-              <span id="dateLabelBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1e5ba8]/10 dark:bg-blue-500/20 text-[#1e5ba8] dark:text-blue-300">
+              <span id="dateLabelBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand/10 dark:bg-blue-500/20 text-brand dark:text-blue-300">
                 読み込み中...
               </span>
             </div>
@@ -65,12 +75,41 @@
           </div>
         </div>
 
-        <!-- 右側：ページ全体の絞り込み・ソート＆操作ボタン -->
+        <!-- 右側アクション -->
+        <div class="flex items-center gap-2">
+          <button id="themeToggleBtn" type="button" aria-label="テーマ切替" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 shadow-sm transition">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <button id="openSettingsBtn" type="button" aria-label="設定" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 shadow-sm transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span class="hidden sm:inline">設定</span>
+          </button>
+
+          <button id="refreshBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand hover:bg-brand-dark text-white shadow-sm transition active:scale-95">
+            <svg id="refreshIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>更新</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 中段：ページ全体フィルター＆並び替えバー -->
+      <div class="flex flex-wrap items-center justify-between gap-2 py-2 border-t border-slate-100 dark:border-slate-800/80">
         <div class="flex flex-wrap items-center gap-2">
           <!-- 時価総額フィルター -->
-          <div class="inline-flex items-center gap-1.5 text-xs">
-            <label for="globalMcapSelect" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">時価総額</label>
-            <select id="globalMcapSelect" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#1e5ba8]/40 shadow-sm cursor-pointer">
+          <div class="inline-flex items-center gap-1.5">
+            <label for="globalMcapSelect" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">時価総額</label>
+            <select id="globalMcapSelect" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand/40 cursor-pointer">
               <option value="0">すべて</option>
               <option value="100000000000">1,000億円以上</option>
               <option value="500000000000">5,000億円以上</option>
@@ -79,9 +118,9 @@
           </div>
 
           <!-- 騰落率フィルター -->
-          <div class="inline-flex items-center gap-1.5 text-xs">
-            <label for="globalPctSelect" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">騰落率</label>
-            <select id="globalPctSelect" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#1e5ba8]/40 shadow-sm cursor-pointer">
+          <div class="inline-flex items-center gap-1.5">
+            <label for="globalPctSelect" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">騰落率</label>
+            <select id="globalPctSelect" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand/40 cursor-pointer">
               <option value="0">すべて</option>
               <option value="3">±3%以上</option>
               <option value="5">±5%以上</option>
@@ -89,10 +128,10 @@
             </select>
           </div>
 
-          <!-- 並び替え（ソート） -->
-          <div class="inline-flex items-center gap-1.5 text-xs">
-            <label for="globalSortSelect" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0 hidden sm:inline">並び替え</label>
-            <select id="globalSortSelect" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#1e5ba8]/40 shadow-sm cursor-pointer">
+          <!-- 並び替え -->
+          <div class="inline-flex items-center gap-1.5">
+            <label for="globalSortSelect" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden sm:inline">並び替え</label>
+            <select id="globalSortSelect" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand/40 cursor-pointer">
               <option value="default">標準順</option>
               <option value="mcap_desc">時価総額 大きい順</option>
               <option value="pct_desc">騰落率 高い順</option>
@@ -102,209 +141,253 @@
           </div>
 
           <!-- 銘柄名・コード絞り込み -->
-          <input id="globalSearchInput" type="search" placeholder="銘柄名・コードで絞り込み" class="px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1e5ba8]/40 w-40 sm:w-44 shadow-sm" />
+          <input id="globalSearchInput" type="search" placeholder="銘柄名・コード検索..." class="px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand/40 w-40 sm:w-48" />
 
-          <!-- フィルター解除ボタン（条件指定中のみ表示） -->
-          <button id="resetFilterBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-            解除
-          </button>
-
-          <!-- テーマ切替 -->
-          <button id="themeToggleBtn" type="button" aria-label="テーマ切替" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 shadow-sm transition">
-            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-            </svg>
-          </button>
-
-          <!-- 設定 -->
-          <button id="openSettingsBtn" type="button" aria-label="設定" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 shadow-sm transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-          </button>
-
-          <!-- 更新 -->
-          <button id="refreshBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#1e5ba8] hover:bg-[#174a8c] text-white shadow-sm transition active:scale-95">
-            <svg id="refreshIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            <span>更新</span>
+          <!-- 解除ボタン -->
+          <button id="resetFilterBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-600 transition">
+            条件クリア
           </button>
         </div>
+
+        <!-- セクションジャンプナビ -->
+        <nav aria-label="セクション移動" class="flex items-center gap-1 overflow-x-auto no-scrollbar text-[11px] font-semibold max-w-full">
+          <a href="#sec-overview" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-brand hover:text-white transition">概況</a>
+          <a href="#sec-hero" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-brand dark:text-blue-300 hover:bg-brand hover:text-white transition">
+            モメンタム <span id="navMomentumCnt" class="font-extrabold">5</span>
+          </a>
+          <a href="#sec-news" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-brand hover:text-white transition">
+            ニュース <span id="navNewsCnt" class="opacity-75">0</span>
+          </a>
+          <a href="#sec-sentiment" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-brand hover:text-white transition">地合い</a>
+          <a href="#sec-topics" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-brand hover:text-white transition">
+            トピック <span id="navTopicsCnt" class="opacity-75">0</span>
+          </a>
+          <a href="#sec-monthly" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-brand hover:text-white transition">
+            月次 <span id="navMonthlyCnt" class="opacity-75">0</span>
+          </a>
+          <a href="#sec-movers" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-brand hover:text-white transition">
+            大幅高安 <span id="navMoversCnt" class="opacity-75">0</span>
+          </a>
+          <a href="#sec-highlow" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-brand hover:text-white transition">
+            新高安 <span id="navHLCnt" class="opacity-75">0</span>
+          </a>
+          <a href="#sec-turnover" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-brand hover:text-white transition">
+            売買代金 <span id="navTurnoverCnt" class="opacity-75">0</span>
+          </a>
+          <a href="#sec-activist" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-brand hover:text-white transition">
+            大量保有 <span id="navActivistCnt" class="opacity-75">0</span>
+          </a>
+        </nav>
       </div>
 
-      <!-- セクションナビゲーション -->
-      <nav aria-label="セクション移動" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 -mx-1 px-1 text-xs font-semibold">
-        <a href="#sec-overview" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-[#1e5ba8] hover:text-white transition">概況</a>
-        <a href="#sec-sentiment" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-[#1e5ba8] hover:text-white transition">地合い</a>
-        <a href="#sec-news" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-[#1e5ba8] hover:text-white transition">
-          相場ニュース <span id="navNewsCnt" class="text-[10px] font-bold text-[#1e5ba8] dark:text-blue-400">0</span>
-        </a>
-        <a href="#sec-topics" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-[#1e5ba8] hover:text-white transition">
-          トピック <span id="navTopicsCnt" class="text-[10px] font-bold text-[#1e5ba8] dark:text-blue-400">0</span>
-        </a>
-        <a href="#sec-movers" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-[#1e5ba8] hover:text-white transition">
-          大幅高安 <span id="navMoversCnt" class="text-[10px] font-bold opacity-80">0</span>
-        </a>
-        <a href="#sec-highlow" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-[#1e5ba8] hover:text-white transition">
-          新高値・新安値 <span id="navHLCnt" class="text-[10px] font-bold opacity-80">0</span>
-        </a>
-        <a href="#sec-turnover" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-[#1e5ba8] hover:text-white transition">
-          売買代金 <span id="navTurnoverCnt" class="text-[10px] font-bold opacity-80">0</span>
-        </a>
-        <a href="#sec-activist" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-[#1e5ba8] hover:text-white transition">
-          大量保有・月次 <span id="navActivistCnt" class="text-[10px] font-bold text-amber-600 dark:text-amber-400">0</span>
-        </a>
-      </nav>
     </div>
   </header>
 
-  <!-- メインコンテンツ -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-10">
+  <!-- =====================================================================
+       メインコンテンツ（優先度順に見やすく再構成）
+       ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-8">
 
-    <!-- 1. 概況（主要指数・為替） -->
-    <section id="sec-overview" class="scroll-mt-36 space-y-3.5">
+    <!-- 1. 主要指数・為替（トップKPIストリップ） -->
+    <section id="sec-overview" class="scroll-mt-36 space-y-3">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="w-1 h-5 rounded-full bg-[#1e5ba8] dark:bg-blue-500"></span>
-          <h2 class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">主要指数・為替</h2>
+        <div class="flex items-center gap-2">
+          <span class="w-1 h-4 rounded-full bg-brand dark:bg-blue-500"></span>
+          <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">主要指数・為替</h2>
         </div>
         <span id="indicesTimestamp" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">更新: --</span>
       </div>
-      <div id="indicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      <div id="indicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
     </section>
 
-    <!-- 2. 相場全体の指標（地合い） -->
+    <!-- 2. 主役ゾーン：モメンタムスコア TOP5（左）＆ 相場ニュース（右） -->
+    <section id="sec-hero" class="scroll-mt-36 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+      <!-- 左カラム（5列）：モメンタムスコア TOP5 -->
+      <div class="lg:col-span-5 bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+        <!-- ブルータイトルバー（参考UI準拠） -->
+        <div class="bg-gradient-to-r from-[#235ba8] to-[#2e6dc4] px-4 py-3 flex items-center justify-between text-white">
+          <div class="flex items-center gap-2">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 16 16">
+              <path d="M4 2.5v11l9-5.5-9-5.5z" />
+            </svg>
+            <h2 class="text-sm sm:text-[15px] font-extrabold tracking-wide">モメンタムスコア TOP5</h2>
+          </div>
+          <button id="momentumRefreshBtn" type="button" title="最新データを再取得" class="w-7 h-7 rounded-full bg-white/90 hover:bg-white text-[#235ba8] flex items-center justify-center shadow-sm transition active:scale-95">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- TOP5 リスト本体 -->
+        <div id="momentumList" class="divide-y divide-slate-100 dark:divide-slate-800/80 flex-1"></div>
+
+        <!-- 算出条件・注記フッター -->
+        <div class="px-4 py-3 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 space-y-1 leading-relaxed">
+          <div><strong class="text-slate-800 dark:text-slate-200">必須条件：</strong>本日の売買代金 &gt; 直近5日平均（売買代金の増加）</div>
+          <div><strong class="text-slate-800 dark:text-slate-200">対象：</strong>個別銘柄のみ（ETF・REIT等は除外）</div>
+          <div><strong class="text-slate-800 dark:text-slate-200">スコア：</strong>増加幅40% + 継続性25% + 株価モメンタム35%</div>
+          <div id="momentumMetaLine" class="pt-0.5 font-semibold text-slate-500 dark:text-slate-400 tabular-nums">対象 --銘柄中 条件クリア --件 ／ --:-- 時点</div>
+          <div id="momentumFallbackNote" class="hidden text-[10.5px] text-slate-500 dark:text-slate-400">
+            ※条件クリアが5件に満たないため、灰色の行はスコア上位で補っています
+          </div>
+        </div>
+      </div>
+
+      <!-- 右カラム（7列）：相場ニュース -->
+      <div id="sec-news" class="lg:col-span-7 scroll-mt-36 bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-1 h-4 rounded-full bg-brand dark:bg-blue-500"></span>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">相場ニュース</h2>
+            <span class="text-[11px] text-slate-400 hidden sm:inline">Bloomberg・日経・Reuters・株探</span>
+          </div>
+          <div id="newsFilterTabs" class="flex items-center gap-1 text-[11px] font-semibold">
+            <button type="button" data-filter="all" class="news-tab px-2.5 py-1 rounded-lg bg-brand text-white transition">すべて</button>
+            <button type="button" data-filter="日本株" class="news-tab px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">日本株</button>
+            <button type="button" data-filter="米国株" class="news-tab px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">米国株</button>
+            <button type="button" data-filter="マクロ" class="news-tab px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">マクロ</button>
+          </div>
+        </div>
+        <div id="newsList" class="divide-y divide-slate-100 dark:divide-slate-800/80 max-h-[540px] overflow-y-auto thin-scroll flex-1"></div>
+      </div>
+
+    </section>
+
+    <!-- 3. 相場全体の指標（地合い・投資部門別売買・33業種） -->
     <section id="sec-sentiment" class="scroll-mt-36 space-y-4">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="w-1 h-5 rounded-full bg-[#1e5ba8] dark:bg-blue-500"></span>
-          <h2 class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">相場全体の指標（地合い）</h2>
+        <div class="flex items-center gap-2">
+          <span class="w-1 h-4 rounded-full bg-brand dark:bg-blue-500"></span>
+          <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">相場全体の指標（地合い・需給）</h2>
         </div>
         <span class="text-[11px] text-slate-400">日次・週次データ自動更新</span>
       </div>
 
-      <!-- 5列×2段 全10カード -->
-      <div id="sentimentGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"></div>
+      <!-- 5列×2段 全10指標カード -->
+      <div id="sentimentGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
 
-      <!-- 3段目：投資部門別売買（買い越し＋／売り越し−） -->
-      <div id="investorFlowsCard" class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm p-5">
-        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
-          <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">投資部門別売買（買い越し＋／売り越し−）</h3>
-          <span id="investorFlowsDate" class="text-[11px] font-medium text-slate-400 tabular-nums">--時点・週次</span>
-        </div>
-        <div id="investorFlowsBody" class="space-y-3"></div>
-      </div>
-
-      <!-- 東証33業種 騰落率（折りたたみ可能） -->
-      <details class="group bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm p-4 sm:p-5">
-        <summary class="flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none list-none">
-          <div class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-            <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">東証33業種 騰落率</h3>
-            <span id="sectorSummaryBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 tabular-nums">
-              上昇 -- / 下落 --
-            </span>
+      <!-- 投資部門別売買（左）＆ 東証33業種（右）の2カラム統合 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- 投資部門別売買 -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between pb-3 mb-3.5 border-b border-slate-100 dark:border-slate-800">
+            <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">投資部門別売買（買越＋／売越−）</h3>
+            <span id="investorFlowsDate" class="text-[11px] font-medium text-slate-400 tabular-nums">--時点・週次</span>
           </div>
-          <a href="https://kabutan.jp/warning/?mode=9_1" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-[#1e5ba8] dark:text-blue-400 hover:underline">
-            株探 業種別 ↗
-          </a>
-        </summary>
-        <div id="sectorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2.5 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800"></div>
-      </details>
-    </section>
-
-    <!-- 3. 相場ニュース -->
-    <section id="sec-news" class="scroll-mt-36 space-y-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <span class="w-1 h-5 rounded-full bg-[#1e5ba8] dark:bg-blue-500"></span>
-          <h2 class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">相場ニュース</h2>
-          <span class="text-xs text-slate-400">Bloomberg・日経・Reuters・株探</span>
+          <div id="investorFlowsBody" class="space-y-3"></div>
         </div>
-        <div id="newsFilterTabs" class="flex items-center gap-1 text-[11px] font-semibold">
-          <button type="button" data-filter="all" class="news-tab px-2.5 py-1 rounded-md bg-[#1e5ba8] text-white transition">すべて</button>
-          <button type="button" data-filter="日本株" class="news-tab px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">日本株</button>
-          <button type="button" data-filter="米国株" class="news-tab px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">米国株</button>
-          <button type="button" data-filter="マクロ" class="news-tab px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">マクロ</button>
-        </div>
-      </div>
 
-      <div class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm overflow-hidden">
-        <div id="newsList" class="divide-y divide-slate-100 dark:divide-slate-800/80 max-h-[460px] overflow-y-auto thin-scroll"></div>
+        <!-- 東証33業種 騰落率（コンパクト表示＋全業種展開） -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">東証33業種 騰落率</h3>
+              <span id="sectorSummaryBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 tabular-nums">
+                上昇 -- / 下落 --
+              </span>
+            </div>
+            <div class="flex items-center gap-3">
+              <button id="sectorToggleBtn" type="button" class="text-[11px] font-bold text-brand dark:text-blue-400 hover:underline">
+                全33業種を表示 ▾
+              </button>
+              <a href="https://nikkei225jp.com/chart/gyoushu.php" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-slate-400 hover:text-brand dark:hover:text-blue-400">
+                業種別指数 ↗
+              </a>
+            </div>
+          </div>
+          <div id="sectorsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 4. 今日のトピック（時価総額連動） -->
-    <section id="sec-topics" class="scroll-mt-36 space-y-4">
+    <!-- 4. 今日のトピック（TDnet適時開示・時価総額連動） -->
+    <section id="sec-topics" class="scroll-mt-36 space-y-3.5">
       <div class="flex flex-wrap items-baseline gap-2.5">
-        <div class="flex items-center gap-2.5">
-          <span class="w-1 h-5 rounded-full bg-[#1e5ba8] dark:bg-blue-500"></span>
-          <h2 class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">今日のトピック</h2>
+        <div class="flex items-center gap-2">
+          <span class="w-1 h-4 rounded-full bg-brand dark:bg-blue-500"></span>
+          <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">今日のトピック（適時開示）</h2>
         </div>
         <span id="topicsMcapLabel" class="text-xs font-medium text-slate-400">時価総額1,000億円以上</span>
       </div>
 
       <div id="topicsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start"></div>
-      <div id="topicsEmptyBar" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-400 dark:text-slate-500 pt-1"></div>
+      <div id="topicsEmptyBar" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-400 dark:text-slate-500 pt-0.5"></div>
     </section>
 
-    <!-- 5. 大きく動いた銘柄（大幅高安） -->
+    <!-- 5. 月次速報（統合版・既存店＆全店売上・増減バッジ） -->
+    <section id="sec-monthly" class="scroll-mt-36 space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="w-1 h-4 rounded-full bg-brand dark:bg-blue-500"></span>
+          <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">月次（既存店・月次売上速報）</h2>
+          <span id="monthlyCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand text-white tabular-nums">0件</span>
+          <span id="monthlySummaryLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">TDnet全件</span>
+        </div>
+
+        <div id="monthlyTrendTabs" class="flex items-center gap-1 text-[11px] font-semibold">
+          <button type="button" data-trend="all" class="monthly-tab px-2.5 py-1 rounded-lg bg-brand text-white transition">すべて</button>
+          <button type="button" data-trend="up" class="monthly-tab px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-market-up hover:bg-red-50 dark:hover:bg-red-950/40 transition">▲ 売上増 <span id="monthlyUpCnt" class="tabular-nums">0</span></button>
+          <button type="button" data-trend="down" class="monthly-tab px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-market-down hover:bg-blue-50 dark:hover:bg-blue-950/40 transition">▼ 売上減 <span id="monthlyDownCnt" class="tabular-nums">0</span></button>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4">
+        <div id="monthlyList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[480px] overflow-y-auto thin-scroll pr-1"></div>
+      </div>
+    </section>
+
+    <!-- 6. 大きく動いた銘柄（大幅上昇 / 大幅下落） -->
     <section id="sec-movers" class="scroll-mt-36 space-y-3.5">
       <div class="flex flex-wrap items-baseline gap-2.5">
-        <div class="flex items-center gap-2.5">
-          <span class="w-1 h-5 rounded-full bg-[#1e5ba8] dark:bg-blue-500"></span>
-          <h2 class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">大きく動いた銘柄</h2>
+        <div class="flex items-center gap-2">
+          <span class="w-1 h-4 rounded-full bg-brand dark:bg-blue-500"></span>
+          <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">大きく動いた銘柄</h2>
         </div>
         <span id="moversFilterLabel" class="text-xs font-medium text-slate-400 tabular-nums">東証プライム</span>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm p-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5">
           <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-100 dark:border-slate-800">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-market-up"></span>
               <h3 class="text-sm font-bold text-slate-900 dark:text-white">大幅上昇</h3>
               <span id="gainersShownBadge" class="text-xs font-semibold text-slate-400 tabular-nums">0銘柄</span>
             </div>
-            <a href="https://kabutan.jp/warning/?mode=2_1&market=1" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-slate-400 hover:text-[#1e5ba8]">株探 ↗</a>
+            <a href="https://kabutan.jp/warning/?mode=2_1&market=1" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-slate-400 hover:text-brand">株探 ↗</a>
           </div>
           <div id="topGainersList" class="divide-y divide-slate-100 dark:divide-slate-800/60 max-h-[380px] overflow-y-auto thin-scroll pr-1"></div>
         </div>
 
-        <div class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm p-5">
+        <div class="bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5">
           <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-100 dark:border-slate-800">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-market-down"></span>
               <h3 class="text-sm font-bold text-slate-900 dark:text-white">大幅下落</h3>
               <span id="losersShownBadge" class="text-xs font-semibold text-slate-400 tabular-nums">0銘柄</span>
             </div>
-            <a href="https://kabutan.jp/warning/?mode=2_2&market=1" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-slate-400 hover:text-[#1e5ba8]">株探 ↗</a>
+            <a href="https://kabutan.jp/warning/?mode=2_2&market=1" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-slate-400 hover:text-brand">株探 ↗</a>
           </div>
           <div id="topLosersList" class="divide-y divide-slate-100 dark:divide-slate-800/60 max-h-[380px] overflow-y-auto thin-scroll pr-1"></div>
         </div>
       </div>
     </section>
 
-    <!-- 6. 年初来高値・年初来安値 更新銘柄 -->
+    <!-- 7. 年初来高値・年初来安値 更新銘柄 -->
     <section id="sec-highlow" class="scroll-mt-36 space-y-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="w-1 h-5 rounded-full bg-[#1e5ba8] dark:bg-blue-500"></span>
-          <h2 class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">年初来高値・年初来安値 更新銘柄</h2>
-          <span id="hlRatioBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 tabular-nums">
-            高値/安値比: --
-          </span>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-1 h-4 rounded-full bg-brand dark:bg-blue-500"></span>
+          <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">年初来高値・年初来安値 更新銘柄</h2>
         </div>
+        <span id="hlRatioBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 tabular-nums">
+          高値/安値比: --
+        </span>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm p-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5">
           <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-100 dark:border-slate-800">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-market-up"></span>
@@ -313,10 +396,10 @@
             </div>
             <span id="highShownLabel" class="text-[11px] text-slate-400 tabular-nums">表示 0件</span>
           </div>
-          <div id="newHighsList" class="divide-y divide-slate-100 dark:divide-slate-800/60 max-h-[400px] overflow-y-auto thin-scroll pr-1"></div>
+          <div id="newHighsList" class="divide-y divide-slate-100 dark:divide-slate-800/60 max-h-[380px] overflow-y-auto thin-scroll pr-1"></div>
         </div>
 
-        <div class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm p-5">
+        <div class="bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5">
           <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-100 dark:border-slate-800">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-market-down"></span>
@@ -325,46 +408,34 @@
             </div>
             <span id="lowShownLabel" class="text-[11px] text-slate-400 tabular-nums">表示 0件</span>
           </div>
-          <div id="newLowsList" class="divide-y divide-slate-100 dark:divide-slate-800/60 max-h-[400px] overflow-y-auto thin-scroll pr-1"></div>
+          <div id="newLowsList" class="divide-y divide-slate-100 dark:divide-slate-800/60 max-h-[380px] overflow-y-auto thin-scroll pr-1"></div>
         </div>
       </div>
     </section>
 
-    <!-- 7. 売買代金ランキング -->
-    <section id="sec-turnover" class="scroll-mt-36 bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm p-5">
-      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
-        <div class="flex items-center gap-2">
-          <span class="w-1 h-4 rounded-full bg-[#1e5ba8] dark:bg-blue-500"></span>
-          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">売買代金ランキング（東証プライム）</h2>
-          <span id="turnoverShownBadge" class="text-xs font-semibold text-slate-400 tabular-nums">0件</span>
-        </div>
-        <a href="https://kabutan.jp/warning/trading_value_ranking?market=1" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-[#1e5ba8] dark:text-blue-400 hover:underline">株探 売買代金 ↗</a>
-      </div>
-      <div id="turnoverList" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 divide-y md:divide-y-0 divide-slate-100 dark:divide-slate-800/60"></div>
-    </section>
-
-    <!-- 8. 大量保有（全規模）＆ 月次速報（全規模） -->
-    <div id="sec-activist" class="scroll-mt-36 grid grid-cols-1 lg:grid-cols-2 gap-5">
-      <section class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm p-5">
-        <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
+    <!-- 8. 売買代金ランキング（左）＆ 大量保有・アクティビスト（右） -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <section id="sec-turnover" class="lg:col-span-7 scroll-mt-36 bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5">
+        <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-100 dark:border-slate-800">
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">大量保有（5%ルール・アクティビスト）</h2>
+            <span class="w-1 h-4 rounded-full bg-brand dark:bg-blue-500"></span>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">売買代金ランキング（東証プライム）</h2>
+            <span id="turnoverShownBadge" class="text-xs font-semibold text-slate-400 tabular-nums">0件</span>
+          </div>
+          <a href="https://kabutan.jp/warning/trading_value_ranking?market=1" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-brand dark:text-blue-400 hover:underline">株探 ↗</a>
+        </div>
+        <div id="turnoverList" class="divide-y divide-slate-100 dark:divide-slate-800/60 max-h-[420px] overflow-y-auto thin-scroll pr-1"></div>
+      </section>
+
+      <section id="sec-activist" class="lg:col-span-5 scroll-mt-36 bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5">
+        <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">大量保有（5%ルール・アクティビスト）</h2>
             <span id="activistCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 tabular-nums">0件</span>
           </div>
         </div>
-        <div id="activistList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[300px] overflow-y-auto thin-scroll pr-1"></div>
-      </section>
-
-      <section id="sec-monthly" class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm p-5">
-        <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-[#1e5ba8]"></span>
-            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">月次速報（TDnet）</h2>
-            <span id="monthlyCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 tabular-nums">0件</span>
-          </div>
-        </div>
-        <div id="monthlyList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[300px] overflow-y-auto thin-scroll pr-1"></div>
+        <div id="activistList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[420px] overflow-y-auto thin-scroll pr-1"></div>
       </section>
     </div>
 
@@ -372,7 +443,7 @@
 
   <!-- フッター -->
   <footer class="border-t border-slate-200/80 dark:border-slate-800/80 mt-14 py-6 text-center text-[11px] text-slate-500 dark:text-slate-400">
-    <p class="font-medium">今日の相場まとめ v43（全体時価総額・騰落率フィルター＆ソート対応版）</p>
+    <p class="font-medium">今日の相場まとめ v49（レイアウト再構築・モメンタムTOP5・前日比％修正版）</p>
     <p class="mt-1">※ 本ツールのデータは情報提供を目的としており、投資勧誘を目的としたものではありません。</p>
   </footer>
 
@@ -411,7 +482,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button id="saveAutoConfigBtn" type="button" class="px-4 py-2 rounded-lg bg-[#1e5ba8] hover:bg-[#174a8c] text-white font-semibold">設定を保存して再取得</button>
+          <button id="saveAutoConfigBtn" type="button" class="px-4 py-2 rounded-lg bg-brand hover:bg-brand-dark text-white font-semibold">設定を保存して再取得</button>
           <button id="clearCacheBtn" type="button" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">キャッシュをリセット</button>
         </div>
 
@@ -427,12 +498,15 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    const PATCH_VERSION = 43;
+    // =========================================================================
+    // 1. 定数・設定・初期状態（v49）
+    // =========================================================================
+    const PATCH_VERSION = 49;
     const STORAGE_KEYS = {
-      theme: 'jp_market_theme_v43',
-      autoConfig: 'jp_market_autoconfig_v43',
-      cachedData: 'jp_market_cache_v43',
-      filterState: 'jp_market_filter_v43'
+      theme: 'jp_market_theme_v49',
+      autoConfig: 'jp_market_autoconfig_v49',
+      cachedData: 'jp_market_cache_v49',
+      filterState: 'jp_market_filter_v49'
     };
     const SCHEDULED_SLOTS_JST = ['09:22', '11:42', '13:17', '15:12', '15:37', '15:45', '16:08', '16:38', '18:17'];
     const DEFAULT_REMOTE_JSON_URLS = [
@@ -448,7 +522,6 @@
       { id: 'activist', label: '大量保有(5%ルール)', sub: '主要株主の異動・大量保有' },
       { id: 'split', label: '株式分割', sub: '株式分割・株式併合' },
       { id: 'ma', label: 'M&A・TOB・提携', sub: '子会社化・TOB・業務提携' },
-      { id: 'monthly', label: '月次', sub: '既存店・月次売上速報' },
       { id: 'index_other', label: '指数・市場変更・優待', sub: '市場区分変更・株主優待' }
     ];
 
@@ -459,6 +532,7 @@
       sourceType: 'snapshot',
       sourceLabel: '初回読み込み中',
       indices: [],
+      momentumTop5: { asOf: '--:--', totalScanned: 0, clearedCount: 0, items: [] },
       sentiment: {},
       sectors: [],
       topics: { minMcapLabel: '時価総額1,000億円以上', totalCount: 0, categories: [], emptyCategories: [] },
@@ -476,6 +550,8 @@
     const state = {
       isFetching: false,
       newsFilter: 'all',
+      monthlyTrendFilter: 'all',
+      sectorsExpanded: false,
       minMcap: 0,
       minAbsPct: 0,
       sortMode: 'default',
@@ -486,6 +562,9 @@
       logs: []
     };
 
+    // =========================================================================
+    // 2. ユーティリティ関数
+    // =========================================================================
     function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -534,6 +613,14 @@
         arr.sort((a, b) => String(a.code || '').localeCompare(String(b.code || '')));
       }
       return arr;
+    }
+
+    function resolveMonthlyTrend(r) {
+      if (r.trend && ['up', 'down', 'flat', 'unknown'].includes(r.trend)) return r.trend;
+      if (r.yoyPct !== null && r.yoyPct !== undefined && Number(r.yoyPct) !== 0) {
+        return Number(r.yoyPct) > 0 ? 'up' : 'down';
+      }
+      return 'unknown';
     }
 
     function formatNowJST() {
@@ -586,7 +673,7 @@
       }
     }
 
-    function buildSparklineSVG(series, strokeColor = '#1e5ba8', w = 160, h = 34) {
+    function buildSparklineSVG(series, strokeColor = '#1e5ba8', w = 160, h = 32) {
       if (!Array.isArray(series) || series.length < 2) {
         return `<div class="h-8 flex items-end text-[10px] text-slate-300 dark:text-slate-700">--</div>`;
       }
@@ -601,6 +688,9 @@
       return `<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="overflow-visible"><polyline fill="none" stroke="${strokeColor}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /></svg>`;
     }
 
+    // =========================================================================
+    // 3. レンダリング関数群
+    // =========================================================================
     function updateFilterControlsUI() {
       const resetBtn = document.getElementById('resetFilterBtn');
       const isFiltered = state.minMcap > 0 || state.minAbsPct > 0 || state.sortMode !== 'default' || state.searchQuery.trim() !== '';
@@ -626,7 +716,7 @@
       if (!grid) return;
       const list = MARKET_DATA.indices || [];
       if (!list.length) {
-        grid.innerHTML = '<div class="col-span-full text-center py-8 text-xs text-slate-400">指数データを読み込み中...</div>';
+        grid.innerHTML = '<div class="col-span-full text-center py-8 text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800">指数データを読み込み中...</div>';
         return;
       }
       grid.innerHTML = list.map(item => {
@@ -635,19 +725,162 @@
         const colorClass = isUp ? 'text-market-up' : 'text-market-down';
         const pillBg = isUp ? 'bg-red-50 dark:bg-red-950/60 text-market-up' : 'bg-blue-50 dark:bg-blue-950/60 text-market-down';
         return `
-          <div class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm hover:shadow-md transition p-4 sm:p-5 flex flex-col justify-between">
+          <div class="bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition p-4 flex flex-col justify-between">
             <div class="flex items-start justify-between gap-3">
               <div>
-                <div class="text-xs font-bold text-slate-500 dark:text-slate-400">${escapeHtml(item.name)}</div>
-                <div class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1 tabular-nums">${escapeHtml(item.value)}</div>
+                <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${escapeHtml(item.name)}</div>
+                <div class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-0.5 tabular-nums">${escapeHtml(item.value)}</div>
               </div>
-              <div class="w-20 pt-1">${buildSparklineSVG(item.series, isUp ? '#dc2626' : '#2563eb', 80, 30)}</div>
+              <div class="w-20 pt-1">${buildSparklineSVG(item.series, isUp ? '#dc2626' : '#2563eb', 80, 28)}</div>
             </div>
-            <div class="flex items-center justify-between pt-3 mt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs font-bold tabular-nums">
+            <div class="flex items-center justify-between pt-2.5 mt-2.5 border-t border-slate-100 dark:border-slate-800/80 text-xs font-bold tabular-nums">
               <span class="${colorClass}">${escapeHtml(item.change)}</span>
               <span class="px-2.5 py-0.5 rounded-full ${pillBg}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>
             </div>
           </div>
+        `;
+      }).join('');
+    }
+
+    function renderMomentumTop5() {
+      const listEl = document.getElementById('momentumList');
+      const metaEl = document.getElementById('momentumMetaLine');
+      const noteEl = document.getElementById('momentumFallbackNote');
+      const navCnt = document.getElementById('navMomentumCnt');
+      if (!listEl) return;
+
+      const mom = MARKET_DATA.momentumTop5 || { asOf: '--:--', totalScanned: 0, clearedCount: 0, items: [] };
+      const rawItems = Array.isArray(mom.items) ? mom.items : [];
+      const clearedCnt = Number(mom.clearedCount || 0);
+      const scannedCnt = Number(mom.totalScanned || 0);
+
+      if (navCnt) navCnt.textContent = rawItems.length;
+      if (metaEl) {
+        metaEl.textContent = scannedCnt > 0
+          ? `対象 ${scannedCnt}銘柄中 条件クリア ${clearedCnt}件 ／ ${mom.asOf || '--:--'} 時点`
+          : 'データ更新待ち（fetch_market.py v49 実行後に表示）';
+      }
+      if (noteEl) {
+        noteEl.classList.toggle('hidden', !(rawItems.length > 0 && clearedCnt < 5));
+      }
+
+      if (!rawItems.length) {
+        listEl.innerHTML = `
+          <div class="px-4 py-12 text-center space-y-1.5">
+            <p class="text-xs font-bold text-slate-500 dark:text-slate-400">モメンタムスコア TOP5 データ待機中</p>
+            <p class="text-[11px] text-slate-400">GitHub Actions（v49）の実行完了後に自動表示されます</p>
+          </div>
+        `;
+        return;
+      }
+
+      const rankBadgeStyle = (rank, cleared) => {
+        if (rank === 1) return 'bg-[#d9a82e] text-white';
+        if (rank === 2) return 'bg-[#9aa3b2] text-white';
+        if (rank === 3) return 'bg-[#b3743b] text-white';
+        return cleared
+          ? 'bg-slate-600 dark:bg-slate-700 text-white'
+          : 'bg-slate-300 dark:bg-slate-700 text-white';
+      };
+
+      listEl.innerHTML = rawItems.map((it, idx) => {
+        const rank = Number(it.rank || (idx + 1));
+        const isCleared = Boolean(it.cleared);
+        const pct = Number(it.pct || 0);
+        const pctCls = pct > 0 ? 'text-market-up' : (pct < 0 ? 'text-market-down' : 'text-slate-500');
+        const has5d = it.pct5d !== null && it.pct5d !== undefined && !Number.isNaN(Number(it.pct5d));
+        const pct5Str = has5d ? `${Number(it.pct5d) >= 0 ? '+' : ''}${Number(it.pct5d).toFixed(1)}%` : '—';
+        const pct5Cls = has5d ? (Number(it.pct5d) > 0 ? 'text-market-up' : (Number(it.pct5d) < 0 ? 'text-market-down' : 'text-slate-500')) : 'text-slate-400';
+
+        let tvText = '—';
+        if (Number(it.turnoverOku || 0) > 0) {
+          const ratioStr = it.turnoverRatio ? ` (${Number(it.turnoverRatio).toFixed(2)}倍)` : '';
+          tvText = `${Number(it.turnoverOku).toLocaleString()}億${ratioStr}`;
+        }
+
+        const rowBg = isCleared
+          ? 'hover:bg-blue-50/50 dark:hover:bg-slate-800/70'
+          : 'bg-slate-50/40 dark:bg-slate-900/40 hover:bg-slate-100/70 dark:hover:bg-slate-800/60';
+        const nameCls = isCleared
+          ? 'text-slate-900 dark:text-white'
+          : 'text-slate-600 dark:text-slate-300';
+        const scoreCls = isCleared
+          ? 'text-brand dark:text-blue-400'
+          : 'text-slate-400 dark:text-slate-500';
+        const statusTag = isCleared
+          ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-50 dark:bg-red-950/60 text-market-up border border-red-200/80 dark:border-red-900/60 shrink-0">売買増</span>'
+          : '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-300 dark:border-slate-700 shrink-0">参考</span>';
+
+        return `
+          <a href="https://kabutan.jp/stock/?code=${encodeURIComponent(it.code)}" target="_blank" rel="noopener noreferrer"
+             class="flex items-center justify-between gap-3 px-4 py-3.5 transition group ${rowBg}">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-extrabold shrink-0 shadow-sm ${rankBadgeStyle(rank, isCleared)}">
+                ${rank}
+              </span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-baseline gap-1.5">
+                  <span class="text-[15px] sm:text-base font-extrabold tracking-tight truncate group-hover:text-brand dark:group-hover:text-blue-400 transition ${nameCls}">
+                    ${escapeHtml(it.name || it.code)}
+                  </span>
+                  <span class="text-xs font-mono font-semibold text-slate-400 shrink-0">${escapeHtml(it.code)}</span>
+                  ${statusTag}
+                </div>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                  <span>代金 <strong class="font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(tvText)}</strong></span>
+                  <span class="text-slate-300 dark:text-slate-700">·</span>
+                  <span>前日比 <strong class="font-bold ${pctCls}">${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%</strong></span>
+                  <span class="text-slate-300 dark:text-slate-700">·</span>
+                  <span>5日 <strong class="font-bold ${pct5Cls}">${pct5Str}</strong></span>
+                </div>
+              </div>
+            </div>
+            <div class="text-right shrink-0 pl-2">
+              <div class="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums leading-none ${scoreCls}">
+                ${Number(it.score || 0).toFixed(1)}
+              </div>
+              <div class="text-[10px] text-slate-400 mt-1 group-hover:text-brand dark:group-hover:text-blue-400">株探 ↗</div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function renderNews() {
+      const nEl = document.getElementById('newsList');
+      const navCnt = document.getElementById('navNewsCnt');
+      if (!nEl) return;
+      const q = state.searchQuery.trim().toLowerCase();
+      const allNews = MARKET_DATA.news || [];
+      const filtered = allNews.filter(n => {
+        if (state.newsFilter !== 'all' && !(Array.isArray(n.tags) && n.tags.includes(state.newsFilter))) return false;
+        if (q && !String(n.title || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (navCnt) navCnt.textContent = filtered.length;
+
+      if (!filtered.length) {
+        nEl.innerHTML = '<p class="py-12 text-center text-xs text-slate-400">該当するニュースがありません</p>';
+        return;
+      }
+
+      nEl.innerHTML = filtered.map(n => {
+        const title = String(n.title || '');
+        const tags = Array.isArray(n.tags) && n.tags.length ? n.tags : (n.source ? [n.source] : []);
+        const tagsHtml = tags.map(t =>
+          `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[10px] font-semibold text-slate-600 dark:text-slate-300 shrink-0">${escapeHtml(t)}</span>`
+        ).join('');
+
+        return `
+          <a href="${escapeHtml(n.url || '#')}" target="_blank" rel="noopener noreferrer"
+             class="flex items-start sm:items-center gap-2.5 px-4 sm:px-5 py-3 hover:bg-slate-50/90 dark:hover:bg-slate-800/50 transition group">
+            <span class="text-xs font-extrabold text-slate-700 dark:text-slate-300 tabular-nums shrink-0 w-11 mt-0.5 sm:mt-0">${escapeHtml(n.time || '--:--')}</span>
+            <div class="flex flex-wrap items-center gap-1 shrink-0">${tagsHtml}</div>
+            <span class="flex-1 text-[13px] font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand dark:group-hover:text-blue-400 leading-snug transition">
+              ${escapeHtml(title)}
+            </span>
+            ${n.source ? `<span class="hidden xl:inline-block text-[10px] text-slate-400 shrink-0">${escapeHtml(n.source)}</span>` : ''}
+          </a>
         `;
       }).join('');
     }
@@ -658,16 +891,16 @@
       const s = MARKET_DATA.sentiment || {};
 
       const cardWrap = (title, dateTxt, mainHtml, subHtml, sparkHtml, footTxt) => `
-        <div class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm p-4 flex flex-col justify-between min-h-[178px]">
+        <div class="bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-3.5 flex flex-col justify-between min-h-[168px]">
           <div>
             <div class="flex items-center justify-between gap-1 text-[11px]">
               <span class="font-bold text-slate-700 dark:text-slate-200 truncate">${title}</span>
               <span class="text-[10px] text-slate-400 shrink-0 tabular-nums">${escapeHtml(dateTxt || '')}</span>
             </div>
-            <div class="mt-2.5">${mainHtml}</div>
-            <div class="mt-1.5 text-[10.5px] text-slate-500 dark:text-slate-400 leading-relaxed tabular-nums">${subHtml}</div>
+            <div class="mt-2">${mainHtml}</div>
+            <div class="mt-1 text-[10.5px] text-slate-500 dark:text-slate-400 leading-relaxed tabular-nums">${subHtml}</div>
           </div>
-          <div class="mt-3 pt-2 border-t border-slate-100/80 dark:border-slate-800/70">
+          <div class="mt-2.5 pt-2 border-t border-slate-100/80 dark:border-slate-800/70">
             ${sparkHtml}
             <div class="text-[9.5px] text-slate-400 mt-1">${footTxt}</div>
           </div>
@@ -678,14 +911,13 @@
       const trChg = Number(tr.change || 0);
       const c1 = cardWrap(
         '騰落レシオ (6日)',
-        tr.date ? `${tr.date}` : '',
+        tr.date || '',
         `<div class="flex items-baseline gap-1.5 flex-wrap">
           <span class="text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">${tr.r6 ? Number(tr.r6).toFixed(2) : '--'}</span>
           ${tr.status ? `<span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(tr.status)}</span>` : ''}
         </div>`,
         `<div class="font-semibold ${trChg >= 0 ? 'text-market-up' : 'text-market-down'}">前日比 ${trChg >= 0 ? '+' : ''}${trChg.toFixed(2)}</div>
-         <div>25日 ${tr.r25 || '--'}・15日 ${tr.r15 || '--'}</div>
-         ${tr.advancers ? `<div>上昇 ${tr.advancers}・下落 ${tr.decliners}</div>` : ''}`,
+         <div>25日 ${tr.r25 || '--'}・15日 ${tr.r15 || '--'}</div>`,
         buildSparklineSVG(tr.series, '#1e5ba8'),
         '6日騰落レシオ 推移'
       );
@@ -697,7 +929,7 @@
         : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
       const c2 = cardWrap(
         '日経VI (恐怖指数)',
-        vi.date ? `${vi.date}` : '',
+        vi.date || '',
         `<div class="flex items-baseline gap-1.5 flex-wrap">
           <span class="text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">${vi.value ? Number(vi.value).toFixed(2) : '--'}</span>
           ${vi.status ? `<span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold ${viBadge}">${escapeHtml(vi.status)}</span>` : ''}
@@ -714,13 +946,13 @@
         : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
       const c3 = cardWrap(
         '空売り比率',
-        kr.date ? `${kr.date}` : '',
+        kr.date || '',
         `<div class="flex items-baseline gap-1.5 flex-wrap">
           <span class="text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">${kr.value ? Number(kr.value).toFixed(1) : '--'}<span class="text-xs font-normal ml-0.5">%</span></span>
           ${kr.status ? `<span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold ${krBadge}">${escapeHtml(kr.status)}</span>` : ''}
         </div>`,
         `<div class="font-semibold ${krChg >= 0 ? 'text-market-up' : 'text-market-down'}">前日比 ${krChg >= 0 ? '+' : ''}${krChg.toFixed(1)}pt</div>
-         ${kr.reg ? `<div>規制あり ${kr.reg}%・なし ${kr.noreg}%</div>` : ''}`,
+         ${kr.reg ? `<div>規制有 ${kr.reg}%・無 ${kr.noreg}%</div>` : ''}`,
         buildSparklineSVG(kr.series, '#0284c7'),
         '空売り比率 推移'
       );
@@ -770,7 +1002,7 @@
       const ntChg = Number(nt.change || 0);
       const c7 = cardWrap(
         'NT倍率',
-        nt.date ? `${nt.date}` : '',
+        nt.date || '',
         `<div class="text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">${nt.value ? Number(nt.value).toFixed(2) : '--'}<span class="text-xs font-normal ml-0.5">倍</span></div>`,
         `<div class="font-semibold ${ntChg >= 0 ? 'text-market-up' : 'text-market-down'}">前日比 ${ntChg >= 0 ? '+' : ''}${ntChg.toFixed(2)}</div>
          <div>前日 ${nt.prev ? Number(nt.prev).toFixed(2) : '--'}倍</div>`,
@@ -781,7 +1013,7 @@
       const pe = s.perEps || {};
       const c8 = cardWrap(
         '日経平均 PER・EPS',
-        pe.date ? `${pe.date}` : '',
+        pe.date || '',
         `<div class="text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">${pe.per ? Number(pe.per).toFixed(2) : '--'}<span class="text-xs font-normal ml-0.5">倍</span></div>`,
         `<div>EPS ${pe.eps ? Number(pe.eps).toLocaleString() + '円' : '--'}・PBR ${pe.pbr ? Number(pe.pbr).toFixed(2) + '倍' : '--'}</div>
          <div>配当 ${pe.divYield ? Number(pe.divYield).toFixed(2) + '%' : '--'}・益回り ${pe.earningsYield ? Number(pe.earningsYield).toFixed(2) + '%' : '--'}</div>`,
@@ -792,7 +1024,7 @@
       const mb = s.marginBalance || {};
       const c9 = cardWrap(
         '信用残 (二市場)',
-        mb.date ? `${mb.date}` : '週次',
+        mb.date || '週次',
         `<div class="text-base font-extrabold text-slate-900 dark:text-white tabular-nums">
           <span class="text-[10px] font-semibold text-slate-400 mr-1">買残</span>${mb.buyOku ? formatOkuToCho(mb.buyOku) : '--'}
         </div>`,
@@ -806,7 +1038,7 @@
       const plChg = Number(pl.change || 0);
       const c10 = cardWrap(
         '信用評価損益率',
-        pl.date ? `${pl.date}` : '週次',
+        pl.date || '週次',
         `<div class="flex items-baseline gap-1.5 flex-wrap">
           <span class="text-xl font-extrabold tabular-nums ${Number(pl.value || 0) >= 0 ? 'text-market-up' : 'text-market-down'}">${pl.value !== undefined ? Number(pl.value).toFixed(2) : '--'}<span class="text-xs font-normal ml-0.5">%</span></span>
           ${pl.status ? `<span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(pl.status)}</span>` : ''}
@@ -818,6 +1050,7 @@
 
       grid.innerHTML = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10].join('');
 
+      // 投資部門別売買
       const flows = s.investorFlows || {};
       const fDate = document.getElementById('investorFlowsDate');
       const fBody = document.getElementById('investorFlowsBody');
@@ -825,7 +1058,7 @@
       if (fBody) {
         const items = flows.items || [];
         if (!items.length) {
-          fBody.innerHTML = '<p class="text-xs text-slate-400 py-4 text-center">投資部門別売買データを取得待ちです</p>';
+          fBody.innerHTML = '<p class="text-xs text-slate-400 py-6 text-center">投資部門別売買データを取得待ちです</p>';
         } else {
           const maxAbs = Math.max(1, ...items.map(x => Math.abs(Number(x.valueOku || 0))));
           fBody.innerHTML = items.map(it => {
@@ -833,18 +1066,18 @@
             const isBuy = v >= 0;
             const wPct = Math.min(100, (Math.abs(v) / maxAbs) * 100);
             return `
-              <div class="grid grid-cols-12 items-center gap-3 text-xs">
-                <div class="col-span-3 sm:col-span-2 font-bold text-slate-700 dark:text-slate-200 truncate">${escapeHtml(it.name)}</div>
-                <div class="col-span-6 sm:col-span-8 flex items-center">
-                  <div class="w-1/2 flex justify-end pr-1.5">
-                    ${!isBuy ? `<div class="h-3 rounded-l-full bg-market-down/90 transition-all" style="width:${wPct.toFixed(1)}%"></div>` : ''}
+              <div class="grid grid-cols-12 items-center gap-2 text-xs">
+                <div class="col-span-4 font-bold text-slate-700 dark:text-slate-200 truncate">${escapeHtml(it.name)}</div>
+                <div class="col-span-5 flex items-center">
+                  <div class="w-1/2 flex justify-end pr-1">
+                    ${!isBuy ? `<div class="h-3 rounded-l-full bg-market-down/90" style="width:${wPct.toFixed(1)}%"></div>` : ''}
                   </div>
                   <div class="w-px h-5 bg-slate-300 dark:bg-slate-600"></div>
-                  <div class="w-1/2 flex justify-start pl-1.5">
-                    ${isBuy ? `<div class="h-3 rounded-r-full bg-market-up/90 transition-all" style="width:${wPct.toFixed(1)}%"></div>` : ''}
+                  <div class="w-1/2 flex justify-start pl-1">
+                    ${isBuy ? `<div class="h-3 rounded-r-full bg-market-up/90" style="width:${wPct.toFixed(1)}%"></div>` : ''}
                   </div>
                 </div>
-                <div class="col-span-3 sm:col-span-2 text-right font-extrabold tabular-nums ${isBuy ? 'text-market-up' : 'text-market-down'}">
+                <div class="col-span-3 text-right font-extrabold tabular-nums ${isBuy ? 'text-market-up' : 'text-market-down'}">
                   ${isBuy ? '+' : ''}${v.toLocaleString()}億
                 </div>
               </div>
@@ -857,63 +1090,37 @@
     function renderSectors() {
       const grid = document.getElementById('sectorsGrid');
       const badge = document.getElementById('sectorSummaryBadge');
+      const btn = document.getElementById('sectorToggleBtn');
       if (!grid) return;
       const list = [...(MARKET_DATA.sectors || [])].sort((a, b) => Number(b.pct) - Number(a.pct));
       const up = list.filter(s => Number(s.pct) > 0).length;
       const dn = list.filter(s => Number(s.pct) < 0).length;
       if (badge) badge.textContent = `上昇 ${up} / 下落 ${dn}`;
+      if (btn) btn.textContent = state.sectorsExpanded ? '上位・下位のみに戻す ▴' : `全${list.length || 33}業種を表示 ▾`;
+
+      if (!list.length) {
+        grid.innerHTML = '<p class="col-span-full py-6 text-center text-xs text-slate-400">業種データを取得待ちです</p>';
+        return;
+      }
+
+      // 初期状態は上位5業種＋下位5業種をコンパクト表示、ボタンで全33業種展開
+      const shown = state.sectorsExpanded || list.length <= 10
+        ? list
+        : [...list.slice(0, 5), ...list.slice(-5)];
       const maxAbs = Math.max(1, ...list.map(s => Math.abs(Number(s.pct || 0))));
-      grid.innerHTML = list.map(s => {
+
+      grid.innerHTML = shown.map(s => {
         const pct = Number(s.pct || 0);
         const isUp = pct >= 0;
         const barW = Math.min(100, (Math.abs(pct) / maxAbs) * 100);
         return `
-          <div class="flex items-center gap-2.5 text-xs py-1">
+          <div class="flex items-center gap-2 text-xs py-1">
             <span class="w-24 shrink-0 truncate text-slate-700 dark:text-slate-200 font-semibold">${escapeHtml(s.name)}</span>
-            <div class="flex-1 h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div class="flex-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
               <div class="h-full rounded-full ${isUp ? 'bg-red-500/85' : 'bg-blue-500/85'}" style="width:${barW.toFixed(1)}%"></div>
             </div>
             <span class="w-14 text-right font-bold tabular-nums ${isUp ? 'text-market-up' : 'text-market-down'}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>
           </div>
-        `;
-      }).join('');
-    }
-
-    function renderNews() {
-      const nEl = document.getElementById('newsList');
-      const navCnt = document.getElementById('navNewsCnt');
-      if (!nEl) return;
-      const q = state.searchQuery.trim().toLowerCase();
-      const allNews = MARKET_DATA.news || [];
-      const filtered = allNews.filter(n => {
-        if (state.newsFilter !== 'all' && !(Array.isArray(n.tags) && n.tags.includes(state.newsFilter))) return false;
-        if (q && !String(n.title || '').toLowerCase().includes(q)) return false;
-        return true;
-      });
-      if (navCnt) navCnt.textContent = filtered.length;
-
-      if (!filtered.length) {
-        nEl.innerHTML = '<p class="py-10 text-center text-xs text-slate-400">該当するニュースがありません</p>';
-        return;
-      }
-
-      nEl.innerHTML = filtered.map(n => {
-        const title = String(n.title || '');
-        const tags = Array.isArray(n.tags) && n.tags.length ? n.tags : (n.source ? [n.source] : []);
-        const tagsHtml = tags.map(t =>
-          `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[10.5px] font-semibold text-slate-600 dark:text-slate-300 shrink-0">${escapeHtml(t)}</span>`
-        ).join('');
-
-        return `
-          <a href="${escapeHtml(n.url || '#')}" target="_blank" rel="noopener noreferrer"
-             class="flex items-start sm:items-center gap-3 px-4 sm:px-5 py-3 hover:bg-slate-50/90 dark:hover:bg-slate-800/50 transition group">
-            <span class="text-xs font-extrabold text-slate-800 dark:text-slate-200 tabular-nums shrink-0 w-12 mt-0.5 sm:mt-0">${escapeHtml(n.time || '--:--')}</span>
-            <div class="flex flex-wrap items-center gap-1.5 shrink-0">${tagsHtml}</div>
-            <span class="flex-1 text-[13px] font-bold text-slate-800 dark:text-slate-100 group-hover:text-[#1e5ba8] dark:group-hover:text-blue-400 leading-snug transition">
-              ${escapeHtml(title)}
-            </span>
-            ${n.source ? `<span class="hidden md:inline-block text-[10px] text-slate-400 shrink-0">${escapeHtml(n.source)}</span>` : ''}
-          </a>
         `;
       }).join('');
     }
@@ -983,10 +1190,10 @@
           <a href="${escapeHtml(d.url || '#')}" target="_blank" rel="noopener noreferrer"
              class="block group hover:bg-slate-50/80 dark:hover:bg-slate-800/50 rounded-lg p-1.5 -m-1.5 transition">
             <div class="flex flex-wrap items-start gap-1.5 text-xs leading-snug">
-              <span class="px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/70 text-[#1e5ba8] dark:text-blue-300 text-[10px] font-bold shrink-0">開示</span>
+              <span class="px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/70 text-brand dark:text-blue-300 text-[10px] font-bold shrink-0">開示</span>
               <span class="font-bold text-slate-700 dark:text-slate-200 text-[11px] tabular-nums shrink-0 mt-0.5">${escapeHtml(d.time || '')}</span>
               ${d.tag ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${tagBadgeStyle(d.tag)}">${escapeHtml(d.tag)}</span>` : ''}
-              <span class="flex-1 min-w-[160px] text-xs font-medium text-slate-700 dark:text-slate-200 group-hover:text-[#1e5ba8] dark:group-hover:text-blue-400">
+              <span class="flex-1 min-w-[160px] text-xs font-medium text-slate-700 dark:text-slate-200 group-hover:text-brand dark:group-hover:text-blue-400">
                 ${escapeHtml(d.title)}
               </span>
             </div>
@@ -995,14 +1202,14 @@
         `).join('');
 
         return `
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 py-3.5 first:pt-2">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 py-3 first:pt-2">
             <div class="sm:col-span-4 pr-2">
               <a href="https://kabutan.jp/stock/?code=${encodeURIComponent(comp.code)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-baseline gap-1.5 hover:underline">
                 <span class="text-xs sm:text-[13px] font-extrabold text-slate-900 dark:text-white">${escapeHtml(comp.name)}</span>
                 <span class="text-[11px] font-mono text-slate-400">${escapeHtml(comp.code)}</span>
               </a>
               <div class="flex items-center gap-1.5 mt-1 text-[11px] tabular-nums">
-                <span class="px-1 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold text-[10px]">${escapeHtml(comp.market || 'P')}</span>
+                <span class="px-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold text-[10px]">${escapeHtml(comp.market || 'P')}</span>
                 <span class="text-slate-500 dark:text-slate-400 font-medium">${escapeHtml(comp.marketCapLabel || '')}</span>
                 <span class="font-bold ${pctCls}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>
               </div>
@@ -1014,7 +1221,7 @@
 
       if (!visibleCats.length) {
         grid.innerHTML = `
-          <div class="col-span-full bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm p-6 text-center text-xs text-slate-400">
+          <div class="col-span-full bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-6 text-center text-xs text-slate-400">
             条件（${escapeHtml(effMcapLabel)}）に該当する本日の主要トピックはありません
           </div>
         `;
@@ -1024,7 +1231,7 @@
           const statusOnly = cat.statusOnly || [];
           const statusHtml = statusOnly.length ? `
             <details class="mt-2 pt-2.5 border-t border-slate-100 dark:border-slate-800/80">
-              <summary class="cursor-pointer select-none list-none text-xs font-semibold text-[#1e5ba8] dark:text-blue-400 hover:underline">
+              <summary class="cursor-pointer select-none list-none text-xs font-semibold text-brand dark:text-blue-400 hover:underline">
                 + 取得状況の報告のみ ${statusOnly.length}社
               </summary>
               <div class="mt-2 divide-y divide-slate-100 dark:divide-slate-800/70">
@@ -1034,10 +1241,10 @@
           ` : '';
 
           return `
-            <div class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-sm p-5">
+            <div class="bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5">
               <div class="flex flex-wrap items-center gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
                 <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">${escapeHtml(cat.label)}</h3>
-                <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold bg-[#1e5ba8] text-white tabular-nums">${cat.count}</span>
+                <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold bg-brand text-white tabular-nums">${cat.count}</span>
                 <span class="text-[11px] text-slate-400">${escapeHtml(cat.sub || '')}</span>
               </div>
               <div class="divide-y divide-slate-100 dark:divide-slate-800/70">
@@ -1056,6 +1263,111 @@
       }
     }
 
+    function renderMonthly() {
+      const mEl = document.getElementById('monthlyList');
+      const mCnt = document.getElementById('monthlyCountBadge');
+      const navCnt = document.getElementById('navMonthlyCnt');
+      const sumLbl = document.getElementById('monthlySummaryLabel');
+      const upCntEl = document.getElementById('monthlyUpCnt');
+      const dnCntEl = document.getElementById('monthlyDownCnt');
+      if (!mEl) return;
+
+      const baseList = (MARKET_DATA.monthlyReports || []).filter(r =>
+        matchesStockFilters(r, { applyPct: false, extraText: `${r.title || ''} ${r.summary || ''} ${r.detail || ''}` })
+      );
+
+      const upTotal = baseList.filter(r => resolveMonthlyTrend(r) === 'up').length;
+      const dnTotal = baseList.filter(r => resolveMonthlyTrend(r) === 'down').length;
+      if (upCntEl) upCntEl.textContent = upTotal;
+      if (dnCntEl) dnCntEl.textContent = dnTotal;
+
+      let filtered = baseList;
+      if (state.monthlyTrendFilter === 'up') {
+        filtered = baseList.filter(r => resolveMonthlyTrend(r) === 'up');
+      } else if (state.monthlyTrendFilter === 'down') {
+        filtered = baseList.filter(r => resolveMonthlyTrend(r) === 'down');
+      }
+
+      let ordered = filtered;
+      if (state.sortMode === 'default') {
+        const rank = t => (t === 'up' ? 0 : (t === 'down' ? 1 : (t === 'flat' ? 2 : 3)));
+        ordered = [...filtered].sort((a, b) => {
+          const ra = rank(resolveMonthlyTrend(a));
+          const rb = rank(resolveMonthlyTrend(b));
+          if (ra !== rb) return ra - rb;
+          return Number(b.marketCap || 0) - Number(a.marketCap || 0);
+        });
+      } else {
+        ordered = sortStockItems(filtered);
+      }
+
+      if (mCnt) mCnt.textContent = `${ordered.length}件`;
+      if (navCnt) navCnt.textContent = baseList.length;
+      if (sumLbl) {
+        const scopeTxt = state.minMcap > 0 ? getMcapLabelText(state.minMcap) : '全規模・TDnet';
+        sumLbl.textContent = `${scopeTxt}（売上増 ${upTotal} / 売上減 ${dnTotal}）`;
+      }
+
+      if (!ordered.length) {
+        mEl.innerHTML = '<p class="col-span-full py-10 text-center text-xs text-slate-400">条件に一致する月次発表はありません</p>';
+        return;
+      }
+
+      mEl.innerHTML = ordered.map(r => {
+        const trend = resolveMonthlyTrend(r);
+        const hasYoy = r.yoyPct !== null && r.yoyPct !== undefined && !Number.isNaN(Number(r.yoyPct));
+        const yoyNum = hasYoy ? Number(r.yoyPct) : null;
+        const metricTxt = r.metricLabel ? `${r.metricLabel} ` : '';
+        const rawTxt = (r.yoyRawPct !== null && r.yoyRawPct !== undefined) ? `（前年比 ${Number(r.yoyRawPct).toFixed(1)}%）` : '';
+
+        let statusBadge = '';
+        let borderCls = 'border-slate-200/80 dark:border-slate-800';
+        if (trend === 'up') {
+          borderCls = 'border-l-4 border-l-red-500 border-y border-r border-slate-200/80 dark:border-y-slate-800 dark:border-r-slate-800';
+          const numStr = yoyNum !== null ? ` +${Math.abs(yoyNum).toFixed(1)}%` : '';
+          statusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-red-50 dark:bg-red-950/70 text-market-up border border-red-200/80 dark:border-red-900/70 tabular-nums shrink-0">▲ 売上増 ${escapeHtml(metricTxt)}${numStr}</span>`;
+        } else if (trend === 'down') {
+          borderCls = 'border-l-4 border-l-blue-500 border-y border-r border-slate-200/80 dark:border-y-slate-800 dark:border-r-slate-800';
+          const numStr = yoyNum !== null ? ` -${Math.abs(yoyNum).toFixed(1)}%` : '';
+          statusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-blue-50 dark:bg-blue-950/70 text-market-down border border-blue-200/80 dark:border-blue-900/70 tabular-nums shrink-0">▼ 売上減 ${escapeHtml(metricTxt)}${numStr}</span>`;
+        } else if (trend === 'flat') {
+          statusBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 tabular-nums shrink-0">→ 横ばい ${escapeHtml(metricTxt)}±0.0%</span>`;
+        } else {
+          statusBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10.5px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0">PDF確認</span>`;
+        }
+
+        const displayTitle = r.title || r.summary || r.name || '';
+        const detailTxt = r.detail || '';
+        const stockPct = Number(r.pct || 0);
+        const stockPctHtml = r.price
+          ? `<span class="text-[10.5px] font-bold tabular-nums ${stockPct > 0 ? 'text-market-up' : (stockPct < 0 ? 'text-market-down' : 'text-slate-400')}">株価 ${stockPct >= 0 ? '+' : ''}${stockPct.toFixed(2)}%</span>`
+          : '';
+
+        return `
+          <a href="${escapeHtml(r.url || '#')}" target="_blank" rel="noopener noreferrer"
+             class="block rounded-xl ${borderCls} bg-slate-50/40 dark:bg-slate-900/60 hover:bg-slate-50 dark:hover:bg-slate-800/70 p-3.5 transition space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                <span class="text-[11px] font-mono font-bold text-slate-400">${escapeHtml(r.code)}</span>
+                ${r.name && r.code !== '----' ? `<span class="text-xs sm:text-[13px] font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(r.name)}</span>` : ''}
+                ${r.marketCapLabel ? `<span class="text-[10.5px] text-slate-400 tabular-nums">${escapeHtml(r.marketCapLabel)}</span>` : ''}
+              </div>
+              <span class="text-[10px] text-slate-400 tabular-nums shrink-0">${escapeHtml(r.period || '')}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              ${statusBadge}
+              ${rawTxt ? `<span class="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${escapeHtml(rawTxt)}</span>` : ''}
+              ${stockPctHtml}
+            </div>
+
+            <div class="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-snug line-clamp-2">${escapeHtml(displayTitle)}</div>
+            ${detailTxt ? `<div class="text-[10.5px] text-slate-500 dark:text-slate-400 bg-white/80 dark:bg-slate-800/60 rounded-lg px-2.5 py-1.5 leading-relaxed tabular-nums line-clamp-2">${escapeHtml(detailTxt)}</div>` : ''}
+          </a>
+        `;
+      }).join('');
+    }
+
     function renderStockRow(s, showTurnover = false) {
       const pct = Number(s.pct || 0);
       const pctClass = pct > 0 ? 'text-market-up' : (pct < 0 ? 'text-market-down' : 'text-slate-500');
@@ -1067,11 +1379,11 @@
         : '';
       return `
         <a href="https://kabutan.jp/stock/?code=${encodeURIComponent(s.code)}" target="_blank" rel="noopener noreferrer"
-           class="flex items-center justify-between gap-2 py-2.5 px-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
+           class="flex items-center justify-between gap-2 py-2.5 px-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition group">
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-[11px] font-mono font-bold text-slate-400 w-10 shrink-0">${escapeHtml(s.code)}</span>
             <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 shrink-0">${escapeHtml(s.market || 'P')}</span>
-            <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(s.name)}</span>
+            <span class="text-xs sm:text-[13px] font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand dark:group-hover:text-blue-400 truncate transition">${escapeHtml(s.name)}</span>
             ${mcapBadge}
           </div>
           <div class="flex items-center gap-3 shrink-0 tabular-nums">
@@ -1139,17 +1451,19 @@
       if (navCnt) navCnt.textContent = tv.length;
       if (tvEl) {
         tvEl.innerHTML = tv.length
-          ? tv.map(s => `<div class="border-b border-slate-100 dark:border-slate-800/60">${renderStockRow(s, true)}</div>`).join('')
-          : '<p class="col-span-full py-8 text-center text-xs text-slate-400">条件に一致する銘柄がありません</p>';
+          ? tv.map(s => renderStockRow(s, true)).join('')
+          : '<p class="py-8 text-center text-xs text-slate-400">条件に一致する銘柄がありません</p>';
       }
     }
 
-    function renderActivistAndMonthly() {
+    function renderActivist() {
       const aEl = document.getElementById('activistList');
       const aCnt = document.getElementById('activistCountBadge');
+      const navAct = document.getElementById('navActivistCnt');
       const q = state.searchQuery.trim().toLowerCase();
       const activists = (MARKET_DATA.activistHoldings || []).filter(item => !q || String(item.title || '').toLowerCase().includes(q));
       if (aCnt) aCnt.textContent = `${activists.length}件`;
+      if (navAct) navAct.textContent = activists.length;
       if (aEl) {
         aEl.innerHTML = activists.length ? activists.map(item => `
           <a href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer"
@@ -1159,50 +1473,23 @@
           </a>
         `).join('') : '<p class="py-8 text-center text-xs text-slate-400">該当する大量保有報告はありません</p>';
       }
-
-      const mEl = document.getElementById('monthlyList');
-      const mCnt = document.getElementById('monthlyCountBadge');
-      const monthly = sortStockItems((MARKET_DATA.monthlyReports || []).filter(r =>
-        matchesStockFilters(r, { applyPct: false, extraText: r.summary || '' })
-      ));
-      if (mCnt) mCnt.textContent = `${monthly.length}件`;
-      const navAct = document.getElementById('navActivistCnt');
-      if (navAct) navAct.textContent = activists.length + monthly.length;
-
-      if (mEl) {
-        mEl.innerHTML = monthly.length ? monthly.map(r => {
-          const yoy = Number(r.yoyPct || 0);
-          const badge = yoy !== 0 ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums ${yoy >= 0 ? 'bg-red-50 dark:bg-red-950/50 text-market-up' : 'bg-blue-50 dark:bg-blue-950/50 text-market-down'}">${yoy >= 0 ? '+' : ''}${yoy.toFixed(1)}%</span>` : '';
-          return `
-            <a href="${escapeHtml(r.url || '#')}" target="_blank" rel="noopener noreferrer"
-               class="block py-2.5 px-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
-              <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                <span class="text-[11px] font-mono font-bold text-slate-400">${escapeHtml(r.code)}</span>
-                ${r.name && r.code !== '----' ? `<span class="text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(r.name)}</span>` : ''}
-                ${r.marketCapLabel ? `<span class="text-[10px] text-slate-400 tabular-nums">${escapeHtml(r.marketCapLabel)}</span>` : ''}
-                ${badge}
-                <span class="text-[10px] text-slate-400">${escapeHtml(r.period || '')}</span>
-              </div>
-              <div class="text-xs font-medium text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(r.summary || r.name)}</div>
-            </a>
-          `;
-        }).join('') : '<p class="py-8 text-center text-xs text-slate-400">条件に一致する月次発表はありません</p>';
-      }
     }
 
     function renderFilteredSections() {
       updateFilterControlsUI();
       renderNews();
       renderTopics();
+      renderMonthly();
       renderMovers();
       renderHighLow();
       renderTurnover();
-      renderActivistAndMonthly();
+      renderActivist();
     }
 
     function renderAll() {
       renderHeaderBase();
       renderIndices();
+      renderMomentumTop5();
       renderSentiment();
       renderSectors();
       renderFilteredSections();
@@ -1218,6 +1505,9 @@
       } catch (e) {}
     }
 
+    // =========================================================================
+    // 4. データ取得＆自動更新スケジューラ
+    // =========================================================================
     async function refreshMarketData({ silent = false, reason = 'manual' } = {}) {
       if (state.isFetching) return;
       state.isFetching = true;
@@ -1233,7 +1523,9 @@
         if (!candidates.includes(full)) candidates.push(full);
       };
       if (autoConfig.jsonUrl) addUrl(autoConfig.jsonUrl);
-      else if (location.protocol.startsWith('http')) addUrl('./daily-market.json');
+      else if (location.protocol.startsWith('http') && !location.hostname.includes('googleusercontent') && !location.hostname.includes('gemini')) {
+        addUrl('./daily-market.json');
+      }
       DEFAULT_REMOTE_JSON_URLS.forEach(addUrl);
 
       let ok = false;
@@ -1284,6 +1576,9 @@
       document.documentElement.classList.toggle('dark', saved === 'dark' || (!saved && preferDark));
     }
 
+    // =========================================================================
+    // 5. 初期化＆イベント登録
+    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
       try {
@@ -1310,6 +1605,7 @@
 
       renderAll();
 
+      // グローバルフィルターイベント
       mcapSel?.addEventListener('change', e => {
         state.minMcap = Number(e.target.value || 0);
         saveFilterState();
@@ -1342,25 +1638,52 @@
         renderFilteredSections();
       });
 
+      // 更新・テーマ・業種展開
       document.getElementById('refreshBtn')?.addEventListener('click', () => refreshMarketData({ silent: false, reason: 'manual' }));
+      document.getElementById('momentumRefreshBtn')?.addEventListener('click', () => refreshMarketData({ silent: false, reason: 'momentum-btn' }));
+      document.getElementById('sectorToggleBtn')?.addEventListener('click', () => {
+        state.sectorsExpanded = !state.sectorsExpanded;
+        renderSectors();
+      });
       document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
         try { localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light'); } catch (e) {}
       });
 
+      // ニュースカテゴリ切替
       document.querySelectorAll('.news-tab').forEach(btn => {
         btn.addEventListener('click', () => {
           state.newsFilter = btn.getAttribute('data-filter') || 'all';
           document.querySelectorAll('.news-tab').forEach(b => {
             const active = b === btn;
             b.className = active
-              ? 'news-tab px-2.5 py-1 rounded-md bg-[#1e5ba8] text-white transition'
-              : 'news-tab px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+              ? 'news-tab px-2.5 py-1 rounded-lg bg-brand text-white transition'
+              : 'news-tab px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
           });
           renderNews();
         });
       });
 
+      // 月次増減タブ切替
+      document.querySelectorAll('.monthly-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.monthlyTrendFilter = btn.getAttribute('data-trend') || 'all';
+          document.querySelectorAll('.monthly-tab').forEach(b => {
+            const active = b === btn;
+            const tr = b.getAttribute('data-trend');
+            if (active) {
+              const activeBg = tr === 'up' ? 'bg-red-600 text-white' : (tr === 'down' ? 'bg-blue-600 text-white' : 'bg-brand text-white');
+              b.className = `monthly-tab px-2.5 py-1 rounded-lg ${activeBg} transition`;
+            } else {
+              const txtCls = tr === 'up' ? 'text-market-up hover:bg-red-50 dark:hover:bg-red-950/40' : (tr === 'down' ? 'text-market-down hover:bg-blue-50 dark:hover:bg-blue-950/40' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800');
+              b.className = `monthly-tab px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 ${txtCls} transition`;
+            }
+          });
+          renderMonthly();
+        });
+      });
+
+      // 設定モーダル
       const modal = document.getElementById('settingsModal');
       document.getElementById('openSettingsBtn')?.addEventListener('click', () => {
         document.getElementById('autoEnabledChk').checked = !!autoConfig.enabled;
