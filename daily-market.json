@@ -1,8 +1,8 @@
 {
   "patchVersion": 50,
   "dateLabel": "2026年12月22日(火) の相場",
-  "updatedAt": "2026-12-22 16:00 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/22 16:00)",
+  "updatedAt": "2026-12-22 16:41 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/22 16:41)",
   "indices": [
     {
       "code": "0000",
@@ -58,7 +58,7 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.54",
+      "value": "161.55",
       "change": "-0.11",
       "pct": -0.07,
       "series": [
@@ -73,12 +73,13 @@
         161.66,
         161.64,
         161.62,
-        161.54
+        161.54,
+        161.55
       ]
     }
   ],
   "momentumTop5": {
-    "asOf": "16:00",
+    "asOf": "16:41",
     "totalScanned": 50,
     "clearedCount": 20,
     "items": [
@@ -260,8 +261,8 @@
       "highs": 41,
       "lows": 5,
       "diff": 36,
-      "prevHighs": 39,
-      "prevLows": 3,
+      "prevHighs": 41,
+      "prevLows": 5,
       "series": [
         26,
         -22,
@@ -355,15 +356,14 @@
       "decliners": 559
     },
     "marginBalance": {
-      "date": "2026-12-11",
-      "buyOku": 33702,
-      "sellOku": 3611,
-      "ratio": 7.91,
-      "prevRatio": 6.72,
-      "buyChgPct": 1.78,
-      "sellChgPct": -6.71,
+      "date": "2026-12-18",
+      "buyOku": 33530,
+      "sellOku": 3811,
+      "ratio": 6.73,
+      "prevRatio": 7.91,
+      "buyChgPct": -0.51,
+      "sellChgPct": 5.54,
       "series": [
-        37566.97,
         38548.35,
         39214.88,
         38134.68,
@@ -392,16 +392,16 @@
         33679.84,
         32643.24,
         33112.17,
-        33702.02
+        33702.02,
+        33529.7
       ]
     },
     "marginPL": {
-      "date": "2026-12-11",
-      "value": -17.65,
-      "change": -1.79,
+      "date": "2026-12-18",
+      "value": -13.92,
+      "change": 3.73,
       "status": "中立",
       "series": [
-        -1.38,
         -0.36,
         -0.68,
         -3.86,
@@ -430,7 +430,8 @@
         -22.88,
         -18.37,
         -15.86,
-        -17.65
+        -17.65,
+        -13.92
       ]
     },
     "nikkeiVI": {
@@ -482,14 +483,13 @@
       ]
     },
     "shortRatio": {
-      "date": "2026-12-21",
-      "value": 42.3,
-      "change": 1.8,
-      "reg": 34.2,
-      "noreg": 8.1,
+      "date": "2026-12-22",
+      "value": 42.9,
+      "change": 0.6,
+      "reg": 33.8,
+      "noreg": 9.1,
       "status": "高水準(40%以上)",
       "series": [
-        39.6,
         40.4,
         41.3,
         39.4,
@@ -528,7 +528,8 @@
         43.8,
         42.5,
         40.5,
-        42.3
+        42.3,
+        42.9
       ]
     },
     "perEps": {
@@ -3334,31 +3335,50 @@
   ],
   "news": [
     {
-      "time": "15:50",
+      "time": "16:43",
       "tags": [
         "日本株"
       ],
-      "title": "大引け概況-日経平均は4日ぶり反落　清水建設が大幅上昇 15:50 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/b6762103e78815bc65a4a4421c8774faef5d07a0",
+      "title": "〔香港外為〕ドル、午後3時現在161円56～60銭（22日） 16:43 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/56f8177fb554109bf3b06ef675f427b46aff5e4f",
       "source": "Yahoo"
     },
     {
-      "time": "15:47",
+      "time": "16:41",
       "tags": [
         "日本株"
       ],
-      "title": "日経平均は反落、半導体関連株が重しもTOPIXは上昇/相場概況 15:47 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/65bcb9f13776cfe57fe16be63a2070b52c45d3c2",
+      "title": "空売り集計（22日）42.8%に上昇　日経平均は4日ぶり反落 16:41 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/d608897f63cbf457412a492c9b58253024b0374c",
       "source": "Yahoo"
     },
     {
-      "time": "15:46",
+      "time": "16:40",
       "tags": [
         "日本株"
       ],
-      "title": "〔東京株式〕4日ぶり反落＝AI株中心に売り（22日）☆差替 15:46 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/7c42bea96bc5a929e9bb9215ff0cdc51533a5e46",
+      "title": "＜マ-ケット日報＞　2026年12月22日 16:40 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/00848a9fef218ba10f8d1432dc869d73f7bf058c",
       "source": "Yahoo"
+    },
+    {
+      "time": "15:49",
+      "tags": [
+        "日本株"
+      ],
+      "title": "東証大引け 日経平均は4日ぶり反落 半導体に売り 自動車は買い",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5jclZsanVjMjhKTGhQVXd4blRNbkZJTjRGTVp2RS0zcjlfV2Z1ZHhYblNpc1ZBbmRyZFhrSHIzaGtqczZ2OXFTVTJxNmRyYlJQTjI4akJQTnBYRElGRjNHSTR1azY5aE9PaGl0NQ?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "15:36",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "日経平均大引け 4日ぶり反落 425円安の6万1013円",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1jY1NwTEdWVHhJTElUQjRzcWZzY3oyOGc5S3I0bEt0aDN4cmFHUHZkTDVneVZNOEwxel9jSWhrMzZQUmRPSmpOM3FsMGZHRFp3VU90bXhwZGtuTkNjRHd6WEpsT2FxQ3FCZU8tNw?oc=5",
+      "source": "日経"
     },
     {
       "time": "15:30",
@@ -3402,7 +3422,7 @@
         "日本株",
         "マクロ"
       ],
-      "title": "日経平均午前50円高 底入れのサイン、年明けの上値に期待",
+      "title": "日経平均終値425円安 売り限定的、底入れサインで年明け上値期待",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9GTzlaR0pwRDNFcHJtNHdvU1dhRXVYaXd5MkdoT0tsWWh5LXYyUUVDZGtNOS04aGFtbWlWN0RVOTAwM01iT2c3WDZtamR4LVRKdEZUeWpRR3k1YWFjMS0zQ2wwX2l3Ymx2MzZPUw?oc=5",
       "source": "日経"
     },
@@ -3423,25 +3443,6 @@
       ],
       "title": "日経平均前引け 続伸 50円高の6万1489円",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JWjJlWmFsUmpaUUUxMWRLVnpocWIwMnhERzdwZUJwUUNlWXcwczg0OXJUMEdYMTN6YXozTzVwZUtaMUtmaUJ1UkNna3BUOC0wZ1NDTFBqYXppVjVUQTNQb2lwbFNEWlZGY0dDVw?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "11:24",
-      "tags": [
-        "日本株"
-      ],
-      "title": "東京エレクトロン株が一時3%安 半導体の輸出規制案が米下院で可決",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9aUFBIa2hzMFFPNldEbS1NVzEyek05YWxYUGFxWmFrUXZBOFJNUjdkSVRTTnRuTHlGcjNHUl9GcnVyQ0ktMV9pU2Q3c3lucUNxb3VROFRlS28zRjhYei1yTzdoanBuZHdkbDQ0Yg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "10:11",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "東証10時 日経平均は引き続き安い 韓国株安など重荷、一時300円安",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8tX2gtZTlGZ3MzQmxSTm4xQklvLTdRc0VlSUtVQnR5d1p1OGVXek9Eb05La1ktQ3RPcEpicnEwOTFTQzBMd3JmalB4UDdURGZRSXN4Z0VITUhzdjg0STk5dno3T1pUdEZBN2c3Rw?oc=5",
       "source": "日経"
     },
     {
@@ -4661,7 +4662,7 @@
     "OK Playwright地合い指標取得(v49): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 61,013.60 (-425.16 / -0.69%)",
     "OK YahooAPI[東証グロース250ETF]: 552.70 (-8.30 / -1.48%)",
-    "OK YahooAPI[ドル / 円]: 161.54 (-0.11 / -0.07%)",
+    "OK YahooAPI[ドル / 円]: 161.55 (-0.11 / -0.07%)",
     "OK ニュース統合(v49): 14件",
     "OK TDnet走査(3p): トピック=17社 / 月次=2件(増2/減0)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
@@ -4670,7 +4671,7 @@
     "OK ランキング[年初来安値]: 5件 (％取得済=0件)",
     "OK ランキング[売買代金]: 40件 (％取得済=39件)",
     "OK モメンタムTOP5: 対象50社 / クリア20件 / 1位=ペプチドリーム(79.3)",
-    "OK 前日比％全件補完(429対策済): 対象=32社 / 成功=32社"
+    "OK 前日比％全件補完(429対策済): 対象=33社 / 成功=33社"
   ],
   "breadth": {
     "advancers": 925,
