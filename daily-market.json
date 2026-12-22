@@ -1,8 +1,8 @@
 {
   "patchVersion": 50,
   "dateLabel": "2026年12月22日(火) の相場",
-  "updatedAt": "2026-12-22 17:02 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/22 17:02)",
+  "updatedAt": "2026-12-22 17:28 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/22 17:28)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.51",
-      "change": "-0.14",
-      "pct": -0.09,
+      "value": "161.46",
+      "change": "-0.20",
+      "pct": -0.12,
       "series": [
         161.7,
         161.76,
@@ -74,12 +74,12 @@
         161.64,
         161.62,
         161.54,
-        161.51
+        161.46
       ]
     }
   ],
   "momentumTop5": {
-    "asOf": "17:02",
+    "asOf": "17:28",
     "totalScanned": 50,
     "clearedCount": 20,
     "items": [
@@ -1954,8 +1954,8 @@
       "price": "98",
       "pct": -4.85,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 8212000000.0,
+      "marketCapLabel": "82億円"
     },
     {
       "code": "6387",
@@ -2918,8 +2918,8 @@
         "price": "98",
         "pct": -4.85,
         "turnoverOku": 0,
-        "marketCap": 0.0,
-        "marketCapLabel": ""
+        "marketCap": 8212000000.0,
+        "marketCapLabel": "82億円"
       },
       {
         "code": "7034",
@@ -2929,8 +2929,8 @@
         "price": "228",
         "pct": -1.72,
         "turnoverOku": 0,
-        "marketCap": 0.0,
-        "marketCapLabel": ""
+        "marketCap": 2555000000.0,
+        "marketCapLabel": "26億円"
       },
       {
         "code": "7962",
@@ -3389,40 +3389,31 @@
   ],
   "news": [
     {
-      "time": "16:47",
+      "time": "17:28",
       "tags": [
-        "日本株"
+        "マクロ"
       ],
-      "title": "半導体関連株売りと内需ディフェンシブへの買いが交錯【クロージング】 16:47 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/bdda632975f9cb01a1abe0a66b41ba1a0151885c",
+      "title": "東京為替:ドル・円は軟調、ドル売り・円買いで 17:28 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/27c960b2105c9bf1046bb0e37a5413e1d531daf0",
       "source": "Yahoo"
     },
     {
-      "time": "16:43",
+      "time": "17:16",
       "tags": [
         "日本株"
       ],
-      "title": "〔香港外為〕ドル、午後3時現在161円56～60銭（22日） 16:43 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/56f8177fb554109bf3b06ef675f427b46aff5e4f",
+      "title": "〔東京外為〕ドル、161円台半ば＝軟調な日経平均眺め下落（22日午後5時） 17:16 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/c850fec9987b43f1fbb56593f4f1f87fb442ac5d",
       "source": "Yahoo"
     },
     {
-      "time": "16:41",
+      "time": "17:04",
       "tags": [
-        "日本株"
+        "マクロ"
       ],
-      "title": "空売り集計（22日）42.8%に上昇　日経平均は4日ぶり反落 16:41 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/d608897f63cbf457412a492c9b58253024b0374c",
+      "title": "225ナイト・セッションは日中終値比170円安の60870円で開始/先物ＯＰ市場ウォッチ 17:04 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/2ed1827b200a4536bebc315ee465a48b5ddb8de7",
       "source": "Yahoo"
-    },
-    {
-      "time": "15:49",
-      "tags": [
-        "日本株"
-      ],
-      "title": "東証大引け 日経平均は4日ぶり反落 半導体に売り 自動車は買い",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5jclZsanVjMjhKTGhQVXd4blRNbkZJTjRGTVp2RS0zcjlfV2Z1ZHhYblNpc1ZBbmRyZFhrSHIzaGtqczZ2OXFTVTJxNmRyYlJQTjI4akJQTnBYRElGRjNHSTR1azY5aE9PaGl0NQ?oc=5",
-      "source": "日経"
     },
     {
       "time": "15:36",
@@ -3497,6 +3488,15 @@
       ],
       "title": "日経平均前引け 続伸 50円高の6万1489円",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JWjJlWmFsUmpaUUUxMWRLVnpocWIwMnhERzdwZUJwUUNlWXcwczg0OXJUMEdYMTN6YXozTzVwZUtaMUtmaUJ1UkNna3BUOC0wZ1NDTFBqYXppVjVUQTNQb2lwbFNEWlZGY0dDVw?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "11:24",
+      "tags": [
+        "日本株"
+      ],
+      "title": "東京エレクトロン株が一時3%安 半導体の輸出規制案が米下院で可決",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9aUFBIa2hzMFFPNldEbS1NVzEyek05YWxYUGFxWmFrUXZBOFJNUjdkSVRTTnRuTHlGcjNHUl9GcnVyQ0ktMV9pU2Q3c3lucUNxb3VROFRlS28zRjhYei1yTzdoanBuZHdkbDQ0Yg?oc=5",
       "source": "日経"
     },
     {
@@ -4716,7 +4716,7 @@
     "OK Playwright地合い指標取得(v49): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 61,013.60 (-425.16 / -0.69%)",
     "OK YahooAPI[東証グロース250ETF]: 552.70 (-8.30 / -1.48%)",
-    "OK YahooAPI[ドル / 円]: 161.51 (-0.14 / -0.09%)",
+    "OK YahooAPI[ドル / 円]: 161.46 (-0.20 / -0.12%)",
     "OK ニュース統合(v49): 14件",
     "OK TDnet走査(3p): トピック=20社 / 月次=2件(増2/減0)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
