@@ -1,8 +1,8 @@
 {
   "patchVersion": 50,
   "dateLabel": "2026年12月22日(火) の相場",
-  "updatedAt": "2026-12-22 17:28 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/22 17:28)",
+  "updatedAt": "2026-12-22 18:57 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/22 18:57)",
   "indices": [
     {
       "code": "0000",
@@ -58,28 +58,28 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.46",
-      "change": "-0.20",
-      "pct": -0.12,
+      "value": "161.52",
+      "change": "-0.13",
+      "pct": -0.08,
       "series": [
         161.7,
-        161.76,
-        161.71,
+        161.67,
         161.7,
-        161.74,
-        161.74,
+        161.71,
         161.73,
-        161.73,
-        161.66,
+        161.69,
         161.64,
         161.62,
-        161.54,
-        161.46
+        161.56,
+        161.57,
+        161.55,
+        161.45,
+        161.52
       ]
     }
   ],
   "momentumTop5": {
-    "asOf": "17:28",
+    "asOf": "18:57",
     "totalScanned": 50,
     "clearedCount": 20,
     "items": [
@@ -304,11 +304,11 @@
     },
     "touraku": {
       "date": "2026-12-22",
-      "r6": 125.82,
-      "change": -24.03,
-      "r25": 103.23,
-      "r15": 122.29,
-      "r10": 127.09,
+      "r6": 125.79,
+      "change": -24.06,
+      "r25": 103.22,
+      "r15": 122.28,
+      "r10": 127.07,
       "status": "値上がり優勢",
       "series": [
         79.34,
@@ -350,7 +350,7 @@
         104.06,
         98.31,
         149.85,
-        125.82
+        125.79
       ],
       "advancers": 925,
       "decliners": 559
@@ -533,14 +533,13 @@
       ]
     },
     "perEps": {
-      "date": "2026-12-21",
-      "per": 15.45,
-      "eps": 3977,
-      "pbr": 1.79,
+      "date": "2026-12-22",
+      "per": 15.5,
+      "eps": 3936,
+      "pbr": 1.8,
       "divYield": 1.97,
-      "earningsYield": 6.47,
+      "earningsYield": 6.45,
       "series": [
-        16.65,
         16.65,
         16.75,
         16.77,
@@ -579,7 +578,8 @@
         14.73,
         15.03,
         15.17,
-        15.45
+        15.45,
+        15.5
       ]
     },
     "ntRatio": {
@@ -3389,31 +3389,49 @@
   ],
   "news": [
     {
-      "time": "17:28",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "東京為替:ドル・円は軟調、ドル売り・円買いで 17:28 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/27c960b2105c9bf1046bb0e37a5413e1d531daf0",
-      "source": "Yahoo"
-    },
-    {
-      "time": "17:16",
+      "time": "18:31",
       "tags": [
         "日本株"
       ],
-      "title": "〔東京外為〕ドル、161円台半ば＝軟調な日経平均眺め下落（22日午後5時） 17:16 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/c850fec9987b43f1fbb56593f4f1f87fb442ac5d",
-      "source": "Yahoo"
+      "title": "東京株式（後場寄り付き）＝日経平均株価は前場終値比でもみ合い",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TU1BuTTRBcm1CZUlhdTFRRjRUWlYwMjJMN0NSaWtRd3NiQXJqcVRQdnNPSV9qaF91ZUJkT25Eb1A0b3ZUYmROaHlSXzl5Q0dSQmc?oc=5",
+      "source": "株探"
     },
     {
-      "time": "17:04",
+      "time": "18:17",
       "tags": [
         "マクロ"
       ],
-      "title": "225ナイト・セッションは日中終値比170円安の60870円で開始/先物ＯＰ市場ウォッチ 17:04 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/2ed1827b200a4536bebc315ee465a48b5ddb8de7",
+      "title": "欧州為替:ドル・円は軟調、ドル売り基調で 18:17 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/caf8a8319e013fa843a1adcbfbfe0882a730a6b0",
       "source": "Yahoo"
+    },
+    {
+      "time": "18:16",
+      "tags": [
+        "日本株"
+      ],
+      "title": "【↓】日経平均 大引け｜ 4日ぶり反落、AI関連株の一角が売られる (12月22日) 18:16 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/59a3ebf0f58f8b28c7e9f8dc8bd1616f84a35970",
+      "source": "Yahoo"
+    },
+    {
+      "time": "18:04",
+      "tags": [
+        "日本株"
+      ],
+      "title": "〔ソウル株式〕2%超下落＝米半導体規制強化法案可決で（22日） 18:04 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/71fdd2b0fd1518264fef7735e895c298de6d6520",
+      "source": "Yahoo"
+    },
+    {
+      "time": "16:30",
+      "tags": [
+        "日本株"
+      ],
+      "title": "10月の世界半導体販売、2.5倍の29兆円 AI需要で36カ月連続プラス",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE16OWlzYktibjBtTjdwTGtFTnpPMjlYS0NZTkltZFlUVFFYS1dneXA0M3NrMktiNGNKdi1Yc21CaXZuT2xDdXZJcE9mdjFZcHVxaC1NOC1JbUN0TnRxcFdCUkM5Tkkzc1F1dGtKdg?oc=5",
+      "source": "日経"
     },
     {
       "time": "15:36",
@@ -3435,15 +3453,6 @@
       "source": "株探"
     },
     {
-      "time": "14:13",
-      "tags": [
-        "日本株"
-      ],
-      "title": "東証14時 日経平均は引き続き安い 先物主導、400円超安からは下げ渋る",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5OWkcwX3BUTG5fa01DWEpkYTNJNmtWWndSTmdzdEhTR0ZUOWtMTWVDeW1pYU1LeUVfZy1EVXJpX3FaZWwtZ2MyekZDZWxXb1g1ejNJV1lBMERkT0pqWFdpQlJNZFIyLUprMTAtRA?oc=5",
-      "source": "日経"
-    },
-    {
       "time": "12:56",
       "tags": [
         "日本株"
@@ -3451,15 +3460,6 @@
       "title": "東証後場寄り 日経平均は再び下げる アドテストは下げ幅拡大",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9NTkRlVHVXYXVsWVJiaFNoS0NCNXplNUt0YTFfaVV1dDYxeHpkY3NmX1k4SVl1cllQczJicFN0cXdiVWJtWGQxcVdrWUVTRm1LLXBJN1VzU29tTnoxcUdNaUoxcXdaSVVUc0pwag?oc=5",
       "source": "日経"
-    },
-    {
-      "time": "12:32",
-      "tags": [
-        "日本株"
-      ],
-      "title": "東京株式（後場寄り付き）＝日経平均株価は前場終値比でもみ合い",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TU1BuTTRBcm1CZUlhdTFRRjRUWlYwMjJMN0NSaWtRd3NiQXJqcVRQdnNPSV9qaF91ZUJkT25Eb1A0b3ZUYmROaHlSXzl5Q0dSQmc?oc=5",
-      "source": "株探"
     },
     {
       "time": "11:59",
@@ -4716,7 +4716,7 @@
     "OK Playwright地合い指標取得(v49): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 61,013.60 (-425.16 / -0.69%)",
     "OK YahooAPI[東証グロース250ETF]: 552.70 (-8.30 / -1.48%)",
-    "OK YahooAPI[ドル / 円]: 161.46 (-0.20 / -0.12%)",
+    "OK YahooAPI[ドル / 円]: 161.52 (-0.13 / -0.08%)",
     "OK ニュース統合(v49): 14件",
     "OK TDnet走査(3p): トピック=20社 / 月次=2件(増2/減0)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
