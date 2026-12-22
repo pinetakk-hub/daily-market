@@ -1,16 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v49)
-- 前日比％が +0.00% になる不具合を根本修正：
-  1) Yahoo!ファイナンス日本のHTMLテーブルから直接前日比％を抽出＆__PRELOADED_STATE__と照合マージ
-  2) 429レート制限対策（並列数制御＋ウェイト＋query1/query2切替＋バックオフ＋Yahoo日本個別フォールバック）
-- モメンタムスコア TOP5 を新設：
-  ・対象：個別銘柄のみ（ETF・REIT等は除外）最大50銘柄
-  ・必須条件：本日の売買代金 > 直近5日平均（売買代金の増加）
-  ・スコア：増加幅40% + 継続性25% + 株価モメンタム35%
-  ・条件クリアが5件未満の場合はスコア上位で補完（参考フラグ付与）
-- 東証33業種(gyoushu.php)・地合い全10指標・投資部門別売買・月次統合（売上増減判定）・相場ニュース
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v50)
+- 東証33業種 騰落率：gyoushu.php（Playwright）＋ 株探 業種別ランキング(kabutan.jp/warning/?mode=9_1) の2重取得で欠損を完全防止
+- 前日比％が +0.00% になる不具合を根本修正（HTML直接抽出＋429対策済みの1か月日足API全件補完）
+- モメンタムスコア TOP5 を算出（個別銘柄のみ・売買代金増加必須・増加幅40%+継続性25%+株価モメンタム35%）
+- 地合い全10指標・投資部門別売買・月次統合（売上増減判定）・相場ニュース
 """
 
 import io
@@ -703,6 +698,40 @@ def parse_gyoushu_html(html: str):
     result = [{"name": k, "pct": v} for k, v in merged.items()]
     result.sort(key=lambda x: x["pct"], reverse=True)
     return result
+
+
+def fetch_kabutan_sectors():
+    """株探の東証【業種別】騰落ランキング(HTML)から全33業種の騰落率を直接取得（JS不要の確実なバックアップ）"""
+    url = "https://kabutan.jp/warning/?mode=9_1"
+    found = {}
+    pct_re = re.compile(r"([+-]?\d+(?:\.\d+)?)\s*%")
+    try:
+        html = safe_get(url, sleep_sec=0.25, timeout=12, retries=1).text
+        soup = BeautifulSoup(html, "html.parser")
+        for tr in soup.select("table tr"):
+            cols = [normalize_symbols(c.get_text(" ", strip=True)) for c in tr.select("th, td")]
+            if len(cols) < 5:
+                continue
+            canonical = match_sector_canonical(cols[0], exact=True)
+            if not canonical:
+                continue
+            # 「前日比%」列（末尾の利回り%と混同しないよう、最初に出現する符号付きまたは最初の%列を採用）
+            for c in cols[1:]:
+                if "%" not in c:
+                    continue
+                m = pct_re.search(c)
+                if m:
+                    val = float(m.group(1))
+                    if -25.0 <= val <= 25.0:
+                        found[canonical] = round(val, 2)
+                        break
+        result = [{"name": k, "pct": v} for k, v in found.items()]
+        result.sort(key=lambda x: x["pct"], reverse=True)
+        log_diag(f"OK 東証33業種(株探バックアップ): {len(result)}業種")
+        return result
+    except Exception as e:
+        log_diag(f"WARN 東証33業種(株探バックアップ) 失敗: {e}")
+        return []
 
 
 # --- 時価総額ランキング一括取得 ---
@@ -2411,12 +2440,18 @@ def main():
     yahoo_news, yahoo_sectors, breadth, yahoo_monthly = fetch_yahoo_jp_news_and_sectors()
     multi_news = fetch_multi_source_news(yahoo_news)
 
-    if len(sectors_pw) >= 15:
+    if len(sectors_pw) >= 25:
         sectors = sectors_pw
-    elif len(yahoo_sectors) >= 15:
-        sectors = yahoo_sectors
     else:
-        sectors = prev.get("sectors", [])
+        kabutan_sectors = fetch_kabutan_sectors()
+        if len(kabutan_sectors) >= 25:
+            sectors = kabutan_sectors
+        elif len(sectors_pw) >= 15:
+            sectors = sectors_pw
+        elif len(yahoo_sectors) >= 15:
+            sectors = yahoo_sectors
+        else:
+            sectors = prev.get("sectors", [])
 
     if not breadth and prev.get("breadth"):
         breadth = prev["breadth"]
@@ -2464,7 +2499,7 @@ def main():
     }
 
     payload = {
-        "patchVersion": 49,
+        "patchVersion": 50,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -2488,7 +2523,8 @@ def main():
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
-        f"Saved {out_path} ({payload['updatedAt']}) v49 "
+        f"Saved {out_path} ({payload['updatedAt']}) v50 "
+        f"sectors={len(sectors)} "
         f"momentum_cleared={momentum_top5.get('clearedCount', 0)} "
         f"gainers_pct_ok={sum(1 for x in gainers if x.get('pct', 0) != 0)}/{len(gainers)}"
     )
