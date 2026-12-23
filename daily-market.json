@@ -1,8 +1,8 @@
 {
   "patchVersion": 50,
   "dateLabel": "2026年12月23日(水) の相場",
-  "updatedAt": "2026-12-23 16:42 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/23 16:42)",
+  "updatedAt": "2026-12-23 17:02 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/23 17:02)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.73",
-      "change": "+0.14",
-      "pct": 0.08,
+      "value": "161.76",
+      "change": "+0.17",
+      "pct": 0.1,
       "series": [
         161.54,
         161.57,
@@ -74,12 +74,12 @@
         161.63,
         161.64,
         161.68,
-        161.73
+        161.76
       ]
     }
   ],
   "momentumTop5": {
-    "asOf": "16:42",
+    "asOf": "17:02",
     "totalScanned": 50,
     "clearedCount": 12,
     "items": [
@@ -982,9 +982,9 @@
       "metricLabel": "前年比",
       "trend": "up",
       "url": "https://www.release.tdnet.info/inbs/140120261223501197.pdf",
-      "marketCap": 5723000000.0,
-      "marketCapLabel": "57億円",
-      "pct": -2.91
+      "pct": -2.91,
+      "marketCap": 0.0,
+      "marketCapLabel": ""
     }
   ],
   "topGainers": [
@@ -2983,30 +2983,30 @@
   ],
   "news": [
     {
+      "time": "16:45",
+      "tags": [
+        "マクロ"
+      ],
+      "title": "12月の日米金融政策を総括。来年のドル円シナリオは？ 16:45 トウシル",
+      "url": "https://finance.yahoo.co.jp/news/detail/e4e1bb69e65ed2d7e6804213b4ea55b92c29b5ac",
+      "source": "Yahoo"
+    },
+    {
+      "time": "16:44",
+      "tags": [
+        "日本株"
+      ],
+      "title": "東証グロ-ス指数は大幅に3日ぶり反落、AI不安で売り先行するが午後は下げ渋り/グロース市況 16:44 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/c09d8d9c9adf631f4b6ee9dc7448a342ecde3be7",
+      "source": "Yahoo"
+    },
+    {
       "time": "16:44",
       "tags": [
         "日本株"
       ],
       "title": "空売り集計（23日）44.2%に上昇　日経平均は続落 16:44 トレーダーズ・ウェブ",
       "url": "https://finance.yahoo.co.jp/news/detail/ad21d34283edd98f98a582ac2d68d31da6b89ab1",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:40",
-      "tags": [
-        "米国株"
-      ],
-      "title": "〔ソウル株式〕反発＝トランプ氏発言が支援（23日） 16:40 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/1c22e8b656846d8ab00163d30929c8d2fb1f4af4",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:40",
-      "tags": [
-        "日本株"
-      ],
-      "title": "AI・半導体関連株への売りが継続し61000円割れ【クロージング】 16:40 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/ef16c144a1d80c0edd432d76938ce7ac81dadf1f",
       "source": "Yahoo"
     },
     {
@@ -3018,6 +3018,16 @@
       "title": "東証大引け 日経平均は続落 816円安、米輸出規制で中国の報復警戒",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9aV0lELXlsWldhazBfMFVmNUZsOHFTbWEzcEUxVnVNaFg3dVJmZHg5bktUZG9kaThneWE1TWJsdmZGT3dXcUNXR1I2akFJQ09sUVVrd1NsaG16dkVVVXZNd2xaaWR0bTFIVFl2Rw?oc=5",
       "source": "日経"
+    },
+    {
+      "time": "15:32",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "日経平均23日大引け＝続落、816円安の6万196円",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5qZm1rel9NS0ZzbGlZeV84Zi1zOUNRTkJIWmxlaDBxVGhaN1hiUTR1YWkyLVNFVWc1c3B0Y3VVc0pxV3hLS2FWOE5VSUZHSHo4NFJuS1gzNjFHMmp5a08xOQ?oc=5",
+      "source": "株探"
     },
     {
       "time": "14:57",
@@ -3075,15 +3085,6 @@
       "title": "日経平均終値816円安 米国の半導体輸出規制を懸念",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1xcTAwQjl1SkFOcHIwcWVVZDhVbzZaRTBqeE9vTkxvdVlQYTVsVDFPZTJUZm5jRkpsc0NnY05CcGlaYUFxUFN2TnE3N19qM0hZbU5CQXlKemZYUTU3YkhLazVvSGN6YXZuT0xzaw?oc=5",
       "source": "日経"
-    },
-    {
-      "time": "08:14",
-      "tags": [
-        "日本株"
-      ],
-      "title": "伊藤智洋が読む「日経平均株価・短期シナリオ」 (12月23日記）（訂正）",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE16SzdLVkItMFJyZC1qc2dGTXNXR1UtVkdZRjNJeTNzbUNKU1RfUTNIUnZPRXdtdUNOTHE0YXVGSEZwMEhUdXBEN0paQTNEQjFZekVNMkNoRERLTm1PekQ0RA?oc=5",
-      "source": "株探"
     },
     {
       "time": "12/22 18:16",
@@ -4344,7 +4345,7 @@
     "OK Playwright地合い指標取得(v49): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 60,196.63 (-816.97 / -1.34%)",
     "OK YahooAPI[東証グロース250ETF]: 548.30 (-4.40 / -0.80%)",
-    "OK YahooAPI[ドル / 円]: 161.73 (+0.14 / +0.08%)",
+    "OK YahooAPI[ドル / 円]: 161.76 (+0.17 / +0.10%)",
     "OK ニュース統合(v49): 14件",
     "OK TDnet走査(3p): トピック=9社 / 月次=1件(増1/減0)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
