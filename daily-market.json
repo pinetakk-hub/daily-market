@@ -1,8 +1,8 @@
 {
-  "patchVersion": 50,
+  "patchVersion": 52,
   "dateLabel": "2026年12月23日(水) の相場",
-  "updatedAt": "2026-12-23 17:02 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/23 17:02)",
+  "updatedAt": "2026-12-23 17:23 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/23 17:23)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.76",
-      "change": "+0.17",
-      "pct": 0.1,
+      "value": "161.71",
+      "change": "+0.12",
+      "pct": 0.07,
       "series": [
         161.54,
         161.57,
@@ -74,87 +74,87 @@
         161.63,
         161.64,
         161.68,
-        161.76
+        161.71
       ]
     }
   ],
   "momentumTop5": {
-    "asOf": "17:02",
+    "asOf": "17:23",
     "totalScanned": 50,
-    "clearedCount": 12,
+    "clearedCount": 6,
     "items": [
       {
-        "code": "2395",
-        "name": "新日本科学",
+        "code": "6324",
+        "name": "ハーモニック・ドライブ・システムズ",
         "market": "P",
-        "marketCap": 52041000000.0,
-        "marketCapLabel": "520億円",
-        "price": "1,384.0",
-        "pct": 13.72,
-        "pct5d": 22.05,
-        "turnoverOku": 31,
-        "turnoverRatio": 11.93,
-        "score": 97.0,
+        "marketCap": 613048000000.0,
+        "marketCapLabel": "6,130億円",
+        "price": "6,365",
+        "pct": 0.6,
+        "pct5d": 17.59,
+        "turnoverOku": 445,
+        "turnoverRatio": 1.16,
+        "score": 51.1,
         "cleared": true,
         "rank": 1
       },
       {
-        "code": "3496",
-        "name": "アズーム",
+        "code": "6506",
+        "name": "安川電機",
         "market": "P",
-        "marketCap": 48232000000.0,
-        "marketCapLabel": "482億円",
-        "price": "4,105.0",
-        "pct": 7.32,
-        "pct5d": 11.1,
-        "turnoverOku": 12,
-        "turnoverRatio": 5.5,
-        "score": 82.2,
+        "marketCap": 1164371000000.0,
+        "marketCapLabel": "1.16兆円",
+        "price": "4,366",
+        "pct": -0.64,
+        "pct5d": 13.67,
+        "turnoverOku": 265,
+        "turnoverRatio": 1.1,
+        "score": 45.6,
         "cleared": true,
         "rank": 2
       },
       {
-        "code": "1518",
-        "name": "三井松島ホールディングス",
+        "code": "7203",
+        "name": "トヨタ自動車",
         "market": "P",
-        "marketCap": 163174000000.0,
-        "marketCapLabel": "1,632億円",
-        "price": "2,498.0",
-        "pct": 6.16,
-        "pct5d": 11.37,
-        "turnoverOku": 30,
-        "turnoverRatio": 6.78,
-        "score": 81.8,
+        "marketCap": 52468980000000.0,
+        "marketCapLabel": "52.5兆円",
+        "price": "3,595",
+        "pct": 0.62,
+        "pct5d": 8.32,
+        "turnoverOku": 806,
+        "turnoverRatio": 1.1,
+        "score": 40.5,
         "cleared": true,
         "rank": 3
       },
       {
-        "code": "4480",
-        "name": "メドレー",
+        "code": "4543",
+        "name": "テルモ",
         "market": "P",
-        "marketCap": 64190000000.0,
-        "marketCapLabel": "642億円",
-        "price": "2,184.0",
-        "pct": 8.55,
-        "pct5d": 7.32,
-        "turnoverOku": 23,
-        "turnoverRatio": 4.92,
-        "score": 80.1,
+        "marketCap": 4016018000000.0,
+        "marketCapLabel": "4.02兆円",
+        "price": "2,712.5",
+        "pct": 2.79,
+        "pct5d": 6.6,
+        "turnoverOku": 176,
+        "turnoverRatio": 1.14,
+        "score": 38.3,
         "cleared": true,
         "rank": 4
       },
       {
-        "code": "8103",
-        "name": "明和産業",
+        "code": "5401",
+        "name": "日本製鉄",
         "market": "P",
-        "marketCap": 34535000000.0,
-        "marketCapLabel": "345億円",
-        "price": "994.0",
-        "pct": 4.19,
-        "pct5d": 7.69,
-        "turnoverOku": 84,
-        "turnoverRatio": 5.08,
-        "score": 68.5,
+        "marketCap": 3733601000000.0,
+        "marketCapLabel": "3.73兆円",
+        "price": "694.8",
+        "pct": -0.03,
+        "pct5d": 3.66,
+        "turnoverOku": 202,
+        "turnoverRatio": 1.12,
+        "score": 37.3,
         "cleared": true,
         "rank": 5
       }
@@ -752,14 +752,33 @@
   ],
   "topics": {
     "minMcapLabel": "時価総額1,000億円以上",
-    "totalCount": 9,
+    "totalCount": 10,
     "categories": [
       {
         "id": "buyback",
         "label": "自社株買い",
         "sub": "取得決定・ToSTNeT・消却",
-        "count": 4,
+        "count": 5,
         "companies": [
+          {
+            "code": "4704",
+            "name": "トレンド",
+            "market": "P",
+            "marketCap": 1129749000000.0,
+            "marketCapLabel": "1.13兆円",
+            "price": "8,018.0",
+            "pct": -1.05,
+            "disclosures": [
+              {
+                "time": "今日 17:15",
+                "tag": "取得状況",
+                "badgeType": "開示",
+                "title": "自己株式の取得状況及び取得終了に関するお知らせ (会社法第459条第1項第1号の規定による定款の定めに基づく自己株式の取得)",
+                "detail": "3. 株式の取得価額の総額 1,961,900,700円 / (2)取得しうる株式の総数 917,600株（上限）",
+                "url": "https://www.release.tdnet.info/inbs/140120261222500411.pdf"
+              }
+            ]
+          },
           {
             "code": "3092",
             "name": "ＺＯＺＯ",
@@ -772,6 +791,7 @@
               {
                 "time": "今日 15:30",
                 "tag": "取得状況",
+                "badgeType": "開示",
                 "title": "自己株式の取得状況及び取得終了に関するお知らせ",
                 "detail": "3.株式の取得価額の総額 3,945,864,050 円 / （2） 取得し得る株式の総数 43,000,000 株（上限）",
                 "url": "https://www.release.tdnet.info/inbs/140120261209594063.pdf"
@@ -779,6 +799,7 @@
               {
                 "time": "今日 15:30",
                 "tag": "消却",
+                "badgeType": "開示",
                 "title": "自己株式の消却株式数の確定に関するお知らせ",
                 "detail": "1.消却する株式の種類 当社普通株式 / 2.消却する株式の総数 26,198,000 株（消却前の発行済株式総数に対する割合 2.94%）",
                 "url": "https://www.release.tdnet.info/inbs/140120261209594064.pdf"
@@ -797,6 +818,7 @@
               {
                 "time": "今日 16:00",
                 "tag": "取得決定",
+                "badgeType": "開示",
                 "title": "自己株式の取得に係る事項の決定に関するお知らせ",
                 "detail": "（2）取得する株式の総数 1,100,000株（上限） / （発行済株式総数（自己株式を除く）に対する割合 3.24%）",
                 "url": "https://www.release.tdnet.info/inbs/140120261223501607.pdf"
@@ -815,8 +837,9 @@
               {
                 "time": "今日 15:30",
                 "tag": "取得状況",
+                "badgeType": "開示",
                 "title": "自己株式の取得状況および取得終了に関するお知らせ",
-                "detail": "（3） 取得価額 1,901,665,700 円 / （2） 取 得 し 得 る 株 式 の 総 数 1,300,000 株（上限）",
+                "detail": "（2） 取 得 し 得 る 株 式 の 総 数 1,300,000 株（上限） / （発行済株式総数（自己株式を除く）に対する割合0.69%）",
                 "url": "https://www.release.tdnet.info/inbs/140120261223501493.pdf"
               }
             ]
@@ -833,6 +856,7 @@
               {
                 "time": "今日 11:00",
                 "tag": "取得状況",
+                "badgeType": "開示",
                 "title": "自己株式立会外買付取引（ToSTNeT-3）による自己株式の取得結果及び取得終了に関するお知らせ",
                 "detail": "（3）株式の取得価額の総額 7,760,778,000円 / (2) 取得し得る株式の総数 3,800,000株（上限）",
                 "url": "https://www.release.tdnet.info/inbs/140120261222500502.pdf"
@@ -860,6 +884,7 @@
               {
                 "time": "今日 15:31",
                 "tag": "大量保有",
+                "badgeType": "開示",
                 "title": "主要株主の異動に関するお知らせ",
                 "detail": "異動前 89,909 個 （8,990,911 株） 9.96% 第 3 位 / 異動後 90,227 個 （9,022,711 株） 10.00% 第 3 位",
                 "url": "https://www.release.tdnet.info/inbs/140120261223501548.pdf"
@@ -887,8 +912,9 @@
               {
                 "time": "今日 15:30",
                 "tag": "M&A",
+                "badgeType": "開示",
                 "title": "当社連結子会社の吸収合併に関するお知らせ",
-                "detail": "また、本合併は、当社 100%出資の連結子会社を対象とする吸収合併であるため、開示事 / なる利用者の拡大及び利便性の向上を進めていくことを目的として、当社 100%出資の",
+                "detail": "また、本合併は、当社 100%出資の連結子会社を対象とする吸収合併であるため、開示事 / 当社は、2024 年 12 月に同社の全株式を取得し、完全子会社化して以降、『マネーフ",
                 "url": "https://www.release.tdnet.info/inbs/140120261223501497.pdf"
               }
             ]
@@ -905,8 +931,9 @@
               {
                 "time": "今日 11:30",
                 "tag": "M&A",
+                "badgeType": "開示",
                 "title": "NSC Sicherheitstechnik GmbH（ドイツ）の持分取得（子会社化）に関するお知らせ",
-                "detail": "当期純利益 1,843千ユーロ 1,194千ユーロ 909千ユーロ / （1）異動前の所有持分 0%（議決権所有割合:0%）",
+                "detail": "売上高 26,673千ユーロ 26,164千ユーロ 28,283千ユーロ / （1）異動前の所有持分 0%（議決権所有割合:0%）",
                 "url": "https://www.release.tdnet.info/inbs/140120261221500004.pdf"
               }
             ]
@@ -932,6 +959,7 @@
               {
                 "time": "今日 15:30",
                 "tag": "優待",
+                "badgeType": "開示",
                 "title": "「株主優待制度」の拡充に関するお知らせ",
                 "detail": "",
                 "url": "https://www.release.tdnet.info/inbs/140120261222500994.pdf"
@@ -950,6 +978,7 @@
               {
                 "time": "今日 14:00",
                 "tag": "優待",
+                "badgeType": "開示",
                 "title": "株主優待制度の変更に関するお知らせ",
                 "detail": "",
                 "url": "https://www.release.tdnet.info/inbs/140120261223501246.pdf"
@@ -982,9 +1011,9 @@
       "metricLabel": "前年比",
       "trend": "up",
       "url": "https://www.release.tdnet.info/inbs/140120261223501197.pdf",
-      "pct": -2.91,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 5723000000.0,
+      "marketCapLabel": "57億円",
+      "pct": -2.91
     }
   ],
   "topGainers": [
@@ -997,7 +1026,8 @@
       "pct": 13.72,
       "turnoverOku": 0,
       "marketCap": 52041000000.0,
-      "marketCapLabel": "520億円"
+      "marketCapLabel": "520億円",
+      "reasons": []
     },
     {
       "code": "4480",
@@ -1008,7 +1038,8 @@
       "pct": 8.55,
       "turnoverOku": 0,
       "marketCap": 64190000000.0,
-      "marketCapLabel": "642億円"
+      "marketCapLabel": "642億円",
+      "reasons": []
     },
     {
       "code": "3496",
@@ -1019,7 +1050,8 @@
       "pct": 7.32,
       "turnoverOku": 0,
       "marketCap": 48232000000.0,
-      "marketCapLabel": "482億円"
+      "marketCapLabel": "482億円",
+      "reasons": []
     },
     {
       "code": "7071",
@@ -1030,7 +1062,8 @@
       "pct": 6.32,
       "turnoverOku": 0,
       "marketCap": 23351000000.0,
-      "marketCapLabel": "234億円"
+      "marketCapLabel": "234億円",
+      "reasons": []
     },
     {
       "code": "1518",
@@ -1041,7 +1074,8 @@
       "pct": 6.16,
       "turnoverOku": 0,
       "marketCap": 163174000000.0,
-      "marketCapLabel": "1,632億円"
+      "marketCapLabel": "1,632億円",
+      "reasons": []
     },
     {
       "code": "3903",
@@ -1052,7 +1086,8 @@
       "pct": 5.41,
       "turnoverOku": 0,
       "marketCap": 6306000000.0,
-      "marketCapLabel": "63億円"
+      "marketCapLabel": "63億円",
+      "reasons": []
     },
     {
       "code": "8103",
@@ -1063,7 +1098,8 @@
       "pct": 4.19,
       "turnoverOku": 0,
       "marketCap": 34535000000.0,
-      "marketCapLabel": "345億円"
+      "marketCapLabel": "345億円",
+      "reasons": []
     },
     {
       "code": "8237",
@@ -1074,7 +1110,8 @@
       "pct": 4.17,
       "turnoverOku": 0,
       "marketCap": 186247000000.0,
-      "marketCapLabel": "1,862億円"
+      "marketCapLabel": "1,862億円",
+      "reasons": []
     },
     {
       "code": "3656",
@@ -1085,7 +1122,8 @@
       "pct": 4.08,
       "turnoverOku": 0,
       "marketCap": 8547000000.0,
-      "marketCapLabel": "85億円"
+      "marketCapLabel": "85億円",
+      "reasons": []
     },
     {
       "code": "6745",
@@ -1096,7 +1134,15 @@
       "pct": 3.95,
       "turnoverOku": 0,
       "marketCap": 189446000000.0,
-      "marketCapLabel": "1,894億円"
+      "marketCapLabel": "1,894億円",
+      "reasons": [
+        {
+          "kind": "開示",
+          "time": "今日 11:30",
+          "title": "NSC Sicherheitstechnik GmbH（ドイツ）の持分取得（子会社化）に関するお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261221500004.pdf"
+        }
+      ]
     },
     {
       "code": "3788",
@@ -1107,7 +1153,8 @@
       "pct": 3.91,
       "turnoverOku": 0,
       "marketCap": 29420000000.0,
-      "marketCapLabel": "294億円"
+      "marketCapLabel": "294億円",
+      "reasons": []
     },
     {
       "code": "4968",
@@ -1118,7 +1165,8 @@
       "pct": 3.85,
       "turnoverOku": 0,
       "marketCap": 45766000000.0,
-      "marketCapLabel": "458億円"
+      "marketCapLabel": "458億円",
+      "reasons": []
     },
     {
       "code": "8729",
@@ -1129,7 +1177,8 @@
       "pct": 3.6,
       "turnoverOku": 0,
       "marketCap": 1014200000000.0,
-      "marketCapLabel": "1.01兆円"
+      "marketCapLabel": "1.01兆円",
+      "reasons": []
     },
     {
       "code": "4887",
@@ -1140,7 +1189,8 @@
       "pct": 3.58,
       "turnoverOku": 0,
       "marketCap": 187643000000.0,
-      "marketCapLabel": "1,876億円"
+      "marketCapLabel": "1,876億円",
+      "reasons": []
     },
     {
       "code": "6617",
@@ -1151,7 +1201,8 @@
       "pct": 3.51,
       "turnoverOku": 0,
       "marketCap": 82001000000.0,
-      "marketCapLabel": "820億円"
+      "marketCapLabel": "820億円",
+      "reasons": []
     },
     {
       "code": "3678",
@@ -1162,7 +1213,8 @@
       "pct": 3.31,
       "turnoverOku": 0,
       "marketCap": 22103000000.0,
-      "marketCapLabel": "221億円"
+      "marketCapLabel": "221億円",
+      "reasons": []
     },
     {
       "code": "6268",
@@ -1173,7 +1225,8 @@
       "pct": 3.22,
       "turnoverOku": 0,
       "marketCap": 511220000000.0,
-      "marketCapLabel": "5,112億円"
+      "marketCapLabel": "5,112億円",
+      "reasons": []
     },
     {
       "code": "6238",
@@ -1184,7 +1237,8 @@
       "pct": 3.17,
       "turnoverOku": 0,
       "marketCap": 47339000000.0,
-      "marketCapLabel": "473億円"
+      "marketCapLabel": "473億円",
+      "reasons": []
     },
     {
       "code": "7283",
@@ -1195,7 +1249,8 @@
       "pct": 3.07,
       "turnoverOku": 0,
       "marketCap": 133185000000.0,
-      "marketCapLabel": "1,332億円"
+      "marketCapLabel": "1,332億円",
+      "reasons": []
     },
     {
       "code": "9319",
@@ -1206,7 +1261,8 @@
       "pct": 2.88,
       "turnoverOku": 0,
       "marketCap": 30294000000.0,
-      "marketCapLabel": "303億円"
+      "marketCapLabel": "303億円",
+      "reasons": []
     },
     {
       "code": "7888",
@@ -1217,7 +1273,8 @@
       "pct": 2.84,
       "turnoverOku": 0,
       "marketCap": 25257000000.0,
-      "marketCapLabel": "253億円"
+      "marketCapLabel": "253億円",
+      "reasons": []
     },
     {
       "code": "4082",
@@ -1228,7 +1285,8 @@
       "pct": 2.81,
       "turnoverOku": 0,
       "marketCap": 36649000000.0,
-      "marketCapLabel": "366億円"
+      "marketCapLabel": "366億円",
+      "reasons": []
     },
     {
       "code": "9928",
@@ -1239,7 +1297,8 @@
       "pct": 2.8,
       "turnoverOku": 0,
       "marketCap": 66519000000.0,
-      "marketCapLabel": "665億円"
+      "marketCapLabel": "665億円",
+      "reasons": []
     },
     {
       "code": "4543",
@@ -1250,7 +1309,8 @@
       "pct": 2.79,
       "turnoverOku": 0,
       "marketCap": 4016018000000.0,
-      "marketCapLabel": "4.02兆円"
+      "marketCapLabel": "4.02兆円",
+      "reasons": []
     },
     {
       "code": "3360",
@@ -1261,7 +1321,8 @@
       "pct": 2.77,
       "turnoverOku": 0,
       "marketCap": 236536000000.0,
-      "marketCapLabel": "2,365億円"
+      "marketCapLabel": "2,365億円",
+      "reasons": []
     },
     {
       "code": "5074",
@@ -1272,7 +1333,8 @@
       "pct": 2.75,
       "turnoverOku": 0,
       "marketCap": 26186000000.0,
-      "marketCapLabel": "262億円"
+      "marketCapLabel": "262億円",
+      "reasons": []
     },
     {
       "code": "9629",
@@ -1283,7 +1345,8 @@
       "pct": 2.73,
       "turnoverOku": 0,
       "marketCap": 35244000000.0,
-      "marketCapLabel": "352億円"
+      "marketCapLabel": "352億円",
+      "reasons": []
     },
     {
       "code": "1433",
@@ -1294,7 +1357,8 @@
       "pct": 2.68,
       "turnoverOku": 0,
       "marketCap": 12653000000.0,
-      "marketCapLabel": "127億円"
+      "marketCapLabel": "127億円",
+      "reasons": []
     },
     {
       "code": "3548",
@@ -1305,7 +1369,8 @@
       "pct": 2.66,
       "turnoverOku": 0,
       "marketCap": 17091000000.0,
-      "marketCapLabel": "171億円"
+      "marketCapLabel": "171億円",
+      "reasons": []
     },
     {
       "code": "4301",
@@ -1316,7 +1381,8 @@
       "pct": 2.66,
       "turnoverOku": 0,
       "marketCap": 35377000000.0,
-      "marketCapLabel": "354億円"
+      "marketCapLabel": "354億円",
+      "reasons": []
     },
     {
       "code": "6481",
@@ -1327,7 +1393,8 @@
       "pct": 2.58,
       "turnoverOku": 0,
       "marketCap": 652310000000.0,
-      "marketCapLabel": "6,523億円"
+      "marketCapLabel": "6,523億円",
+      "reasons": []
     },
     {
       "code": "9513",
@@ -1338,7 +1405,8 @@
       "pct": 2.57,
       "turnoverOku": 0,
       "marketCap": 752963000000.0,
-      "marketCapLabel": "7,530億円"
+      "marketCapLabel": "7,530億円",
+      "reasons": []
     },
     {
       "code": "1963",
@@ -1349,7 +1417,8 @@
       "pct": 2.56,
       "turnoverOku": 0,
       "marketCap": 567248000000.0,
-      "marketCapLabel": "5,672億円"
+      "marketCapLabel": "5,672億円",
+      "reasons": []
     },
     {
       "code": "6744",
@@ -1360,7 +1429,8 @@
       "pct": 2.56,
       "turnoverOku": 0,
       "marketCap": 340664000000.0,
-      "marketCapLabel": "3,407億円"
+      "marketCapLabel": "3,407億円",
+      "reasons": []
     },
     {
       "code": "7609",
@@ -1371,7 +1441,8 @@
       "pct": 2.56,
       "turnoverOku": 0,
       "marketCap": 82576000000.0,
-      "marketCapLabel": "826億円"
+      "marketCapLabel": "826億円",
+      "reasons": []
     },
     {
       "code": "4553",
@@ -1382,7 +1453,8 @@
       "pct": 2.53,
       "turnoverOku": 0,
       "marketCap": 166912000000.0,
-      "marketCapLabel": "1,669億円"
+      "marketCapLabel": "1,669億円",
+      "reasons": []
     },
     {
       "code": "9831",
@@ -1393,7 +1465,8 @@
       "pct": 2.51,
       "turnoverOku": 0,
       "marketCap": 571252000000.0,
-      "marketCapLabel": "5,713億円"
+      "marketCapLabel": "5,713億円",
+      "reasons": []
     },
     {
       "code": "9424",
@@ -1404,7 +1477,8 @@
       "pct": 2.5,
       "turnoverOku": 0,
       "marketCap": 13418000000.0,
-      "marketCapLabel": "134億円"
+      "marketCapLabel": "134億円",
+      "reasons": []
     },
     {
       "code": "6653",
@@ -1415,7 +1489,8 @@
       "pct": 2.49,
       "turnoverOku": 0,
       "marketCap": 27456000000.0,
-      "marketCapLabel": "275億円"
+      "marketCapLabel": "275億円",
+      "reasons": []
     },
     {
       "code": "8091",
@@ -1426,7 +1501,8 @@
       "pct": 2.28,
       "turnoverOku": 0,
       "marketCap": 21342000000.0,
-      "marketCapLabel": "213億円"
+      "marketCapLabel": "213億円",
+      "reasons": []
     },
     {
       "code": "2359",
@@ -1437,7 +1513,8 @@
       "pct": 2.22,
       "turnoverOku": 0,
       "marketCap": 32161000000.0,
-      "marketCapLabel": "322億円"
+      "marketCapLabel": "322億円",
+      "reasons": []
     },
     {
       "code": "9274",
@@ -1448,7 +1525,8 @@
       "pct": 2.22,
       "turnoverOku": 0,
       "marketCap": 73817000000.0,
-      "marketCapLabel": "738億円"
+      "marketCapLabel": "738億円",
+      "reasons": []
     },
     {
       "code": "4187",
@@ -1459,7 +1537,8 @@
       "pct": 2.19,
       "turnoverOku": 0,
       "marketCap": 112498000000.0,
-      "marketCapLabel": "1,125億円"
+      "marketCapLabel": "1,125億円",
+      "reasons": []
     },
     {
       "code": "5310",
@@ -1470,7 +1549,8 @@
       "pct": 2.19,
       "turnoverOku": 0,
       "marketCap": 137292000000.0,
-      "marketCapLabel": "1,373億円"
+      "marketCapLabel": "1,373億円",
+      "reasons": []
     },
     {
       "code": "6330",
@@ -1481,7 +1561,8 @@
       "pct": 2.19,
       "turnoverOku": 0,
       "marketCap": 126305000000.0,
-      "marketCapLabel": "1,263億円"
+      "marketCapLabel": "1,263億円",
+      "reasons": []
     },
     {
       "code": "6544",
@@ -1492,7 +1573,8 @@
       "pct": 2.18,
       "turnoverOku": 0,
       "marketCap": 247079000000.0,
-      "marketCapLabel": "2,471億円"
+      "marketCapLabel": "2,471億円",
+      "reasons": []
     },
     {
       "code": "6151",
@@ -1503,7 +1585,8 @@
       "pct": 2.17,
       "turnoverOku": 0,
       "marketCap": 28923000000.0,
-      "marketCapLabel": "289億円"
+      "marketCapLabel": "289億円",
+      "reasons": []
     },
     {
       "code": "4229",
@@ -1514,7 +1597,8 @@
       "pct": 2.15,
       "turnoverOku": 0,
       "marketCap": 38513000000.0,
-      "marketCapLabel": "385億円"
+      "marketCapLabel": "385億円",
+      "reasons": []
     },
     {
       "code": "4839",
@@ -1525,7 +1609,8 @@
       "pct": 2.15,
       "turnoverOku": 0,
       "marketCap": 23965000000.0,
-      "marketCapLabel": "240億円"
+      "marketCapLabel": "240億円",
+      "reasons": []
     },
     {
       "code": "6073",
@@ -1536,7 +1621,226 @@
       "pct": 2.15,
       "turnoverOku": 0,
       "marketCap": 15201000000.0,
-      "marketCapLabel": "152億円"
+      "marketCapLabel": "152億円",
+      "reasons": []
+    },
+    {
+      "code": "3106",
+      "name": "クラボウ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,208.0",
+      "pct": 1.94,
+      "turnoverOku": 0,
+      "marketCap": 187680000000.0,
+      "marketCapLabel": "1,877億円",
+      "reasons": [
+        {
+          "kind": "開示",
+          "time": "今日 11:00",
+          "title": "自己株式立会外買付取引（ToSTNeT-3）による自己株式の取得結果及び取得終了に関するお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261222500502.pdf"
+        }
+      ]
+    },
+    {
+      "code": "3765",
+      "name": "ガンホー・オンライン・エンターテイメント",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 1.08,
+      "turnoverOku": 0,
+      "marketCap": 149330000000.0,
+      "marketCapLabel": "1,493億円",
+      "reasons": []
+    },
+    {
+      "code": "8031",
+      "name": "三井物産",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 1.07,
+      "turnoverOku": 0,
+      "marketCap": 13824881000000.0,
+      "marketCapLabel": "13.8兆円",
+      "reasons": []
+    },
+    {
+      "code": "2914",
+      "name": "ＪＴ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 0.96,
+      "turnoverOku": 0,
+      "marketCap": 11970000000000.0,
+      "marketCapLabel": "12.0兆円",
+      "reasons": []
+    },
+    {
+      "code": "7011",
+      "name": "三菱重工業",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 0.84,
+      "turnoverOku": 0,
+      "marketCap": 11784152000000.0,
+      "marketCapLabel": "11.8兆円",
+      "reasons": []
+    },
+    {
+      "code": "9001",
+      "name": "東武鉄道",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,846.5",
+      "pct": 0.64,
+      "turnoverOku": 0,
+      "marketCap": 561520000000.0,
+      "marketCapLabel": "5,615億円",
+      "reasons": [
+        {
+          "kind": "開示",
+          "time": "今日 15:30",
+          "title": "「株主優待制度」の拡充に関するお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261222500994.pdf"
+        }
+      ]
+    },
+    {
+      "code": "7203",
+      "name": "トヨタ自動車",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 0.62,
+      "turnoverOku": 0,
+      "marketCap": 52468980000000.0,
+      "marketCapLabel": "52.5兆円",
+      "reasons": []
+    },
+    {
+      "code": "7013",
+      "name": "ＩＨＩ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 0.6,
+      "turnoverOku": 0,
+      "marketCap": 3003575000000.0,
+      "marketCapLabel": "3.00兆円",
+      "reasons": []
+    },
+    {
+      "code": "6324",
+      "name": "ハーモニック・ドライブ・システムズ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 0.6,
+      "turnoverOku": 0,
+      "marketCap": 613048000000.0,
+      "marketCapLabel": "6,130億円",
+      "reasons": []
+    },
+    {
+      "code": "6098",
+      "name": "リクルートホールディングス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 0.52,
+      "turnoverOku": 0,
+      "marketCap": 24126980000000.0,
+      "marketCapLabel": "24.1兆円",
+      "reasons": []
+    },
+    {
+      "code": "7974",
+      "name": "任天堂",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 0.45,
+      "turnoverOku": 0,
+      "marketCap": 11871112000000.0,
+      "marketCapLabel": "11.9兆円",
+      "reasons": []
+    },
+    {
+      "code": "285A",
+      "name": "キオクシアホールディングス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 0.44,
+      "turnoverOku": 0,
+      "marketCap": 15137506000000.0,
+      "marketCapLabel": "15.1兆円",
+      "reasons": []
+    },
+    {
+      "code": "4665",
+      "name": "ダスキン",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 0.34,
+      "turnoverOku": 0,
+      "marketCap": 238896000000.0,
+      "marketCapLabel": "2,389億円",
+      "reasons": []
+    },
+    {
+      "code": "4004",
+      "name": "レゾナック・ホールディングス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 0.24,
+      "turnoverOku": 0,
+      "marketCap": 2762241000000.0,
+      "marketCapLabel": "2.76兆円",
+      "reasons": []
+    },
+    {
+      "code": "7267",
+      "name": "ホンダ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 0.1,
+      "turnoverOku": 0,
+      "marketCap": 8773622000000.0,
+      "marketCapLabel": "8.77兆円",
+      "reasons": []
+    },
+    {
+      "code": "6758",
+      "name": "ソニーグループ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 0.09,
+      "turnoverOku": 0,
+      "marketCap": 25424178000000.0,
+      "marketCapLabel": "25.4兆円",
+      "reasons": []
+    },
+    {
+      "code": "6723",
+      "name": "ルネサスエレクトロニクス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": 0.04,
+      "turnoverOku": 0,
+      "marketCap": 4687761000000.0,
+      "marketCapLabel": "4.69兆円",
+      "reasons": []
     }
   ],
   "topLosers": [
@@ -1549,7 +1853,8 @@
       "pct": -9.14,
       "turnoverOku": 0,
       "marketCap": 18066000000.0,
-      "marketCapLabel": "181億円"
+      "marketCapLabel": "181億円",
+      "reasons": []
     },
     {
       "code": "9552",
@@ -1560,7 +1865,8 @@
       "pct": -6.37,
       "turnoverOku": 0,
       "marketCap": 54433000000.0,
-      "marketCapLabel": "544億円"
+      "marketCapLabel": "544億円",
+      "reasons": []
     },
     {
       "code": "6740",
@@ -1571,7 +1877,8 @@
       "pct": -6.25,
       "turnoverOku": 0,
       "marketCap": 140682000000.0,
-      "marketCapLabel": "1,407億円"
+      "marketCapLabel": "1,407億円",
+      "reasons": []
     },
     {
       "code": "2975",
@@ -1582,7 +1889,8 @@
       "pct": -6.24,
       "turnoverOku": 0,
       "marketCap": 40431000000.0,
-      "marketCapLabel": "404億円"
+      "marketCapLabel": "404億円",
+      "reasons": []
     },
     {
       "code": "4565",
@@ -1593,7 +1901,8 @@
       "pct": -6.24,
       "turnoverOku": 0,
       "marketCap": 189311000000.0,
-      "marketCapLabel": "1,893億円"
+      "marketCapLabel": "1,893億円",
+      "reasons": []
     },
     {
       "code": "6857",
@@ -1604,7 +1913,8 @@
       "pct": -5.99,
       "turnoverOku": 0,
       "marketCap": 19877460000000.0,
-      "marketCapLabel": "19.9兆円"
+      "marketCapLabel": "19.9兆円",
+      "reasons": []
     },
     {
       "code": "8923",
@@ -1615,7 +1925,8 @@
       "pct": -5.84,
       "turnoverOku": 0,
       "marketCap": 153191000000.0,
-      "marketCapLabel": "1,532億円"
+      "marketCapLabel": "1,532億円",
+      "reasons": []
     },
     {
       "code": "3993",
@@ -1626,7 +1937,8 @@
       "pct": -5.17,
       "turnoverOku": 0,
       "marketCap": 85940000000.0,
-      "marketCapLabel": "859億円"
+      "marketCapLabel": "859億円",
+      "reasons": []
     },
     {
       "code": "4475",
@@ -1637,7 +1949,8 @@
       "pct": -4.88,
       "turnoverOku": 0,
       "marketCap": 125189000000.0,
-      "marketCapLabel": "1,252億円"
+      "marketCapLabel": "1,252億円",
+      "reasons": []
     },
     {
       "code": "6947",
@@ -1648,7 +1961,8 @@
       "pct": -4.59,
       "turnoverOku": 0,
       "marketCap": 124767000000.0,
-      "marketCapLabel": "1,248億円"
+      "marketCapLabel": "1,248億円",
+      "reasons": []
     },
     {
       "code": "9042",
@@ -1659,7 +1973,8 @@
       "pct": -4.14,
       "turnoverOku": 0,
       "marketCap": 1250952000000.0,
-      "marketCapLabel": "1.25兆円"
+      "marketCapLabel": "1.25兆円",
+      "reasons": []
     },
     {
       "code": "590A",
@@ -1670,7 +1985,8 @@
       "pct": -3.89,
       "turnoverOku": 0,
       "marketCap": 34405000000.0,
-      "marketCapLabel": "344億円"
+      "marketCapLabel": "344億円",
+      "reasons": []
     },
     {
       "code": "277A",
@@ -1681,7 +1997,8 @@
       "pct": -3.69,
       "turnoverOku": 0,
       "marketCap": 48675000000.0,
-      "marketCapLabel": "487億円"
+      "marketCapLabel": "487億円",
+      "reasons": []
     },
     {
       "code": "6806",
@@ -1692,7 +2009,15 @@
       "pct": -3.57,
       "turnoverOku": 0,
       "marketCap": 852556000000.0,
-      "marketCapLabel": "8,526億円"
+      "marketCapLabel": "8,526億円",
+      "reasons": [
+        {
+          "kind": "開示",
+          "time": "今日 16:00",
+          "title": "自己株式の取得に係る事項の決定に関するお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261223501607.pdf"
+        }
+      ]
     },
     {
       "code": "6920",
@@ -1703,7 +2028,8 @@
       "pct": -3.44,
       "turnoverOku": 0,
       "marketCap": 3573455000000.0,
-      "marketCapLabel": "3.57兆円"
+      "marketCapLabel": "3.57兆円",
+      "reasons": []
     },
     {
       "code": "6526",
@@ -1714,7 +2040,8 @@
       "pct": -3.38,
       "turnoverOku": 0,
       "marketCap": 337527000000.0,
-      "marketCapLabel": "3,375億円"
+      "marketCapLabel": "3,375億円",
+      "reasons": []
     },
     {
       "code": "166A",
@@ -1725,7 +2052,8 @@
       "pct": -3.28,
       "turnoverOku": 0,
       "marketCap": 59019000000.0,
-      "marketCapLabel": "590億円"
+      "marketCapLabel": "590億円",
+      "reasons": []
     },
     {
       "code": "6191",
@@ -1736,7 +2064,8 @@
       "pct": -3.27,
       "turnoverOku": 0,
       "marketCap": 42009000000.0,
-      "marketCapLabel": "420億円"
+      "marketCapLabel": "420億円",
+      "reasons": []
     },
     {
       "code": "7384",
@@ -1747,7 +2076,8 @@
       "pct": -3.27,
       "turnoverOku": 0,
       "marketCap": 102886000000.0,
-      "marketCapLabel": "1,029億円"
+      "marketCapLabel": "1,029億円",
+      "reasons": []
     },
     {
       "code": "7867",
@@ -1758,7 +2088,8 @@
       "pct": -3.24,
       "turnoverOku": 0,
       "marketCap": 462689000000.0,
-      "marketCapLabel": "4,627億円"
+      "marketCapLabel": "4,627億円",
+      "reasons": []
     },
     {
       "code": "268A",
@@ -1769,7 +2100,8 @@
       "pct": -3.2,
       "turnoverOku": 0,
       "marketCap": 302221000000.0,
-      "marketCapLabel": "3,022億円"
+      "marketCapLabel": "3,022億円",
+      "reasons": []
     },
     {
       "code": "6525",
@@ -1780,7 +2112,8 @@
       "pct": -3.11,
       "turnoverOku": 0,
       "marketCap": 1154492000000.0,
-      "marketCapLabel": "1.15兆円"
+      "marketCapLabel": "1.15兆円",
+      "reasons": []
     },
     {
       "code": "9706",
@@ -1791,7 +2124,8 @@
       "pct": -3.1,
       "turnoverOku": 0,
       "marketCap": 572844000000.0,
-      "marketCapLabel": "5,728億円"
+      "marketCapLabel": "5,728億円",
+      "reasons": []
     },
     {
       "code": "4587",
@@ -1802,7 +2136,8 @@
       "pct": -3.06,
       "turnoverOku": 0,
       "marketCap": 131701000000.0,
-      "marketCapLabel": "1,317億円"
+      "marketCapLabel": "1,317億円",
+      "reasons": []
     },
     {
       "code": "1773",
@@ -1813,7 +2148,8 @@
       "pct": -3.03,
       "turnoverOku": 0,
       "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCapLabel": "",
+      "reasons": []
     },
     {
       "code": "6981",
@@ -1824,7 +2160,8 @@
       "pct": -3.01,
       "turnoverOku": 0,
       "marketCap": 10425503000000.0,
-      "marketCapLabel": "10.4兆円"
+      "marketCapLabel": "10.4兆円",
+      "reasons": []
     },
     {
       "code": "6871",
@@ -1835,7 +2172,8 @@
       "pct": -2.86,
       "turnoverOku": 0,
       "marketCap": 379960000000.0,
-      "marketCapLabel": "3,800億円"
+      "marketCapLabel": "3,800億円",
+      "reasons": []
     },
     {
       "code": "5801",
@@ -1846,7 +2184,8 @@
       "pct": -2.81,
       "turnoverOku": 0,
       "marketCap": 1431005000000.0,
-      "marketCapLabel": "1.43兆円"
+      "marketCapLabel": "1.43兆円",
+      "reasons": []
     },
     {
       "code": "212A",
@@ -1857,7 +2196,8 @@
       "pct": -2.8,
       "turnoverOku": 0,
       "marketCap": 55675000000.0,
-      "marketCapLabel": "557億円"
+      "marketCapLabel": "557億円",
+      "reasons": []
     },
     {
       "code": "2222",
@@ -1868,7 +2208,8 @@
       "pct": -2.78,
       "turnoverOku": 0,
       "marketCap": 430785000000.0,
-      "marketCapLabel": "4,308億円"
+      "marketCapLabel": "4,308億円",
+      "reasons": []
     },
     {
       "code": "6323",
@@ -1879,7 +2220,8 @@
       "pct": -2.76,
       "turnoverOku": 0,
       "marketCap": 497095000000.0,
-      "marketCapLabel": "4,971億円"
+      "marketCapLabel": "4,971億円",
+      "reasons": []
     },
     {
       "code": "7389",
@@ -1890,7 +2232,8 @@
       "pct": -2.76,
       "turnoverOku": 0,
       "marketCap": 310959000000.0,
-      "marketCapLabel": "3,110億円"
+      "marketCapLabel": "3,110億円",
+      "reasons": []
     },
     {
       "code": "6088",
@@ -1901,7 +2244,8 @@
       "pct": -2.66,
       "turnoverOku": 0,
       "marketCap": 56573000000.0,
-      "marketCapLabel": "566億円"
+      "marketCapLabel": "566億円",
+      "reasons": []
     },
     {
       "code": "446A",
@@ -1912,7 +2256,8 @@
       "pct": -2.65,
       "turnoverOku": 0,
       "marketCap": 215625000000.0,
-      "marketCapLabel": "2,156億円"
+      "marketCapLabel": "2,156億円",
+      "reasons": []
     },
     {
       "code": "6905",
@@ -1923,7 +2268,8 @@
       "pct": -2.64,
       "turnoverOku": 0,
       "marketCap": 52924000000.0,
-      "marketCapLabel": "529億円"
+      "marketCapLabel": "529億円",
+      "reasons": []
     },
     {
       "code": "9279",
@@ -1934,7 +2280,8 @@
       "pct": -2.61,
       "turnoverOku": 0,
       "marketCap": 88119000000.0,
-      "marketCapLabel": "881億円"
+      "marketCapLabel": "881億円",
+      "reasons": []
     },
     {
       "code": "6146",
@@ -1945,7 +2292,8 @@
       "pct": -2.59,
       "turnoverOku": 0,
       "marketCap": 4895492000000.0,
-      "marketCapLabel": "4.90兆円"
+      "marketCapLabel": "4.90兆円",
+      "reasons": []
     },
     {
       "code": "3563",
@@ -1956,7 +2304,8 @@
       "pct": -2.58,
       "turnoverOku": 0,
       "marketCap": 1113336000000.0,
-      "marketCapLabel": "1.11兆円"
+      "marketCapLabel": "1.11兆円",
+      "reasons": []
     },
     {
       "code": "6196",
@@ -1967,7 +2316,8 @@
       "pct": -2.55,
       "turnoverOku": 0,
       "marketCap": 113663000000.0,
-      "marketCapLabel": "1,137億円"
+      "marketCapLabel": "1,137億円",
+      "reasons": []
     },
     {
       "code": "8035",
@@ -1978,7 +2328,8 @@
       "pct": -2.53,
       "turnoverOku": 0,
       "marketCap": 18864059000000.0,
-      "marketCapLabel": "18.9兆円"
+      "marketCapLabel": "18.9兆円",
+      "reasons": []
     },
     {
       "code": "4091",
@@ -1989,7 +2340,8 @@
       "pct": -2.52,
       "turnoverOku": 0,
       "marketCap": 2576902000000.0,
-      "marketCapLabel": "2.58兆円"
+      "marketCapLabel": "2.58兆円",
+      "reasons": []
     },
     {
       "code": "8388",
@@ -2000,7 +2352,8 @@
       "pct": -2.52,
       "turnoverOku": 0,
       "marketCap": 286200000000.0,
-      "marketCapLabel": "2,862億円"
+      "marketCapLabel": "2,862億円",
+      "reasons": []
     },
     {
       "code": "6027",
@@ -2011,7 +2364,8 @@
       "pct": -2.49,
       "turnoverOku": 0,
       "marketCap": 94100000000.0,
-      "marketCapLabel": "941億円"
+      "marketCapLabel": "941億円",
+      "reasons": []
     },
     {
       "code": "7734",
@@ -2022,7 +2376,8 @@
       "pct": -2.46,
       "turnoverOku": 0,
       "marketCap": 159239000000.0,
-      "marketCapLabel": "1,592億円"
+      "marketCapLabel": "1,592億円",
+      "reasons": []
     },
     {
       "code": "3038",
@@ -2033,7 +2388,8 @@
       "pct": -2.45,
       "turnoverOku": 0,
       "marketCap": 744739000000.0,
-      "marketCapLabel": "7,447億円"
+      "marketCapLabel": "7,447億円",
+      "reasons": []
     },
     {
       "code": "3762",
@@ -2044,7 +2400,8 @@
       "pct": -2.44,
       "turnoverOku": 0,
       "marketCap": 142459000000.0,
-      "marketCapLabel": "1,425億円"
+      "marketCapLabel": "1,425億円",
+      "reasons": []
     },
     {
       "code": "4373",
@@ -2055,7 +2412,8 @@
       "pct": -2.44,
       "turnoverOku": 0,
       "marketCap": 314640000000.0,
-      "marketCapLabel": "3,146億円"
+      "marketCapLabel": "3,146億円",
+      "reasons": []
     },
     {
       "code": "6532",
@@ -2066,7 +2424,8 @@
       "pct": -2.43,
       "turnoverOku": 0,
       "marketCap": 2261671000000.0,
-      "marketCapLabel": "2.26兆円"
+      "marketCapLabel": "2.26兆円",
+      "reasons": []
     },
     {
       "code": "3110",
@@ -2077,7 +2436,8 @@
       "pct": -2.38,
       "turnoverOku": 0,
       "marketCap": 433437000000.0,
-      "marketCapLabel": "4,334億円"
+      "marketCapLabel": "4,334億円",
+      "reasons": []
     },
     {
       "code": "3968",
@@ -2088,7 +2448,154 @@
       "pct": -2.33,
       "turnoverOku": 0,
       "marketCap": 35046000000.0,
-      "marketCapLabel": "350億円"
+      "marketCapLabel": "350億円",
+      "reasons": []
+    },
+    {
+      "code": "6976",
+      "name": "太陽誘電",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": -2.01,
+      "turnoverOku": 0,
+      "marketCap": 1031598000000.0,
+      "marketCapLabel": "1.03兆円",
+      "reasons": []
+    },
+    {
+      "code": "6861",
+      "name": "キーエンス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": -1.96,
+      "turnoverOku": 0,
+      "marketCap": 18599308000000.0,
+      "marketCapLabel": "18.6兆円",
+      "reasons": []
+    },
+    {
+      "code": "6954",
+      "name": "ファナック",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": -1.95,
+      "turnoverOku": 0,
+      "marketCap": 5927032000000.0,
+      "marketCapLabel": "5.93兆円",
+      "reasons": []
+    },
+    {
+      "code": "4062",
+      "name": "イビデン",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": -1.83,
+      "turnoverOku": 0,
+      "marketCap": 3167723000000.0,
+      "marketCapLabel": "3.17兆円",
+      "reasons": []
+    },
+    {
+      "code": "6501",
+      "name": "日立製作所",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": -1.81,
+      "turnoverOku": 0,
+      "marketCap": 26256363000000.0,
+      "marketCapLabel": "26.3兆円",
+      "reasons": []
+    },
+    {
+      "code": "5803",
+      "name": "フジクラ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": -1.37,
+      "turnoverOku": 0,
+      "marketCap": 4207178000000.0,
+      "marketCapLabel": "4.21兆円",
+      "reasons": []
+    },
+    {
+      "code": "9983",
+      "name": "ファーストリテイリング",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": -1.26,
+      "turnoverOku": 0,
+      "marketCap": 24273895000000.0,
+      "marketCapLabel": "24.3兆円",
+      "reasons": []
+    },
+    {
+      "code": "8411",
+      "name": "みずほフィナンシャルグループ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": -1.26,
+      "turnoverOku": 0,
+      "marketCap": 18044274000000.0,
+      "marketCapLabel": "18.0兆円",
+      "reasons": []
+    },
+    {
+      "code": "5393",
+      "name": "ニチアス",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "2,955.0",
+      "pct": -1.24,
+      "turnoverOku": 0,
+      "marketCap": 564363000000.0,
+      "marketCapLabel": "5,644億円",
+      "reasons": [
+        {
+          "kind": "開示",
+          "time": "今日 15:30",
+          "title": "自己株式の取得状況および取得終了に関するお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261223501493.pdf"
+        }
+      ]
+    },
+    {
+      "code": "8316",
+      "name": "三井住友フィナンシャルグループ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "100",
+      "pct": -1.13,
+      "turnoverOku": 0,
+      "marketCap": 22335410000000.0,
+      "marketCapLabel": "22.3兆円",
+      "reasons": []
+    },
+    {
+      "code": "4704",
+      "name": "トレンドマイクロ",
+      "market": "P",
+      "sector": "東証プライム",
+      "price": "8,018.0",
+      "pct": -1.05,
+      "turnoverOku": 0,
+      "marketCap": 1129749000000.0,
+      "marketCapLabel": "1.13兆円",
+      "reasons": [
+        {
+          "kind": "開示",
+          "time": "今日 17:15",
+          "title": "自己株式の取得状況及び取得終了に関するお知らせ (会社法第459条第1項第1号の規定による定款の定めに基づく自己株式の取得)",
+          "url": "https://www.release.tdnet.info/inbs/140120261222500411.pdf"
+        }
+      ]
     }
   ],
   "highLow": {
@@ -2983,30 +3490,30 @@
   ],
   "news": [
     {
-      "time": "16:45",
+      "time": "17:14",
+      "tags": [
+        "日本株"
+      ],
+      "title": "【↑】日経平均 大引け｜ 大幅続落、AI・半導体関連を中心に売り優勢 (12月23日) 17:14 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/a8b1e189b0f5a7321c97f6eae93732bc868c5858",
+      "source": "Yahoo"
+    },
+    {
+      "time": "17:13",
+      "tags": [
+        "日本株"
+      ],
+      "title": "〔東京外為〕ドル、161円台後半＝新規材料難で小動き（23日午後5時） 17:13 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/83e20af0dd42842517dcb5c2e1b3eae8cf6a7bc5",
+      "source": "Yahoo"
+    },
+    {
+      "time": "17:10",
       "tags": [
         "マクロ"
       ],
-      "title": "12月の日米金融政策を総括。来年のドル円シナリオは？ 16:45 トウシル",
-      "url": "https://finance.yahoo.co.jp/news/detail/e4e1bb69e65ed2d7e6804213b4ea55b92c29b5ac",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:44",
-      "tags": [
-        "日本株"
-      ],
-      "title": "東証グロ-ス指数は大幅に3日ぶり反落、AI不安で売り先行するが午後は下げ渋り/グロース市況 16:44 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/c09d8d9c9adf631f4b6ee9dc7448a342ecde3be7",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:44",
-      "tags": [
-        "日本株"
-      ],
-      "title": "空売り集計（23日）44.2%に上昇　日経平均は続落 16:44 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/ad21d34283edd98f98a582ac2d68d31da6b89ab1",
+      "title": "東京為替:ドル・円は小じっかり、夕方は堅調 17:10 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/031d647136c34e9348b104cfc9ca3b7e70117058",
       "source": "Yahoo"
     },
     {
@@ -4345,16 +4852,19 @@
     "OK Playwright地合い指標取得(v49): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 60,196.63 (-816.97 / -1.34%)",
     "OK YahooAPI[東証グロース250ETF]: 548.30 (-4.40 / -0.80%)",
-    "OK YahooAPI[ドル / 円]: 161.76 (+0.17 / +0.10%)",
+    "OK YahooAPI[ドル / 円]: 161.71 (+0.12 / +0.07%)",
     "OK ニュース統合(v49): 14件",
-    "OK TDnet走査(3p): トピック=9社 / 月次=1件(増1/減0)",
+    "OK TDnet走査(3p): トピック=10社 / 月次=1件(増1/減0)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
     "OK ランキング[値下がり率]: 50件 (％取得済=50件)",
     "OK ランキング[年初来高値]: 33件 (％取得済=0件)",
     "OK ランキング[年初来安値]: 7件 (％取得済=0件)",
-    "OK ランキング[売買代金]: 40件 (％取得済=39件)",
-    "OK モメンタムTOP5: 対象50社 / クリア12件 / 1位=新日本科学(97.0)",
-    "OK 前日比％全件補完(429対策済): 対象=30社 / 成功=30社"
+    "WARN 株探売買代金 page=1 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/warning/trading_value_ranking?page=1",
+    "OK 株探売買代金ランキング: 0件 (％取得済=0件)",
+    "OK ランキング[売買代金]: 50件 (％取得済=49件)",
+    "OK モメンタムTOP5(v52): 対象50社 / クリア6件 / 1位=ハーモニック・ドライブ・システムズ(51.1)",
+    "OK 前日比％全件補完(429対策済): 対象=30社 / 成功=30社",
+    "OK 値動き理由ニュース付与: 対象42社 / 材料取得成功=0社 / 表示反映=6件"
   ],
   "breadth": {
     "advancers": 706,
