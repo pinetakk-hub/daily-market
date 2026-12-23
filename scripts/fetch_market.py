@@ -439,6 +439,26 @@ ETF_REIT_NAME_KW = (
 
 def is_etf_or_reit(code: str, name: str) -> bool:
     """ETF・ETN・REIT・インフラファンド等を除外（個別銘柄のみを対象とする）"""
+    if not code:
+        return True
+    n_up = normalize_symbols(name or "").upper()
+    if any(k.upper() in n_up for k in ETF_REIT_NAME_KW):
+        return True
+    if code.isdigit():
+        c_num = int(code)
+        if (
+            (1300 <= c_num <= 1399)
+            or (1470 <= c_num <= 1499)
+            or (1540 <= c_num <= 1699)
+            or (2030 <= c_num <= 2099)
+            or (2510 <= c_num <= 2649)
+            or (8951 <= c_num <= 8987)
+            or (9280 <= c_num <= 9289)
+        ):
+            return True
+    return False
+
+
 def compute_momentum_top5(now_jst: datetime, turnover_pool, gainers, losers):
     """
     モメンタムスコア TOP5 を算出（v52）：
