@@ -1,8 +1,8 @@
 {
-  "patchVersion": 52,
+  "patchVersion": 53,
   "dateLabel": "2026年12月23日(水) の相場",
-  "updatedAt": "2026-12-23 17:29 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/23 17:29)",
+  "updatedAt": "2026-12-23 18:58 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/23 18:58)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.74",
-      "change": "+0.15",
-      "pct": 0.09,
+      "value": "161.78",
+      "change": "+0.19",
+      "pct": 0.11,
       "series": [
         161.54,
         161.61,
@@ -74,12 +74,12 @@
         161.63,
         161.72,
         161.72,
-        161.74
+        161.78
       ]
     }
   ],
   "momentumTop5": {
-    "asOf": "17:29",
+    "asOf": "18:58",
     "totalScanned": 50,
     "clearedCount": 6,
     "items": [
@@ -306,11 +306,11 @@
     },
     "touraku": {
       "date": "2026-12-23",
-      "r6": 124.34,
-      "change": -1.45,
+      "r6": 124.37,
+      "change": -1.42,
       "r25": 108.67,
-      "r15": 117.5,
-      "r10": 124.61,
+      "r15": 117.51,
+      "r10": 124.63,
       "status": "値上がり優勢",
       "series": [
         82.21,
@@ -352,7 +352,7 @@
         98.31,
         149.85,
         125.79,
-        124.34
+        124.37
       ],
       "advancers": 706,
       "decliners": 764
@@ -613,6 +613,222 @@
           "name": "証券自己",
           "valueOku": 3399
         }
+      ]
+    },
+    "jp10y": {
+      "date": "12/22",
+      "value": 2.754,
+      "change": 0.01,
+      "pct": 0.36,
+      "series": [
+        2.724,
+        2.783,
+        2.81,
+        2.783,
+        2.771,
+        2.72,
+        2.694,
+        2.681,
+        2.586,
+        2.591,
+        2.621,
+        2.614,
+        2.701,
+        2.733,
+        2.744,
+        2.754
+      ]
+    },
+    "us10y": {
+      "date": "12/23",
+      "value": 5.011,
+      "change": 0.001,
+      "pct": 0.02,
+      "series": [
+        4.993,
+        5.045,
+        4.989,
+        4.929,
+        4.894,
+        4.952,
+        4.894,
+        4.837,
+        4.859,
+        4.864,
+        4.983,
+        4.998,
+        5.103,
+        5.154,
+        5.121,
+        5.103,
+        5.066,
+        5.052,
+        4.912,
+        4.918,
+        4.904,
+        4.848,
+        4.936,
+        4.923,
+        5.054,
+        5.076,
+        5.076,
+        5.022,
+        5.004,
+        5.004,
+        4.937,
+        4.929,
+        4.883,
+        4.859,
+        4.839,
+        4.895,
+        4.971,
+        4.979,
+        5.01,
+        5.011
+      ]
+    },
+    "usdjpy": {
+      "date": "12/23",
+      "value": 161.76,
+      "change": 0.07,
+      "pct": 0.04,
+      "series": [
+        157.83,
+        157.8,
+        157.68,
+        157.91,
+        158.47,
+        158.36,
+        157.5,
+        158.29,
+        157.98,
+        158.71,
+        159.73,
+        159.88,
+        159.78,
+        159.52,
+        159.5,
+        159.38,
+        159.71,
+        158.93,
+        159.01,
+        159.26,
+        159.21,
+        159.28,
+        159.56,
+        159.61,
+        160.71,
+        160.58,
+        160.93,
+        160.74,
+        160.33,
+        160.73,
+        161.09,
+        161.56,
+        161.41,
+        161.76,
+        161.79,
+        162.14,
+        161.5,
+        161.69,
+        161.69,
+        161.76
+      ]
+    },
+    "gold": {
+      "date": "12/23",
+      "value": 3619.1,
+      "change": 11.8,
+      "pct": 0.33,
+      "series": [
+        4051.6,
+        4031.4,
+        3898.9,
+        3969.6,
+        3940.4,
+        4073.0,
+        4113.5,
+        4074.9,
+        4114.5,
+        4030.2,
+        4000.5,
+        3885.3,
+        3886.3,
+        3853.0,
+        3864.2,
+        3741.9,
+        3685.5,
+        3515.4,
+        3651.4,
+        3561.9,
+        3535.8,
+        3639.6,
+        3665.8,
+        3627.7,
+        3679.5,
+        3770.9,
+        3783.3,
+        3784.8,
+        3797.1,
+        3801.8,
+        3745.8,
+        3743.7,
+        3689.6,
+        3738.1,
+        3638.8,
+        3734.6,
+        3677.9,
+        3635.9,
+        3607.3,
+        3619.1
+      ]
+    },
+    "crudeOil": {
+      "date": "12/23",
+      "value": 81.76,
+      "change": -2.58,
+      "pct": -3.06,
+      "series": [
+        102.78,
+        102.0,
+        104.12,
+        96.46,
+        96.09,
+        88.12,
+        90.52,
+        90.83,
+        86.85,
+        86.04,
+        86.53,
+        88.74,
+        88.56,
+        85.72,
+        86.01,
+        83.26,
+        83.21,
+        83.98,
+        80.17,
+        82.05,
+        83.68,
+        83.08,
+        82.4,
+        86.41,
+        86.99,
+        84.36,
+        83.15,
+        81.59,
+        82.29,
+        82.01,
+        81.91,
+        77.2,
+        77.52,
+        76.08,
+        78.34,
+        81.51,
+        81.25,
+        81.94,
+        84.34,
+        81.76
       ]
     }
   },
@@ -3497,21 +3713,30 @@
   ],
   "news": [
     {
-      "time": "17:25",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "欧米為替見通し:ドル・円は伸び悩みか、米インフレ指標を見極め 17:25 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/e4364a8205175783642c8bc8909e30b4854ba709",
-      "source": "Yahoo"
-    },
-    {
-      "time": "17:14",
+      "time": "18:47",
       "tags": [
         "日本株"
       ],
-      "title": "【↑】日経平均 大引け｜ 大幅続落、AI・半導体関連を中心に売り優勢 (12月23日) 17:14 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/a8b1e189b0f5a7321c97f6eae93732bc868c5858",
+      "title": "〔中国・香港株式〕中国下落、米半導体規制懸念＝香港は4日続伸（23日） 18:47 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/cb2f61d5718156af892a5d29b06092f355290ebf",
+      "source": "Yahoo"
+    },
+    {
+      "time": "18:22",
+      "tags": [
+        "マクロ"
+      ],
+      "title": "欧州為替:ドル・円は小動き、ドル売り地合い 18:22 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/481653e4325a99d8955164a427912224d7ff8e50",
+      "source": "Yahoo"
+    },
+    {
+      "time": "17:49",
+      "tags": [
+        "日本株"
+      ],
+      "title": "アジア株市況-香港ハンセン指数は4日続伸　テンセントが急伸 17:49 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/87e228d9c32b6195a94e7b3933968233c7a0e590",
       "source": "Yahoo"
     },
     {
@@ -3519,9 +3744,9 @@
       "tags": [
         "日本株"
       ],
-      "title": "〔東京外為〕ドル、161円台後半＝新規材料難で小動き（23日午後5時） 17:13 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/83e20af0dd42842517dcb5c2e1b3eae8cf6a7bc5",
-      "source": "Yahoo"
+      "title": "【↑】日経平均 大引け｜ 大幅続落、AI・半導体関連を中心に売り優勢 (12月23日)",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBoLVNiNFVIMTJzRHhEVjZqbjNqUGZhRlRoeFVZRlhad0hVLTJxbVRqNlJDaF9kdWVwV1dmRVdybUZ5MEhsX011WW8weG5lOHh4RFE?oc=5",
+      "source": "株探"
     },
     {
       "time": "16:00",
@@ -3543,31 +3768,13 @@
       "source": "日経"
     },
     {
-      "time": "15:32",
+      "time": "12:55",
       "tags": [
         "日本株",
         "マクロ"
       ],
-      "title": "日経平均23日大引け＝続落、816円安の6万196円",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5qZm1rel9NS0ZzbGlZeV84Zi1zOUNRTkJIWmxlaDBxVGhaN1hiUTR1YWkyLVNFVWc1c3B0Y3VVc0pxV3hLS2FWOE5VSUZHSHo4NFJuS1gzNjFHMmp5a08xOQ?oc=5",
-      "source": "株探"
-    },
-    {
-      "time": "14:57",
-      "tags": [
-        "日本株"
-      ],
-      "title": "京大と日立、AIで材料開発を効率化 ペロブスカイト太陽電池向けなど",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5PTU04Rk9oU2VUX3IzNjQzaGFRMWRZaHdEUUQ0bER6TXZOVjlQaHJIaTFleDlvZHAyX2xEM3NtQThoNnJySkVrVXI5ZXlteUFQQzBMU0pEdjV6bVFoU2V1Tnc5ME5vRk10UzlXUg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "14:37",
-      "tags": [
-        "日本株"
-      ],
-      "title": "日経平均、11年ぶりの6月高値 年末もAI売りでアノマリー不発",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5DSWs4bHRkQWdYZ25iSHpOd2tOSW5HcG1rak93ZUZsa0dnSVZKX1VSVEZGYzhRWnZ4YjkyM1VfMUMtcVI2eHVnamFKR29sbFc2YTZaa0xVamNKeHl6UXFLekNNUW00d21wX3UzUg?oc=5",
+      "title": "東証後場寄り 日経平均は下げ幅拡大 700円安、アドテストに売り続く",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9TdDNtR0x0UGtKb2hPZkE5b0c5aEVMUHJocXZJMTA4Y3FaX2FUMVVTTXl3ZEtOX2gwczh5cE1mWEJNaTBpUTBpS1dlU3FmSk05V0tzOFg2YjJ0cGdWd3VQNFhmZHI2LTRVWlF0SQ?oc=5",
       "source": "日経"
     },
     {
@@ -3600,6 +3807,24 @@
       "source": "日経"
     },
     {
+      "time": "10:58",
+      "tags": [
+        "マクロ"
+      ],
+      "title": "日銀「政策金利を早く中立水準に」 10月議事要旨",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9Uci1sZnJMXzhHQlJoVVpSby1MMWtmR0RWOENsWUhQcGVHV2J1Uk1hMEZBMkhZZXZPT2hwRTdScm5TTk92RjB1bHBrNHlneDhITHFwQXB6SF9YdWZEc3o2OTdsUy1IRTJFbVhlcg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "08:14",
+      "tags": [
+        "日本株"
+      ],
+      "title": "伊藤智洋が読む「日経平均株価・短期シナリオ」 (12月23日記）（訂正）",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE16SzdLVkItMFJyZC1qc2dGTXNXR1UtVkdZRjNJeTNzbUNKU1RfUTNIUnZPRXdtdUNOTHE0YXVGSEZwMEhUdXBEN0paQTNEQjFZekVNMkNoRERLTm1PekQ0RA?oc=5",
+      "source": "株探"
+    },
+    {
       "time": "12/22 18:16",
       "tags": [
         "日本株"
@@ -3616,15 +3841,6 @@
       ],
       "title": "日経平均22日大引け＝4日ぶり反落、425円安の6万1013円",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBwb3JuT2tYeDV1dF9BR2s4SUdadlUtaG5QdUFIYzRmdUpHakJ6QjRNYTU2cUR4SExfZjFyZzNYZktUX3J5X2dsMHYzVXhObTFSWlRldHltdXZJVFIzRkxiaw?oc=5",
-      "source": "株探"
-    },
-    {
-      "time": "12/22 13:00",
-      "tags": [
-        "日本株"
-      ],
-      "title": "ＢＢタワー、今期経常を一転43%増益に上方修正・21期ぶり最高益、配当も2円増額",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9xbGl1NVd4VzFmTC1FNkdxVHF5eW83SEw3cTI3c01Nd2lxT0VjTFA3cGItV2tWVkRFVVZHNWphTDBRTmtwNmNvUEtZbFFBaDJqaWc?oc=5",
       "source": "株探"
     }
   ],
@@ -4855,10 +5071,11 @@
   "diagnostics": [
     "OK 時価総額ランキング一括取得: 900社ロード",
     "OK 東証33業種(gyoushu.php): 33業種",
-    "OK Playwright地合い指標取得(v49): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
+    "OK Playwright地合い指標取得(v53): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 60,196.63 (-816.97 / -1.34%)",
     "OK YahooAPI[東証グロース250ETF]: 548.30 (-4.40 / -0.80%)",
-    "OK YahooAPI[ドル / 円]: 161.74 (+0.15 / +0.09%)",
+    "OK YahooAPI[ドル / 円]: 161.78 (+0.19 / +0.11%)",
+    "WARN ニュース[Bloomberg/米国株] 失敗: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Abloomberg.co.jp%2Fnews+%28%E7%B1%B3%E5%9B%BD%E6%A0%AA+OR+%E7%B1%B3+OR+%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%89%E3%83%9E%E3%83%B3+OR+AI+OR+%E5%8D%8A%E5%B0%8E%E4%BD%93+OR+%E6%A0%AA%E4%BE%A1%E6%80%A5%E8%90%BD+OR+%E6%A0%AA%E4%BE%A1%E6%80%A5%E4%BC%B8%29+-Quote+when%3A2d&hl=ja&gl=JP&ceid=JP:ja",
     "OK ニュース統合(v49): 14件",
     "OK TDnet走査(3p): トピック=10社 / 月次=1件(増1/減0)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
@@ -4870,7 +5087,12 @@
     "OK ランキング[売買代金]: 50件 (％取得済=49件)",
     "OK モメンタムTOP5(v52): 対象50社 / クリア6件 / 1位=ハーモニック・ドライブ・システムズ(51.1)",
     "OK 前日比％全件補完(429対策済): 対象=30社 / 成功=30社",
-    "OK 値動き理由ニュース付与: 対象42社 / 材料取得成功=0社 / 表示反映=6件"
+    "OK 値動き理由ニュース付与: 対象42社 / 材料取得成功=0社 / 表示反映=6件",
+    "OK 財務省CSV[日10年国債]: 2.754% (12/22, 16日分)",
+    "OK マクロ[米10年国債]: 5.011 (+0.001 / +0.02%)",
+    "OK マクロ[ドル円]: 161.76 (+0.07 / +0.04%)",
+    "OK マクロ[ゴールド]: 3619.1 (+11.8 / +0.33%)",
+    "OK マクロ[WTI原油]: 81.76 (-2.58 / -3.06%)"
   ],
   "breadth": {
     "advancers": 706,
