@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v50)
-- 東証33業種 騰落率：gyoushu.php（Playwright）＋ 株探 業種別ランキング(kabutan.jp/warning/?mode=9_1) の2重取得で欠損を完全防止
-- 前日比％が +0.00% になる不具合を根本修正（HTML直接抽出＋429対策済みの1か月日足API全件補完）
-- モメンタムスコア TOP5 を算出（個別銘柄のみ・売買代金増加必須・増加幅40%+継続性25%+株価モメンタム35%）
-- 地合い全10指標・投資部門別売買・月次統合（売上増減判定）・相場ニュース
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v52)
+- モメンタムスコア TOP5 を精密化：
+  1) 東証全市場（プライム/スタンダード/グロース）の売買代金ランキング最大80件からETF・REIT除外の上位50銘柄を母集団に採用
+  2) 必須条件「本日の実測売買代金 > 直近5営業日平均」で判定
+  3) スコア：増加幅40%(log2倍率) + 継続性25%(直近5日の活況・代金トレンド) + 株価モメンタム35%(5日騰落率60%・前日比40%のtanh評価)
+- 大きく動いた銘柄：値上がり/値下がり幅の大きい順（大型株も網羅）＋株探個別ニュース＆TDnet開示から値動き理由を自動付与
+- 売買代金ランキング：株探(kabutan.jp/warning/trading_value_ranking)から直接取得
+- 今日のトピック：PDFからの具体数値・材料内容の抽出強化＋5%大量保有報告の銘柄紐づけ統合
 """
 
 import io
 import json
+import math
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -78,6 +82,7 @@ SESSION.headers.update(HEADERS)
 DIAGNOSTICS = []
 META_CACHE = {}
 CHART_CACHE = {}
+TDNET_BY_CODE = {}
 
 
 def log_diag(msg: str):
@@ -434,34 +439,10 @@ ETF_REIT_NAME_KW = (
 
 def is_etf_or_reit(code: str, name: str) -> bool:
     """ETF・ETN・REIT・インフラファンド等を除外（個別銘柄のみを対象とする）"""
-    if not code:
-        return True
-    n_up = normalize_symbols(name or "").upper()
-    if any(k.upper() in n_up for k in ETF_REIT_NAME_KW):
-        return True
-    if code.isdigit():
-        c_num = int(code)
-        if 1300 <= c_num <= 1399:
-            return True
-        if 1470 <= c_num <= 1499:
-            return True
-        if 1540 <= c_num <= 1699:
-            return True
-        if 2030 <= c_num <= 2099:
-            return True
-        if 2510 <= c_num <= 2649:
-            return True
-        if 8951 <= c_num <= 8987:
-            return True
-        if 9280 <= c_num <= 9289:
-            return True
-    return False
-
-
-def compute_momentum_top5(now_jst: datetime, turnover_top, gainers, losers):
+def compute_momentum_top5(now_jst: datetime, turnover_pool, gainers, losers):
     """
-    モメンタムスコア TOP5 を算出：
-    - 対象：個別銘柄のみ（ETF・REIT等は除外）最大50銘柄
+    モメンタムスコア TOP5 を算出（v52）：
+    - 対象：東証全市場の売買代金上位からETF・REIT等を除外した個別銘柄50社
     - 必須条件：本日の売買代金 > 直近5日平均（売買代金の増加）
     - スコア：増加幅40% + 継続性25% + 株価モメンタム35%
     - 条件クリアが5件に満たない場合は、スコア上位で補完（cleared=False / 参考表示）
@@ -482,7 +463,8 @@ def compute_momentum_top5(now_jst: datetime, turnover_top, gainers, losers):
             if len(candidates) >= 50:
                 return
 
-    add_pool(turnover_top)
+    # 1. 東証全市場（プライム/スタンダード/グロース）の売買代金上位から個別銘柄50社を選出
+    add_pool(turnover_pool)
     if len(candidates) < 50:
         add_pool(gainers)
     if len(candidates) < 50:
@@ -496,6 +478,7 @@ def compute_momentum_top5(now_jst: datetime, turnover_top, gainers, losers):
                     "marketCap": m.get("marketCap", 0.0),
                     "market": m.get("market", "P"),
                     "turnoverOku": 0,
+                    "turnoverYen": 0.0,
                 }
                 for c, m in META_CACHE.items()
                 if m.get("name") and m.get("marketCap", 0.0) >= 1e11
@@ -518,23 +501,39 @@ def compute_momentum_top5(now_jst: datetime, turnover_top, gainers, losers):
         hist = CHART_CACHE.get(code)
         daily = (hist or {}).get("daily") or []
 
-        pct1 = float((hist or {}).get("pct") if (hist and hist.get("pct") is not None) else (it.get("pct") or 0.0))
+        # 株探の実測前日比がある場合はそれを優先（日足反映遅延時のズレ防止）
+        pct_from_it = it.get("pct")
+        pct1 = float(
+            pct_from_it
+            if (pct_from_it not in (None, 0, 0.0))
+            else ((hist or {}).get("pct") if (hist and hist.get("pct") is not None) else 0.0)
+        )
         pct5 = (hist or {}).get("pct5d")
-        price_str = (hist or {}).get("price") or it.get("price") or ""
+        price_str = it.get("price") or (hist or {}).get("price") or ""
 
         today_tv_yen = 0.0
         prev5_tvs = []
 
-        if len(daily) >= 6:
+        if len(daily) >= 5:
             last_row = daily[-1]
             if is_premarket and last_row["date"] < today_str:
                 today_tv_yen = 0.0
                 prev5_rows = daily[-5:]
             else:
-                rank_tv_oku = float(it.get("turnoverOku") or 0.0)
+                # 株探の実測売買代金(円)を最優先し、未取得時はYahoo日足の終値×出来高を使用
+                rank_tv_yen = float(it.get("turnoverYen") or 0.0)
+                if rank_tv_yen <= 0 and float(it.get("turnoverOku") or 0.0) > 0:
+                    rank_tv_yen = float(it.get("turnoverOku")) * 1e8
                 est_tv = last_row["close"] * last_row["volume"]
-                today_tv_yen = (rank_tv_oku * 1e8) if rank_tv_oku > 0 else est_tv
-                prev5_rows = daily[-6:-1]
+                today_tv_yen = rank_tv_yen if rank_tv_yen > 0 else est_tv
+
+                # 当日足がすでにYahoo日足に入っていれば直前5日(daily[-6:-1])、未反映ならdaily[-5:]を5日平均に採用
+                if last_row["date"] >= today_str and len(daily) >= 6:
+                    prev5_rows = daily[-6:-1]
+                elif len(daily) >= 6 and est_tv > 0 and today_tv_yen > 0 and abs(est_tv - today_tv_yen) / max(est_tv, today_tv_yen) < 0.25:
+                    prev5_rows = daily[-6:-1]
+                else:
+                    prev5_rows = daily[-5:]
 
             prev5_tvs = [r["close"] * r["volume"] for r in prev5_rows if r["close"] > 0 and r["volume"] > 0]
 
@@ -542,32 +541,35 @@ def compute_momentum_top5(now_jst: datetime, turnover_top, gainers, losers):
         tv_ratio = (today_tv_yen / avg5_tv_yen) if (today_tv_yen > 0 and avg5_tv_yen > 0) else None
         cleared = bool(today_tv_yen > 0 and avg5_tv_yen > 0 and today_tv_yen > avg5_tv_yen)
 
-        # 1) 増加幅スコア (0〜100 × 40%)
-        if tv_ratio is None:
-            inc_raw = 0.0
-        elif tv_ratio >= 1.0:
-            inc_raw = min(100.0, 25.0 + (tv_ratio - 1.0) * 50.0)
+        # 1) 増加幅スコア (0〜100 × 40%)：×1.0→0点、×2.0以上→100点（log2スケールで急増銘柄をしっかり分離）
+        if tv_ratio is not None and tv_ratio > 1.0:
+            inc_raw = min(100.0, math.log2(tv_ratio) * 100.0)
         else:
-            inc_raw = max(0.0, tv_ratio * 20.0)
+            inc_raw = 0.0
 
-        # 2) 継続性スコア (0〜100 × 25%)：直近5営業日の売買代金増加日数＋株価上昇日数
+        # 2) 継続性スコア (0〜100 × 25%)：直近5日の売買代金活況日数＋後半トレンド拡大度
         cont_raw = 0.0
-        if len(daily) >= 6:
-            inc_tv_days = 0
-            up_px_days = 0
-            for j in range(-5, 0):
-                tv_cur = daily[j]["close"] * daily[j]["volume"]
-                tv_prv = daily[j - 1]["close"] * daily[j - 1]["volume"]
-                if tv_cur > tv_prv and tv_prv > 0:
-                    inc_tv_days += 1
-                if daily[j]["close"] > daily[j - 1]["close"]:
-                    up_px_days += 1
-            cont_raw = min(100.0, (inc_tv_days / 5.0) * 60.0 + (up_px_days / 5.0) * 40.0)
+        if prev5_tvs and len(prev5_tvs) >= 4:
+            series_tv = list(prev5_tvs)
+            if today_tv_yen > 0:
+                series_tv.append(today_tv_yen)
+            # 前日比で売買代金が増加した日数（最大60点）
+            inc_days = sum(1 for j in range(1, len(series_tv)) if series_tv[j] > series_tv[j - 1])
+            step_cnt = max(1, len(series_tv) - 1)
+            day_score = (inc_days / step_cnt) * 60.0
+            # 直近後半(直近2日平均) vs 前半(それ以前平均)の商い拡大度（最大40点）
+            recent_avg = sum(series_tv[-2:]) / 2.0
+            earlier_avg = sum(series_tv[:-2]) / max(1, len(series_tv) - 2)
+            trend_ratio = (recent_avg / earlier_avg) if earlier_avg > 0 else 1.0
+            trend_score = max(0.0, min(40.0, (trend_ratio - 0.85) * 45.0))
+            cont_raw = min(100.0, day_score + trend_score)
 
-        # 3) 株価モメンタムスコア (0〜100 × 35%)：前日比(最大65点)＋5日騰落率(最大35点)
-        p1_part = max(0.0, min(65.0, pct1 * 6.5))
-        p5_part = max(0.0, min(35.0, float(pct5 or 0.0) * 2.2)) if pct5 is not None else max(0.0, min(35.0, pct1 * 3.5))
-        price_raw = min(100.0, p1_part + p5_part)
+        # 3) 株価モメンタムスコア (0〜100 × 35%)：5日騰落率60% + 前日比40%（0%＝中立50点、tanhで上下緩やかキャップ）
+        if pct5 is not None:
+            m_val = pct1 * 0.40 + float(pct5) * 0.60
+        else:
+            m_val = pct1
+        price_raw = max(0.0, min(100.0, 50.0 + 50.0 * math.tanh(m_val / 14.0)))
 
         total_score = round(inc_raw * 0.40 + cont_raw * 0.25 + price_raw * 0.35, 1)
         mc = float(it.get("marketCap") or (META_CACHE.get(code) or {}).get("marketCap") or 0.0)
@@ -600,7 +602,10 @@ def compute_momentum_top5(now_jst: datetime, turnover_top, gainers, losers):
         "clearedCount": len(cleared_list),
         "items": top5,
     }
-    log_diag(f"OK モメンタムTOP5: 対象{len(candidates)}社 / クリア{len(cleared_list)}件 / 1位={top5[0]['name'] if top5 else '--'}({top5[0]['score'] if top5 else 0})")
+    log_diag(
+        f"OK モメンタムTOP5(v52): 対象{len(candidates)}社 / クリア{len(cleared_list)}件 / "
+        f"1位={top5[0]['name'] if top5 else '--'}({top5[0]['score'] if top5 else 0})"
+    )
     return payload
 
 
@@ -732,6 +737,247 @@ def fetch_kabutan_sectors():
     except Exception as e:
         log_diag(f"WARN 東証33業種(株探バックアップ) 失敗: {e}")
         return []
+
+
+def fetch_kabutan_trading_value_ranking(limit: int = 80, max_pages: int = 4):
+    """株探 本日の売買代金ランキング(全市場: kabutan.jp/warning/trading_value_ranking)から最大80件を確実に取得"""
+    stocks = []
+    seen = set()
+    pct_re = re.compile(r"([+-]?\d+(?:\.\d+)?)\s*%")
+    mkt_map = {"東P": "P", "東S": "S", "東G": "G", "東E": "E", "東Ｅ": "E", "東R": "R", "東Ｒ": "R"}
+
+    for page in range(1, max_pages + 1):
+        url = f"https://kabutan.jp/warning/trading_value_ranking?page={page}"
+        try:
+            html = safe_get(url, sleep_sec=0.25, timeout=12, retries=1).text
+        except Exception as e:
+            log_diag(f"WARN 株探売買代金 page={page} 失敗: {e}")
+            break
+
+        soup = BeautifulSoup(html, "html.parser")
+        added = 0
+        for tr in soup.select("table tr"):
+            a_code = tr.select_one("a[href*='/stock/?code=']")
+            if not a_code:
+                continue
+            cm = re.search(r"code=([0-9A-Z]{4})", a_code.get("href", ""))
+            if not cm:
+                continue
+            code = cm.group(1)
+            if code in seen:
+                continue
+
+            cells = [normalize_symbols(c.get_text(" ", strip=True)) for c in tr.select("th, td")]
+            if len(cells) < 6:
+                continue
+
+            # 銘柄名抽出（コードや市場名ではない th / a テキストを優先）
+            name = ""
+            th_name = tr.select_one("th.tal, th a, td.tal a, td.tal")
+            if th_name:
+                cand_name = normalize_symbols(th_name.get_text(" ", strip=True))
+                if cand_name and cand_name != code and not re.match(r"^[0-9A-Z]{4}$", cand_name):
+                    name = cand_name
+            if not name:
+                for c in cells:
+                    if c and c != code and not re.match(r"^[0-9A-Z]{4}$", c) and c not in mkt_map and not re.match(r"^[+-]?[\d,.]+%?$", c):
+                        name = c
+                        break
+            if not name:
+                name = code
+
+            # 市場判定
+            mkt = "P"
+            row_joined = " ".join(cells)
+            for mk_raw, mk_short in mkt_map.items():
+                if mk_raw in row_joined:
+                    mkt = mk_short
+                    break
+
+            # 前日比％の位置を特定し、その手前から株価、直後から売買代金(百万円)を抽出
+            pct_idx = None
+            pct_val = 0.0
+            for idx, c in enumerate(cells):
+                if "%" not in c or "ー" in c or "倍" in c:
+                    continue
+                m = pct_re.search(c)
+                if m:
+                    v = float(m.group(1))
+                    if -60.0 <= v <= 100.0:
+                        pct_idx = idx
+                        pct_val = round(v, 2)
+                        break
+
+            price_str = ""
+            tv_oku = 0
+            tv_yen = 0.0
+            if pct_idx is not None:
+                # 株価：前日比％より左にある最初の妥当な正の数値（前日比円の1つ左）
+                num_before = []
+                for c in cells[:pct_idx]:
+                    if c == code or "東" in c or "%" in c:
+                        continue
+                    cleaned = c.replace(",", "").strip()
+                    if re.match(r"^\d+(?:\.\d+)?$", cleaned):
+                        num_before.append(cleaned)
+                if num_before:
+                    price_str = format_price_str(num_before[0])
+
+                # 売買代金(百万円)：前日比％より右にある最初のカンマ付き数値 → 円・億円換算
+                for c in cells[pct_idx + 1:]:
+                    cleaned = c.replace(",", "").strip()
+                    if re.match(r"^\d+(?:\.\d+)?$", cleaned):
+                        tv_hyakuman = float(cleaned)
+                        if tv_hyakuman > 0:
+                            tv_yen = tv_hyakuman * 1e6
+                            tv_oku = int(round(tv_hyakuman / 100.0))
+                            break
+
+            if not price_str:
+                continue
+
+            seen.add(code)
+            stocks.append({
+                "code": code,
+                "name": name.replace("(株)", "").strip(),
+                "market": mkt,
+                "sector": "東証プライム" if mkt == "P" else ("東証スタンダード" if mkt == "S" else ("東証グロース" if mkt == "G" else f"東証{mkt}")),
+                "price": price_str,
+                "pct": pct_val,
+                "turnoverOku": tv_oku,
+                "turnoverYen": tv_yen,
+            })
+            # キャッシュへも株価・前日比％を反映
+            entry = META_CACHE.setdefault(code, {
+                "name": name.replace("(株)", "").strip(),
+                "marketCap": 0.0,
+                "price": price_str,
+                "pct": pct_val,
+                "pct_verified": True,
+                "market": mkt,
+            })
+            entry["price"] = price_str
+            entry["pct"] = pct_val
+            entry["pct_verified"] = True
+            if not entry.get("name"):
+                entry["name"] = name.replace("(株)", "").strip()
+
+            added += 1
+            if len(stocks) >= limit:
+                log_diag(f"OK 株探売買代金ランキング: {len(stocks)}件 (％取得済={sum(1 for x in stocks if x['pct'] != 0)}件)")
+                return stocks
+
+        if added == 0:
+            break
+
+    log_diag(f"OK 株探売買代金ランキング: {len(stocks)}件 (％取得済={sum(1 for x in stocks if x['pct'] != 0)}件)")
+    return stocks
+
+
+MOVER_NEWS_EXCLUDE_KW = (
+    "ゴールデンクロス", "デッドクロス", "MACD", "ＭＡＣＤ", "パラボリック",
+    "前日に動いた銘柄", "本日の【", "明日の株式相場", "株式相場見通し",
+    "かぶたんプレミアム", "株探プレミアム", "レーティング日報", "利益成長",
+    "テクニカル", "移動平均", "一目均衡", "ボリンジャー", "RSI",
+)
+
+
+def fetch_kabutan_stock_news(code: str, now_jst: datetime, max_items: int = 2):
+    """株探の個別銘柄ニュース(kabutan.jp/stock/news?code=XXXX)から直近の値動き理由(材料・開示・注目)を抽出"""
+    if not code or not re.match(r"^[0-9A-Z]{4}$", code):
+        return []
+    url = f"https://kabutan.jp/stock/news?code={code}"
+    reasons = []
+    seen_titles = set()
+    try:
+        res = safe_get(url, sleep_sec=0.14, timeout=9, retries=0)
+        soup = BeautifulSoup(res.text, "html.parser")
+        today_d = now_jst.date()
+        yest_d = today_d - timedelta(days=1)
+
+        for tr in soup.select("table tr"):
+            a = tr.select_one("a[href*='/news/'], a[href*='/disclosures/']")
+            if not a:
+                continue
+            title = normalize_symbols(a.get_text(" ", strip=True))
+            if not title or len(title) < 8:
+                continue
+            if any(ng in title for ng in MOVER_NEWS_EXCLUDE_KW):
+                continue
+
+            row_txt = normalize_symbols(tr.get_text(" ", strip=True))
+            if "プレミアム" in row_txt:
+                continue
+
+            # 種別判定（材料・開示・決算・注目のみ採用し、市況・テクは除外）
+            kind = ""
+            if "開示" in row_txt or "/disclosures/" in a.get("href", ""):
+                kind = "開示"
+            elif "決算" in row_txt:
+                kind = "材料"
+            elif "材料" in row_txt:
+                kind = "材料"
+            elif "注目" in row_txt:
+                kind = "注目"
+            else:
+                continue
+
+            # 日時解析（例: 26/12/23 14:49 または 12月23日(水) 14:49 または 12/23 14:49）
+            dt_obj = None
+            m_ymd = re.search(r"(\d{2,4})/(\d{1,2})/(\d{1,2})\s+(\d{1,2}:\d{2})", row_txt)
+            m_jp = re.search(r"(\d{1,2})月(\d{1,2})日[^\d]{0,6}(\d{1,2}:\d{2})", row_txt)
+            m_md = re.search(r"(?<!\d)(\d{1,2})/(\d{1,2})\s+(\d{1,2}:\d{2})", row_txt)
+
+            try:
+                if m_ymd:
+                    yy = int(m_ymd.group(1))
+                    yy = 2000 + yy if yy < 100 else yy
+                    hh, mm = map(int, m_ymd.group(4).split(":"))
+                    dt_obj = datetime(yy, int(m_ymd.group(2)), int(m_ymd.group(3)), hh, mm, tzinfo=JST)
+                elif m_jp:
+                    hh, mm = map(int, m_jp.group(3).split(":"))
+                    dt_obj = datetime(now_jst.year, int(m_jp.group(1)), int(m_jp.group(2)), hh, mm, tzinfo=JST)
+                    if dt_obj > now_jst + timedelta(days=2):
+                        dt_obj = dt_obj.replace(year=now_jst.year - 1)
+                elif m_md:
+                    hh, mm = map(int, m_md.group(3).split(":"))
+                    dt_obj = datetime(now_jst.year, int(m_md.group(1)), int(m_md.group(2)), hh, mm, tzinfo=JST)
+                    if dt_obj > now_jst + timedelta(days=2):
+                        dt_obj = dt_obj.replace(year=now_jst.year - 1)
+            except Exception:
+                dt_obj = None
+
+            if dt_obj is None:
+                continue
+            # 直近4日以内のニュースのみ値動き材料として採用
+            if (now_jst - dt_obj).total_seconds() > 4 * 86400:
+                continue
+
+            if dt_obj.date() == today_d:
+                time_label = f"今日 {dt_obj.strftime('%H:%M')}"
+            elif dt_obj.date() == yest_d:
+                time_label = f"昨日 {dt_obj.strftime('%H:%M')}"
+            else:
+                time_label = dt_obj.strftime("%m/%d %H:%M")
+
+            key = re.sub(r"\s+", "", title)[:18]
+            if key in seen_titles:
+                continue
+            seen_titles.add(key)
+
+            href = a.get("href", "").strip()
+            full_url = href if href.startswith("http") else f"https://kabutan.jp{href}"
+            reasons.append({
+                "kind": kind,
+                "time": time_label,
+                "title": title,
+                "url": full_url,
+            })
+            if len(reasons) >= max_items:
+                break
+    except Exception:
+        pass
+    return reasons
 
 
 # --- 時価総額ランキング一括取得 ---
@@ -1596,18 +1842,34 @@ def extract_pdf_text(pdf_url: str, max_pages: int = 2) -> str:
 
 
 def summarize_earnings_pdf(pdf_text: str) -> str:
+    """TDnet PDF本文から自社株買い・業績修正・決算・配当・M&Aの具体的な数字・材料内容を抜粋"""
     if not pdf_text:
         return ""
-    lines = [re.sub(r"\s+", " ", ln).strip() for ln in pdf_text.splitlines() if len(ln.strip()) >= 8]
+    lines = [re.sub(r"\s+", " ", ln).strip() for ln in pdf_text.splitlines() if len(ln.strip()) >= 6]
+    priority_kw = (
+        "取得し得る株式の総数", "取得価額の総額", "上限", "消却する株式",
+        "発行済株式総数に対する割合", "公開買付価格", "買付価格", "買収", "子会社化",
+        "上方修正", "下方修正", "増配", "減配", "年間配当", "期末配当",
+        "営業利益", "経常利益", "親会社株主に帰属する当期純利益", "売上高",
+        "億円", "百万円", "分割", "%",
+    )
+    ng_kw = (
+        "問い合わせ先", "電話番号", "コード番号", "代表者", "証券コード",
+        "上場取引所", "問合せ先", "役職・氏名", "URL", "http", "各位",
+    )
     picked = []
     for ln in lines:
-        if re.search(r"\d", ln) and any(k in ln for k in ("上限", "取得価額", "消却する株式", "発行総額", "上方修正", "下方修正", "増配", "配当", "億円", "百万円", "営業利益", "経常利益", "純利益", "%")):
-            if not any(ng in ln for ng in ("問い合わせ先", "電話番号", "コード番号", "代表者", "証券コード")):
+        if len(ln) > 140:
+            ln = ln[:140]
+        if any(ng in ln for ng in ng_kw):
+            continue
+        if re.search(r"\d", ln) and any(k in ln for k in priority_kw):
+            if ln not in picked:
                 picked.append(ln)
                 if len(picked) >= 2:
                     break
     summary = " / ".join(picked)
-    return (summary[:115] + "…") if len(summary) > 115 else summary
+    return (summary[:130] + "…") if len(summary) > 130 else summary
 
 
 def extract_monthly_metrics(pdf_text: str, title: str = "") -> dict:
@@ -1702,13 +1964,13 @@ def extract_monthly_metrics(pdf_text: str, title: str = "") -> dict:
         "trend": trend,
     }
 
-
-def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
+def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int, activist_holdings=None):
     date_str = now_jst.strftime("%Y%m%d")
     raw_disclosures = []
     monthly_all = []
     seen_urls = set()
     scanned_pages = 0
+    TDNET_BY_CODE.clear()
 
     for page_no in range(1, 31):
         url = f"https://www.release.tdnet.info/inbs/I_list_{page_no:03d}_{date_str}.html"
@@ -1747,6 +2009,15 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
             if not cat_id:
                 continue
             seen_urls.add(pdf_url)
+
+            # 全銘柄分の当日開示を保持（大きく動いた銘柄の理由表示に再利用）
+            TDNET_BY_CODE.setdefault(code, []).append({
+                "kind": "開示",
+                "time": f"今日 {time_str}",
+                "tag": sub_tag,
+                "title": title,
+                "url": pdf_url,
+            })
 
             if cat_id == "monthly":
                 monthly_all.append({
@@ -1812,6 +2083,33 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
         head_recs = list(ex.map(attach_pdf_detail, target_recs[:35]))
     target_recs = head_recs + target_recs[35:]
 
+    # 5%ルール大量保有報告ニュースから4桁銘柄コードを抽出し、今日のトピック(activist)へも統合
+    for ah in activist_holdings or []:
+        t = str(ah.get("title") or "")
+        cm = re.search(r"[<＜【\[\(（]([0-9A-Z]{4})[>＞】\]\)）]", t)
+        if not cm:
+            continue
+        code = cm.group(1)
+        meta = META_CACHE.get(code) or {}
+        if meta.get("marketCap", 0.0) < 1e11:
+            continue
+        sub_tag = "買い増し" if any(k in t for k in ("買い増し", "買増")) else ("減少" if any(k in t for k in ("減少", "売却")) else "新規保有")
+        tm_s = ah.get("time") or ""
+        disp_tm = f"今日 {tm_s}" if re.match(r"^\d{1,2}:\d{2}$", tm_s) else (tm_s or "速報")
+        target_recs.append({
+            "code": code,
+            "name": meta.get("name") or t.split("について")[0][:16],
+            "catId": "activist",
+            "tag": sub_tag,
+            "badgeType": "5%",
+            "isStatusOnly": False,
+            "time": disp_tm,
+            "rawTime": tm_s,
+            "title": t,
+            "detail": "",
+            "url": ah.get("url") or "",
+        })
+
     def enrich_monthly(item):
         pdf_txt = extract_pdf_text(item["url"], max_pages=2)
         m = extract_monthly_metrics(pdf_txt, title=item.get("title", ""))
@@ -1864,6 +2162,7 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int):
                     {
                         "time": d["time"],
                         "tag": d["tag"],
+                        "badgeType": d.get("badgeType", "開示"),
                         "title": d["title"],
                         "detail": d["detail"],
                         "url": d["url"],
@@ -2190,9 +2489,12 @@ def fetch_yahoo_jp_ranking(ranking_type: str, label: str, limit: int = 50, max_p
 
 
 def merge_large_cap_movers(gainers, losers):
-    """時価総額1,000億円以上の値動き銘柄を大幅高安リストへ自動マージ"""
+    """時価総額1,000億円以上の値動き銘柄を幅の大きい順にマージ（5,000億円以上の大型株も確実にカバー）"""
     g_codes = {x["code"] for x in gainers}
     l_codes = {x["code"] for x in losers}
+    large_up = []
+    large_dn = []
+
     for code, m in META_CACHE.items():
         if not m.get("pct_verified"):
             continue
@@ -2200,7 +2502,7 @@ def merge_large_cap_movers(gainers, losers):
         pct = float(m.get("pct", 0.0) or 0.0)
         name = m.get("name", "")
         price = m.get("price", "")
-        if mc < 1e11 or not name or not price:
+        if mc < 1e11 or not name or not price or pct == 0.0:
             continue
         item = {
             "code": code,
@@ -2213,16 +2515,96 @@ def merge_large_cap_movers(gainers, losers):
             "marketCap": mc,
             "marketCapLabel": format_mcap_ja(mc),
         }
-        if pct >= 2.5 and code not in g_codes:
+        if pct > 0:
+            large_up.append(item)
+        elif pct < 0:
+            large_dn.append(item)
+
+    large_up.sort(key=lambda x: x["pct"], reverse=True)
+    large_dn.sort(key=lambda x: x["pct"])
+
+    # 1,000億円以上の上位35社 ＋ 5,000億円以上の上位25社を確実にマージ
+    up_pick = large_up[:35] + [x for x in large_up if x["marketCap"] >= 5e11][:25]
+    dn_pick = large_dn[:35] + [x for x in large_dn if x["marketCap"] >= 5e11][:25]
+
+    for item in up_pick:
+        if item["code"] not in g_codes:
             gainers.append(item)
-            g_codes.add(code)
-        elif pct <= -2.5 and code not in l_codes:
+            g_codes.add(item["code"])
+    for item in dn_pick:
+        if item["code"] not in l_codes:
             losers.append(item)
-            l_codes.add(code)
+            l_codes.add(item["code"])
 
     gainers.sort(key=lambda x: float(x.get("pct", 0.0)), reverse=True)
     losers.sort(key=lambda x: float(x.get("pct", 0.0)))
-    return gainers[:80], losers[:80]
+    return gainers[:100], losers[:100]
+
+
+def attach_mover_reasons(gainers, losers, now_jst: datetime):
+    """大きく動いた銘柄（上昇・下落の幅が大きい順＆大型株上位）に値動き理由（材料ニュース・適時開示）を付与"""
+    # 1. まず当日TDnet開示がある銘柄へ即紐づけ
+    for lst in (gainers, losers):
+        for it in lst:
+            code = it.get("code", "")
+            td_list = TDNET_BY_CODE.get(code) or []
+            it["reasons"] = [
+                {"kind": "開示", "time": d["time"], "title": d["title"], "url": d["url"]}
+                for d in td_list[:2]
+            ]
+
+    # 2. 値上がり/値下がり上位＆時価総額1,000億/5,000億以上の上位銘柄を選抜し、株探から材料ニュースを取得
+    target_codes = []
+    seen_t = set()
+
+    def pick_codes(lst):
+        # 全体上位10社 + 1,000億以上上位10社 + 5,000億以上上位10社
+        buckets = [
+            lst[:10],
+            [x for x in lst if x.get("marketCap", 0) >= 1e11][:10],
+            [x for x in lst if x.get("marketCap", 0) >= 5e11][:10],
+        ]
+        for b in buckets:
+            for it in b:
+                c = it.get("code", "")
+                if c and c not in seen_t and len(target_codes) < 42:
+                    seen_t.add(c)
+                    target_codes.append(c)
+
+    pick_codes(gainers)
+    pick_codes(losers)
+
+    news_by_code = {}
+    if target_codes:
+        def fetch_one(c):
+            return c, fetch_kabutan_stock_news(c, now_jst, max_items=2)
+
+        with ThreadPoolExecutor(max_workers=5) as ex:
+            for c, rs in ex.map(fetch_one, target_codes):
+                if rs:
+                    news_by_code[c] = rs
+
+    # 3. 株探ニュースとTDnet開示を重複排除して最大2件に統合（材料ニュース優先）
+    attached_cnt = 0
+    for lst in (gainers, losers):
+        for it in lst:
+            code = it.get("code", "")
+            kb = news_by_code.get(code) or []
+            existing = it.get("reasons") or []
+            merged = []
+            seen_k = set()
+            for r in kb + existing:
+                k = re.sub(r"\s+", "", r.get("title", ""))[:16]
+                if k and k not in seen_k:
+                    seen_k.add(k)
+                    merged.append(r)
+                if len(merged) >= 2:
+                    break
+            it["reasons"] = merged
+            if merged:
+                attached_cnt += 1
+
+    log_diag(f"OK 値動き理由ニュース付与: 対象{len(target_codes)}社 / 材料取得成功={len(news_by_code)}社 / 表示反映={attached_cnt}件")
 
 
 ACTIVIST_KEYWORDS = [
@@ -2456,33 +2838,36 @@ def main():
     if not breadth and prev.get("breadth"):
         breadth = prev["breadth"]
 
-    # 4. TDnet 適時開示トピック＆月次（売上増減判定）＆大量保有
-    topics, tdnet_monthly = fetch_tdnet_topics_and_monthly(now, mcap_loaded)
+    # 4. 大量保有・TDnet適時開示トピック＆月次（5%大量保有ニュースもトピックへ統合）
+    activist_holdings = fetch_activist_holdings()
+    topics, tdnet_monthly = fetch_tdnet_topics_and_monthly(now, mcap_loaded, activist_holdings=activist_holdings)
     if not topics.get("categories") and prev.get("topics") and prev.get("topics", {}).get("categories") and now.hour < 11:
         topics = prev["topics"]
 
     monthly = tdnet_monthly if tdnet_monthly else attach_mcap_and_pct(yahoo_monthly, max_fetch_missing=15)
-    activist_holdings = fetch_activist_holdings()
-
-    # 5. 東証プライム各種ランキング（前日比％のHTML直接取得＋全件補完）
+    # 5. 各種ランキング（売買代金は株探から全市場80件を取得し、モメンタム母集団50社＋表示用40社に活用）
     gainers, _ = fetch_yahoo_jp_ranking("up", "値上がり率", limit=50, max_pages=1)
     losers, _ = fetch_yahoo_jp_ranking("down", "値下がり率", limit=50, max_pages=1)
     new_highs, high_total = fetch_yahoo_jp_ranking("yearToDateHigh", "年初来高値", limit=60, max_pages=2)
     new_lows, low_total = fetch_yahoo_jp_ranking("yearToDateLow", "年初来安値", limit=60, max_pages=2)
-    turnover_top, _ = fetch_yahoo_jp_ranking("tradingValueHigh", "売買代金", limit=40, max_pages=1)
+    turnover_pool = fetch_kabutan_trading_value_ranking(limit=80, max_pages=4)
+    if not turnover_pool:
+        turnover_pool, _ = fetch_yahoo_jp_ranking("tradingValueHigh", "売買代金", limit=50, max_pages=1)
+    turnover_top = turnover_pool[:40]
 
     gainers = attach_mcap_and_pct(gainers, max_fetch_missing=20)
     losers = attach_mcap_and_pct(losers, max_fetch_missing=20)
     new_highs = attach_mcap_and_pct(new_highs, max_fetch_missing=20)
     new_lows = attach_mcap_and_pct(new_lows, max_fetch_missing=20)
-    turnover_top = attach_mcap_and_pct(turnover_top, max_fetch_missing=15)
+    turnover_top = attach_mcap_and_pct(turnover_top, max_fetch_missing=25)
 
-    # モメンタムスコア TOP5 を算出（ここで取得したチャート履歴は下の％補完にも再利用される）
-    momentum_top5 = compute_momentum_top5(now, turnover_top, gainers, losers)
+    # モメンタムスコア TOP5 を算出（全市場売買代金上位50個別銘柄から算出）
+    momentum_top5 = compute_momentum_top5(now, turnover_pool, gainers, losers)
 
-    # 未取得の前日比％を全リストで漏れなく補完してから大型株マージ
+    # 未取得の前日比％を全リストで漏れなく補完してから大型株マージ＆値動き理由ニュース付与
     enrich_all_missing_pct([gainers, losers, new_highs, new_lows, turnover_top])
     gainers, losers = merge_large_cap_movers(gainers, losers)
+    attach_mover_reasons(gainers, losers, now)
 
     prev_hl = prev.get("highLow") or {}
     if not new_highs and prev_hl.get("highs"):
@@ -2499,7 +2884,7 @@ def main():
     }
 
     payload = {
-        "patchVersion": 50,
+        "patchVersion": 52,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -2523,10 +2908,10 @@ def main():
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
-        f"Saved {out_path} ({payload['updatedAt']}) v50 "
-        f"sectors={len(sectors)} "
+        f"Saved {out_path} ({payload['updatedAt']}) v52 "
+        f"sectors={len(sectors)} turnover={len(turnover_top)} "
         f"momentum_cleared={momentum_top5.get('clearedCount', 0)} "
-        f"gainers_pct_ok={sum(1 for x in gainers if x.get('pct', 0) != 0)}/{len(gainers)}"
+        f"gainers_reasons={sum(1 for x in gainers if x.get('reasons'))}"
     )
 
 
