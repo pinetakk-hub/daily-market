@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v52)
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v53)
+- 相場全体の指標（地合い・推移グラフ）にマクロ5指標を追加：
+  日10年国債（財務省CSV日次推移＋世界の株価リアルタイム補完）、米10年国債(^TNX)、ドル円(JPY=X)、ゴールド(GC=F)、WTI原油(CL=F)
 - モメンタムスコア TOP5 を精密化：
   1) 東証全市場（プライム/スタンダード/グロース）の売買代金ランキング最大80件からETF・REIT除外の上位50銘柄を母集団に採用
   2) 必須条件「本日の実測売買代金 > 直近5営業日平均」で判定
@@ -1204,6 +1206,134 @@ def fetch_daily_closes(symbol: str, range_str: str = "1y"):
         return []
 
 
+def fetch_macro_indicator_yahoo(symbol: str, label: str, decimals: int = 2, valid_range=(0.0, 1e9)):
+    """Yahoo Finance 3か月日足APIからマクロ指標（米10年債・ドル円・金・原油）の現在値・前日比・推移グラフを取得"""
+    for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
+        url = f"https://{host}/v8/finance/chart/{symbol}?interval=1d&range=3mo"
+        try:
+            res = safe_get(
+                url,
+                sleep_sec=0.15,
+                timeout=10,
+                retries=1,
+                extra_headers={"Accept": "application/json", "Referer": "https://finance.yahoo.com/"},
+            )
+            result = (res.json().get("chart", {}).get("result") or [None])[0]
+            if not result:
+                continue
+            meta = result.get("meta") or {}
+            reg_price = meta.get("regularMarketPrice")
+            reg_time = meta.get("regularMarketTime")
+
+            timestamps = result.get("timestamp") or []
+            closes = (((result.get("indicators") or {}).get("quote") or [{}])[0].get("close")) or []
+            daily_by_date = {}
+            for ts, cl in zip(timestamps, closes):
+                if ts is None or cl is None:
+                    continue
+                val_f = float(cl)
+                if valid_range[0] <= val_f <= valid_range[1]:
+                    d_str = datetime.fromtimestamp(ts, JST).strftime("%Y-%m-%d")
+                    daily_by_date[d_str] = val_f
+            daily_list = sorted(daily_by_date.items(), key=lambda x: x[0])
+
+            if reg_price is not None:
+                rp = float(reg_price)
+                if valid_range[0] <= rp <= valid_range[1]:
+                    reg_date = datetime.fromtimestamp(reg_time, JST).strftime("%Y-%m-%d") if reg_time else (
+                        daily_list[-1][0] if daily_list else datetime.now(JST).strftime("%Y-%m-%d")
+                    )
+                    if daily_list and daily_list[-1][0] == reg_date:
+                        daily_list[-1] = (reg_date, rp)
+                    elif not daily_list or reg_date > daily_list[-1][0]:
+                        daily_list.append((reg_date, rp))
+
+            if not daily_list:
+                continue
+
+            cur_date, cur_val = daily_list[-1]
+            prev_val = daily_list[-2][1] if len(daily_list) >= 2 else None
+            if prev_val is None:
+                for pk in ("regularMarketPreviousClose", "previousClose", "chartPreviousClose"):
+                    pv = meta.get(pk)
+                    if pv is not None and valid_range[0] <= float(pv) <= valid_range[1]:
+                        prev_val = float(pv)
+                        break
+
+            chg = round(cur_val - prev_val, decimals) if prev_val is not None else 0.0
+            pct = round((cur_val - prev_val) / prev_val * 100.0, 2) if (prev_val and prev_val != 0) else 0.0
+            series = [round(v, decimals) for _, v in daily_list[-40:]]
+            date_disp = cur_date[5:].replace("-", "/")
+
+            log_diag(f"OK マクロ[{label}]: {cur_val:.{decimals}f} ({chg:+.{decimals}f} / {pct:+.2f}%)")
+            return {
+                "date": date_disp,
+                "value": round(cur_val, decimals),
+                "change": chg,
+                "pct": pct,
+                "series": series,
+            }
+        except Exception:
+            continue
+    log_diag(f"WARN マクロ[{label}]({symbol}) 取得失敗")
+    return None
+
+
+def fetch_jp10y_from_mof():
+    """財務省「国債金利情報」CSV(jgbcm.csv)から日本10年国債利回りの日次推移を取得"""
+    url = "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv"
+    try:
+        res = safe_get(url, sleep_sec=0.15, timeout=10, retries=1)
+        try:
+            text = res.content.decode("cp932")
+        except Exception:
+            text = res.content.decode("utf-8", errors="ignore")
+
+        rows = []
+        col_10y = None
+        for ln in text.splitlines():
+            cols = [c.strip() for c in ln.split(",")]
+            if not cols:
+                continue
+            if col_10y is None:
+                for idx, c in enumerate(cols):
+                    if c == "10年":
+                        col_10y = idx
+                        break
+                continue
+            if len(cols) <= col_10y:
+                continue
+            d_raw = cols[0]
+            v_raw = cols[col_10y]
+            if not d_raw or v_raw in ("", "-"):
+                continue
+            try:
+                v_num = float(v_raw)
+            except Exception:
+                continue
+            if -1.0 <= v_num <= 10.0:
+                m_d = re.search(r"(\d+)\.(\d+)$", d_raw)
+                d_label = f"{int(m_d.group(1))}/{int(m_d.group(2))}" if m_d else d_raw
+                rows.append((d_label, round(v_num, 3)))
+
+        if rows:
+            cur_date, cur_val = rows[-1]
+            prev_val = rows[-2][1] if len(rows) >= 2 else cur_val
+            chg = round(cur_val - prev_val, 3)
+            pct = round((cur_val - prev_val) / abs(prev_val) * 100.0, 2) if prev_val else 0.0
+            log_diag(f"OK 財務省CSV[日10年国債]: {cur_val:.3f}% ({cur_date}, {len(rows)}日分)")
+            return {
+                "date": cur_date,
+                "value": cur_val,
+                "change": chg,
+                "pct": pct,
+                "series": [v for _, v in rows[-40:]],
+            }
+    except Exception as e:
+        log_diag(f"WARN 財務省CSV[日10年国債] 取得失敗: {e}")
+    return None
+
+
 def fetch_with_playwright_indicators():
     out = {}
     topix_pw = None
@@ -1508,11 +1638,83 @@ def fetch_with_playwright_indicators():
             except Exception as e:
                 log_diag(f"WARN 東証33業種(gyoushu.php) 失敗: {e}")
 
+            # 9. 世界の株価(sekai-kabuka.com)から日米10年国債・ドル円・ゴールド・原油のリアルタイム値を取得
+            try:
+                page.goto("https://sekai-kabuka.com/pc-index.html", wait_until="domcontentloaded", timeout=22000)
+                page.wait_for_timeout(2200)
+                raw_macro = page.evaluate(
+                    """() => {
+                        const targets = {
+                            jp10y: ['日本国債10年'],
+                            us10y: ['米国債10年'],
+                            usdjpy: ['ドル円'],
+                            gold: ['ゴールド'],
+                            crudeOil: ['WTI原油', '原油']
+                        };
+                        const out = {};
+                        const allEls = Array.from(document.querySelectorAll('a, div, td, li, tr'));
+                        for (const [key, kws] of Object.entries(targets)) {
+                            let best = null;
+                            for (const el of allEls) {
+                                const txt = (el.innerText || '').trim();
+                                if (!txt || txt.length > 140) continue;
+                                if (!kws.some(kw => txt.includes(kw))) continue;
+                                if (!/[\\d]/.test(txt)) continue;
+                                // テキストが短く具体的なカード要素を優先
+                                const lines = txt.split(/\\n+/).map(s => s.trim()).filter(Boolean);
+                                if (lines.length >= 2 && (!best || txt.length < best.txt.length)) {
+                                    best = { txt, lines };
+                                }
+                            }
+                            if (best) out[key] = best.lines;
+                        }
+                        return out;
+                    }"""
+                )
+                macro_rt = {}
+                valid_ranges = {
+                    "jp10y": (-1.0, 10.0),
+                    "us10y": (0.5, 12.0),
+                    "usdjpy": (70.0, 260.0),
+                    "gold": (1000.0, 10000.0),
+                    "crudeOil": (15.0, 250.0),
+                }
+                for key, lines in (raw_macro or {}).items():
+                    lo, hi = valid_ranges[key]
+                    val_num = None
+                    pct_num = None
+                    for ln in lines:
+                        ln_n = normalize_symbols(ln).replace(",", "")
+                        if "%" in ln_n and pct_num is None:
+                            mp = re.search(r"([+-]?\d+(?:\.\d+)?)\s*%", ln_n)
+                            if mp:
+                                pv = float(mp.group(1))
+                                if -30.0 <= pv <= 30.0:
+                                    pct_num = round(pv, 2)
+                            continue
+                        if "1万円" in ln_n or "チャート" in ln_n:
+                            continue
+                        # 独立した現在値トークン（重複連結テキストを避けるため先頭一致）
+                        mv = re.search(r"^\s*(\d+(?:\.\d{1,3})?)\s*$", ln_n)
+                        if not mv:
+                            mv = re.search(r"(?<![.\d])(\d+(?:\.\d{1,3})?)(?![.\d%年])", ln_n)
+                        if mv:
+                            cand = float(mv.group(1))
+                            if lo <= cand <= hi:
+                                val_num = cand
+                    if val_num is not None:
+                        macro_rt[key] = {"value": val_num, "pct": pct_num}
+                if macro_rt:
+                    out["macroRealtime"] = macro_rt
+                    log_diag(f"OK 世界の株価リアルタイム取得: {list(macro_rt.keys())}")
+            except Exception as e:
+                log_diag(f"WARN 世界の株価(sekai-kabuka.com) 取得失敗: {e}")
+
             browser.close()
     except Exception as e:
         log_diag(f"WARN Playwright全体失敗: {e}")
 
-    log_diag(f"OK Playwright地合い指標取得(v49): {list(out.keys())}")
+    log_diag(f"OK Playwright地合い指標取得(v53): {list(out.keys())}")
     return out, topix_pw, sectors_pw
 
 
@@ -1522,7 +1724,10 @@ def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_t
     if old_flows and not any(it.get("name") == "海外投資家" for it in (old_flows.get("items") or [])):
         sentiment.pop("investorFlows", None)
 
-    for k, v in (pw_ext or {}).items():
+    pw_copy = dict(pw_ext or {})
+    macro_rt = pw_copy.pop("macroRealtime", None) or {}
+
+    for k, v in pw_copy.items():
         if v:
             sentiment[k] = v
 
@@ -1573,6 +1778,74 @@ def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_t
     if breadth and "touraku" in sentiment:
         sentiment["touraku"]["advancers"] = int(breadth.get("advancers") or 0)
         sentiment["touraku"]["decliners"] = int(breadth.get("decliners") or 0)
+
+    # --- 3段目マクロ5指標（日本10年債・米国10年債・ドル円・ゴールド・原油） ---
+    now_md = datetime.now(JST).strftime("%m/%d")
+
+    # 11. 日本10年国債利回り（財務省CSV日次推移 ＋ 世界の株価リアルタイム値で最新化）
+    prev_jp10 = (prev_sentiment or {}).get("jp10y") or {}
+    mof_jp10 = fetch_jp10y_from_mof()
+    rt_jp10 = macro_rt.get("jp10y")
+    jp10_series = list(prev_jp10.get("series") or [])
+    if mof_jp10 and mof_jp10.get("series"):
+        # 前回までの過去履歴が月初で切れないよう連結（末尾重複のみ除去）
+        if jp10_series and len(mof_jp10["series"]) < 15:
+            merged_s = jp10_series[:-len(mof_jp10["series"])] + mof_jp10["series"]
+            jp10_series = merged_s[-40:]
+        else:
+            jp10_series = mof_jp10["series"][-40:]
+
+    if rt_jp10 and rt_jp10.get("value") is not None:
+        val_j = round(float(rt_jp10["value"]), 3)
+        pct_j = rt_jp10.get("pct")
+        prev_v = jp10_series[-2] if (len(jp10_series) >= 2 and abs(jp10_series[-1] - val_j) < 0.0005) else (jp10_series[-1] if jp10_series else val_j)
+        if pct_j is not None and (100.0 + pct_j) != 0:
+            est_prev = val_j / (1.0 + pct_j / 100.0)
+            chg_j = round(val_j - est_prev, 3)
+        else:
+            chg_j = round(val_j - prev_v, 3)
+            pct_j = round((val_j - prev_v) / abs(prev_v) * 100.0, 2) if prev_v else 0.0
+        if not jp10_series or abs(jp10_series[-1] - val_j) > 0.0005:
+            jp10_series.append(val_j)
+        sentiment["jp10y"] = {
+            "date": now_md,
+            "value": val_j,
+            "change": chg_j,
+            "pct": round(float(pct_j or 0.0), 2),
+            "series": jp10_series[-40:],
+        }
+    elif mof_jp10:
+        mof_jp10["series"] = jp10_series[-40:]
+        sentiment["jp10y"] = mof_jp10
+
+    # 12〜15. 米国10年国債・ドル円・ゴールド・WTI原油（Yahoo 3か月日足API ＋ 世界の株価バックアップ）
+    macro_specs = [
+        ("us10y", "^TNX", "米10年国債", 3, (0.5, 12.0)),
+        ("usdjpy", "JPY=X", "ドル円", 2, (70.0, 260.0)),
+        ("gold", "GC=F", "ゴールド", 1, (1000.0, 10000.0)),
+        ("crudeOil", "CL=F", "WTI原油", 2, (15.0, 250.0)),
+    ]
+    for key, sym, lbl, dec, vrange in macro_specs:
+        fetched = fetch_macro_indicator_yahoo(sym, lbl, decimals=dec, valid_range=vrange)
+        rt_item = macro_rt.get(key)
+        if fetched:
+            sentiment[key] = fetched
+        elif rt_item and rt_item.get("value") is not None:
+            prev_m = (prev_sentiment or {}).get(key) or {}
+            s_arr = list(prev_m.get("series") or [])
+            val_m = round(float(rt_item["value"]), dec)
+            pct_m = float(rt_item.get("pct") or 0.0)
+            est_prev = val_m / (1.0 + pct_m / 100.0) if (100.0 + pct_m) != 0 else val_m
+            chg_m = round(val_m - est_prev, dec)
+            if not s_arr or abs(s_arr[-1] - val_m) > 1e-4:
+                s_arr.append(val_m)
+            sentiment[key] = {
+                "date": now_md,
+                "value": val_m,
+                "change": chg_m,
+                "pct": round(pct_m, 2),
+                "series": s_arr[-40:],
+            }
 
     return sentiment
 
@@ -2904,7 +3177,7 @@ def main():
     }
 
     payload = {
-        "patchVersion": 52,
+        "patchVersion": 53,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -2928,10 +3201,10 @@ def main():
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
-        f"Saved {out_path} ({payload['updatedAt']}) v52 "
+        f"Saved {out_path} ({payload['updatedAt']}) v53 "
         f"sectors={len(sectors)} turnover={len(turnover_top)} "
-        f"momentum_cleared={momentum_top5.get('clearedCount', 0)} "
-        f"gainers_reasons={sum(1 for x in gainers if x.get('reasons'))}"
+        f"macro_ok={sum(1 for k in ('jp10y', 'us10y', 'usdjpy', 'gold', 'crudeOil') if k in sentiment)}/5 "
+        f"momentum_cleared={momentum_top5.get('clearedCount', 0)}"
     )
 
 
