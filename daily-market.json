@@ -1,8 +1,8 @@
 {
   "patchVersion": 50,
   "dateLabel": "2026年12月23日(水) の相場",
-  "updatedAt": "2026-12-23 15:59 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/23 15:59)",
+  "updatedAt": "2026-12-23 16:42 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/23 16:42)",
   "indices": [
     {
       "code": "0000",
@@ -58,9 +58,9 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.63",
-      "change": "+0.04",
-      "pct": 0.03,
+      "value": "161.73",
+      "change": "+0.14",
+      "pct": 0.08,
       "series": [
         161.54,
         161.57,
@@ -74,12 +74,12 @@
         161.63,
         161.64,
         161.68,
-        161.63
+        161.73
       ]
     }
   ],
   "momentumTop5": {
-    "asOf": "15:59",
+    "asOf": "16:42",
     "totalScanned": 50,
     "clearedCount": 12,
     "items": [
@@ -485,14 +485,13 @@
       ]
     },
     "shortRatio": {
-      "date": "2026-12-22",
-      "value": 42.9,
-      "change": 0.6,
-      "reg": 33.8,
-      "noreg": 9.1,
+      "date": "2026-12-23",
+      "value": 44.3,
+      "change": 1.4,
+      "reg": 34.0,
+      "noreg": 10.3,
       "status": "高水準(40%以上)",
       "series": [
-        40.4,
         41.3,
         39.4,
         45.6,
@@ -531,7 +530,8 @@
         42.5,
         40.5,
         42.3,
-        42.9
+        42.9,
+        44.3
       ]
     },
     "perEps": {
@@ -2983,31 +2983,59 @@
   ],
   "news": [
     {
-      "time": "16:00",
+      "time": "16:44",
       "tags": [
         "日本株"
       ],
-      "title": "〔新興株式〕グロース250、続落＝利益確定売り（23日） 16:00 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/cf3605934b077d851cda9cc34e2bf9bcd1c852e9",
+      "title": "空売り集計（23日）44.2%に上昇　日経平均は続落 16:44 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/ad21d34283edd98f98a582ac2d68d31da6b89ab1",
       "source": "Yahoo"
     },
     {
-      "time": "15:57",
+      "time": "16:40",
       "tags": [
-        "日本株"
+        "米国株"
       ],
-      "title": "〔シドニー株式〕5日続伸＝鉱業株・金融株がけん引（23日） 15:57 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/ee64c5e468d1fdad553917bf4b343e6fbb774d62",
+      "title": "〔ソウル株式〕反発＝トランプ氏発言が支援（23日） 16:40 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/1c22e8b656846d8ab00163d30929c8d2fb1f4af4",
       "source": "Yahoo"
     },
     {
-      "time": "15:56",
+      "time": "16:40",
       "tags": [
         "日本株"
       ],
-      "title": "日経平均は大幅続落、半導体製造装置関連株が重しに/相場概況 15:56 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/a220ed8d06af607e8d393309d133d74ead68dfc8",
+      "title": "AI・半導体関連株への売りが継続し61000円割れ【クロージング】 16:40 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/ef16c144a1d80c0edd432d76938ce7ac81dadf1f",
       "source": "Yahoo"
+    },
+    {
+      "time": "15:55",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "東証大引け 日経平均は続落 816円安、米輸出規制で中国の報復警戒",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9aV0lELXlsWldhazBfMFVmNUZsOHFTbWEzcEUxVnVNaFg3dVJmZHg5bktUZG9kaThneWE1TWJsdmZGT3dXcUNXR1I2akFJQ09sUVVrd1NsaG16dkVVVXZNd2xaaWR0bTFIVFl2Rw?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "14:57",
+      "tags": [
+        "日本株"
+      ],
+      "title": "京大と日立、AIで材料開発を効率化 ペロブスカイト太陽電池向けなど",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5PTU04Rk9oU2VUX3IzNjQzaGFRMWRZaHdEUUQ0bER6TXZOVjlQaHJIaTFleDlvZHAyX2xEM3NtQThoNnJySkVrVXI5ZXlteUFQQzBMU0pEdjV6bVFoU2V1Tnc5ME5vRk10UzlXUg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "14:37",
+      "tags": [
+        "日本株"
+      ],
+      "title": "日経平均、11年ぶりの6月高値 年末もAI売りでアノマリー不発",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5DSWs4bHRkQWdYZ25iSHpOd2tOSW5HcG1rak93ZUZsa0dnSVZKX1VSVEZGYzhRWnZ4YjkyM1VfMUMtcVI2eHVnamFKR29sbFc2YTZaa0xVamNKeHl6UXFLekNNUW00d21wX3UzUg?oc=5",
+      "source": "日経"
     },
     {
       "time": "12:55",
@@ -3044,35 +3072,8 @@
         "日本株",
         "マクロ"
       ],
-      "title": "日経平均株価、午前671円安 米国の半導体輸出規制を懸念",
+      "title": "日経平均終値816円安 米国の半導体輸出規制を懸念",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1xcTAwQjl1SkFOcHIwcWVVZDhVbzZaRTBqeE9vTkxvdVlQYTVsVDFPZTJUZm5jRkpsc0NnY05CcGlaYUFxUFN2TnE3N19qM0hZbU5CQXlKemZYUTU3YkhLazVvSGN6YXZuT0xzaw?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "11:30",
-      "tags": [
-        "日本株"
-      ],
-      "title": "AIブーム崩壊と救済のはざまで",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5lWlpST0pac0hQbUVIMHNlNTJmaVBmbTZKRDljUWNFZEM0ZjFVUnFITVdCSFBaeHBrZmw1LUxSRElDSkZFYzl1QzV6dGtLaWVwN0dmLVl3ODFiTEoyR0dBTF9uMlk3OGlXZm5Jcg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "10:58",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "日銀「政策金利を早く中立水準に」 10月議事要旨",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9Uci1sZnJMXzhHQlJoVVpSby1MMWtmR0RWOENsWUhQcGVHV2J1Uk1hMEZBMkhZZXZPT2hwRTdScm5TTk92RjB1bHBrNHlneDhITHFwQXB6SF9YdWZEc3o2OTdsUy1IRTJFbVhlcg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "10:11",
-      "tags": [
-        "日本株"
-      ],
-      "title": "東証10時 日経平均は下げ渋り 押し目買い、キオクシアが高い",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5KSElqd2Z6SGNGSUZWRXVIb05FQnFWUkZUeHZvT1FudWdsMlBCYkxuS2RzdkFaV0oyaDNSQk96aW1CYW5wbXk4dFBya0hyZGpDU1NFemp1VXhiV2oxaXYwODhVeEcwR1QzUG1zeA?oc=5",
       "source": "日経"
     },
     {
@@ -4343,9 +4344,9 @@
     "OK Playwright地合い指標取得(v49): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 60,196.63 (-816.97 / -1.34%)",
     "OK YahooAPI[東証グロース250ETF]: 548.30 (-4.40 / -0.80%)",
-    "OK YahooAPI[ドル / 円]: 161.63 (+0.04 / +0.03%)",
+    "OK YahooAPI[ドル / 円]: 161.73 (+0.14 / +0.08%)",
     "OK ニュース統合(v49): 14件",
-    "OK TDnet走査(2p): トピック=9社 / 月次=1件(増1/減0)",
+    "OK TDnet走査(3p): トピック=9社 / 月次=1件(増1/減0)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
     "OK ランキング[値下がり率]: 50件 (％取得済=50件)",
     "OK ランキング[年初来高値]: 33件 (％取得済=0件)",
