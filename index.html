@@ -216,20 +216,20 @@
           <span class="w-1 h-4 rounded-full bg-brand dark:bg-blue-500"></span>
           <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">主要指数・為替</h2>
         </div>
-        <div id="indicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
-      </section>
-
-      <!-- 2. 相場全体の指標（地合いグラフ10指標 ＋ 投資部門別売買） -->
+      <!-- 2. 相場全体の指標（地合いグラフ10指標 ＋ マクロ5指標 ＋ 投資部門別売買） -->
       <section id="sec-sentiment" class="scroll-mt-36 space-y-4">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="w-1 h-4 rounded-full bg-brand dark:bg-blue-500"></span>
             <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">相場全体の指標（地合い・推移グラフ）</h2>
           </div>
-          <span class="text-[11px] text-slate-400">日次・週次データ自動更新</span>
+          <div class="flex items-center gap-3 text-[11px]">
+            <span class="text-slate-400">日次・週次データ自動更新</span>
+            <a href="https://sekai-kabuka.com/pc-index.html" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand dark:text-blue-400 hover:underline">世界の株価 ↗</a>
+          </div>
         </div>
 
-        <!-- 5列×2段 全10指標カード -->
+        <!-- 5列×3段 全15指標カード（3段目：日米10年国債・ドル円・ゴールド・原油） -->
         <div id="sentimentGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
 
         <!-- 投資部門別売買（買い越し＋／売り越し−） -->
@@ -490,7 +490,7 @@
 
   <!-- フッター -->
   <footer class="border-t border-slate-200/80 dark:border-slate-800/80 mt-14 py-6 text-center text-[11px] text-slate-500 dark:text-slate-400">
-    <p class="font-medium">今日の相場まとめ v52（モメンタムTOP5精密化・値動き理由ニュース・株探売買代金対応版）</p>
+    <p class="font-medium">今日の相場まとめ v53（地合い3段目：日米10年債・ドル円・金・原油追加版）</p>
     <p class="mt-1">※ 本ツールのデータは情報提供を目的としており、投資勧誘を目的としたものではありません。</p>
   </footer>
 
@@ -546,14 +546,14 @@
 
   <script>
     // =========================================================================
-    // 1. 定数・設定・初期状態（v52）
+    // 1. 定数・設定・初期状態（v53）
     // =========================================================================
-    const PATCH_VERSION = 52;
+    const PATCH_VERSION = 53;
     const STORAGE_KEYS = {
-      theme: 'jp_market_theme_v52',
-      autoConfig: 'jp_market_autoconfig_v52',
-      cachedData: 'jp_market_cache_v52',
-      filterState: 'jp_market_filter_v52'
+      theme: 'jp_market_theme_v53',
+      autoConfig: 'jp_market_autoconfig_v53',
+      cachedData: 'jp_market_cache_v53',
+      filterState: 'jp_market_filter_v53'
     };
     const SCHEDULED_SLOTS_JST = ['09:22', '11:42', '13:17', '15:12', '15:37', '15:45', '16:08', '16:38', '18:17'];
     const DEFAULT_REMOTE_JSON_URLS = [
@@ -1145,7 +1145,73 @@
         '評価損益率 推移'
       );
 
-      grid.innerHTML = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10].join('');
+      // --- 3段目（5指標）：日本10年国債・米国10年国債・ドル円・ゴールド・原油 ---
+      const buildMacroCard = (title, dataObj, { unit = '', prefix = '', decimals = 2, stroke = '#1e5ba8', foot = '', fallbackIndexCode = null } = {}) => {
+        let obj = dataObj && dataObj.value !== undefined ? dataObj : null;
+        // JSON更新前の暫定フォールバック（ドル円は主要指数カードから引き継ぎ）
+        if (!obj && fallbackIndexCode) {
+          const idxItem = (MARKET_DATA.indices || []).find(x => x.code === fallbackIndexCode);
+          if (idxItem) {
+            const vNum = Number(String(idxItem.value || '').replace(/,/g, ''));
+            const cNum = Number(String(idxItem.change || '').replace(/,/g, ''));
+            if (!Number.isNaN(vNum) && vNum > 0) {
+              obj = {
+                date: '最新',
+                value: vNum,
+                change: Number.isNaN(cNum) ? 0 : cNum,
+                pct: Number(idxItem.pct || 0),
+                series: idxItem.series || []
+              };
+            }
+          }
+        }
+
+        const hasVal = obj && obj.value !== undefined && obj.value !== null && !Number.isNaN(Number(obj.value));
+        const valStr = hasVal
+          ? Number(obj.value).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+          : '--';
+        const chg = hasVal ? Number(obj.change || 0) : 0;
+        const pct = hasVal ? Number(obj.pct || 0) : 0;
+        const isUp = pct > 0 || (pct === 0 && chg >= 0);
+        const chgCls = hasVal ? (isUp ? 'text-market-up' : 'text-market-down') : 'text-slate-400';
+        const pillCls = isUp
+          ? 'bg-red-50 dark:bg-red-950/60 text-market-up'
+          : 'bg-blue-50 dark:bg-blue-950/60 text-market-down';
+
+        return cardWrap(
+          title,
+          obj?.date || '日次',
+          `<div class="flex items-baseline gap-1.5 flex-wrap tabular-nums">
+            <span class="text-xl font-extrabold text-slate-900 dark:text-white">${prefix}${valStr}<span class="text-xs font-normal text-slate-500 dark:text-slate-400 ml-0.5">${unit}</span></span>
+          </div>`,
+          hasVal
+            ? `<div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-semibold ${chgCls}">前日比 ${chg >= 0 ? '+' : ''}${chg.toFixed(decimals)}</span>
+                <span class="px-1.5 py-0.2 rounded font-bold text-[10px] ${pillCls}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>
+               </div>`
+            : '<div class="text-slate-400">Actions v53 実行後に表示</div>',
+          buildSparklineSVG(obj?.series, hasVal ? (isUp ? '#dc2626' : '#2563eb') : stroke),
+          foot
+        );
+      };
+
+      const c11 = buildMacroCard('日本10年国債', s.jp10y, {
+        unit: '%', decimals: 3, stroke: '#1e5ba8', foot: '日10年債利回り 推移'
+      });
+      const c12 = buildMacroCard('米国10年国債', s.us10y, {
+        unit: '%', decimals: 3, stroke: '#0369a1', foot: '米10年債利回り 推移'
+      });
+      const c13 = buildMacroCard('ドル / 円', s.usdjpy, {
+        unit: '円', decimals: 2, stroke: '#0284c7', foot: 'USD/JPY 推移', fallbackIndexCode: '0950'
+      });
+      const c14 = buildMacroCard('ゴールド (金)', s.gold, {
+        prefix: '$', decimals: 1, stroke: '#d97706', foot: 'COMEX金先物 推移'
+      });
+      const c15 = buildMacroCard('原油 (WTI)', s.crudeOil, {
+        prefix: '$', decimals: 2, stroke: '#0f766e', foot: 'WTI原油先物 推移'
+      });
+
+      grid.innerHTML = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15].join('');
 
       // 投資部門別売買
       const flows = s.investorFlows || {};
