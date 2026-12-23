@@ -1,8 +1,8 @@
 {
   "patchVersion": 52,
   "dateLabel": "2026年12月23日(水) の相場",
-  "updatedAt": "2026-12-23 17:23 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/23 17:23)",
+  "updatedAt": "2026-12-23 17:29 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/23 17:29)",
   "indices": [
     {
       "code": "0000",
@@ -58,28 +58,28 @@
     {
       "code": "0950",
       "name": "ドル / 円",
-      "value": "161.71",
-      "change": "+0.12",
-      "pct": 0.07,
+      "value": "161.74",
+      "change": "+0.15",
+      "pct": 0.09,
       "series": [
         161.54,
-        161.57,
-        161.6,
+        161.61,
         161.68,
-        161.66,
-        161.64,
-        161.64,
-        161.62,
-        161.64,
         161.63,
         161.64,
-        161.68,
-        161.71
+        161.64,
+        161.63,
+        161.67,
+        161.67,
+        161.63,
+        161.72,
+        161.72,
+        161.74
       ]
     }
   ],
   "momentumTop5": {
-    "asOf": "17:23",
+    "asOf": "17:29",
     "totalScanned": 50,
     "clearedCount": 6,
     "items": [
@@ -997,7 +997,14 @@
       "株式分割"
     ]
   },
-  "activistHoldings": [],
+  "activistHoldings": [
+    {
+      "time": "17:30",
+      "title": "旧村上ファンド系、ヤマダＨＤ株を買い増し　17.48% 17:30 ロイター",
+      "url": "https://finance.yahoo.co.jp/news/detail/4ef3c537d70bd48857d7941dc821e2ed6bc8f26d",
+      "source": "Yahoo!ファイナンス"
+    }
+  ],
   "monthlyReports": [
     {
       "code": "3135",
@@ -3490,6 +3497,15 @@
   ],
   "news": [
     {
+      "time": "17:25",
+      "tags": [
+        "マクロ"
+      ],
+      "title": "欧米為替見通し:ドル・円は伸び悩みか、米インフレ指標を見極め 17:25 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/e4364a8205175783642c8bc8909e30b4854ba709",
+      "source": "Yahoo"
+    },
+    {
       "time": "17:14",
       "tags": [
         "日本株"
@@ -3508,13 +3524,13 @@
       "source": "Yahoo"
     },
     {
-      "time": "17:10",
+      "time": "16:00",
       "tags": [
-        "マクロ"
+        "日本株"
       ],
-      "title": "東京為替:ドル・円は小じっかり、夕方は堅調 17:10 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/031d647136c34e9348b104cfc9ca3b7e70117058",
-      "source": "Yahoo"
+      "title": "みなと銀行が事務職50人を営業職に AIで業務圧縮、29年3月期までに",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1VellqUXllZkFTZU1ROXFQMGdpSGZtR3NMdVhsa1pXUGlzVi0xbW16WlUzYlRwQUZHR2JOUjdYQkNSU1hDWUFfVjl1ZC16OWRxb09NemFPc2x5RkJMeTVwaGlFdGlLU1dFUnM0WA?oc=5",
+      "source": "日経"
     },
     {
       "time": "15:55",
@@ -3552,16 +3568,6 @@
       ],
       "title": "日経平均、11年ぶりの6月高値 年末もAI売りでアノマリー不発",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5DSWs4bHRkQWdYZ25iSHpOd2tOSW5HcG1rak93ZUZsa0dnSVZKX1VSVEZGYzhRWnZ4YjkyM1VfMUMtcVI2eHVnamFKR29sbFc2YTZaa0xVamNKeHl6UXFLekNNUW00d21wX3UzUg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "12:55",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "東証後場寄り 日経平均は下げ幅拡大 700円安、アドテストに売り続く",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9TdDNtR0x0UGtKb2hPZkE5b0c5aEVMUHJocXZJMTA4Y3FaX2FUMVVTTXl3ZEtOX2gwczh5cE1mWEJNaTBpUTBpS1dlU3FmSk05V0tzOFg2YjJ0cGdWd3VQNFhmZHI2LTRVWlF0SQ?oc=5",
       "source": "日経"
     },
     {
@@ -4852,7 +4858,7 @@
     "OK Playwright地合い指標取得(v49): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 60,196.63 (-816.97 / -1.34%)",
     "OK YahooAPI[東証グロース250ETF]: 548.30 (-4.40 / -0.80%)",
-    "OK YahooAPI[ドル / 円]: 161.71 (+0.12 / +0.07%)",
+    "OK YahooAPI[ドル / 円]: 161.74 (+0.15 / +0.09%)",
     "OK ニュース統合(v49): 14件",
     "OK TDnet走査(3p): トピック=10社 / 月次=1件(増1/減0)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
