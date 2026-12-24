@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v54)
-- 大きく動いた銘柄の「材料・ニュース」根拠探索を5ソース横断へ大幅強化：
-  1) 株探個別ニュース（<time datetime>属性・当日時刻のみ表記・カテゴリクラス対応・直近6日）
-  2) Yahoo!ファイナンス個別銘柄ニュース（フィスコ速報・トレーダーズウェブ・みんかぶ・時事等）
-  3) 当日TDnet適時開示 ＋ 相場ニュース・大量保有・月次速報との自動クロス照合
-  4) Google News RSS による個別銘柄の材料補完検索（日経・Bloomberg・ロイター等）
-  5) 値動きの直接要因（急伸/急落/修正/増配/目標株価/買収等）を優先スコア順に最大2件表示
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v55)
+- 主要指数の4枠目を「ドル / 円」から「S&P 500 (^GSPC)」へ変更（ドル円は地合い3段目へ集約）
+- 大きく動いた銘柄の「材料・ニュース」根拠探索を5ソース横断で実行
 - 相場全体の指標（地合い・推移グラフ）にマクロ5指標を追加（日米10年債・ドル円・金・原油）
 - モメンタムスコア TOP5（東証全市場売買代金上位50個別銘柄・log2増加幅/継続性/株価モメンタム）
 - 売買代金ランキング（株探直接取得）・東証33業種・今日のトピック・月次統合
@@ -3096,6 +3092,65 @@ def fetch_yahoo_jp_ranking(ranking_type: str, label: str, limit: int = 50, max_p
                         price_str = format_price_str(cand.group(1))
                         if price_str:
                             break
+                if not price_str:
+                    continue
+                seen.add(code)
+                stocks.append({
+                    "code": code,
+                    "name": a.get_text(" ", strip=True).replace("(株)", "").strip(),
+                    "market": "P",
+                    "sector": "東証プライム",
+                    "price": price_str,
+                    "pct": pct_val,
+                    "turnoverOku": html_tv_map.get(code, 0),
+                })
+                added += 1
+                if len(stocks) >= limit:
+                    log_diag(f"OK ランキングHTML[{label}]: {len(stocks)}件 (％取得済={sum(1 for x in stocks if x['pct'] != 0)}件)")
+                    return stocks, max(total_count, len(stocks))
+        if added == 0:
+            break
+
+    log_diag(f"OK ランキング[{label}]: {len(stocks)}件 (％取得済={sum(1 for x in stocks if x['pct'] != 0)}件)")
+    return stocks, max(total_count, len(stocks))
+
+
+def merge_large_cap_movers(gainers, losers):
+    """時価総額1,000億円以上の値動き銘柄を大幅高安リストへ自動マージ（大型株の取りこぼし防止）"""
+    g_codes = {x["code"] for x in gainers}
+    l_codes = {x["code"] for x in losers}
+    for code, m in META_CACHE.items():
+        if not m.get("pct_verified"):
+            continue
+        mc = m.get("marketCap", 0.0)
+        pct = float(m.get("pct", 0.0) or 0.0)
+        name = m.get("name", "")
+        price = m.get("price", "")
+        if mc < 1e11 or not name or not price:
+            continue
+        item = {
+            "code": code,
+            "name": name,
+            "market": m.get("market", "P"),
+            "sector": "東証プライム",
+            "price": price,
+            "pct": round(pct, 2),
+            "turnoverOku": 0,
+            "marketCap": mc,
+            "marketCapLabel": format_mcap_ja(mc),
+        }
+        if pct >= 1.5 and code not in g_codes:
+            gainers.append(item)
+            g_codes.add(code)
+        elif pct <= -1.5 and code not in l_codes:
+            losers.append(item)
+            l_codes.add(code)
+
+    gainers.sort(key=lambda x: float(x.get("pct", 0.0)), reverse=True)
+    losers.sort(key=lambda x: float(x.get("pct", 0.0)))
+    return gainers[:80], losers[:80]
+
+
 def attach_mover_reasons(gainers, losers, now_jst: datetime, extra_news=None, activist_holdings=None, monthly_reports=None):
     """
     大きく動いた銘柄の値動き根拠（材料・開示・報道）を5ソース横断で探索・優先度付きで最大2件付与：
@@ -3433,11 +3488,7 @@ def main():
     now = datetime.now(JST)
     w = WEEKDAYS_JA[now.weekday()]
 
-    # 1. 時価総額ランキング一括取得＆Playwright地合い・業種取得
-    mcap_loaded = fetch_mcap_map_from_yahoo(max_pages=18)
-    pw_ext, topix_pw, sectors_pw = fetch_with_playwright_indicators()
-
-    # 2. 主要指数・為替
+    # 2. 主要指数（日経平均・TOPIX・グロース250・S&P 500）
     nk = fetch_yahoo_api_index("^N225", "0000", "日経平均株価") or prev_indices.get("0000")
     topix = (
         topix_pw
@@ -3446,8 +3497,12 @@ def main():
         or prev_indices.get("0010")
     )
     growth = fetch_yahoo_api_index("2516.T", "0012", "東証グロース250ETF") or prev_indices.get("0012")
-    usdjpy = fetch_yahoo_api_index("JPY=X", "0950", "ドル / 円") or prev_indices.get("0950")
-    indices = [x for x in (nk, topix, growth, usdjpy) if x]
+    sp500 = (
+        fetch_yahoo_api_index("^GSPC", "SP500", "S&P 500")
+        or fetch_yahoo_api_index("SPY", "SP500", "S&P 500 ETF")
+        or prev_indices.get("SP500")
+    )
+    indices = [x for x in (nk, topix, growth, sp500) if x]
 
     # 3. 相場ニュース・業種・騰落銘柄数
     yahoo_news, yahoo_sectors, breadth, yahoo_monthly = fetch_yahoo_jp_news_and_sectors()
@@ -3522,7 +3577,7 @@ def main():
     }
 
     payload = {
-        "patchVersion": 54,
+        "patchVersion": 55,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -3546,7 +3601,7 @@ def main():
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
-        f"Saved {out_path} ({payload['updatedAt']}) v54 "
+        f"Saved {out_path} ({payload['updatedAt']}) v55 "
         f"sectors={len(sectors)} turnover={len(turnover_top)} "
         f"macro_ok={sum(1 for k in ('jp10y', 'us10y', 'usdjpy', 'gold', 'crudeOil') if k in sentiment)}/5 "
         f"mover_reasons={sum(1 for x in gainers + losers if x.get('reasons'))}"
