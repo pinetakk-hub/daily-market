@@ -216,6 +216,9 @@
           <span class="w-1 h-4 rounded-full bg-brand dark:bg-blue-500"></span>
           <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">主要指数・為替</h2>
         </div>
+        <div id="indicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+      </section>
+
       <!-- 2. 相場全体の指標（地合いグラフ10指標 ＋ マクロ5指標 ＋ 投資部門別売買） -->
       <section id="sec-sentiment" class="scroll-mt-36 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -330,13 +333,13 @@
               </div>
               <a href="https://kabutan.jp/warning/?mode=2_1&market=1" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-slate-400 hover:text-brand">株探 ↗</a>
             </div>
-            <div id="gainersFallbackNotice" class="hidden py-2.5 text-xs text-slate-400 space-y-0.5 border-b border-slate-100 dark:border-slate-800"></div>
-            <div class="hidden sm:grid grid-cols-12 gap-2 px-2 py-2 text-[10.5px] font-bold text-slate-400 border-b border-slate-100 dark:border-slate-800/80">
-              <div class="col-span-3">銘柄</div>
-              <div class="col-span-2 text-right">時価総額</div>
-              <div class="col-span-2 text-right">株価</div>
-              <div class="col-span-1 text-right">前日比</div>
-              <div class="col-span-4 pl-2">材料・ニュース</div>
+            <div id="gainersFallbackNotice" class="hidden py-2 text-xs text-slate-400 space-y-0.5 border-b border-slate-100 dark:border-slate-800"></div>
+            <div class="hidden sm:flex items-center gap-2 px-2 py-1.5 text-[10.5px] font-bold text-slate-400 border-b border-slate-100 dark:border-slate-800/80">
+              <div class="w-[172px] shrink-0">銘柄</div>
+              <div class="w-[62px] shrink-0 text-right">時価総額</div>
+              <div class="w-[54px] shrink-0 text-right">株価</div>
+              <div class="w-[54px] shrink-0 text-right">前日比</div>
+              <div class="flex-1 min-w-0 pl-1">材料・ニュース</div>
             </div>
             <div id="topGainersList" class="divide-y divide-slate-100 dark:divide-slate-800/60 max-h-[520px] overflow-y-auto thin-scroll pr-1"></div>
           </div>
@@ -351,13 +354,13 @@
               </div>
               <a href="https://kabutan.jp/warning/?mode=2_2&market=1" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-slate-400 hover:text-brand">株探 ↗</a>
             </div>
-            <div id="losersFallbackNotice" class="hidden py-2.5 text-xs text-slate-400 space-y-0.5 border-b border-slate-100 dark:border-slate-800"></div>
-            <div class="hidden sm:grid grid-cols-12 gap-2 px-2 py-2 text-[10.5px] font-bold text-slate-400 border-b border-slate-100 dark:border-slate-800/80">
-              <div class="col-span-3">銘柄</div>
-              <div class="col-span-2 text-right">時価総額</div>
-              <div class="col-span-2 text-right">株価</div>
-              <div class="col-span-1 text-right">前日比</div>
-              <div class="col-span-4 pl-2">材料・ニュース</div>
+            <div id="losersFallbackNotice" class="hidden py-2 text-xs text-slate-400 space-y-0.5 border-b border-slate-100 dark:border-slate-800"></div>
+            <div class="hidden sm:flex items-center gap-2 px-2 py-1.5 text-[10.5px] font-bold text-slate-400 border-b border-slate-100 dark:border-slate-800/80">
+              <div class="w-[172px] shrink-0">銘柄</div>
+              <div class="w-[62px] shrink-0 text-right">時価総額</div>
+              <div class="w-[54px] shrink-0 text-right">株価</div>
+              <div class="w-[54px] shrink-0 text-right">前日比</div>
+              <div class="flex-1 min-w-0 pl-1">材料・ニュース</div>
             </div>
             <div id="topLosersList" class="divide-y divide-slate-100 dark:divide-slate-800/60 max-h-[520px] overflow-y-auto thin-scroll pr-1"></div>
           </div>
@@ -490,7 +493,7 @@
 
   <!-- フッター -->
   <footer class="border-t border-slate-200/80 dark:border-slate-800/80 mt-14 py-6 text-center text-[11px] text-slate-500 dark:text-slate-400">
-    <p class="font-medium">今日の相場まとめ v53（地合い3段目：日米10年債・ドル円・金・原油追加版）</p>
+    <p class="font-medium">今日の相場まとめ v55（値動き根拠ニュース多段探索・グラフ高視認化・大幅高安1行表示版）</p>
     <p class="mt-1">※ 本ツールのデータは情報提供を目的としており、投資勧誘を目的としたものではありません。</p>
   </footer>
 
@@ -546,14 +549,14 @@
 
   <script>
     // =========================================================================
-    // 1. 定数・設定・初期状態（v53）
+    // 1. 定数・設定・初期状態（v55）
     // =========================================================================
-    const PATCH_VERSION = 53;
+    const PATCH_VERSION = 55;
     const STORAGE_KEYS = {
-      theme: 'jp_market_theme_v53',
-      autoConfig: 'jp_market_autoconfig_v53',
-      cachedData: 'jp_market_cache_v53',
-      filterState: 'jp_market_filter_v53'
+      theme: 'jp_market_theme_v55',
+      autoConfig: 'jp_market_autoconfig_v55',
+      cachedData: 'jp_market_cache_v55',
+      filterState: 'jp_market_filter_v55'
     };
     const SCHEDULED_SLOTS_JST = ['09:22', '11:42', '13:17', '15:12', '15:37', '15:45', '16:08', '16:38', '18:17'];
     const DEFAULT_REMOTE_JSON_URLS = [
@@ -724,15 +727,197 @@
       if (!Array.isArray(series) || series.length < 2) {
         return `<div class="h-8 flex items-end text-[10px] text-slate-300 dark:text-slate-700">--</div>`;
       }
-      const min = Math.min(...series);
-      const max = Math.max(...series);
+      const nums = series.map(Number).filter(v => !Number.isNaN(v));
+      if (nums.length < 2) {
+        return `<div class="h-8 flex items-end text-[10px] text-slate-300 dark:text-slate-700">--</div>`;
+      }
+      const min = Math.min(...nums);
+      const max = Math.max(...nums);
       const range = max - min || 1;
-      const pts = series.map((v, i) => {
-        const x = (i / (series.length - 1)) * w;
-        const y = h - ((v - min) / range) * (h - 6) - 3;
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      }).join(' ');
-      return `<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="overflow-visible"><polyline fill="none" stroke="${strokeColor}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /></svg>`;
+      const padY = 4;
+      const coords = nums.map((v, i) => {
+        const x = (i / (nums.length - 1)) * w;
+        const y = h - ((v - min) / range) * (h - padY * 2) - padY;
+        return [x, y];
+      });
+      const pts = coords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+      const areaPts = `0,${h} ${pts} ${w},${h}`;
+      const last = coords[coords.length - 1];
+      const gradId = `sp_${Math.random().toString(36).slice(2, 9)}`;
+      return `
+        <svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="overflow-visible">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          <polygon fill="url(#${gradId})" points="${areaPts}" />
+          <polyline fill="none" stroke="${strokeColor}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+          <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.6" fill="${strokeColor}" stroke="#ffffff" stroke-width="1" />
+        </svg>
+      `;
+    }
+
+    /**
+     * 地合いカード用の高視認性ミニチャート（エリア塗りつぶし・基準線・期間高値/安値・最新値ドット・マウスホバー読取）
+     */
+    function buildRichChartSVG(series, {
+      color = '#1e5ba8',
+      refLines = [],
+      showAvg = false,
+      decimals = 1,
+      prefix = '',
+      unit = '',
+      compactOku = false
+    } = {}) {
+      if (!Array.isArray(series) || series.length < 2) {
+        return `<div class="h-[68px] flex items-center justify-center text-[10px] text-slate-300 dark:text-slate-700 bg-slate-50/70 dark:bg-slate-800/40 rounded-lg">推移データ待機中</div>`;
+      }
+      const nums = series.map(Number).filter(v => !Number.isNaN(v));
+      if (nums.length < 2) {
+        return `<div class="h-[68px] flex items-center justify-center text-[10px] text-slate-300 dark:text-slate-700 bg-slate-50/70 dark:bg-slate-800/40 rounded-lg">推移データ待機中</div>`;
+      }
+
+      const fmtNum = v => {
+        if (compactOku) {
+          return Math.abs(v) >= 10000 ? `${(v / 10000).toFixed(2)}兆` : `${Math.round(v).toLocaleString()}億`;
+        }
+        return `${prefix}${Number(v).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${unit}`;
+      };
+
+      const dataMin = Math.min(...nums);
+      const dataMax = Math.max(...nums);
+      const avgVal = nums.reduce((a, b) => a + b, 0) / nums.length;
+
+      // 描画する基準線を決定（データレンジから極端に外れすぎない基準線、または平均線を表示）
+      const activeRefs = [];
+      const dataSpan = Math.max(dataMax - dataMin, Math.abs(dataMax) * 0.02, 0.01);
+      refLines.forEach(rl => {
+        if (rl.val >= dataMin - dataSpan * 0.45 && rl.val <= dataMax + dataSpan * 0.45) {
+          activeRefs.push(rl);
+        }
+      });
+      if (showAvg && activeRefs.length === 0) {
+        activeRefs.push({ val: avgVal, label: `平均 ${fmtNum(avgVal)}`, color: '#94a3b8' });
+      }
+
+      let minY = dataMin;
+      let maxY = dataMax;
+      activeRefs.forEach(rl => {
+        if (rl.val < minY) minY = rl.val;
+        if (rl.val > maxY) maxY = rl.val;
+      });
+      const padRange = (maxY - minY) * 0.12 || 0.5;
+      minY -= padRange;
+      maxY += padRange;
+      const range = maxY - minY || 1;
+
+      const w = 200;
+      const h = 54;
+      const padT = 5;
+      const padB = 5;
+      const plotH = h - padT - padB;
+      const toY = v => padT + plotH - ((v - minY) / range) * plotH;
+
+      const coords = nums.map((v, i) => [
+        (i / (nums.length - 1)) * w,
+        toY(v)
+      ]);
+      const pts = coords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+      const areaPts = `0,${h} ${pts} ${w},${h}`;
+      const last = coords[coords.length - 1];
+      const gradId = `rc_${Math.random().toString(36).slice(2, 9)}`;
+
+      // 中央の薄い補助グリッド線
+      const midY = (padT + plotH / 2).toFixed(1);
+
+      // 基準線（点線＋小さなラベル）
+      const refLinesHtml = activeRefs.map(rl => {
+        const y = toY(rl.val);
+        const yStr = y.toFixed(1);
+        const textY = y < 13 ? (y + 9).toFixed(1) : (y - 2.5).toFixed(1);
+        const c = rl.color || '#94a3b8';
+        return `
+          <line x1="0" y1="${yStr}" x2="${w}" y2="${yStr}" stroke="${c}" stroke-width="1" stroke-dasharray="3 2.5" opacity="0.75" />
+          <text x="${w - 2}" y="${textY}" text-anchor="end" font-size="8.5" font-weight="700" fill="${c}" opacity="0.9">${escapeHtml(rl.label)}</text>
+        `;
+      }).join('');
+
+      const defaultRangeHtml = `<span class="text-slate-400">高 <strong class="text-slate-600 dark:text-slate-300 font-semibold">${escapeHtml(fmtNum(dataMax))}</strong></span><span class="text-slate-300 dark:text-slate-700 mx-1">/</span><span class="text-slate-400">安 <strong class="text-slate-600 dark:text-slate-300 font-semibold">${escapeHtml(fmtNum(dataMin))}</strong></span>`;
+      const payloadAttr = escapeHtml(JSON.stringify({ nums, decimals, prefix, unit, compactOku }));
+
+      return `
+        <div class="rich-chart-wrap select-none" data-chart="${payloadAttr}">
+          <div class="flex items-center justify-between text-[9.5px] leading-none mb-1 tabular-nums">
+            <span class="rich-chart-readout truncate">${defaultRangeHtml}</span>
+            <span class="text-[9px] text-slate-400 shrink-0 ml-1">${nums.length}期間</span>
+          </div>
+          <div class="relative rounded-lg bg-slate-50/75 dark:bg-slate-800/45 border border-slate-100 dark:border-slate-800/80 px-1 py-0.5 cursor-crosshair">
+            <svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="block overflow-visible">
+              <defs>
+                <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="${color}" stop-opacity="0.24" />
+                  <stop offset="100%" stop-color="${color}" stop-opacity="0.02" />
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="${midY}" x2="${w}" y2="${midY}" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.5" />
+              ${refLinesHtml}
+              <polygon fill="url(#${gradId})" points="${areaPts}" />
+              <polyline fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+              <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.2" fill="${color}" stroke="#ffffff" stroke-width="1.3" />
+              <line class="rich-chart-cursor hidden" x1="0" y1="0" x2="0" y2="${h}" stroke="#64748b" stroke-width="1" stroke-dasharray="2 2" />
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindRichChartInteractions(rootEl) {
+      if (!rootEl) return;
+      rootEl.querySelectorAll('.rich-chart-wrap').forEach(wrap => {
+        const raw = wrap.getAttribute('data-chart');
+        if (!raw) return;
+        let cfg;
+        try { cfg = JSON.parse(raw); } catch (e) { return; }
+        const nums = cfg.nums || [];
+        if (nums.length < 2) return;
+
+        const readout = wrap.querySelector('.rich-chart-readout');
+        const svg = wrap.querySelector('svg');
+        const cursor = wrap.querySelector('.rich-chart-cursor');
+        if (!readout || !svg) return;
+        const defaultHtml = readout.innerHTML;
+
+        const fmtVal = v => {
+          if (cfg.compactOku) {
+            return Math.abs(v) >= 10000 ? `${(v / 10000).toFixed(2)}兆` : `${Math.round(v).toLocaleString()}億`;
+          }
+          return `${cfg.prefix || ''}${Number(v).toLocaleString('en-US', { minimumFractionDigits: cfg.decimals, maximumFractionDigits: cfg.decimals })}${cfg.unit || ''}`;
+        };
+
+        svg.addEventListener('mousemove', e => {
+          const rect = svg.getBoundingClientRect();
+          if (rect.width <= 0) return;
+          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          const idx = Math.round(ratio * (nums.length - 1));
+          const val = nums[idx];
+          const ago = nums.length - 1 - idx;
+          const agoTxt = ago === 0 ? '最新' : `${ago}回前`;
+          readout.innerHTML = `<span class="font-extrabold text-brand dark:text-blue-400">${escapeHtml(fmtVal(val))}</span> <span class="text-slate-400">(${agoTxt})</span>`;
+          if (cursor) {
+            const xPos = (idx / (nums.length - 1)) * 200;
+            cursor.setAttribute('x1', xPos.toFixed(1));
+            cursor.setAttribute('x2', xPos.toFixed(1));
+            cursor.classList.remove('hidden');
+          }
+        });
+
+        svg.addEventListener('mouseleave', () => {
+          readout.innerHTML = defaultHtml;
+          if (cursor) cursor.classList.add('hidden');
+        });
+      });
     }
 
     // =========================================================================
@@ -846,11 +1031,11 @@
       if (navCnt) navCnt.textContent = rawItems.length;
       if (metaEl) {
         if (isClientProvisional) {
-          metaEl.textContent = `対象 ${scannedCnt}銘柄から暫定算出（GitHub Actions v50 実行後に5日平均比較へ自動切替）`;
+          metaEl.textContent = `対象 ${scannedCnt}銘柄から暫定算出（GitHub Actions v53 実行後に5日平均比較へ自動切替）`;
         } else if (scannedCnt > 0) {
           metaEl.textContent = `対象 ${scannedCnt}銘柄中 条件クリア ${clearedCnt}件 ／ ${mom.asOf || '--:--'} 時点`;
         } else {
-          metaEl.textContent = 'データ更新待ち（fetch_market.py v50 実行後に表示）';
+          metaEl.textContent = 'データ更新待ち（fetch_market.py v53 実行後に表示）';
         }
       }
       if (noteEl) {
@@ -861,7 +1046,7 @@
         listEl.innerHTML = `
           <div class="px-4 py-12 text-center space-y-1.5">
             <p class="text-xs font-bold text-slate-500 dark:text-slate-400">モメンタムスコア TOP5 データ待機中</p>
-            <p class="text-[11px] text-slate-400">GitHub Actions（v50）の実行完了後に自動表示されます</p>
+            <p class="text-[11px] text-slate-400">GitHub Actions（v53）の実行完了後に自動表示されます</p>
           </div>
         `;
         return;
@@ -988,7 +1173,7 @@
       const s = MARKET_DATA.sentiment || {};
 
       const cardWrap = (title, dateTxt, mainHtml, subHtml, sparkHtml, footTxt) => `
-        <div class="bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-3.5 flex flex-col justify-between min-h-[168px]">
+        <div class="bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-3.5 flex flex-col justify-between min-h-[208px]">
           <div>
             <div class="flex items-center justify-between gap-1 text-[11px]">
               <span class="font-bold text-slate-700 dark:text-slate-200 truncate">${title}</span>
@@ -1015,8 +1200,16 @@
         </div>`,
         `<div class="font-semibold ${trChg >= 0 ? 'text-market-up' : 'text-market-down'}">前日比 ${trChg >= 0 ? '+' : ''}${trChg.toFixed(2)}</div>
          <div>25日 ${tr.r25 || '--'}・15日 ${tr.r15 || '--'}</div>`,
-        buildSparklineSVG(tr.series, '#1e5ba8'),
-        '6日騰落レシオ 推移'
+        buildRichChartSVG(tr.series, {
+          color: '#1e5ba8',
+          decimals: 1,
+          refLines: [
+            { val: 120, label: '過熱120', color: '#ef4444' },
+            { val: 100, label: '100', color: '#94a3b8' },
+            { val: 80, label: '安値80', color: '#3b82f6' }
+          ]
+        }),
+        '6日騰落レシオ 推移（基準100）'
       );
 
       const vi = s.nikkeiVI || {};
@@ -1032,8 +1225,15 @@
           ${vi.status ? `<span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold ${viBadge}">${escapeHtml(vi.status)}</span>` : ''}
         </div>`,
         `<div class="font-semibold ${viChg >= 0 ? 'text-market-up' : 'text-market-down'}">前日比 ${viChg >= 0 ? '+' : ''}${viChg.toFixed(2)}</div>`,
-        buildSparklineSVG(vi.series, '#0369a1'),
-        '日経VI 推移'
+        buildRichChartSVG(vi.series, {
+          color: '#0369a1',
+          decimals: 2,
+          refLines: [
+            { val: 30, label: '警戒30', color: '#ef4444' },
+            { val: 20, label: '目安20', color: '#f59e0b' }
+          ]
+        }),
+        '日経VI 推移（20以上警戒）'
       );
 
       const kr = s.shortRatio || {};
@@ -1050,8 +1250,13 @@
         </div>`,
         `<div class="font-semibold ${krChg >= 0 ? 'text-market-up' : 'text-market-down'}">前日比 ${krChg >= 0 ? '+' : ''}${krChg.toFixed(1)}pt</div>
          ${kr.reg ? `<div>規制有 ${kr.reg}%・無 ${kr.noreg}%</div>` : ''}`,
-        buildSparklineSVG(kr.series, '#0284c7'),
-        '空売り比率 推移'
+        buildRichChartSVG(kr.series, {
+          color: '#0284c7',
+          decimals: 1,
+          unit: '%',
+          refLines: [{ val: 40, label: '40%', color: '#f59e0b' }]
+        }),
+        '空売り比率 推移（40%高水準）'
       );
 
       const hl = s.highLowDiff || { highs: 0, lows: 0, diff: 0 };
@@ -1063,8 +1268,12 @@
           <span class="text-xl font-extrabold text-market-down">${hl.lows}<span class="text-[10px] font-normal text-slate-400 ml-0.5">安値</span></span>
         </div>`,
         `<div>差引 <strong class="${hl.diff >= 0 ? 'text-market-up' : 'text-market-down'}">${hl.diff >= 0 ? '+' : ''}${hl.diff}</strong> (前回 ${hl.prevHighs ?? '--'}・${hl.prevLows ?? '--'})</div>`,
-        buildSparklineSVG(hl.series, '#1e5ba8'),
-        '新高値−新安値 推移'
+        buildRichChartSVG(hl.series, {
+          color: hl.diff >= 0 ? '#dc2626' : '#2563eb',
+          decimals: 0,
+          refLines: [{ val: 0, label: '0', color: '#94a3b8' }]
+        }),
+        '新高値−新安値 推移（0基準）'
       );
 
       const ma = s.maDeviation || {};
@@ -1077,8 +1286,17 @@
           ${ma.status ? `<span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(ma.status)}</span>` : ''}
         </div>`,
         `<div>75日 ${ma.dev75 !== null && ma.dev75 !== undefined ? (ma.dev75 >= 0 ? '+' : '') + ma.dev75 + '%' : '--'}・200日 ${ma.dev200 !== null && ma.dev200 !== undefined ? (ma.dev200 >= 0 ? '+' : '') + ma.dev200 + '%' : '--'}</div>`,
-        buildSparklineSVG(ma.series, '#1e5ba8'),
-        '25日線乖離率 推移'
+        buildRichChartSVG(ma.series, {
+          color: dev25 >= 0 ? '#dc2626' : '#2563eb',
+          decimals: 2,
+          unit: '%',
+          refLines: [
+            { val: 5, label: '+5%', color: '#ef4444' },
+            { val: 0, label: '0%', color: '#94a3b8' },
+            { val: -5, label: '-5%', color: '#3b82f6' }
+          ]
+        }),
+        '25日線乖離率 推移（0%基準）'
       );
 
       const rsi = s.rsi14 || {};
@@ -1091,19 +1309,34 @@
           ${rsi.status ? `<span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(rsi.status)}</span>` : ''}
         </div>`,
         `<div class="font-semibold ${rsiChg >= 0 ? 'text-market-up' : 'text-market-down'}">前日比 ${rsiChg >= 0 ? '+' : ''}${rsiChg.toFixed(1)}</div>`,
-        buildSparklineSVG(rsi.series, '#0284c7'),
-        'RSI(14日) 推移'
+        buildRichChartSVG(rsi.series, {
+          color: '#0284c7',
+          decimals: 1,
+          refLines: [
+            { val: 70, label: '買過70', color: '#ef4444' },
+            { val: 50, label: '50', color: '#94a3b8' },
+            { val: 30, label: '売過30', color: '#3b82f6' }
+          ]
+        }),
+        'RSI(14日) 推移（30〜70）'
       );
 
       const nt = s.ntRatio || {};
       const ntChg = Number(nt.change || 0);
+      const ntGaugePct = nt.value ? Math.max(5, Math.min(95, ((Number(nt.value) - 13.0) / 3.5) * 100)) : 50;
       const c7 = cardWrap(
         'NT倍率',
         nt.date || '',
         `<div class="text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">${nt.value ? Number(nt.value).toFixed(2) : '--'}<span class="text-xs font-normal ml-0.5">倍</span></div>`,
         `<div class="font-semibold ${ntChg >= 0 ? 'text-market-up' : 'text-market-down'}">前日比 ${ntChg >= 0 ? '+' : ''}${ntChg.toFixed(2)}</div>
          <div>前日 ${nt.prev ? Number(nt.prev).toFixed(2) : '--'}倍</div>`,
-        '<div class="h-8 flex items-end text-[10px] text-slate-400">上昇＝値がさ株優位</div>',
+        `<div class="h-[68px] flex flex-col justify-center bg-slate-50/75 dark:bg-slate-800/45 border border-slate-100 dark:border-slate-800/80 rounded-lg px-2.5">
+          <div class="flex justify-between text-[9px] text-slate-400 mb-1.5"><span>TOPIX優位(13)</span><span>値がさ優位(16.5)</span></div>
+          <div class="relative h-2 rounded-full bg-gradient-to-r from-blue-400 via-slate-300 to-red-400 dark:via-slate-600">
+            <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-slate-900 dark:bg-white border-2 border-white dark:border-slate-900 shadow" style="left:${ntGaugePct.toFixed(1)}%"></span>
+          </div>
+          <div class="text-[9.5px] text-slate-500 dark:text-slate-400 mt-1.5 text-center">上昇＝日経(値がさ株)優位</div>
+        </div>`,
         '日経平均 ÷ TOPIX'
       );
 
@@ -1114,8 +1347,13 @@
         `<div class="text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">${pe.per ? Number(pe.per).toFixed(2) : '--'}<span class="text-xs font-normal ml-0.5">倍</span></div>`,
         `<div>EPS ${pe.eps ? Number(pe.eps).toLocaleString() + '円' : '--'}・PBR ${pe.pbr ? Number(pe.pbr).toFixed(2) + '倍' : '--'}</div>
          <div>配当 ${pe.divYield ? Number(pe.divYield).toFixed(2) + '%' : '--'}・益回り ${pe.earningsYield ? Number(pe.earningsYield).toFixed(2) + '%' : '--'}</div>`,
-        buildSparklineSVG(pe.series, '#1e5ba8'),
-        'PER 推移'
+        buildRichChartSVG(pe.series, {
+          color: '#1e5ba8',
+          decimals: 2,
+          unit: '倍',
+          showAvg: true
+        }),
+        '日経平均 PER 推移'
       );
 
       const mb = s.marginBalance || {};
@@ -1127,8 +1365,12 @@
         </div>`,
         `<div>売残 ${mb.sellOku ? formatOkuToCho(mb.sellOku) : '--'}</div>
          <div>倍率 <strong>${mb.ratio ? Number(mb.ratio).toFixed(2) + '倍' : '--'}</strong> (前週 ${mb.prevRatio ? Number(mb.prevRatio).toFixed(2) + '倍' : '--'})</div>`,
-        buildSparklineSVG(mb.series, '#1e5ba8'),
-        '買い残 推移'
+        buildRichChartSVG(mb.series, {
+          color: '#1e5ba8',
+          compactOku: true,
+          showAvg: true
+        }),
+        '信用買い残 推移（週次）'
       );
 
       const pl = s.marginPL || {};
@@ -1141,14 +1383,22 @@
           ${pl.status ? `<span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(pl.status)}</span>` : ''}
         </div>`,
         `<div class="font-semibold ${plChg >= 0 ? 'text-market-up' : 'text-market-down'}">前週比 ${plChg >= 0 ? '+' : ''}${plChg.toFixed(2)}pt</div>`,
-        buildSparklineSVG(pl.series, '#0284c7'),
-        '評価損益率 推移'
+        buildRichChartSVG(pl.series, {
+          color: '#0284c7',
+          decimals: 2,
+          unit: '%',
+          refLines: [
+            { val: -3, label: '過熱-3%', color: '#ef4444' },
+            { val: -10, label: '-10%', color: '#94a3b8' },
+            { val: -20, label: '底値-20%', color: '#3b82f6' }
+          ]
+        }),
+        '評価損益率 推移（週次）'
       );
 
       // --- 3段目（5指標）：日本10年国債・米国10年国債・ドル円・ゴールド・原油 ---
       const buildMacroCard = (title, dataObj, { unit = '', prefix = '', decimals = 2, stroke = '#1e5ba8', foot = '', fallbackIndexCode = null } = {}) => {
         let obj = dataObj && dataObj.value !== undefined ? dataObj : null;
-        // JSON更新前の暫定フォールバック（ドル円は主要指数カードから引き継ぎ）
         if (!obj && fallbackIndexCode) {
           const idxItem = (MARKET_DATA.indices || []).find(x => x.code === fallbackIndexCode);
           if (idxItem) {
@@ -1189,8 +1439,14 @@
                 <span class="font-semibold ${chgCls}">前日比 ${chg >= 0 ? '+' : ''}${chg.toFixed(decimals)}</span>
                 <span class="px-1.5 py-0.2 rounded font-bold text-[10px] ${pillCls}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>
                </div>`
-            : '<div class="text-slate-400">Actions v53 実行後に表示</div>',
-          buildSparklineSVG(obj?.series, hasVal ? (isUp ? '#dc2626' : '#2563eb') : stroke),
+            : '<div class="text-slate-400">Actions 実行後に表示</div>',
+          buildRichChartSVG(obj?.series, {
+            color: hasVal ? (isUp ? '#dc2626' : '#2563eb') : stroke,
+            decimals,
+            prefix,
+            unit,
+            showAvg: true
+          }),
           foot
         );
       };
@@ -1212,8 +1468,9 @@
       });
 
       grid.innerHTML = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15].join('');
+      bindRichChartInteractions(grid);
 
-      // 投資部門別売買
+      // 投資部門別売買（買い越し＋／売り越し−）
       const flows = s.investorFlows || {};
       const fDate = document.getElementById('investorFlowsDate');
       const fBody = document.getElementById('investorFlowsBody');
@@ -1230,17 +1487,17 @@
             const wPct = Math.min(100, (Math.abs(v) / maxAbs) * 100);
             return `
               <div class="grid grid-cols-12 items-center gap-2 text-xs">
-                <div class="col-span-4 font-bold text-slate-700 dark:text-slate-200 truncate">${escapeHtml(it.name)}</div>
-                <div class="col-span-5 flex items-center">
-                  <div class="w-1/2 flex justify-end pr-1">
+                <div class="col-span-4 sm:col-span-3 font-bold text-slate-700 dark:text-slate-200 truncate">${escapeHtml(it.name)}</div>
+                <div class="col-span-5 sm:col-span-7 flex items-center">
+                  <div class="w-1/2 flex justify-end pr-1.5">
                     ${!isBuy ? `<div class="h-3 rounded-l-full bg-market-down/90" style="width:${wPct.toFixed(1)}%"></div>` : ''}
                   </div>
                   <div class="w-px h-5 bg-slate-300 dark:bg-slate-600"></div>
-                  <div class="w-1/2 flex justify-start pl-1">
+                  <div class="w-1/2 flex justify-start pl-1.5">
                     ${isBuy ? `<div class="h-3 rounded-r-full bg-market-up/90" style="width:${wPct.toFixed(1)}%"></div>` : ''}
                   </div>
                 </div>
-                <div class="col-span-3 text-right font-extrabold tabular-nums ${isBuy ? 'text-market-up' : 'text-market-down'}">
+                <div class="col-span-3 sm:col-span-2 text-right font-extrabold tabular-nums ${isBuy ? 'text-market-up' : 'text-market-down'}">
                   ${isBuy ? '+' : ''}${v.toLocaleString()}億
                 </div>
               </div>
@@ -1255,6 +1512,7 @@
       const badge = document.getElementById('sectorSummaryBadge');
       const btn = document.getElementById('sectorToggleBtn');
       if (!grid) return;
+
       const list = [...(MARKET_DATA.sectors || [])].sort((a, b) => Number(b.pct) - Number(a.pct));
       const up = list.filter(s => Number(s.pct) > 0).length;
       const dn = list.filter(s => Number(s.pct) < 0).length;
@@ -1262,14 +1520,13 @@
       if (btn) btn.textContent = state.sectorsExpanded ? '上位・下位のみ表示 ▴' : `全${list.length || 33}業種を表示 ▾`;
 
       if (!list.length) {
-        grid.innerHTML = '<p class="col-span-full py-6 text-center text-xs text-slate-400">業種データを取得待ちです</p>';
+        grid.innerHTML = '<p class="col-span-full py-6 text-center text-xs text-slate-400">東証33業種データを取得待ちです</p>';
         return;
       }
 
-      // デフォルトで全33業種を3列バーグラフ表示（ボタンで上位5・下位5に折りたたみ可能）
-      const shown = state.sectorsExpanded || list.length <= 12
+      const shown = state.sectorsExpanded || list.length <= 10
         ? list
-        : [...list.slice(0, 6), ...list.slice(-6)];
+        : [...list.slice(0, 5), ...list.slice(-5)];
       const maxAbs = Math.max(1, ...list.map(s => Math.abs(Number(s.pct || 0))));
 
       grid.innerHTML = shown.map(s => {
@@ -1279,7 +1536,7 @@
         return `
           <div class="flex items-center gap-2.5 text-xs py-1">
             <span class="w-24 shrink-0 truncate text-slate-700 dark:text-slate-200 font-semibold">${escapeHtml(s.name)}</span>
-            <div class="flex-1 h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div class="flex-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
               <div class="h-full rounded-full ${isUp ? 'bg-red-500/85' : 'bg-blue-500/85'}" style="width:${barW.toFixed(1)}%"></div>
             </div>
             <span class="w-14 text-right font-bold tabular-nums ${isUp ? 'text-market-up' : 'text-market-down'}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>
@@ -1577,52 +1834,64 @@
 
       const kindStyle = kind => {
         if (kind === '材料') return 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-300/80 dark:border-amber-800';
+        if (kind === '決算') return 'bg-red-50 dark:bg-red-950/60 text-market-up border-red-300/80 dark:border-red-900';
         if (kind === '開示') return 'bg-blue-50 dark:bg-blue-950/60 text-brand dark:text-blue-300 border-blue-300/80 dark:border-blue-800';
+        if (kind === '5%') return 'bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 border-orange-300/80 dark:border-orange-800';
+        if (kind === '月次') return 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-300/80 dark:border-emerald-800';
+        if (kind === '報道') return 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-300/80 dark:border-sky-800';
         return 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-300/80 dark:border-purple-800';
       };
 
-      const reasonsHtml = reasons.length
-        ? reasons.map(r => `
-            <a href="${escapeHtml(r.url || '#')}" target="_blank" rel="noopener noreferrer"
-               class="flex items-start gap-1.5 group/news hover:text-brand dark:hover:text-blue-400 transition">
-              <span class="px-1.5 py-0.2 rounded border text-[9.5px] font-bold shrink-0 mt-0.5 ${kindStyle(r.kind)}">${escapeHtml(r.kind || '材料')}</span>
-              <div class="min-w-0 leading-snug">
-                <span class="text-[10.5px] font-bold text-slate-600 dark:text-slate-400 tabular-nums mr-1">${escapeHtml(r.time || '')}</span>
-                <span class="text-[11.5px] font-medium text-slate-700 dark:text-slate-200 group-hover/news:text-brand dark:group-hover/news:text-blue-400 group-hover/news:underline">${escapeHtml(r.title || '')}</span>
-              </div>
+      // 材料・ニュースを原則1行で表示（種別バッジ＋時刻＋見出し省略、ホバーで全文、2件目があれば右端に「+1」）
+      let reasonsHtml = '<span class="text-xs text-slate-300 dark:text-slate-700">—</span>';
+      if (reasons.length) {
+        const primary = reasons[0];
+        const secondary = reasons[1] || null;
+        const primaryTooltip = `${primary.time || ''} ${primary.title || ''}`.trim();
+        const shortTime = String(primary.time || '').replace(/^今日\s*/, '');
+        const timeHtml = shortTime
+          ? `<span class="hidden md:inline text-[9.5px] font-semibold text-slate-400 tabular-nums shrink-0">${escapeHtml(shortTime)}</span>`
+          : '';
+        const secondaryHtml = secondary
+          ? `<a href="${escapeHtml(secondary.url || '#')}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${secondary.time || ''} ${secondary.title || ''}`.trim())}" class="shrink-0 px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 hover:bg-brand hover:text-white text-[9.5px] font-bold text-slate-500 dark:text-slate-400 transition">+${reasons.length - 1}</a>`
+          : '';
+        reasonsHtml = `
+          <div class="flex items-center gap-1.5 min-w-0">
+            <a href="${escapeHtml(primary.url || '#')}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(primaryTooltip)}"
+               class="flex items-center gap-1 min-w-0 flex-1 group/news hover:text-brand dark:hover:text-blue-400 transition">
+              <span class="px-1 py-0.2 rounded border text-[9px] font-bold shrink-0 ${kindStyle(primary.kind)}">${escapeHtml(primary.kind || '材料')}</span>
+              ${timeHtml}
+              <span class="text-[11px] font-medium text-slate-700 dark:text-slate-200 group-hover/news:text-brand dark:group-hover/news:text-blue-400 group-hover/news:underline truncate">${escapeHtml(primary.title || '')}</span>
             </a>
-          `).join('')
-        : '<span class="text-xs text-slate-300 dark:text-slate-700">—</span>';
+            ${secondaryHtml}
+          </div>
+        `;
+      }
 
       return `
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-start py-3 px-2 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 rounded-xl transition">
-          <!-- 銘柄 -->
-          <div class="sm:col-span-3 min-w-0">
-            <a href="https://kabutan.jp/stock/?code=${encodeURIComponent(s.code)}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex flex-wrap items-baseline gap-1.5 hover:text-brand dark:hover:text-blue-400 transition">
-              <span class="text-xs sm:text-[13px] font-extrabold text-slate-900 dark:text-white leading-tight">${escapeHtml(s.name)}</span>
-              <span class="text-[11px] font-mono text-slate-400">${escapeHtml(s.code)}</span>
-            </a>
-            <div class="mt-0.5 flex items-center gap-1.5 sm:block">
-              <span class="inline-block px-1 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold text-[9.5px]">${escapeHtml(s.market || 'P')}</span>
-              <span class="sm:hidden text-[11px] text-slate-500 tabular-nums">${escapeHtml(s.marketCapLabel || '--')} / ${escapeHtml(s.price)}円</span>
-              <span class="sm:hidden text-xs font-extrabold tabular-nums ${pctClass}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>
-            </div>
-          </div>
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-x-2 gap-y-1 py-2 px-2 hover:bg-slate-50/90 dark:hover:bg-slate-800/45 rounded-lg transition">
+          <!-- 銘柄（コード＋市場＋銘柄名を1行に集約） -->
+          <a href="https://kabutan.jp/stock/?code=${encodeURIComponent(s.code)}" target="_blank" rel="noopener noreferrer"
+             title="${escapeHtml(`${s.name} (${s.code}) 東${s.market || 'P'}`)}"
+             class="flex items-center gap-1.5 w-full sm:w-[172px] shrink-0 min-w-0 group/stk">
+            <span class="text-[11px] font-mono font-semibold text-slate-400 w-9 shrink-0">${escapeHtml(s.code)}</span>
+            <span class="px-1 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold text-[9px] shrink-0">${escapeHtml(s.market || 'P')}</span>
+            <span class="text-xs font-extrabold text-slate-900 dark:text-white group-hover/stk:text-brand dark:group-hover/stk:text-blue-400 truncate transition">${escapeHtml(s.name)}</span>
+          </a>
           <!-- 時価総額 -->
-          <div class="hidden sm:block sm:col-span-2 text-right text-xs font-medium text-slate-600 dark:text-slate-300 tabular-nums pt-0.5">
+          <div class="w-[62px] shrink-0 text-right text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
             ${escapeHtml(s.marketCapLabel || '—')}
           </div>
           <!-- 株価 -->
-          <div class="hidden sm:block sm:col-span-2 text-right text-xs font-bold text-slate-900 dark:text-white tabular-nums pt-0.5">
+          <div class="w-[54px] shrink-0 text-right text-xs font-bold text-slate-900 dark:text-white tabular-nums whitespace-nowrap">
             ${escapeHtml(s.price)}
           </div>
           <!-- 前日比 -->
-          <div class="hidden sm:block sm:col-span-1 text-right text-xs font-extrabold tabular-nums pt-0.5 ${pctClass}">
+          <div class="w-[54px] shrink-0 text-right text-xs font-extrabold tabular-nums whitespace-nowrap ${pctClass}">
             ${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%
           </div>
-          <!-- 材料・ニュース -->
-          <div class="sm:col-span-4 sm:pl-2 space-y-1.5 min-w-0">
+          <!-- 材料・ニュース（1行省略表示＋ホバーで全文） -->
+          <div class="w-full sm:w-auto sm:flex-1 min-w-0 sm:pl-1">
             ${reasonsHtml}
           </div>
         </div>
