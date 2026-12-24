@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v53)
-- 相場全体の指標（地合い・推移グラフ）にマクロ5指標を追加：
-  日10年国債（財務省CSV日次推移＋世界の株価リアルタイム補完）、米10年国債(^TNX)、ドル円(JPY=X)、ゴールド(GC=F)、WTI原油(CL=F)
-- モメンタムスコア TOP5 を精密化：
-  1) 東証全市場（プライム/スタンダード/グロース）の売買代金ランキング最大80件からETF・REIT除外の上位50銘柄を母集団に採用
-  2) 必須条件「本日の実測売買代金 > 直近5営業日平均」で判定
-  3) スコア：増加幅40%(log2倍率) + 継続性25%(直近5日の活況・代金トレンド) + 株価モメンタム35%(5日騰落率60%・前日比40%のtanh評価)
-- 大きく動いた銘柄：値上がり/値下がり幅の大きい順（大型株も網羅）＋株探個別ニュース＆TDnet開示から値動き理由を自動付与
-- 売買代金ランキング：株探(kabutan.jp/warning/trading_value_ranking)から直接取得
-- 今日のトピック：PDFからの具体数値・材料内容の抽出強化＋5%大量保有報告の銘柄紐づけ統合
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v54)
+- 大きく動いた銘柄の「材料・ニュース」根拠探索を5ソース横断へ大幅強化：
+  1) 株探個別ニュース（<time datetime>属性・当日時刻のみ表記・カテゴリクラス対応・直近6日）
+  2) Yahoo!ファイナンス個別銘柄ニュース（フィスコ速報・トレーダーズウェブ・みんかぶ・時事等）
+  3) 当日TDnet適時開示 ＋ 相場ニュース・大量保有・月次速報との自動クロス照合
+  4) Google News RSS による個別銘柄の材料補完検索（日経・Bloomberg・ロイター等）
+  5) 値動きの直接要因（急伸/急落/修正/増配/目標株価/買収等）を優先スコア順に最大2件表示
+- 相場全体の指標（地合い・推移グラフ）にマクロ5指標を追加（日米10年債・ドル円・金・原油）
+- モメンタムスコア TOP5（東証全市場売買代金上位50個別銘柄・log2増加幅/継続性/株価モメンタム）
+- 売買代金ランキング（株探直接取得）・東証33業種・今日のトピック・月次統合
 """
 
 import io
@@ -18,6 +18,7 @@ import json
 import math
 import re
 import time
+import unicodedata
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
@@ -898,26 +899,198 @@ def fetch_kabutan_trading_value_ranking(limit: int = 80, max_pages: int = 4):
 
 MOVER_NEWS_EXCLUDE_KW = (
     "ゴールデンクロス", "デッドクロス", "MACD", "ＭＡＣＤ", "パラボリック",
-    "前日に動いた銘柄", "本日の【", "明日の株式相場", "株式相場見通し",
-    "かぶたんプレミアム", "株探プレミアム", "レーティング日報", "利益成長",
-    "テクニカル", "移動平均", "一目均衡", "ボリンジャー", "RSI",
+    "かぶたんプレミアム", "株探プレミアム", "利益成長",
+    "テクニカル", "移動平均線", "一目均衡", "ボリンジャー", "RSI",
+    "ストキャスティクス", "寄前【成行注文】", "本日の【", "明日の株式相場",
+    "株式相場見通し", "日経平均は", "東証大引け", "東証前引け",
+)
+
+MOVER_DIRECT_REASON_KW = (
+    "急伸", "急落", "続伸", "続落", "反発", "反落", "大幅高", "大幅安",
+    "ストップ高", "ストップ安", "年初来高値", "年初来安値", "買われる", "売られる",
+    "好感", "嫌気", "材料視", "ポジティブ", "ネガティブ", "警戒", "懸念", "期待",
+    "上方修正", "下方修正", "増配", "減配", "自社株", "消却", "TOB", "公開買付",
+    "買収", "売却", "子会社化", "提携", "合弁", "目標株価", "レーティング",
+    "格上げ", "格下げ", "投資判断", "決算", "増益", "減益", "黒字", "赤字",
+    "月次", "既存店", "受注", "承認", "治験", "新薬", "開発", "増資", "売出し",
+    "大量保有", "買い増し", "分割", "優待", "規制", "関税", "再開発", "投資額",
+)
+
+MOVER_DIGEST_KW = (
+    "話題株ダイジェスト", "話題株ピックアップ", "前日に動いた銘柄",
+    "今週の【", "本日の注目銘柄", "動いた株・できた株", "レーティング日報",
 )
 
 
-def fetch_kabutan_stock_news(code: str, now_jst: datetime, max_items: int = 2):
-    """株探の個別銘柄ニュース(kabutan.jp/stock/news?code=XXXX)から直近の値動き理由(材料・開示・注目)を抽出"""
+def clean_company_name_tokens(name: str):
+    """社名から全角/半角ゆれを吸収した検索・照合用トークンを生成"""
+    if not name:
+        return []
+    base = unicodedata.normalize("NFKC", str(name)).strip()
+    base = re.sub(r"\(株\)|株式会社", "", base).strip()
+    tokens = []
+    if len(base) >= 2:
+        tokens.append(base)
+    short = re.sub(r"(?:ホールディングス|ホールディング|グループ本社|グループ|フィナンシャル|コーポレーション|ジャパン|HD|G)$", "", base).strip()
+    short = re.sub(r"[・\s]+$", "", short).strip()
+    if len(short) >= 2 and short not in tokens:
+        tokens.append(short)
+    # 「・」やスペース区切りの前半（例: GMOグローバルサイン・ホールディングス → GMOグローバルサイン）
+    head = re.split(r"[・\s　]", base)[0].strip()
+    if len(head) >= 3 and head not in tokens:
+        tokens.append(head)
+    return tokens
+
+
+def format_relative_time_label(dt_obj: datetime, now_jst: datetime) -> str:
+    """日時を『今日 10:26』『昨日 15:30』『12/19 08:50』形式へ整形"""
+    today_d = now_jst.date()
+    yest_d = today_d - timedelta(days=1)
+    if dt_obj.date() == today_d:
+        return f"今日 {dt_obj.strftime('%H:%M')}"
+    if dt_obj.date() == yest_d:
+        return f"昨日 {dt_obj.strftime('%H:%M')}"
+    return dt_obj.strftime("%m/%d %H:%M")
+
+
+def parse_jp_news_datetime(text: str, now_jst: datetime, iso_attr: str = ""):
+    """<time datetime>属性や日本語テキスト（YYYY/MM/DD, YY/MM/DD, MM/DD, HH:MM等）からJST日時を解析"""
+    if iso_attr:
+        try:
+            s = iso_attr.strip().replace("Z", "+00:00")
+            dt = datetime.fromisoformat(s)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=JST)
+            else:
+                dt = dt.astimezone(JST)
+            return dt
+        except Exception:
+            pass
+
+    norm = normalize_symbols(text or "")
+    # 1) YYYY/MM/DD HH:MM または YY/MM/DD HH:MM
+    m_ymd = re.search(r"(\d{2,4})[/-](\d{1,2})[/-](\d{1,2})(?:\s*\([^)]+\))?\s+(\d{1,2}:\d{2})", norm)
+    if m_ymd:
+        try:
+            yy = int(m_ymd.group(1))
+            yy = 2000 + yy if yy < 100 else yy
+            hh, mm = map(int, m_ymd.group(4).split(":"))
+            return datetime(yy, int(m_ymd.group(2)), int(m_ymd.group(3)), hh, mm, tzinfo=JST)
+        except Exception:
+            pass
+
+    # 2) MM月DD日 HH:MM
+    m_jp = re.search(r"(\d{1,2})月(\d{1,2})日[^\d]{0,8}(\d{1,2}:\d{2})", norm)
+    if m_jp:
+        try:
+            hh, mm = map(int, m_jp.group(3).split(":"))
+            dt = datetime(now_jst.year, int(m_jp.group(1)), int(m_jp.group(2)), hh, mm, tzinfo=JST)
+            if dt > now_jst + timedelta(days=3):
+                dt = dt.replace(year=now_jst.year - 1)
+            return dt
+        except Exception:
+            pass
+
+    # 3) MM/DD(曜) HH:MM または MM/DD HH:MM
+    m_md = re.search(r"(?<!\d)(\d{1,2})/(\d{1,2})(?:\s*\([^)]+\))?\s+(\d{1,2}:\d{2})", norm)
+    if m_md:
+        try:
+            hh, mm = map(int, m_md.group(3).split(":"))
+            dt = datetime(now_jst.year, int(m_md.group(1)), int(m_md.group(2)), hh, mm, tzinfo=JST)
+            if dt > now_jst + timedelta(days=3):
+                dt = dt.replace(year=now_jst.year - 1)
+            return dt
+        except Exception:
+            pass
+
+    # 4) 当日記事で時刻のみ（例: 09:15）
+    m_hm = re.search(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)", norm)
+    if m_hm:
+        try:
+            hh, mm = int(m_hm.group(1)), int(m_hm.group(2))
+            if 0 <= hh <= 23 and 0 <= mm <= 59:
+                dt = now_jst.replace(hour=hh, minute=mm, second=0, microsecond=0)
+                if dt > now_jst + timedelta(minutes=30):
+                    dt = dt - timedelta(days=1)
+                return dt
+        except Exception:
+            pass
+
+    # 5) 日付のみ（YY/MM/DD または MM/DD）
+    m_donly = re.search(r"(\d{2,4})[/-](\d{1,2})[/-](\d{1,2})", norm)
+    if m_donly:
+        try:
+            yy = int(m_donly.group(1))
+            yy = 2000 + yy if yy < 100 else yy
+            return datetime(yy, int(m_donly.group(2)), int(m_donly.group(3)), 15, 0, tzinfo=JST)
+        except Exception:
+            pass
+
+    return None
+
+
+def score_mover_reason(reason: dict, tokens, code: str) -> float:
+    """値動きの根拠としての的確さをスコアリング（高いほど優先表示）"""
+    title = unicodedata.normalize("NFKC", str(reason.get("title") or ""))
+    kind = str(reason.get("kind") or "")
+    time_lbl = str(reason.get("time") or "")
+    score = 0.0
+
+    # 種別ベース点
+    if kind == "材料":
+        score += 28.0
+    elif kind == "決算":
+        score += 26.0
+    elif kind == "開示":
+        score += 24.0
+    elif kind in ("5%", "月次"):
+        score += 22.0
+    elif kind == "報道":
+        score += 20.0
+    else:
+        score += 12.0
+
+    # 直接的な値動き要因・材料キーワード加点
+    hit_cnt = sum(1 for kw in MOVER_DIRECT_REASON_KW if kw in title)
+    score += min(35.0, hit_cnt * 12.0)
+
+    # フィスコ等の速報形式（"〇〇---大幅続伸、〜"）は理由が端的なので大幅加点
+    if "---" in title or "――" in title or "──" in title:
+        score += 18.0
+
+    # 社名やコードがタイトルに含まれていれば個別性が高い
+    if code and code in title:
+        score += 8.0
+    elif any(tok in title for tok in tokens):
+        score += 10.0
+
+    # 鮮度ボーナス
+    if time_lbl.startswith("今日"):
+        score += 16.0
+    elif time_lbl.startswith("昨日"):
+        score += 9.0
+
+    # ダイジェスト・まとめ記事は他に見つからない場合の控えに下げる
+    if any(dg in title for dg in MOVER_DIGEST_KW):
+        score -= 22.0
+
+    return score
+
+
+def fetch_kabutan_stock_news(code: str, name: str, now_jst: datetime, max_items: int = 3):
+    """株探の個別銘柄ニュース(kabutan.jp/stock/news?code=XXXX)から直近6日以内の根拠ニュースを網羅抽出"""
     if not code or not re.match(r"^[0-9A-Z]{4}$", code):
         return []
     url = f"https://kabutan.jp/stock/news?code={code}"
     reasons = []
     seen_titles = set()
-    try:
-        res = safe_get(url, sleep_sec=0.14, timeout=9, retries=0)
-        soup = BeautifulSoup(res.text, "html.parser")
-        today_d = now_jst.date()
-        yest_d = today_d - timedelta(days=1)
+    tokens = clean_company_name_tokens(name)
 
-        for tr in soup.select("table tr"):
+    try:
+        res = safe_get(url, sleep_sec=0.12, timeout=9, retries=0)
+        soup = BeautifulSoup(res.text, "html.parser")
+
+        for tr in soup.select("table.s_news_list tr, table tr"):
             a = tr.select_one("a[href*='/news/'], a[href*='/disclosures/']")
             if not a:
                 continue
@@ -931,69 +1104,234 @@ def fetch_kabutan_stock_news(code: str, now_jst: datetime, max_items: int = 2):
             if "プレミアム" in row_txt:
                 continue
 
-            # 種別判定（材料・開示・決算・注目のみ採用し、市況・テクは除外）
+            # カテゴリ判定（クラス名・テキスト・URLを総合判定）
+            href = a.get("href", "").strip()
+            ctg_el = tr.select_one("[class*='ctg'], .newslist_ctg, td.ctg")
+            ctg_cls = " ".join(ctg_el.get("class", [])) if ctg_el else ""
+            ctg_txt = normalize_symbols(ctg_el.get_text(" ", strip=True)) if ctg_el else ""
+            title_nfkc = unicodedata.normalize("NFKC", title)
+
             kind = ""
-            if "開示" in row_txt or "/disclosures/" in a.get("href", ""):
+            if "/disclosures/" in href or "開示" in ctg_txt or "ctg3" in ctg_cls or "開示" in row_txt[:25]:
                 kind = "開示"
-            elif "決算" in row_txt:
+            elif "決算" in ctg_txt or "修正" in ctg_txt or "ctg4" in ctg_cls:
+                kind = "決算"
+            elif "5%" in ctg_txt or "5％" in ctg_txt or "大量保有" in title:
+                kind = "5%"
+            elif "材料" in ctg_txt or "ctg2" in ctg_cls or "---" in title:
                 kind = "材料"
-            elif "材料" in row_txt:
-                kind = "材料"
-            elif "注目" in row_txt:
+            elif "注目" in ctg_txt or "特集" in ctg_txt or "ctg5" in ctg_cls:
                 kind = "注目"
+            elif "市況" in ctg_txt or "ctg1" in ctg_cls:
+                # 市況カテゴリでも社名・コード入りなら個別理由として採用
+                if code in title_nfkc or any(tok in title_nfkc for tok in tokens):
+                    kind = "材料"
+                else:
+                    continue
             else:
-                continue
+                # クラス判定不能時はタイトル内容で個別材料かどうか判定
+                if code in title_nfkc or any(tok in title_nfkc for tok in tokens) or any(k in title_nfkc for k in MOVER_DIRECT_REASON_KW):
+                    kind = "材料"
+                else:
+                    continue
 
-            # 日時解析（例: 26/12/23 14:49 または 12月23日(水) 14:49 または 12/23 14:49）
-            dt_obj = None
-            m_ymd = re.search(r"(\d{2,4})/(\d{1,2})/(\d{1,2})\s+(\d{1,2}:\d{2})", row_txt)
-            m_jp = re.search(r"(\d{1,2})月(\d{1,2})日[^\d]{0,6}(\d{1,2}:\d{2})", row_txt)
-            m_md = re.search(r"(?<!\d)(\d{1,2})/(\d{1,2})\s+(\d{1,2}:\d{2})", row_txt)
-
-            try:
-                if m_ymd:
-                    yy = int(m_ymd.group(1))
-                    yy = 2000 + yy if yy < 100 else yy
-                    hh, mm = map(int, m_ymd.group(4).split(":"))
-                    dt_obj = datetime(yy, int(m_ymd.group(2)), int(m_ymd.group(3)), hh, mm, tzinfo=JST)
-                elif m_jp:
-                    hh, mm = map(int, m_jp.group(3).split(":"))
-                    dt_obj = datetime(now_jst.year, int(m_jp.group(1)), int(m_jp.group(2)), hh, mm, tzinfo=JST)
-                    if dt_obj > now_jst + timedelta(days=2):
-                        dt_obj = dt_obj.replace(year=now_jst.year - 1)
-                elif m_md:
-                    hh, mm = map(int, m_md.group(3).split(":"))
-                    dt_obj = datetime(now_jst.year, int(m_md.group(1)), int(m_md.group(2)), hh, mm, tzinfo=JST)
-                    if dt_obj > now_jst + timedelta(days=2):
-                        dt_obj = dt_obj.replace(year=now_jst.year - 1)
-            except Exception:
-                dt_obj = None
-
+            # 日時解析（<time datetime="..."> を最優先し、表示テキストにも対応）
+            time_el = tr.select_one("time")
+            iso_attr = time_el.get("datetime", "") if time_el else ""
+            time_txt = time_el.get_text(" ", strip=True) if time_el else row_txt
+            dt_obj = parse_jp_news_datetime(time_txt, now_jst, iso_attr=iso_attr)
+            if dt_obj is None:
+                dt_obj = parse_jp_news_datetime(row_txt, now_jst)
             if dt_obj is None:
                 continue
-            # 直近4日以内のニュースのみ値動き材料として採用
-            if (now_jst - dt_obj).total_seconds() > 4 * 86400:
+
+            # 直近6日以内（連休・週末を跨ぐ引け後材料もカバー）
+            if (now_jst - dt_obj).total_seconds() > 6 * 86400:
                 continue
 
-            if dt_obj.date() == today_d:
-                time_label = f"今日 {dt_obj.strftime('%H:%M')}"
-            elif dt_obj.date() == yest_d:
-                time_label = f"昨日 {dt_obj.strftime('%H:%M')}"
-            else:
-                time_label = dt_obj.strftime("%m/%d %H:%M")
-
-            key = re.sub(r"\s+", "", title)[:18]
+            key = re.sub(r"\s+", "", title_nfkc)[:18]
             if key in seen_titles:
                 continue
             seen_titles.add(key)
 
-            href = a.get("href", "").strip()
             full_url = href if href.startswith("http") else f"https://kabutan.jp{href}"
             reasons.append({
                 "kind": kind,
-                "time": time_label,
+                "time": format_relative_time_label(dt_obj, now_jst),
                 "title": title,
                 "url": full_url,
+            })
+            if len(reasons) >= max_items:
+                break
+    except Exception:
+        pass
+    return reasons
+
+
+def fetch_yahoo_stock_news(code: str, name: str, now_jst: datetime, max_items: int = 3):
+    """Yahoo!ファイナンス個別銘柄ニュース(finance.yahoo.co.jp/quote/XXXX.T/news)からフィスコ・トレーダーズ等の材料を抽出"""
+    if not code or not re.match(r"^[0-9A-Z]{4}$", code):
+        return []
+    url = f"https://finance.yahoo.co.jp/quote/{code}.T/news"
+    reasons = []
+    seen_titles = set()
+    tokens = clean_company_name_tokens(name)
+
+    try:
+        res = safe_get(url, sleep_sec=0.14, timeout=9, retries=0)
+        html = res.text
+        soup = BeautifulSoup(html, "html.parser")
+
+        candidates = []
+        # 1) HTML上のニュースリンクから抽出
+        for a in soup.select("a[href*='/news/detail/']"):
+            title = normalize_symbols(a.get_text(" ", strip=True))
+            href = a.get("href", "").strip()
+            if not title or len(title) < 10:
+                continue
+            # タイトルに時刻や媒体名がくっついている場合は親要素から時刻を補完
+            parent_txt = normalize_symbols(a.parent.get_text(" ", strip=True) if a.parent else "")
+            if a.parent and a.parent.parent and not re.search(r"\d{1,2}:\d{2}|\d{1,2}/\d{1,2}", parent_txt):
+                parent_txt = normalize_symbols(a.parent.parent.get_text(" ", strip=True))
+            full_url = href if href.startswith("http") else f"https://finance.yahoo.co.jp{href}"
+            candidates.append((title, parent_txt, full_url))
+
+        # 2) __PRELOADED_STATE__ からも補完抽出
+        if not candidates:
+            state = extract_preloaded_state(html)
+            if isinstance(state, dict):
+                def walk_news(obj):
+                    found = []
+                    if isinstance(obj, dict):
+                        if ("headline" in obj or "title" in obj) and ("url" in obj or "link" in obj or "newsUrl" in obj):
+                            t = normalize_symbols(str(obj.get("headline") or obj.get("title") or "").strip())
+                            u = str(obj.get("url") or obj.get("link") or obj.get("newsUrl") or "").strip()
+                            d = str(obj.get("date") or obj.get("publishedAt") or obj.get("datetime") or "")
+                            if t and u:
+                                found.append((t, d, u))
+                        for v in obj.values():
+                            found.extend(walk_news(v))
+                    elif isinstance(obj, list):
+                        for v in obj:
+                            found.extend(walk_news(v))
+                    return found
+                candidates.extend(walk_news(state))
+
+        for title, ctx_txt, full_url in candidates:
+            if any(ng in title for ng in MOVER_NEWS_EXCLUDE_KW):
+                continue
+            # 媒体名・時刻が末尾にくっついている場合を掃除
+            clean_t = re.sub(r"\s*(?:フィスコ|株探|みんかぶ|トレーダーズ・ウェブ|時事通信|ロイター|Bloomberg|モーニングスター).*$", "", title).strip()
+            clean_t = re.sub(r"\s*\d{1,2}/\d{1,2}(?:\([^)]+\))?\s*\d{1,2}:\d{2}.*$", "", clean_t).strip()
+            if len(clean_t) < 10:
+                continue
+
+            title_nfkc = unicodedata.normalize("NFKC", clean_t)
+            # 個別銘柄に関連する記事のみ採用（一般的な市況まとめの誤爆を防止）
+            is_related = (code in title_nfkc) or any(tok in title_nfkc for tok in tokens) or ("---" in clean_t)
+            if not is_related:
+                continue
+
+            dt_obj = parse_jp_news_datetime(ctx_txt, now_jst)
+            if dt_obj is None:
+                dt_obj = parse_jp_news_datetime(title, now_jst)
+            if dt_obj is not None and (now_jst - dt_obj).total_seconds() > 6 * 86400:
+                continue
+
+            time_lbl = format_relative_time_label(dt_obj, now_jst) if dt_obj else "直近"
+            key = re.sub(r"\s+", "", title_nfkc)[:18]
+            if key in seen_titles:
+                continue
+            seen_titles.add(key)
+
+            if any(k in title_nfkc for k in ("決算", "上方修正", "下方修正", "増益", "減益")):
+                kind = "決算"
+            elif any(k in title_nfkc for k in ("大量保有", "5%超", "5％超", "買い増し")):
+                kind = "5%"
+            elif any(k in title_nfkc for k in ("月次", "既存店")):
+                kind = "月次"
+            elif any(k in title_nfkc for k in MOVER_DIGEST_KW):
+                kind = "注目"
+            else:
+                kind = "材料"
+
+            reasons.append({
+                "kind": kind,
+                "time": time_lbl,
+                "title": clean_t,
+                "url": full_url,
+            })
+            if len(reasons) >= max_items:
+                break
+    except Exception:
+        pass
+    return reasons
+
+
+def fetch_google_stock_reason_news(code: str, name: str, now_jst: datetime, max_items: int = 2):
+    """Google News RSS で個別銘柄の値動き根拠（日経・Bloomberg・ロイター・みんかぶ・フィスコ等）を補完検索"""
+    tokens = clean_company_name_tokens(name)
+    if not tokens:
+        return []
+    primary_name = tokens[0]
+    # 短い英字社名（例: IHI, AGC, THK, KLab）は誤爆防止のため「株」を併記
+    if len(primary_name) <= 4 and re.match(r"^[A-Za-z0-9]+$", primary_name):
+        name_q = f'("{primary_name}" 株 OR "{code}")'
+    else:
+        name_q = f'"{primary_name}"'
+
+    query = (
+        f'{name_q} '
+        '(急伸 OR 急落 OR 反発 OR 続伸 OR 続落 OR 上方修正 OR 下方修正 OR 増配 OR 自社株 OR '
+        '目標株価 OR レーティング OR 決算 OR 買収 OR 売却 OR 提携 OR 月次 OR 高値 OR 安値) when:6d'
+    )
+    rss_url = f"https://news.google.com/rss/search?q={quote_plus(query)}&hl=ja&gl=JP&ceid=JP:ja"
+    reasons = []
+    seen_titles = set()
+
+    try:
+        res = safe_get(rss_url, sleep_sec=0.18, timeout=9, retries=0)
+        root = ET.fromstring(res.content)
+        max_age_sec = 6 * 86400
+
+        for item in root.findall(".//item"):
+            raw_title = normalize_symbols((item.findtext("title") or "").strip())
+            link = (item.findtext("link") or "").strip()
+            pub = (item.findtext("pubDate") or "").strip()
+            if not raw_title or not link or not pub:
+                continue
+
+            clean_t = re.sub(r"\s*-\s*[^-]+$", "", raw_title).strip()
+            if len(clean_t) < 10 or any(ng in clean_t for ng in MOVER_NEWS_EXCLUDE_KW):
+                continue
+            if re.search(r"[ｦ-ﾟ]", clean_t) or len(re.findall(r"[ぁ-ん一-龥]", clean_t)) < 5:
+                continue
+
+            title_nfkc = unicodedata.normalize("NFKC", clean_t)
+            # タイトルに社名トークンまたは証券コードが含まれる場合のみ厳格採用
+            if not (code in title_nfkc or any(tok in title_nfkc for tok in tokens)):
+                continue
+
+            try:
+                dt = parsedate_to_datetime(pub).astimezone(JST)
+            except Exception:
+                continue
+            if (now_jst.timestamp() - dt.timestamp()) > max_age_sec:
+                continue
+
+            key = re.sub(r"\s+", "", title_nfkc)[:18]
+            if key in seen_titles:
+                continue
+            seen_titles.add(key)
+
+            kind = "決算" if any(k in title_nfkc for k in ("決算", "上方修正", "下方修正")) else (
+                "材料" if any(k in title_nfkc for k in MOVER_DIRECT_REASON_KW) else "報道"
+            )
+            reasons.append({
+                "kind": kind,
+                "time": format_relative_time_label(dt, now_jst),
+                "title": clean_t,
+                "url": link,
             })
             if len(reasons) >= max_items:
                 break
@@ -2758,146 +3096,146 @@ def fetch_yahoo_jp_ranking(ranking_type: str, label: str, limit: int = 50, max_p
                         price_str = format_price_str(cand.group(1))
                         if price_str:
                             break
-                if not price_str:
-                    continue
-                seen.add(code)
-                stocks.append({
-                    "code": code,
-                    "name": a.get_text(" ", strip=True).replace("(株)", "").strip(),
-                    "market": "P",
-                    "sector": "東証プライム",
-                    "price": price_str,
-                    "pct": pct_val,
-                    "turnoverOku": html_tv_map.get(code, 0),
-                })
-                added += 1
-                if len(stocks) >= limit:
-                    log_diag(f"OK ランキングHTML[{label}]: {len(stocks)}件 (％取得済={sum(1 for x in stocks if x['pct'] != 0)}件)")
-                    return stocks, max(total_count, len(stocks))
-        if added == 0:
-            break
+def attach_mover_reasons(gainers, losers, now_jst: datetime, extra_news=None, activist_holdings=None, monthly_reports=None):
+    """
+    大きく動いた銘柄の値動き根拠（材料・開示・報道）を5ソース横断で探索・優先度付きで最大2件付与：
+    1) 当日TDnet開示 ＋ 取得済みの相場ニュース・大量保有・月次とのクロス照合（0秒）
+    2) 株探 個別銘柄ニュース（最大70社）
+    3) Yahoo!ファイナンス 個別銘柄ニュース（株探で有力根拠がない最大50社）
+    4) Google News RSS 個別材料検索（それでも根拠不足の最大30社）
+    """
+    # 1. メモリ内クロス照合（TDnet・月次・大量保有・相場ニュース）
+    monthly_by_code = {}
+    for m in monthly_reports or []:
+        c = str(m.get("code") or "").strip()
+        if re.match(r"^[0-9A-Z]{4}$", c):
+            monthly_by_code.setdefault(c, []).append(m)
 
-    log_diag(f"OK ランキング[{label}]: {len(stocks)}件 (％取得済={sum(1 for x in stocks if x['pct'] != 0)}件)")
-    return stocks, max(total_count, len(stocks))
-
-
-def merge_large_cap_movers(gainers, losers):
-    """時価総額1,000億円以上の値動き銘柄を幅の大きい順にマージ（5,000億円以上の大型株も確実にカバー）"""
-    g_codes = {x["code"] for x in gainers}
-    l_codes = {x["code"] for x in losers}
-    large_up = []
-    large_dn = []
-
-    for code, m in META_CACHE.items():
-        if not m.get("pct_verified"):
-            continue
-        mc = m.get("marketCap", 0.0)
-        pct = float(m.get("pct", 0.0) or 0.0)
-        name = m.get("name", "")
-        price = m.get("price", "")
-        if mc < 1e11 or not name or not price or pct == 0.0:
-            continue
-        item = {
-            "code": code,
-            "name": name,
-            "market": m.get("market", "P"),
-            "sector": "東証プライム",
-            "price": price,
-            "pct": round(pct, 2),
-            "turnoverOku": 0,
-            "marketCap": mc,
-            "marketCapLabel": format_mcap_ja(mc),
-        }
-        if pct > 0:
-            large_up.append(item)
-        elif pct < 0:
-            large_dn.append(item)
-
-    large_up.sort(key=lambda x: x["pct"], reverse=True)
-    large_dn.sort(key=lambda x: x["pct"])
-
-    # 1,000億円以上の上位35社 ＋ 5,000億円以上の上位25社を確実にマージ
-    up_pick = large_up[:35] + [x for x in large_up if x["marketCap"] >= 5e11][:25]
-    dn_pick = large_dn[:35] + [x for x in large_dn if x["marketCap"] >= 5e11][:25]
-
-    for item in up_pick:
-        if item["code"] not in g_codes:
-            gainers.append(item)
-            g_codes.add(item["code"])
-    for item in dn_pick:
-        if item["code"] not in l_codes:
-            losers.append(item)
-            l_codes.add(item["code"])
-
-    gainers.sort(key=lambda x: float(x.get("pct", 0.0)), reverse=True)
-    losers.sort(key=lambda x: float(x.get("pct", 0.0)))
-    return gainers[:100], losers[:100]
-
-
-def attach_mover_reasons(gainers, losers, now_jst: datetime):
-    """大きく動いた銘柄（上昇・下落の幅が大きい順＆大型株上位）に値動き理由（材料ニュース・適時開示）を付与"""
-    # 1. まず当日TDnet開示がある銘柄へ即紐づけ
+    pool_items = {}
     for lst in (gainers, losers):
         for it in lst:
-            code = it.get("code", "")
-            td_list = TDNET_BY_CODE.get(code) or []
-            it["reasons"] = [
-                {"kind": "開示", "time": d["time"], "title": d["title"], "url": d["url"]}
-                for d in td_list[:2]
-            ]
+            code = str(it.get("code") or "").strip()
+            name = str(it.get("name") or "").strip()
+            tokens = clean_company_name_tokens(name)
+            base_reasons = []
 
-    # 2. 値上がり/値下がり上位＆時価総額1,000億/5,000億以上の上位銘柄を選抜し、株探から材料ニュースを取得
+            # 当日TDnet開示
+            for d in (TDNET_BY_CODE.get(code) or [])[:2]:
+                base_reasons.append({"kind": "開示", "time": d["time"], "title": d["title"], "url": d["url"]})
+
+            # 当日月次速報
+            for m in (monthly_by_code.get(code) or [])[:1]:
+                t_lbl = m.get("title") or m.get("summary") or ""
+                if m.get("yoyPct") is not None:
+                    t_lbl = f"月次({m.get('metricLabel') or '前年比'} {m['yoyPct']:+.1f}%) {t_lbl}"
+                base_reasons.append({"kind": "月次", "time": m.get("period") or "今日", "title": t_lbl, "url": m.get("url") or ""})
+
+            # 大量保有ニュース照合
+            for ah in activist_holdings or []:
+                at = unicodedata.normalize("NFKC", str(ah.get("title") or ""))
+                if code in at or any(tok in at for tok in tokens if len(tok) >= 3):
+                    base_reasons.append({"kind": "5%", "time": ah.get("time") or "速報", "title": ah.get("title") or "", "url": ah.get("url") or ""})
+                    break
+
+            # 相場ニュース照合
+            for nw in extra_news or []:
+                nt = unicodedata.normalize("NFKC", str(nw.get("title") or ""))
+                if code in nt or any(tok in nt for tok in tokens if len(tok) >= 3):
+                    base_reasons.append({"kind": "報道", "time": nw.get("time") or "", "title": nw.get("title") or "", "url": nw.get("url") or ""})
+                    break
+
+            it["reasons"] = base_reasons
+            if code and code not in pool_items:
+                pool_items[code] = {"code": code, "name": name, "tokens": tokens}
+
+    # 2. 外部根拠探索の対象選抜（値動き幅の大きい順＋大型株上位、最大70社）
     target_codes = []
     seen_t = set()
 
     def pick_codes(lst):
-        # 全体上位10社 + 1,000億以上上位10社 + 5,000億以上上位10社
         buckets = [
-            lst[:10],
-            [x for x in lst if x.get("marketCap", 0) >= 1e11][:10],
-            [x for x in lst if x.get("marketCap", 0) >= 5e11][:10],
+            lst[:20],
+            [x for x in lst if x.get("marketCap", 0) >= 1e11][:15],
+            [x for x in lst if x.get("marketCap", 0) >= 5e11][:15],
         ]
         for b in buckets:
             for it in b:
-                c = it.get("code", "")
-                if c and c not in seen_t and len(target_codes) < 42:
+                c = str(it.get("code") or "").strip()
+                if c and c in pool_items and c not in seen_t and len(target_codes) < 70:
                     seen_t.add(c)
                     target_codes.append(c)
 
     pick_codes(gainers)
     pick_codes(losers)
 
-    news_by_code = {}
+    ext_reasons = {c: [] for c in target_codes}
+
+    # ステップA：株探 個別銘柄ニュース（全対象最大70社）
     if target_codes:
-        def fetch_one(c):
-            return c, fetch_kabutan_stock_news(c, now_jst, max_items=2)
+        def run_kabutan(c):
+            return c, fetch_kabutan_stock_news(c, pool_items[c]["name"], now_jst, max_items=3)
 
         with ThreadPoolExecutor(max_workers=5) as ex:
-            for c, rs in ex.map(fetch_one, target_codes):
+            for c, rs in ex.map(run_kabutan, target_codes):
                 if rs:
-                    news_by_code[c] = rs
+                    ext_reasons[c].extend(rs)
 
-    # 3. 株探ニュースとTDnet開示を重複排除して最大2件に統合（材料ニュース優先）
+    # ステップB：Yahoo!ファイナンス 個別銘柄ニュース（株探で有力な直接理由が取れなかった最大50社）
+    def has_strong_reason(code_str):
+        cands = ext_reasons.get(code_str, [])
+        toks = pool_items[code_str]["tokens"]
+        return any(score_mover_reason(r, toks, code_str) >= 48.0 for r in cands)
+
+    need_yahoo = [c for c in target_codes if not has_strong_reason(c)][:50]
+    if need_yahoo:
+        def run_yahoo(c):
+            return c, fetch_yahoo_stock_news(c, pool_items[c]["name"], now_jst, max_items=3)
+
+        with ThreadPoolExecutor(max_workers=5) as ex:
+            for c, rs in ex.map(run_yahoo, need_yahoo):
+                if rs:
+                    ext_reasons[c].extend(rs)
+
+    # ステップC：Google News RSS 個別材料検索（それでも根拠0件または弱い最大30社）
+    need_google = [
+        c for c in target_codes
+        if not ext_reasons.get(c) and not (TDNET_BY_CODE.get(c)) and not monthly_by_code.get(c)
+    ][:30]
+    if need_google:
+        def run_google(c):
+            return c, fetch_google_stock_reason_news(c, pool_items[c]["name"], now_jst, max_items=2)
+
+        with ThreadPoolExecutor(max_workers=5) as ex:
+            for c, rs in ex.map(run_google, need_google):
+                if rs:
+                    ext_reasons[c].extend(rs)
+
+    # 3. 重複排除＋根拠スコア順に最大2件を最終採用
     attached_cnt = 0
     for lst in (gainers, losers):
         for it in lst:
-            code = it.get("code", "")
-            kb = news_by_code.get(code) or []
-            existing = it.get("reasons") or []
-            merged = []
+            code = str(it.get("code") or "").strip()
+            tokens = (pool_items.get(code) or {}).get("tokens") or clean_company_name_tokens(it.get("name", ""))
+            combined = list(ext_reasons.get(code) or []) + list(it.get("reasons") or [])
+
+            deduped = []
             seen_k = set()
-            for r in kb + existing:
-                k = re.sub(r"\s+", "", r.get("title", ""))[:16]
+            for r in combined:
+                t_norm = unicodedata.normalize("NFKC", str(r.get("title") or ""))
+                k = re.sub(r"[\s・\-―ー]+", "", t_norm)[:16]
                 if k and k not in seen_k:
                     seen_k.add(k)
-                    merged.append(r)
-                if len(merged) >= 2:
-                    break
-            it["reasons"] = merged
-            if merged:
+                    deduped.append(r)
+
+            deduped.sort(key=lambda r: score_mover_reason(r, tokens, code), reverse=True)
+            it["reasons"] = deduped[:2]
+            if it["reasons"]:
                 attached_cnt += 1
 
-    log_diag(f"OK 値動き理由ニュース付与: 対象{len(target_codes)}社 / 材料取得成功={len(news_by_code)}社 / 表示反映={attached_cnt}件")
+    log_diag(
+        f"OK 値動き根拠ニュース多段探索(v54): 対象{len(target_codes)}社 "
+        f"(Yahoo補完{len(need_yahoo)}社 / Google補完{len(need_google)}社) → 根拠付与={attached_cnt}件"
+    )
 
 
 ACTIVIST_KEYWORDS = [
@@ -3160,7 +3498,14 @@ def main():
     # 未取得の前日比％を全リストで漏れなく補完してから大型株マージ＆値動き理由ニュース付与
     enrich_all_missing_pct([gainers, losers, new_highs, new_lows, turnover_top])
     gainers, losers = merge_large_cap_movers(gainers, losers)
-    attach_mover_reasons(gainers, losers, now)
+    attach_mover_reasons(
+        gainers,
+        losers,
+        now,
+        extra_news=multi_news,
+        activist_holdings=activist_holdings,
+        monthly_reports=monthly,
+    )
 
     prev_hl = prev.get("highLow") or {}
     if not new_highs and prev_hl.get("highs"):
@@ -3177,7 +3522,7 @@ def main():
     }
 
     payload = {
-        "patchVersion": 53,
+        "patchVersion": 54,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -3201,10 +3546,10 @@ def main():
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
-        f"Saved {out_path} ({payload['updatedAt']}) v53 "
+        f"Saved {out_path} ({payload['updatedAt']}) v54 "
         f"sectors={len(sectors)} turnover={len(turnover_top)} "
         f"macro_ok={sum(1 for k in ('jp10y', 'us10y', 'usdjpy', 'gold', 'crudeOil') if k in sentiment)}/5 "
-        f"momentum_cleared={momentum_top5.get('clearedCount', 0)}"
+        f"mover_reasons={sum(1 for x in gainers + losers if x.get('reasons'))}"
     )
 
 
