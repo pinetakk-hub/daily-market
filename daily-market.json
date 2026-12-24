@@ -1,8 +1,8 @@
 {
   "patchVersion": 55,
   "dateLabel": "2026年12月24日(木) の相場",
-  "updatedAt": "2026-12-24 17:02 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/24 17:02)",
+  "updatedAt": "2026-12-24 17:30 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/24 17:30)",
   "indices": [
     {
       "code": "0000",
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "17:02",
+    "asOf": "17:30",
     "totalScanned": 50,
     "clearedCount": 8,
     "items": [
@@ -695,9 +695,9 @@
     },
     "usdjpy": {
       "date": "12/24",
-      "value": 161.92,
-      "change": 0.31,
-      "pct": 0.19,
+      "value": 161.93,
+      "change": 0.32,
+      "pct": 0.2,
       "series": [
         157.8,
         157.68,
@@ -738,14 +738,14 @@
         161.69,
         161.69,
         161.61,
-        161.92
+        161.93
       ]
     },
     "gold": {
       "date": "12/24",
-      "value": 3672.0,
-      "change": 53.4,
-      "pct": 1.48,
+      "value": 3668.7,
+      "change": 50.1,
+      "pct": 1.38,
       "series": [
         4031.4,
         3898.9,
@@ -786,14 +786,14 @@
         3635.9,
         3607.3,
         3618.6,
-        3672.0
+        3668.7
       ]
     },
     "crudeOil": {
       "date": "12/24",
-      "value": 80.86,
-      "change": -0.43,
-      "pct": -0.53,
+      "value": 80.77,
+      "change": -0.52,
+      "pct": -0.64,
       "series": [
         102.0,
         104.12,
@@ -834,7 +834,7 @@
         81.94,
         84.34,
         81.29,
-        80.86
+        80.77
       ]
     }
   },
@@ -974,7 +974,7 @@
   ],
   "topics": {
     "minMcapLabel": "時価総額1,000億円以上",
-    "totalCount": 26,
+    "totalCount": 27,
     "categories": [
       {
         "id": "buyback",
@@ -1292,8 +1292,27 @@
         "id": "offering",
         "label": "増資・売出し",
         "sub": "公募・第三者割当・新株予約権など",
-        "count": 1,
+        "count": 2,
         "companies": [
+          {
+            "code": "8129",
+            "name": "東邦ＨＤ",
+            "market": "P",
+            "marketCap": 299918000000.0,
+            "marketCapLabel": "2,999億円",
+            "price": "4,107.0",
+            "pct": 0.2,
+            "disclosures": [
+              {
+                "time": "今日 17:15",
+                "tag": "増資等",
+                "badgeType": "開示",
+                "title": "（開示事項の経過）新株予約権無償割当て差止めの仮処分の決定に対する保全異議の申立ての結果（差止仮処分決定の取消し等）に関するお知らせ",
+                "detail": "",
+                "url": "https://www.release.tdnet.info/inbs/140120261224503041.pdf"
+              }
+            ]
+          },
           {
             "code": "8966",
             "name": "Ｒ-平和ＲＥ",
@@ -1995,6 +2014,12 @@
       "marketCap": 5175527000000.0,
       "marketCapLabel": "5.18兆円",
       "reasons": [
+        {
+          "kind": "報道",
+          "time": "12/22 17:00",
+          "title": "ＴＤＫ (6762) の株価・株式",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1zM3NpZWFHanRyWHdqR2dZY3c3ZFlfaFRlLWV0LURCUkxKN1A5cDNSanROWHR0N2lsSEhhNk1GV1JDQlE4dzgzbDM1U0hYbS01ZHZnZTdqUQ?oc=5"
+        },
         {
           "kind": "報道",
           "time": "12/21 04:05",
@@ -3236,15 +3261,15 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "12/22 20:01",
-          "title": "三井住友海上火災保険、トヨタ自動車の自社株買いに応じ同社株1652億円分を売却へ",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeTRURDNMM3Q0QXhLdlZHZHhwRjJOaGhMSnZKZV9yMDFQOEtLM0RMZHNHaFRvdE5CeTAzaWJseURGSjVsVm0wNGNGMzROazFNTXlIZ3VTd2lpNWEwQ2VvX042SmRxRGZkM0JZbTdoNDREUmRLSVR1Tk1COV84cDdVY2laQlFmaUU?oc=5"
-        },
-        {
-          "kind": "材料",
           "time": "12/18 20:29",
           "title": "【アナリスト評価】トヨタ自動車、レーティング強気を継続、目標株価4,000円に引上げ（日系大手証券）(アイフィス株予報)",
           "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQYkhORXNrS2k0VEVieVh6NDRleld0TlhCOVFRcEhJaE5NZ0RPZ0V3a01aVE05VTQ3YXllb0hNWk9vcXBhNTR0R08zMkJtc2M0RlVFR3BFeTB4SUlKbkhaYnNDNE9RY1EwX2VUaGVsR3BVZFU5Zk1mVmw4aExIMmM4RDZPcVAzQ0E?oc=5"
+        },
+        {
+          "kind": "材料",
+          "time": "12/22 20:01",
+          "title": "三井住友海上火災保険、トヨタ自動車の自社株買いに応じ同社株1652億円分を売却へ",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeTRURDNMM3Q0QXhLdlZHZHhwRjJOaGhMSnZKZV9yMDFQOEtLM0RMZHNHaFRvdE5CeTAzaWJseURGSjVsVm0wNGNGMzROazFNTXlIZ3VTd2lpNWEwQ2VvX042SmRxRGZkM0JZbTdoNDREUmRLSVR1Tk1COV84cDdVY2laQlFmaUU?oc=5"
         }
       ]
     },
@@ -4225,30 +4250,30 @@
   ],
   "news": [
     {
-      "time": "17:02",
+      "time": "17:25",
       "tags": [
         "マクロ"
       ],
-      "title": "225ナイト・セッションは日中終値比10円高の60800円で開始/先物ＯＰ市場ウォッチ 17:02 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/2bbdb548b3a1b40db9684e7fc39a2425a75eadda",
+      "title": "欧米為替見通し:ドル・円は伸び悩みか、162円台はドル買い・円売り縮小 17:25 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/91f5e108a22967f5c8263715d60d52bc0b17dc06",
       "source": "Yahoo"
     },
     {
-      "time": "17:00",
+      "time": "17:16",
       "tags": [
-        "日本株"
+        "マクロ"
       ],
-      "title": "〔ソウル株式〕続伸＝米テック株上昇に追随（24日） 17:00 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/435fce624d5a8759635894265d0059da262450d1",
+      "title": "東京為替:ドル・円は小じっかり、162円を目指す 17:16 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/acb608cd71c7f577f784f9c6194db082122677a9",
       "source": "Yahoo"
     },
     {
-      "time": "16:57",
+      "time": "17:06",
       "tags": [
         "日本株"
       ],
-      "title": "AI・半導体関連株が買い戻される【クロージング】 16:57 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/6d1a0610c748bf49e6517741dbb9820dfbfcc8de",
+      "title": "〔東京外為〕ドル、161円台後半＝材料欠き、横ばい（24日午後5時） 17:06 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/9bdfcbd10f8fa4475093828791078577d011abaa",
       "source": "Yahoo"
     },
     {
@@ -5611,7 +5636,7 @@
     "OK YahooAPI[東証グロース250ETF]: 552.50 (+4.20 / +0.77%)",
     "OK YahooAPI[S&P 500]: 7,378.44 (+29.28 / +0.40%)",
     "OK ニュース統合(v55.1): 14件",
-    "OK TDnet走査(3p): トピック=26社 / 月次=2件(増0/減1)",
+    "OK TDnet走査(3p): トピック=27社 / 月次=2件(増0/減1)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
     "OK ランキング[値下がり率]: 50件 (％取得済=50件)",
     "OK ランキング[年初来高値]: 26件 (％取得済=0件)",
@@ -5624,9 +5649,9 @@
     "OK 値動き根拠ニュース多段探索(v55.1): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=49件",
     "OK 財務省CSV[日10年国債]: 2.774% (12/23, 17日分)",
     "OK マクロ[米10年国債]: 5.028 (+0.000 / +0.00%)",
-    "OK マクロ[ドル円]: 161.92 (+0.31 / +0.19%)",
-    "OK マクロ[ゴールド]: 3672.0 (+53.4 / +1.48%)",
-    "OK マクロ[WTI原油]: 80.86 (-0.43 / -0.53%)"
+    "OK マクロ[ドル円]: 161.93 (+0.32 / +0.20%)",
+    "OK マクロ[ゴールド]: 3668.7 (+50.1 / +1.38%)",
+    "OK マクロ[WTI原油]: 80.77 (-0.52 / -0.64%)"
   ],
   "breadth": {
     "advancers": 1278,
