@@ -210,11 +210,11 @@
         <span id="indicesTimestamp" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums shrink-0">更新: --</span>
       </div>
 
-      <!-- 1. 主要指数・為替 -->
+      <!-- 1. 主要指数 -->
       <section id="sec-overview" class="scroll-mt-36 space-y-3">
         <div class="flex items-center gap-2">
           <span class="w-1 h-4 rounded-full bg-brand dark:bg-blue-500"></span>
-          <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">主要指数・為替</h2>
+          <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">主要指数</h2>
         </div>
         <div id="indicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
       </section>
@@ -493,7 +493,7 @@
 
   <!-- フッター -->
   <footer class="border-t border-slate-200/80 dark:border-slate-800/80 mt-14 py-6 text-center text-[11px] text-slate-500 dark:text-slate-400">
-    <p class="font-medium">今日の相場まとめ v55（値動き根拠ニュース多段探索・グラフ高視認化・大幅高安1行表示版）</p>
+    <p class="font-medium">今日の相場まとめ v56（主要指数S&amp;P500対応・値動き根拠ニュース多段探索・グラフ高視認化版）</p>
     <p class="mt-1">※ 本ツールのデータは情報提供を目的としており、投資勧誘を目的としたものではありません。</p>
   </footer>
 
@@ -549,14 +549,14 @@
 
   <script>
     // =========================================================================
-    // 1. 定数・設定・初期状態（v55）
+    // 1. 定数・設定・初期状態（v56）
     // =========================================================================
-    const PATCH_VERSION = 55;
+    const PATCH_VERSION = 56;
     const STORAGE_KEYS = {
-      theme: 'jp_market_theme_v55',
-      autoConfig: 'jp_market_autoconfig_v55',
-      cachedData: 'jp_market_cache_v55',
-      filterState: 'jp_market_filter_v55'
+      theme: 'jp_market_theme_v56',
+      autoConfig: 'jp_market_autoconfig_v56',
+      cachedData: 'jp_market_cache_v56',
+      filterState: 'jp_market_filter_v56'
     };
     const SCHEDULED_SLOTS_JST = ['09:22', '11:42', '13:17', '15:12', '15:37', '15:45', '16:08', '16:38', '18:17'];
     const DEFAULT_REMOTE_JSON_URLS = [
