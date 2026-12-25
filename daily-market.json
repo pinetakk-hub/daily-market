@@ -1,8 +1,8 @@
 {
   "patchVersion": 55,
   "dateLabel": "2026年12月25日(金) の相場",
-  "updatedAt": "2026-12-25 16:41 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/25 16:41)",
+  "updatedAt": "2026-12-25 16:45 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/25 16:45)",
   "indices": [
     {
       "code": "0000",
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "16:41",
+    "asOf": "16:45",
     "totalScanned": 50,
     "clearedCount": 5,
     "items": [
@@ -700,9 +700,9 @@
     },
     "usdjpy": {
       "date": "12/25",
-      "value": 161.79,
-      "change": -0.02,
-      "pct": -0.01,
+      "value": 161.75,
+      "change": -0.06,
+      "pct": -0.03,
       "series": [
         157.68,
         157.91,
@@ -743,7 +743,7 @@
         161.69,
         161.61,
         161.81,
-        161.79
+        161.75
       ]
     },
     "gold": {
@@ -1632,9 +1632,9 @@
       "metricLabel": "",
       "trend": "unknown",
       "url": "https://www.release.tdnet.info/inbs/140120261225503992.pdf",
-      "pct": 1.97,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 48453000000.0,
+      "marketCapLabel": "485億円",
+      "pct": 1.97
     },
     {
       "code": "2311",
@@ -1648,9 +1648,9 @@
       "metricLabel": "前年比",
       "trend": "up",
       "url": "https://www.release.tdnet.info/inbs/140120261225503707.pdf",
-      "pct": 0.9,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 7304000000.0,
+      "marketCapLabel": "73億円",
+      "pct": 0.9
     },
     {
       "code": "3463",
@@ -1664,9 +1664,9 @@
       "metricLabel": "売上高",
       "trend": "up",
       "url": "https://www.release.tdnet.info/inbs/140120261225503598.pdf",
-      "pct": 1.14,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 34747000000.0,
+      "marketCapLabel": "347億円",
+      "pct": 1.14
     },
     {
       "code": "3468",
@@ -1695,9 +1695,9 @@
       "metricLabel": "",
       "trend": "up",
       "url": "https://www.release.tdnet.info/inbs/140120261225503650.pdf",
-      "pct": 1.17,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 27294000000.0,
+      "marketCapLabel": "273億円",
+      "pct": 1.17
     },
     {
       "code": "8985",
@@ -1726,9 +1726,9 @@
       "metricLabel": "",
       "trend": "unknown",
       "url": "https://www.release.tdnet.info/inbs/140120261225503364.pdf",
-      "pct": 0.26,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 7209000000.0,
+      "marketCapLabel": "72億円",
+      "pct": 0.26
     }
   ],
   "topGainers": [
@@ -1865,8 +1865,8 @@
       "price": "124",
       "pct": 5.98,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": "",
+      "marketCap": 6684000000.0,
+      "marketCapLabel": "67億円",
       "reasons": [
         {
           "kind": "材料",
@@ -2033,6 +2033,12 @@
       "reasons": [
         {
           "kind": "報道",
+          "time": "今日 10:30",
+          "title": "早稲田アカデミー、有明校を2027年3月に開校",
+          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBtQy03NmJMYXVZcmE3QVgyT0lEUXNoU2pGaVNfVFV1bWgtZGszSXBGWWFsMWtiU3BVMGN1eElrSXBtMVlvQk5v?oc=5"
+        },
+        {
+          "kind": "報道",
           "time": "12/22 11:01",
           "title": "《中学受験塾・首都圏大手7塾の「準最難関校」合格データ》SAPIXより早稲田アカデミーからの合格者が多い4校、日能研が存在感を放つ神奈川2校…海城、浅野、鴎友など注目23校に強い塾とは",
           "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1FR2J2eWlRWGxkbEdqTVJOY0J1NGZ4bWJ5dkZmZHh3VXpTZnVWLVBHNFJCSWpRV0VGaU9UZjhfZUJmYnlIQjFV?oc=5"
@@ -2072,8 +2078,8 @@
       "price": "2,947",
       "pct": 3.77,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": "",
+      "marketCap": 48595000000.0,
+      "marketCapLabel": "486億円",
       "reasons": [
         {
           "kind": "開示",
@@ -2250,8 +2256,8 @@
       "price": "2,085",
       "pct": 3.01,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": "",
+      "marketCap": 71389000000.0,
+      "marketCapLabel": "714億円",
       "reasons": []
     },
     {
@@ -2343,8 +2349,8 @@
       "price": "210",
       "pct": 2.94,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": "",
+      "marketCap": 13328000000.0,
+      "marketCapLabel": "133億円",
       "reasons": []
     },
     {
@@ -2435,8 +2441,8 @@
       "price": "234",
       "pct": 2.63,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": "",
+      "marketCap": 9351000000.0,
+      "marketCapLabel": "94億円",
       "reasons": []
     },
     {
@@ -2471,8 +2477,8 @@
       "price": "1,330",
       "pct": 2.54,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": "",
+      "marketCap": 42881000000.0,
+      "marketCapLabel": "429億円",
       "reasons": []
     },
     {
@@ -2519,8 +2525,8 @@
       "price": "3,575",
       "pct": 2.44,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": "",
+      "marketCap": 38612000000.0,
+      "marketCapLabel": "386億円",
       "reasons": []
     },
     {
@@ -2608,7 +2614,14 @@
       "turnoverOku": 0,
       "marketCap": 1013494000000.0,
       "marketCapLabel": "1.01兆円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "今日 09:16",
+          "title": "キヤノンマーケティングジャパン（8060）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBSZm5QUUEzc2lfVWo0ODhnM1p5THJNZEM2aWRaUHRkRFp5Rmp5bDd2MEdiTTNXNlpXcUdNLTNjUWh3SGFlbDV3RndZSnByX0NhckN3RXE1OHZOdDBZMnc?oc=5"
+        }
+      ]
     },
     {
       "code": "6532",
@@ -2732,8 +2745,8 @@
       "price": "1,720",
       "pct": -11.34,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": "",
+      "marketCap": 68428000000.0,
+      "marketCapLabel": "684億円",
       "reasons": [
         {
           "kind": "材料",
@@ -2812,9 +2825,9 @@
         },
         {
           "kind": "報道",
-          "time": "12/23 16:01",
-          "title": "第一工業製薬(株)【4461】:今の株価の理由は？値動きの背景をAIが解説",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9scTJ1dHBhZDR2bFRrbUNMMUtVZmJOSXo1U2NoTF9LdUxrVnFnclhPR1NzMVRXMVZDOUQ2bVNtSWdCME96ZVh1RlhNUmFvTXlxNkRfOUlqQWxLczRUWUhj?oc=5"
+          "time": "12/21 10:39",
+          "title": "第一工業製薬、CDPの水セキュリティで初のA評価",
+          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1GcWU2RWhHamxHRXhCbklVYm9KWHFJN0ZhNDhMTXpHSlAxVTByNTl5ZWxTRHhBQ0l1dDF5NGhmU201N0JvR2hB?oc=5"
         }
       ]
     },
@@ -3008,7 +3021,7 @@
           "kind": "報道",
           "time": "昨日 11:51",
           "title": "安川電機・小川昌寛前社長の業績しのぶお別れの会…小笠原浩会長「知能を持つロボットの夢を会社全体で」",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1DSURLZTNZbllQWVdPaEpfQjRNVHgzVHR2OHdXc2locTFxXzRIT3h5b3Z5YUdkUk1BRjAtVTJ4SVFVWVFuOFZwVDlwbjRhcGRmV001bFJiUFFZU0N3bjVxOFdfRlBJSTFfY0pNWGRlaC1KZw?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBuNHY4MjBHLWw4Y2lZSjllR00zazNmS0Q4WHpVLU55aUU3NTlQYmU4TTNPVzBLdUVFTDZ2X08takh3Tzl4SE9RVzVWSjgxeWJrbDRGNWFPMnNjNkNVaVJubW5yNThnVC1EX19RWGdlWlN2OGM5?oc=5"
         }
       ]
     },
@@ -3308,8 +3321,8 @@
       "price": "103",
       "pct": -2.83,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": "",
+      "marketCap": 8631000000.0,
+      "marketCapLabel": "86億円",
       "reasons": []
     },
     {
@@ -3524,8 +3537,8 @@
       "price": "542",
       "pct": -2.52,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": "",
+      "marketCap": 44744000000.0,
+      "marketCapLabel": "447億円",
       "reasons": []
     },
     {
@@ -4331,8 +4344,8 @@
         "price": "43",
         "pct": -2.27,
         "turnoverOku": 0,
-        "marketCap": 0.0,
-        "marketCapLabel": ""
+        "marketCap": 1611000000.0,
+        "marketCapLabel": "16億円"
       }
     ]
   },
@@ -4780,6 +4793,15 @@
   ],
   "news": [
     {
+      "time": "16:43",
+      "tags": [
+        "日本株"
+      ],
+      "title": "様子見ムードながらAI関連株中心に売られ反落【クロージング】 16:43 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/31682c7bbc9e843193eecf88ffd3dd84da20c18f",
+      "source": "Yahoo"
+    },
+    {
       "time": "16:42",
       "tags": [
         "日本株"
@@ -4795,15 +4817,6 @@
       ],
       "title": "日経VI:低下上昇、AI不安で取引時間中は警戒感広がる 16:35 フィスコ",
       "url": "https://finance.yahoo.co.jp/news/detail/7963ae90e54e63d1aafb6ff379669b1cedeee566",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:33",
-      "tags": [
-        "日本株"
-      ],
-      "title": "大引け:冴えない推移の1日に/先物ＯＰ市場ウォッチ 16:33 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/a2c2ff64eb914698a20c3a41ee5f129e96ac44c8",
       "source": "Yahoo"
     },
     {
@@ -5928,6 +5941,7 @@
     "4552": 71976000000,
     "3661": 71679000000,
     "8715": 71642000000,
+    "5946": 71389000000,
     "7606": 71034000000,
     "6809": 70376000000,
     "9247": 70288000000,
@@ -5938,6 +5952,7 @@
     "2108": 68861000000,
     "7366": 68860000000,
     "8079": 68742000000,
+    "2681": 68428000000,
     "2207": 68189000000,
     "5440": 68111000000,
     "9790": 68103000000,
@@ -6010,7 +6025,9 @@
     "4051": 49286000000,
     "2594": 49122000000,
     "277A": 48675000000,
+    "1813": 48595000000,
     "9470": 48561000000,
+    "3010": 48453000000,
     "9305": 48258000000,
     "3496": 48232000000,
     "1375": 48092000000,
@@ -6022,6 +6039,7 @@
     "6238": 47339000000,
     "4968": 45766000000,
     "4847": 45595000000,
+    "8338": 44744000000,
     "9740": 44080000000,
     "3482": 43917000000,
     "6788": 43890000000,
@@ -6029,6 +6047,7 @@
     "4725": 42973000000,
     "6997": 42969000000,
     "6264": 42947000000,
+    "3844": 42881000000,
     "6779": 42580000000,
     "2910": 42407000000,
     "3843": 42379000000,
@@ -6045,6 +6064,7 @@
     "4092": 39260000000,
     "7844": 38790000000,
     "4064": 38715000000,
+    "4072": 38612000000,
     "4229": 38513000000,
     "3916": 38445000000,
     "5410": 38440000000,
@@ -6069,6 +6089,7 @@
     "3968": 35046000000,
     "3431": 35040000000,
     "9273": 34917000000,
+    "3463": 34747000000,
     "8103": 34535000000,
     "2915": 34501000000,
     "590A": 34405000000,
@@ -6100,6 +6121,7 @@
     "7554": 28082000000,
     "6653": 27456000000,
     "3983": 27410000000,
+    "401A": 27294000000,
     "3915": 27245000000,
     "6620": 27210000000,
     "3388": 26949000000,
@@ -6164,6 +6186,7 @@
     "1873": 13520000000,
     "3657": 13469000000,
     "9424": 13418000000,
+    "6572": 13328000000,
     "3853": 12996000000,
     "2884": 12867000000,
     "1433": 12653000000,
@@ -6197,10 +6220,10 @@
     "OK ランキング[売買代金]: 50件 (％取得済=50件)",
     "OK モメンタムTOP5: 対象50社 / クリア5件 / 1位=東洋エンジニアリング(92.2)",
     "OK 前日比％全件補完(429対策済): 対象=37社 / 成功=37社",
-    "OK 値動き根拠ニュース多段探索(v55.1): 対象49社 (Yahoo補完35社 / Google補完20社) → 根拠付与=51件",
+    "OK 値動き根拠ニュース多段探索(v55.1): 対象49社 (Yahoo補完35社 / Google補完20社) → 根拠付与=52件",
     "OK 財務省CSV[日10年国債]: 2.774% (12/24, 18日分)",
     "OK マクロ[米10年国債]: 5.028 (+0.000 / +0.00%)",
-    "OK マクロ[ドル円]: 161.79 (-0.02 / -0.01%)",
+    "OK マクロ[ドル円]: 161.75 (-0.06 / -0.03%)",
     "OK マクロ[ゴールド]: 3646.7 (+0.0 / +0.00%)",
     "OK マクロ[WTI原油]: 80.93 (-0.00 / -0.00%)"
   ],
