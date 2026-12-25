@@ -1,8 +1,8 @@
 {
   "patchVersion": 55,
   "dateLabel": "2026年12月25日(金) の相場",
-  "updatedAt": "2026-12-25 17:03 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/25 17:03)",
+  "updatedAt": "2026-12-25 17:26 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/25 17:26)",
   "indices": [
     {
       "code": "0000",
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "17:03",
+    "asOf": "17:26",
     "totalScanned": 50,
     "clearedCount": 5,
     "items": [
@@ -700,9 +700,9 @@
     },
     "usdjpy": {
       "date": "12/25",
-      "value": 161.75,
-      "change": -0.06,
-      "pct": -0.04,
+      "value": 161.8,
+      "change": -0.01,
+      "pct": -0.01,
       "series": [
         157.68,
         157.91,
@@ -743,7 +743,7 @@
         161.69,
         161.61,
         161.81,
-        161.75
+        161.8
       ]
     },
     "gold": {
@@ -1647,9 +1647,9 @@
       "metricLabel": "前年比",
       "trend": "up",
       "url": "https://www.release.tdnet.info/inbs/140120261225503707.pdf",
-      "pct": 0.9,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 7304000000.0,
+      "marketCapLabel": "73億円",
+      "pct": 0.9
     },
     {
       "code": "3463",
@@ -1723,9 +1723,9 @@
       "metricLabel": "",
       "trend": "unknown",
       "url": "https://www.release.tdnet.info/inbs/140120261225503364.pdf",
-      "pct": 0.26,
-      "marketCap": 0.0,
-      "marketCapLabel": ""
+      "marketCap": 7209000000.0,
+      "marketCapLabel": "72億円",
+      "pct": 0.26
     }
   ],
   "topGainers": [
@@ -1742,15 +1742,15 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "昨日 16:18",
-          "title": "小林製薬に買収提案のNSSK、株式11%取得へ 創業家が一部譲渡",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1tdENWYlpyaEJId09jZVBkVS1kVV80ZHNScGpfWkxRUU9JeXRwSFpKSnU3dUJRd2pEdzRlbjZycG1talZFZFNzM2RzYkdyV0dpYU1RMHZpV1Q3eHF4bDlES2EzY1J6RmhuUll4ZA?oc=5"
+          "time": "今日 15:56",
+          "title": "洋エンジ、小林製薬、セカリテなど/本日の注目個別銘柄 15:56",
+          "url": "https://finance.yahoo.co.jp/news/detail/a2af2e7d920a6f46cf604996eaeb72a9ef5190a1"
         },
         {
-          "kind": "報道",
-          "time": "今日 15:43",
-          "title": "話題株ピックアップ【夕刊】（1）:小林製薬、宝＆ＣＯ、エレメンツ",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBMMVRJa0h0c2ZtSTZKR0Y2azY1dF9OSmZuRElfZ0hWTzdXN0JKcEF6aXlrRThLOGlGNEFqbkhaTkF1V3E4RUhyR3pxOEYxQ0tyNUhoeGFpekZoV3hiemd4Wg?oc=5"
+          "kind": "材料",
+          "time": "今日 14:07",
+          "title": "動いた株・出来た株（前場）part1:小林製薬、東洋エンジニアリングなど13社 14:07",
+          "url": "https://finance.yahoo.co.jp/news/detail/446440b7f44c815542186951dd89a5effd41bb65"
         }
       ]
     },
@@ -1766,16 +1766,16 @@
       "marketCapLabel": "550億円",
       "reasons": [
         {
-          "kind": "開示",
-          "time": "今日 15:00",
-          "title": "2027年5月期　第2四半期決算短信〔日本基準〕（連結）",
-          "url": "https://www.release.tdnet.info/inbs/140120261223502143.pdf"
+          "kind": "決算",
+          "time": "今日 15:57",
+          "title": "ＴＡＫＡＲＡが後場急伸、27年5月期第2四半期累計は大幅営業増益、年間配当予想も増額 15:57 ウエルスアドバイザー",
+          "url": "https://finance.yahoo.co.jp/news/detail/c40f5c018e0c23349a8ef1365b984885457b74aa"
         },
         {
-          "kind": "開示",
+          "kind": "決算",
           "time": "今日 15:00",
-          "title": "剰余金の配当（中間配当）および配当予想の修正に関するお知らせ",
-          "url": "https://www.release.tdnet.info/inbs/140120261225503661.pdf"
+          "title": "＜決算速報＞ＴＡＫＡＲＡ、27年5月期第2四半期決算は純利益39.8%増の大幅増益 15:00 ウエルスアドバイザー",
+          "url": "https://finance.yahoo.co.jp/news/detail/5ee6e9a809fe19d3dcacc00216a3c313da39dd11"
         }
       ]
     },
@@ -1792,15 +1792,9 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "12/23 11:11",
-          "title": "東洋エンジニアリング株が続伸 米半導体輸出規制に中国が対抗の思惑",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE83Z2JpODR0U0dhUHdsNUU3VTFZZDBJdUVqSG5PSG1Ld1ZrQXprRlZkc3lhT0pyVjBwTTRMUE1fOUd5VFJ3SlNXck9CQmlmYjJhc2tPc3VDSE0zUjVuUTJ6cjR1SDF0YjhiMmNwdQ?oc=5"
-        },
-        {
-          "kind": "報道",
-          "time": "昨日 10:46",
-          "title": "東洋エンジニアリング株が売り買い交錯 レアアース関連の思惑は継続",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5qTGRGNnNZZERUZmF2cS1YMUhHUTZILW1TbTdRMm1XQkllSjJ0elRJZUJjSE1qbkNJSENDX0dHUWFIRi16dUdNa0t2ZFRlaUszYkJ4TldWYkkzU2o4V3YzbDhPZlBLbmlFY2FPNQ?oc=5"
+          "time": "今日 14:07",
+          "title": "動いた株・出来た株（前場）part1:小林製薬、東洋エンジニアリングなど13社 14:07",
+          "url": "https://finance.yahoo.co.jp/news/detail/446440b7f44c815542186951dd89a5effd41bb65"
         }
       ]
     },
@@ -1868,20 +1862,20 @@
       "price": "124",
       "pct": 5.98,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": "",
+      "marketCap": 6684000000.0,
+      "marketCapLabel": "67億円",
       "reasons": [
         {
           "kind": "材料",
           "time": "今日 10:39",
-          "title": "ｇｕｍｉ---一時急伸、SBIHDがブシロードと資本業務提携(フィスコ)",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNTG9iSHYtRGNaRFhLRW9iR05XTlVncWxkNzc2TFNyNVBrY1ZtVzRGVEVqR2RxSGs1U1R0bUN3S0ZqSDNZUUFqeFV5eXAzYWJEY1FxYnZMenVYQWdONW9CcDhZclB4elZJUGxzQUlkQUlXdlJMLVlaeW5ieHFrcTNtZ0JJQ2RpcEk?oc=5"
+          "title": "ｇｕｍｉ---一時急伸、SBIHDがブシロードと資本業務提携 10:39",
+          "url": "https://finance.yahoo.co.jp/news/detail/de108280c99a2f7fc44eb40838f39a70752c4dbb"
         },
         {
           "kind": "材料",
-          "time": "今日 13:15",
-          "title": "【株式】gumiが変わらずを挟んで3日続伸 ブシロードとSBIHDの資本業務提携発表で連想買いが入る形に",
-          "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE50NExMTzNtVFFGQnh5X3Z5RVFSMFZ6OUxZU2hST1NhbEVtWldjOWxwSURRXzJiSVVQaW95ZXlJQW1wX0R2?oc=5"
+          "time": "今日 13:48",
+          "title": "【株式】gumiが変わらずを挟んで3日続伸　ブシロードとSBIHDの資本業務提携発表で連想買いが入る形に 13:48 gamebiz",
+          "url": "https://finance.yahoo.co.jp/news/detail/334e87ad765c09f00f71e2ec28524a6014214970"
         }
       ]
     },
@@ -1897,16 +1891,16 @@
       "marketCapLabel": "665億円",
       "reasons": [
         {
-          "kind": "報道",
-          "time": "今日 11:00",
-          "title": "ミロク情報サービス、「Hirameki 7」に利益計画作成を支援する「Mirai計画ナビ」を追加",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBjekJzUnJhaUlmLUJlcUdBa2ZlMUFBUFBPWlV3SG1kaUtsZE5rOEdyN28wenhGSm9HQUdIdzk3aGlXNzRKSGdaemZDYVhOZmFSVnpYZWZfbTVrbVphZ1hLbTBEb1B3eVk?oc=5"
+          "kind": "材料",
+          "time": "今日 10:41",
+          "title": "ミロク情報サービス---会計事務所向け新オプション「Mirai計画ナビ」を提供開始 10:41",
+          "url": "https://finance.yahoo.co.jp/news/detail/a61a8cf7cd3cd1c0413db686ef165ac103eee39d"
         },
         {
-          "kind": "報道",
-          "time": "昨日 08:49",
-          "title": "ミロク情報サービス（9928）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1MTXVkc2FSSHpVSG5Wb0dkcE9EU0Q5NzdxQkx3N21GbkVUQzBKLWVfTGI4dUY5TUtPWlJhRmhhT0hJZUVDOWliVDR2SWh2bXhielFRUm8zelFsaGhBakE?oc=5"
+          "kind": "材料",
+          "time": "直近",
+          "title": "ミロク情報サービス Research Memo（10）:連結配当性向30～40%を目安に増配継続、自己株式取得も適宜検討 12/10",
+          "url": "https://finance.yahoo.co.jp/news/detail/88879fd25ae80a8b7b3fb0130fdadfdfb6bf3f5d"
         }
       ]
     },
@@ -1949,14 +1943,14 @@
         {
           "kind": "材料",
           "time": "今日 10:20",
-          "title": "冨士ダイス-大幅に5日続伸 日本産機新聞で同社技術に関する記事が掲載(トレーダーズ・ウェブ)",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOblRPLXp2QzZMM2V4emlMWlAwUzV1UFdYRERXbDJFc25ISEEtbzIyd1NtWXN5VFdoWVhZanFpOHF5bUFhd01NZXRERDBHb1p2UmcwemVkOWFKMW1fRUttWHloZW5rbUlnb09DYWpqSVFhTms3UGxYQnMxWmNWUGZYTlBNaEU2Z28?oc=5"
+          "title": "冨士ダイス-大幅に5日続伸　日本産機新聞で同社技術に関する記事が掲載 10:20",
+          "url": "https://finance.yahoo.co.jp/news/detail/e87d0ba52152ff464e8734a174fcf7e7efa4b778"
         },
         {
-          "kind": "報道",
+          "kind": "材料",
           "time": "今日 11:31",
-          "title": "前場コメント No.9 フジクラ、ＪＤＳＣ、セック、冨士ダイス、ＬＴＳ、アサカ理研(トレーダーズ・ウェブ)",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSVh6NEhBcGdTR1JZVVY4bUlGaTA4UVcwYV9pQnppS28tNGhzZklFbkNWdjhCVzRvOWEzTTF6cFcyU01XWkk2Mkhpa2FKeXNzS3prN0cxQlU4ZDlBckU2S210d3VlMlBtT0lIWkNyLVBtQkh3Y1FKT05OaFZ1VGQwR2VwR2MtWVU?oc=5"
+          "title": "前場コメント No.9　フジクラ、ＪＤＳＣ、セック、冨士ダイス、ＬＴＳ、アサカ理研 11:31",
+          "url": "https://finance.yahoo.co.jp/news/detail/7f83c130c383e84a4cdc628ab442726f10ad84a6"
         }
       ]
     },
@@ -1971,6 +1965,12 @@
       "marketCap": 339730000000.0,
       "marketCapLabel": "3,397億円",
       "reasons": [
+        {
+          "kind": "材料",
+          "time": "今日 12:34",
+          "title": "マネーフォワード-大幅続伸　ハイテク株安でソフトウェア関連に資金回帰 12:34",
+          "url": "https://finance.yahoo.co.jp/news/detail/45b6f735615126a37508efd65969c91f421ac242"
+        },
         {
           "kind": "開示",
           "time": "今日 15:30",
@@ -1991,16 +1991,10 @@
       "marketCapLabel": "1,288億円",
       "reasons": [
         {
-          "kind": "報道",
-          "time": "昨日 14:15",
-          "title": "動いた株・出来た株（前場）part2:HENNGE、本田技研工業など12社(フィスコ)",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPZXJJYjBBNTJTU05GUHhhel9DRUdYYklFbXhXNWRQMzJNbmZ6aFFtODZyTkhvSV9FZzJfRDhST3Fqck80N183X2hibk9IOXJsZTFoQmluTWZHRUo0TWVIUG9LN0NpR3o3YURfTkNQSlVFVm5UMElyLThHYWw4aVJteDNyLW5lelk?oc=5"
-        },
-        {
-          "kind": "報道",
-          "time": "12/23 15:30",
-          "title": "ＨＥＮＮＧＥ[4475]:譲渡制限付株式報酬としての自己株式の処分に関するお知らせ 2026年12月23日(適時開示) :日経会社情報DIGITAL",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1mbklES2NNN3lhb2N5X2QzNGdDd1FzTDVtbDh4aFF6anI5MUhBRXJkeUgxRkVoUHFVR2ROQWZRamlKYk4wak9yZXBneUFtQjBKaDZrS0w3WjA1Y1Juc05mTV9MN3J3NGtfU1E?oc=5"
+          "kind": "材料",
+          "time": "直近",
+          "title": "動いた株・出来た株（前場）part2:HENNGE、本田技研工業など12社 12/24",
+          "url": "https://finance.yahoo.co.jp/news/detail/f360206caad1850e3d5ae439ba5547549d7ae13c"
         }
       ]
     },
@@ -2060,16 +2054,16 @@
       "marketCapLabel": "350億円",
       "reasons": [
         {
-          "kind": "報道",
-          "time": "昨日 11:00",
-          "title": "セグエＧ(3968) ジェイズ・コミュニケーションがFortraの年間アワード2部門をダブル受賞 2026年12月24日[適時開示]",
-          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBGVlJnLWU1SUttbnY0M2xfdzh4eVBiVTNERHZWU25NRXJXbE9hd1pocG8tNWg1VUQzdFB6N3FWVUdGV0twSEdGUGhuVnp1U2dtU3UzMA?oc=5"
+          "kind": "材料",
+          "time": "直近",
+          "title": "セグエＧ-大幅反発　新製品「RevoWorks Secret Sharing」を販売開始 12/17",
+          "url": "https://finance.yahoo.co.jp/news/detail/60e11ed6d4665b7a40dd7739558779ac9292c67e"
         },
         {
-          "kind": "報道",
-          "time": "12/20 17:12",
-          "title": "株価2倍、配当も2倍超！セグエグループ（3968）は「もう遅い」のか「まだ序章」なのか？官公庁マネーが流れ込む国策セキュリティ株の実力｜日本個別株デューデリジェンスセンター",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB2eDVJRWNXVUswNHFpXzBGMlA4dVVMMjlSbGJaUEpRbkNsMXhVS0tISlAxY2R6WWl0RXhfUl9MQUc4dmdjMjY4bWVJNG5Fa1hBTzJmWWVhQkxha1E?oc=5"
+          "kind": "材料",
+          "time": "直近",
+          "title": "後場コメント No.2　明治ＨＤ、セグエ、ｎｏｔｅ、Ｆｉｎａｔｅｘｔ、ペルセウス、フレクト 12/17",
+          "url": "https://finance.yahoo.co.jp/news/detail/68d0c533f9eed8ed81552d265f8c7e46571cd51c"
         }
       ]
     },
@@ -2160,14 +2154,8 @@
         {
           "kind": "材料",
           "time": "今日 14:08",
-          "title": "【アナリスト評価】ＴＯＷＡ、レーティング中立を据置き、目標株価2,800円に引上げ（米系大手証券）(アイフィス株予報)",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOLWU0aWpBYUlLYnZYMGx4QXlUUkN2TDVwYm5zcGZKVXA5eHhRclU4OHdGREVMYWZNUWE2RmJtbTktRmVTRlViNU15cG52c2U2dlg2bXFsNHJaR3RNLUdLSjAzX21IOWdvbGxEMHdOZ3FuQW4zclJJTlVBZnJ2b2t4dGJqV2VPdzg?oc=5"
-        },
-        {
-          "kind": "材料",
-          "time": "昨日 16:29",
-          "title": "TOWA株が大幅反発、9.13%高の2,499円で取引を終了",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBaNWljdTREQkRIRy1tSTA4S1llejZOT2hVSl9tbzlSV3dwcDA0S2VRa2tFcGdhTVBqM1FhT1dOckdoTjhab1lrdlZ0TGRfYzNIcTBxd2hiTEpSNEl0TDFmdXBDbw?oc=5"
+          "title": "【アナリスト評価】ＴＯＷＡ、レーティング中立を据置き、目標株価2,800円に引上げ（米系大手証券） 14:08 アイフィス株予報",
+          "url": "https://finance.yahoo.co.jp/news/detail/50087183859e9ef1a40b33605ed49f856d88850a"
         }
       ]
     },
@@ -2183,16 +2171,10 @@
       "marketCapLabel": "3,590億円",
       "reasons": [
         {
-          "kind": "報道",
-          "time": "12/22 15:30",
-          "title": "ＳＨＩＦＴ[3697]:譲渡制限株式ユニット制度に基づく自己株式処分に関するお知らせ 2026年12月22日(適時開示) :日経会社情報DIGITAL",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5RWmlBRUhLcUxEUDZDanFQejNaVlZtaWs3TEM3c2U2TG1YR00zNFZjTThUSjBhbElxZmhGdUxiRjhVVVFDTGR6Q3JQa1BBaGU2RUJXNmM0NGl6dXpDQU1PYnFxbzVRZ0lvM3c?oc=5"
-        },
-        {
-          "kind": "報道",
-          "time": "12/23 14:49",
-          "title": "(株)SHIFT | 3697.T 株価動向とリアルタイム相場",
-          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBLcGZ3dG9majk4VXFpdkhqN25iVWh5aXZueVRWQnRPWlBnSERKMFFjSmtpRTB3ZDc4aGN0RER5czQ5c0Z5UkVTdHVGSnY5UQ?oc=5"
+          "kind": "材料",
+          "time": "直近",
+          "title": "【FISCO銘柄コメント】ＳＨＩＦＴ---ソフトウェアテスト関連サービス、ソフトウェア開発関連サービス… 12/18",
+          "url": "https://finance.yahoo.co.jp/news/detail/cb309b2558f61d94e486c1e87dc483fb1ac41630"
         }
       ]
     },
@@ -2285,7 +2267,14 @@
       "turnoverOku": 0,
       "marketCap": 818133000000.0,
       "marketCapLabel": "8,181億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "直近",
+          "title": "【FISCO銘柄コメント】オービックビジネスコンサルタント---会計ソフト開発会社 12/18",
+          "url": "https://finance.yahoo.co.jp/news/detail/e425d3c254c03164a7cf59ef15fdff5b9fb23d4e"
+        }
+      ]
     },
     {
       "code": "4307",
@@ -2300,15 +2289,15 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "12/23 18:15",
-          "title": "【アナリスト評価】野村総合研究所、レーティング強気、目標株価8,700円（日系大手証券）(アイフィス株予報)",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNR3Z4NVV2bmMwOTJreVBNUGpwUUt0VzgyUVE3R0U1RkczazlfeFNXaVl3Z3RvRjQ0d1hialBhYWR1TFh0MGFKVUNSSUdWdGNQLXNtMHZDWWx3VXhfNUNRRllWb3gxak9hRG4wVk1VOGhBa1liSnFaMUFVSTctTGpkdlYxamcyUk0?oc=5"
+          "time": "今日 11:51",
+          "title": "ＮＲＩ---高値接近でリプレースターゲットが意識されてくる 11:51",
+          "url": "https://finance.yahoo.co.jp/news/detail/00812bd6ed2ac79ecd1fa11134f2e1780bde00b7"
         },
         {
           "kind": "材料",
-          "time": "昨日 15:04",
-          "title": "野村総合研究所株が反発 野村証券、最上位判断で調査再開「AI恩恵」",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBreUwydldMakt0Ym1xMVdoUTN5ZV9FRU50RlMtbWJEaG9reGxkXzkxTzVsUWxDbVVTeWZHMGY0ajdHaTM0a0hRRU9yYUJSb3doeTU2QmJ3S3hBTk1YNlYzUGhmcjk4Wktqc1ZMcw?oc=5"
+          "time": "直近",
+          "title": "【アナリスト評価】野村総合研究所、レーティング強気、目標株価8,700円（日系大手証券） 12/23 アイフィス株予報",
+          "url": "https://finance.yahoo.co.jp/news/detail/350f2617699caf82cf2aa6e56bf1840dc88579da"
         }
       ]
     },
@@ -2337,15 +2326,15 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "12/21 09:11",
-          "title": "双日-東海東京が目標株価引き下げ 成長投資と構造改革で収益力向上を図る",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5wNEZ2Y1BaZmdOMzlWcXp0MXNpX080aWFoUTIwZkJ5Tmg1Q1hWZWx2M2Q1WncwQk9TTHE3RHJrM09hOVdUeDFFUmNWbEIyUUV4cGQ3M3Nsd215S3Z6UFJHLURXbU9NZE1pLTZzM1hCTQ?oc=5"
+          "time": "直近",
+          "title": "双日-東海東京が目標株価引き下げ　成長投資と構造改革で収益力向上を図る〔DZH 個別株情報〕 12/21",
+          "url": "https://finance.yahoo.co.jp/news/detail/e7caed8e6d8ea2d3c4843e2a9c2c7a8a8b1ef8cf"
         },
         {
-          "kind": "報道",
-          "time": "12/21 11:38",
-          "title": "前場コメント No.4 オープンＵＰ、サイバリンクス、双日、ソフトバンクＧ、オカムラ食品、カチタス(トレーダーズ・ウェブ)",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNQXY5UjJBVTNJbWJLUGkzX1AxZzAwY0J5Z3psbFJ0bzVvYk50YkRUbkRobjFVRkFKOWp2NEk0SWtmTnVBOFhVNTV1cHNsRDBJYklhdHN4WE02ZXRSOVUzWGRmYjNHQ2w0SGlxR3dBN29YbjJCWVhSRjdrY0tRTmlseURJcEtOUXM?oc=5"
+          "kind": "材料",
+          "time": "直近",
+          "title": "前場コメント No.4　オープンＵＰ、サイバリンクス、双日、ソフトバンクＧ、オカムラ食品、カチタス 12/21",
+          "url": "https://finance.yahoo.co.jp/news/detail/9d55e0f9993b70c838bc1512d7d5799a9629c1cc"
         }
       ]
     },
@@ -2417,15 +2406,15 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "12/22 17:00",
-          "title": "＊アスクル-シティが投資判断を「3」→「2」、目標株価1150円→1310円",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBmTVRDYlJhZ0dnckFxazFlT2NScjlCSW5fTGpUR1p1ZWVEbk9YdTRfZ0RiM0ZxSWYxOFE1TEZaTV92bG9vUVVpdUFaVmhIQlBYNW1hZGRvWkJEZGpkb2EtYlV1c0ZWNE00NzYwVk90QQ?oc=5"
+          "time": "直近",
+          "title": "【アナリスト評価】アスクル、レーティング中立に引上げ、目標株価1,310円に引上げ（米系大手証券） 12/23 アイフィス株予報",
+          "url": "https://finance.yahoo.co.jp/news/detail/d5c6b39e7a37c96a8a87e4f47eba01201fc79392"
         },
         {
           "kind": "材料",
-          "time": "12/23 16:08",
-          "title": "【アナリスト評価】アスクル、レーティング中立に引上げ、目標株価1,310円に引上げ（米系大手証券）(アイフィス株予報)",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbnN0d1lUcFBxYjJoV0tLQlpLeVpCZGdsckstRGhYcURkOTVXREN0S00ydkdsUWI3NTItMmp6LTNuN1htWHVPUnJVdjF2dHVweHRqTjE2bEM5aHFld3ZBUzNBQkFibWtxdmxXbW1oS19SRU9JNS15V05iUUt3UFloTWw5MEJqS1k?oc=5"
+          "time": "直近",
+          "title": "＜外資系レーティング情報＞アスクル、ＧＳユアサ 12/23 ウエルスアドバイザー",
+          "url": "https://finance.yahoo.co.jp/news/detail/cc9dd78d5134956cec73110a1f53d6371ad926ac"
         }
       ]
     },
@@ -2449,8 +2438,8 @@
       "price": "234",
       "pct": 2.63,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": "",
+      "marketCap": 9351000000.0,
+      "marketCapLabel": "94億円",
       "reasons": []
     },
     {
@@ -2547,7 +2536,20 @@
       "turnoverOku": 0,
       "marketCap": 556252000000.0,
       "marketCapLabel": "5,563億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "直近",
+          "title": "【アナリスト評価】ＢＩＰＲＯＧＹ、レーティング中立、目標株価5,500円（日系大手証券） 12/23 アイフィス株予報",
+          "url": "https://finance.yahoo.co.jp/news/detail/a87f3777ce55fb468a999c722adf698c279f39c7"
+        },
+        {
+          "kind": "材料",
+          "time": "直近",
+          "title": "【アナリスト予想】ＢＩＰＲＯＧＹ、27年3月期経常予想。対前週0.2%下降。 12/23 アイフィス株予報",
+          "url": "https://finance.yahoo.co.jp/news/detail/1fd4da2228d0e2d1a8e015e945465261f53bd1bf"
+        }
+      ]
     },
     {
       "code": "4310",
@@ -2571,7 +2573,14 @@
       "turnoverOku": 0,
       "marketCap": 788958000000.0,
       "marketCapLabel": "7,890億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "直近",
+          "title": "〔ロンドン金〕続伸＝3774.42ドル（8日） 12/9",
+          "url": "https://finance.yahoo.co.jp/news/detail/7b1fb8e1a5141efa64bb65e4c5815577066b67f6"
+        }
+      ]
     },
     {
       "code": "4886",
@@ -2602,7 +2611,14 @@
       "turnoverOku": 0,
       "marketCap": 1013494000000.0,
       "marketCapLabel": "1.01兆円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "今日 09:16",
+          "title": "キヤノンマーケティングジャパン（8060）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBSZm5QUUEzc2lfVWo0ODhnM1p5THJNZEM2aWRaUHRkRFp5Rmp5bDd2MEdiTTNXNlpXcUdNLTNjUWh3SGFlbDV3RndZSnByX0NhckN3RXE1OHZOdDBZMnc?oc=5"
+        }
+      ]
     },
     {
       "code": "6532",
@@ -2614,7 +2630,20 @@
       "turnoverOku": 0,
       "marketCap": 2351056000000.0,
       "marketCapLabel": "2.35兆円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "直近",
+          "title": "証券各社レーティング（格下げ）:パーク24、ベイカレントなど4社 12/17",
+          "url": "https://finance.yahoo.co.jp/news/detail/714a17573a7c8e9bac2c66d1755e11bead9bac29"
+        },
+        {
+          "kind": "材料",
+          "time": "直近",
+          "title": "【FISCO銘柄コメント】ベイカレント---大手経営コンサルティング会社 12/18",
+          "url": "https://finance.yahoo.co.jp/news/detail/857df2ed34622196d16953d1fab6505c9ce366a3"
+        }
+      ]
     },
     {
       "code": "3156",
@@ -2651,7 +2680,20 @@
       "turnoverOku": 0,
       "marketCap": 7298370000000.0,
       "marketCapLabel": "7.30兆円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "今日 14:36",
+          "title": "富士通ー続伸　PQCへの対応方針と目標時期を示すロードマップを策定 14:36",
+          "url": "https://finance.yahoo.co.jp/news/detail/b9d9331c43dadeabc55855f4a47e459fdd9ebe40"
+        },
+        {
+          "kind": "材料",
+          "time": "今日 15:31",
+          "title": "後場コメント No.4　アセンテック、任天堂、ヘッドウォータ、リード、富士通、エスクリプトエ 15:31",
+          "url": "https://finance.yahoo.co.jp/news/detail/7152fabc6302ba44c62333837e206cd98df74d66"
+        }
+      ]
     },
     {
       "code": "2914",
@@ -2665,10 +2707,16 @@
       "marketCapLabel": "12.3兆円",
       "reasons": [
         {
-          "kind": "開示",
-          "time": "今日 08:00",
-          "title": "（第2報）Imperial Brands PLCに対する買収提案の可能性について",
-          "url": "https://www.release.tdnet.info/inbs/140120261225503184.pdf"
+          "kind": "材料",
+          "time": "今日 14:31",
+          "title": "ＪＴ---続伸、インペリアルの買収成立に向けて大きく前進 14:31",
+          "url": "https://finance.yahoo.co.jp/news/detail/f89d3cf1ed1301cdb0ddcb38ca9c10e313f43a59"
+        },
+        {
+          "kind": "材料",
+          "time": "今日 16:20",
+          "title": "ＪＴが3日続伸、英インペリアル買収の合意前進を好感 16:20 ウエルスアドバイザー",
+          "url": "https://finance.yahoo.co.jp/news/detail/2c5ac29af0c90b83cf501aad72eaf3b0be1315a1"
         }
       ]
     },
@@ -2696,7 +2744,20 @@
       "turnoverOku": 0,
       "marketCap": 68428000000.0,
       "marketCapLabel": "684億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "今日 14:49",
+          "title": "セカンドリテイリング---大幅反落、不正アクセスによる個人情報漏洩を発表 14:49",
+          "url": "https://finance.yahoo.co.jp/news/detail/0398332236e90ad250d2ff9fbbf35c6f190ba72c"
+        },
+        {
+          "kind": "材料",
+          "time": "今日 12:52",
+          "title": "セカンドリテイリングが後場に急落、クレジットカード情報など5万4059件漏えい 12:52 ウエルスアドバイザー",
+          "url": "https://finance.yahoo.co.jp/news/detail/8983f67919b3c7173b2f4ae20d33da84aad35a58"
+        }
+      ]
     },
     {
       "code": "7552",
@@ -2708,7 +2769,20 @@
       "turnoverOku": 0,
       "marketCap": 305916000000.0,
       "marketCapLabel": "3,059億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "今日 05:00",
+          "title": "玩具卸のハピネット、7年で株価15倍に 「推し活」人気で株も推される",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5lMHJBUWxNZkRWTDR0bE9qVDBTdXZTeEJUenhIMFM0LXdRTEpDdE92VGJvdEtudTJIT2I5VUZfZERiMmJ4dkxBVmtJZkF3UENuYjdsTjVNek5SRVRSVTIxd3lYdE5ZQW83Q2h0ZGhOVDVYd0NYNmFxSGdRdVB3dw?oc=5"
+        },
+        {
+          "kind": "報道",
+          "time": "昨日 08:52",
+          "title": "【画像】ハピネット「R/C 陸上自衛隊 10式戦車」レビューBB弾発射の射撃アクション可能！ 泥の中も力強く走り、水洗いOK 14/24",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFByckF0OUVuVEl6LWE0UUd1bUVOQnphSm9hc1Eyd0FhYkJPUG5yNXMzS3BwRmMzOW9Gay1WRklsb2tlNjFBUnFpVi01aUMzbEItSXRWTkJEVmp6SHVWX054T3BwTXhVUlZjRFhDOFFFYlFxOS01NmJiYk9yV0k?oc=5"
+        }
+      ]
     },
     {
       "code": "6324",
@@ -2720,7 +2794,14 @@
       "turnoverOku": 0,
       "marketCap": 625087000000.0,
       "marketCapLabel": "6,251億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "12/21 13:25",
+          "title": "PER約3倍と約80倍の間にあるもの - キオクシアとハーモニックから読み解くAI時代の企業価値 – World News Daily",
+          "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1CNVoyYWd4TDBQdUVtZEZGWWdkM2w1V2xpeGdzV01GdUR0LVRRcXlyOTRBV3lTWmxVbGM0?oc=5"
+        }
+      ]
     },
     {
       "code": "4461",
@@ -2732,7 +2813,20 @@
       "turnoverOku": 0,
       "marketCap": 97762000000.0,
       "marketCapLabel": "978億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "昨日 05:03",
+          "title": "第一工業製薬、ＣＤＰから初の最高評価",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBHREtqVER5RkVIUVIxMUVUb2xOS0t4UmpmNjJBTFNfNjFLRk5sYVJsM19CRE5oLXJKaVZTOFNMRUdlY0xkOEFxUW1UOG14TW12a2Mw?oc=5"
+        },
+        {
+          "kind": "報道",
+          "time": "12/23 16:01",
+          "title": "第一工業製薬(株)【4461】:今の株価の理由は？値動きの背景をAIが解説",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9scTJ1dHBhZDR2bFRrbUNMMUtVZmJOSXo1U2NoTF9LdUxrVnFnclhPR1NzMVRXMVZDOUQ2bVNtSWdCME96ZVh1RlhNUmFvTXlxNkRfOUlqQWxLczRUWUhj?oc=5"
+        }
+      ]
     },
     {
       "code": "9412",
@@ -2744,7 +2838,20 @@
       "turnoverOku": 0,
       "marketCap": 601912000000.0,
       "marketCapLabel": "6,019億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "直近",
+          "title": "＜21日の動意株＞スカパーＪＳＡＴ 12/22 ウエルスアドバイザー",
+          "url": "https://finance.yahoo.co.jp/news/detail/54d4b3add2805cbf4866266d26fa3d5fb385c82c"
+        },
+        {
+          "kind": "材料",
+          "time": "直近",
+          "title": "長栄、スカパーJSAT、田中精密など/本日の注目個別銘柄 12/21",
+          "url": "https://finance.yahoo.co.jp/news/detail/b5536fd91ef5d0855ece536b910317a817f6c906"
+        }
+      ]
     },
     {
       "code": "6268",
@@ -2756,7 +2863,14 @@
       "turnoverOku": 0,
       "marketCap": 506143000000.0,
       "marketCapLabel": "5,061億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "直近",
+          "title": "特許フォーカス＝ナブテスコ:鉄道車両用ブレーキ制御装置など 12/23 ウエルスアドバイザー",
+          "url": "https://finance.yahoo.co.jp/news/detail/5f23626a02f7793ef17699c31b76daea25347fee"
+        }
+      ]
     },
     {
       "code": "6479",
@@ -2768,7 +2882,14 @@
       "turnoverOku": 0,
       "marketCap": 1550303000000.0,
       "marketCapLabel": "1.55兆円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "今日 14:12",
+          "title": "ヘッドウォータース-後場急伸　ミネベアミツミの「多指ロボットハンド」のフィジカルAI制御で連携 14:12",
+          "url": "https://finance.yahoo.co.jp/news/detail/1411d631b6ad474f3fba582e8f6dac2deabe796a"
+        }
+      ]
     },
     {
       "code": "7717",
@@ -2780,7 +2901,20 @@
       "turnoverOku": 0,
       "marketCap": 68895000000.0,
       "marketCapLabel": "689億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "12/22 14:08",
+          "title": "動いた株・出来た株（前場）part1:ペプチドリーム、ブイ・テクノロジーなど14社(フィスコ)",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWVhlNWw2MmtQRG5qRUJ2bkpFMkhNUzFmX1hTeTVvRjNLaWFRQWZkZGZyd1JYUkFWRWZucU5BMnphaGk4ZDlEOGpRVk83YzRGM3MxanNzWnc1TmFSOXJTZTlYdHpEQ3o2TTVseUZRTFR3V0cwdjd6cWNjYnlXekZ2MC1KWlpGcE0?oc=5"
+        },
+        {
+          "kind": "報道",
+          "time": "12/23 16:05",
+          "title": "(株)ブイ・テクノロジー【7717】:今の株価の理由は？値動きの背景をAIが解説",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE55bWpvVnY2eWMyUnNHSGtONzFaNHFrazhPM2ZjQzBLYTZzSjlyQ2lGQ1QwRVhZN3JOQlN3ZkZSWUZpd3hZcVE4eUt3dW5tVmd4N2RJd2VkbVBsV3RrM1dr?oc=5"
+        }
+      ]
     },
     {
       "code": "456A",
@@ -2811,7 +2945,20 @@
       "turnoverOku": 0,
       "marketCap": 278439000000.0,
       "marketCapLabel": "2,784億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "昨日 06:54",
+          "title": "古野電気(株)【6814】:株つぶやき",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9hcXpYTnl6QlBOMDBZTG1PcHBiN0dnMlFHRXlYbUFqWFlFZmdQQXlWbmVDNXVvaVA2UHNSb1I3OU1la3cwOEFTVEx4ejRDbEZDTGdWZmJJUHg?oc=5"
+        },
+        {
+          "kind": "報道",
+          "time": "12/21 16:30",
+          "title": "河川の水位上昇をAIが自動検知、古野電気が監視業務の省力化に向け実証",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9YOE1YTTFwVVdpYXRrYnNwNlJ6Z3J2M25FNXY0Z291S19ldHUtRS1YTE1HSXZkNVkxMzY4Y01ITDdPMVdKM3Q2MVc5UW10Sk13RkR6TldtR0swdlpJNDAtdXpENW5nbTdCLUhScEtnVUMydGllU05B0gF8QVVfeXFMTjluT1pldDdhMmo4NGExT2tCcDJiY2U2OVpVVFlYWDVqbWU5T3UzQld2cHFEQWZzN3VGM2E1SThQMC1qNzIwRmItX0xocFI0RUIxb3BOMGRRRXIwMEVub1VXUWVKamRVcnFkZUluZnFnaWhRblJTS3RNbXJUUg?oc=5"
+        }
+      ]
     },
     {
       "code": "6525",
@@ -2823,7 +2970,20 @@
       "turnoverOku": 0,
       "marketCap": 1124798000000.0,
       "marketCapLabel": "1.12兆円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "12/21 13:43",
+          "title": "KOKUSAI ELECTRIC株が続落 米で先端半導体の輸出規制強化法案可決",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9oakFzZW9lN3J6STBmMEpYTWM3VE1CVnhmd1NWRTdWQlV2ckNlSHF6bklLMHgzUXpXa2JyTURjMHBWNmxrNnd1bjljR0xxRnltb29URGxzTk9VYi1yOTZXVVlFdEgtLVdWNDlFZg?oc=5"
+        },
+        {
+          "kind": "報道",
+          "time": "12/23 16:20",
+          "title": "ＫＯＫＵＳＡＩ 、韓国で2つ目の工場新設へ ＡＩ需要で生産増強 | ロイター",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1aUnljZTVTVl9nS3MwNm9NbGY4TWc5RjRCWGl3TkszR0RHQUYwakRSVUpfVVVUa0xxWHBnQVh5d2w4N2pKWC1kb2Rtd2hESnYwcHZra2FRVUM3a0g3TFlzQ0Z3VmNCdTZGY1FLMEJ5V0tMNHRINUxmMFM5UEpiRXM?oc=5"
+        }
+      ]
     },
     {
       "code": "4187",
@@ -2847,7 +3007,20 @@
       "turnoverOku": 0,
       "marketCap": 1166504000000.0,
       "marketCapLabel": "1.17兆円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "12/19 22:01",
+          "title": "安川電機がAI人型ロボを2028年に市場投入へ 「ヒューマノイド開発本部」を来年3月新設（西日本新聞me）",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBVOFVNaDFZTl8zUEo0WFlFVUF4RTlGOEdFTFIyMWNIQ2JnRFJ3ZHVxZWh4c1FTWXN5MDBQNTNyYmJVYVRFbXFLeDBXTDYtSmZZVnYxWEZBVERjM1BFbDJwMzV2Y1dBQ3UzLUR6VmhSOVg4ZDJaMzJBYkx4eHNsOGc?oc=5"
+        },
+        {
+          "kind": "報道",
+          "time": "昨日 11:51",
+          "title": "安川電機・小川昌寛前社長の業績しのぶお別れの会…小笠原浩会長「知能を持つロボットの夢を会社全体で」",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBuNHY4MjBHLWw4Y2lZSjllR00zazNmS0Q4WHpVLU55aUU3NTlQYmU4TTNPVzBLdUVFTDZ2X08takh3Tzl4SE9RVzVWSjgxeWJrbDRGNWFPMnNjNkNVaVJubW5yNThnVC1EX19RWGdlWlN2OGM5?oc=5"
+        }
+      ]
     },
     {
       "code": "8129",
@@ -2859,7 +3032,20 @@
       "turnoverOku": 0,
       "marketCap": 288964000000.0,
       "marketCapLabel": "2,890億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "昨日 19:56",
+          "title": "東邦ホールディングスの買収防衛策、東京地裁が新株予約権の差止め決定を取り消し",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTEp3MVNSWGRiQVRfNXJyaktJbG1pNTFlOGw0d3V5aUF2WXpZb1Vpdi00NXlfUXRMSzRLck5ZdVk4Ymh1eUdjQ1k2Uk5vMUQ0VzJEX1Q5SmVFRmtBeXpxZHhQZUFrc0ppVTNqSHVCWndSTlNXMTEtbkhaanZZcWYtMFdyem45QQ?oc=5"
+        },
+        {
+          "kind": "材料",
+          "time": "昨日 19:52",
+          "title": "東京地裁、買収防衛策差し止め取り消し 東邦HD「妥当な判断」 | 日刊薬業 - 医薬品産業の総合情報サイト",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5OajlCUk53MkwzWXRFelU4amhVV2VnNzJoZzNFeV9HYmdPc3EtcTVqckZJN0tsYWtBZEp0cDlmdG11R1dNY1poaQ?oc=5"
+        }
+      ]
     },
     {
       "code": "6407",
@@ -2871,7 +3057,14 @@
       "turnoverOku": 0,
       "marketCap": 279651000000.0,
       "marketCapLabel": "2,797億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "12/22 15:13",
+          "title": "三井住友DSアセットマネジメント株式会社と株式会社　三井住友銀行がCKD株式会社＜6407＞株式の大量保有報告書を提出",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQckJSNENzY1pqUWJZSWFQOVVWQ2pCMENYTUNrMTU1dzhqX3ZRakZWdDdLWEpLUkZOQUdXb1ZRdDh2MVZXRmdQbFBpM0VmZTRmNjVyY0ZvbU5ZdVVwWWd0TGJOMFZiVTgxQzFZWFBIejJSTHdjOUhvNWNodjYyZEFyTFpEUmd2OXpDV3fSAYoBQVVfeXFMUHJCUjRDc2NaalFiWUlhUDlVVkNqQjBDWE1DazE1NXc4al92UWpGVnQ3S1hKS1JGTkFHV29WUXQ4djFWV0ZnUGxQaTNFZmU0ZjY1cmNGb21OWXVVcFlndExiTjBWYlU4MUMxWVhQSHoyUkx3YzlIbzVjaHY2MmRBckxaRFJndjl6Q1d3?oc=5"
+        }
+      ]
     },
     {
       "code": "7685",
@@ -2907,7 +3100,20 @@
       "turnoverOku": 0,
       "marketCap": 4047401000000.0,
       "marketCapLabel": "4.05兆円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "12/23 18:31",
+          "title": "【アナリスト評価】ＳＭＣ、レーティング中立を据置き、目標株価72,000円に引下げ（日系大手証券）(アイフィス株予報)",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQLXdRdkdGUUI4M3RFNXZFSWFucHk2RWcxTGI2OFZ2eGhtelVfUWFZbjlMSkhTX2lKZGw4ZXM2VWVRRy1XU21vUGF6c3JQcHc3NFVXSE1oVTBLR3EwSHBaLXIzdGZISFV4QzROd0wtVnN0S1l5V1dnSmg1SXd4dFQzUmJhLUR5RTg?oc=5"
+        },
+        {
+          "kind": "報道",
+          "time": "12/23 22:46",
+          "title": "【アナリスト予想】ＳＭＣ、27年3月期経常予想。対前週2.7%上昇。(アイフィス株予報)",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQlJvTzBFRmNBRnRyXzgwNWN4bmJub1BGRjhGdER3WmhtTzFPa2xnTHB0cWltUE5ISENiT0pPNnhtY2RtN2Q1LXBKLWhQTnRwb1ZxSjU1R3JjWFBmZ1d6R1JsYnY2dnJTbkR2Q2FZVjJ6QjJYWDZGemd2R0FxU0w1TzNSOWtwenM?oc=5"
+        }
+      ]
     },
     {
       "code": "6264",
@@ -2944,7 +3150,14 @@
       "turnoverOku": 0,
       "marketCap": 633402000000.0,
       "marketCapLabel": "6,334億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "12/19 18:59",
+          "title": "文字盤に「Grand Seiko」だけを冠した日。グランドセイコーはなぜ「セイコーの最高峰」であることをやめたのか【新人さんのためのマーケティング講座 Season11 vol.15】",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5XUWEtT1B0TW9pRndoQjFnMWZEcXZUb19kZEQtSHJ3Tzk2N1U5bDhpTW9pbWVFdnZxOHlSUkZyTXRzYk1IdzNWMVBUSkFBaWZaM3c?oc=5"
+        }
+      ]
     },
     {
       "code": "6104",
@@ -3105,8 +3318,8 @@
       "price": "103",
       "pct": -2.83,
       "turnoverOku": 0,
-      "marketCap": 0.0,
-      "marketCapLabel": "",
+      "marketCap": 8631000000.0,
+      "marketCapLabel": "86億円",
       "reasons": []
     },
     {
@@ -4128,8 +4341,8 @@
         "price": "43",
         "pct": -2.27,
         "turnoverOku": 0,
-        "marketCap": 0.0,
-        "marketCapLabel": ""
+        "marketCap": 1611000000.0,
+        "marketCapLabel": "16億円"
       }
     ]
   },
@@ -4577,30 +4790,30 @@
   ],
   "news": [
     {
-      "time": "17:04",
+      "time": "17:26",
       "tags": [
         "マクロ"
       ],
-      "title": "225ナイト・セッションは日中終値比50円安の60200円で開始/先物ＯＰ市場ウォッチ 17:04 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/29fc8db0807709a8889699c6d895f989120f0cf4",
+      "title": "東京為替:ドル・円はドル・円は伸び悩み、節目を意識 17:26 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/83bb0984ade2d5616a74c79c101fb9f87f683b64",
       "source": "Yahoo"
     },
     {
-      "time": "16:48",
+      "time": "17:25",
       "tags": [
-        "日本株"
+        "マクロ"
       ],
-      "title": "〔中国・香港株式〕中国週間で2カ月ぶり大幅安＝香港休場（25日） 16:48 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/f2d750add1a4996c14d1b1c3147e74201d1fa675",
+      "title": "欧米為替見通し:ドル・円は伸び悩みか、上値で為替介入に警戒 17:25 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/e371802826a6d6ca2c57dc8d1b0c9dba0ead79cd",
       "source": "Yahoo"
     },
     {
-      "time": "16:48",
+      "time": "17:11",
       "tags": [
         "日本株"
       ],
-      "title": "空売り集計（25日）43.5%に低下　日経平均は反落 16:48 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/ef62a66ccebeddb26c86ba51c99433e5c2d0961d",
+      "title": "〔東京外為〕ドル、161円台後半＝閑散とする中、小幅安（25日午後5時） 17:11 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/ddd1395d72f3ba4b582ead8db07f8b1e2f43b2d8",
       "source": "Yahoo"
     },
     {
@@ -6003,10 +6216,10 @@
     "OK ランキング[売買代金]: 50件 (％取得済=50件)",
     "OK モメンタムTOP5: 対象50社 / クリア5件 / 1位=東洋エンジニアリング(92.2)",
     "OK 前日比％全件補完(429対策済): 対象=37社 / 成功=37社",
-    "OK 値動き根拠ニュース多段探索(v55.1): 対象49社 (Yahoo補完35社 / Google補完20社) → 根拠付与=31件",
+    "OK 値動き根拠ニュース多段探索(v55.1): 対象49社 (Yahoo補完35社 / Google補完20社) → 根拠付与=52件",
     "OK 財務省CSV[日10年国債]: 2.774% (12/24, 18日分)",
     "OK マクロ[米10年国債]: 5.028 (+0.000 / +0.00%)",
-    "OK マクロ[ドル円]: 161.75 (-0.06 / -0.04%)",
+    "OK マクロ[ドル円]: 161.80 (-0.01 / -0.01%)",
     "OK マクロ[ゴールド]: 3646.7 (+0.0 / +0.00%)",
     "OK マクロ[WTI原油]: 80.93 (-0.00 / -0.00%)"
   ],
