@@ -1,8 +1,8 @@
 {
   "patchVersion": 55,
   "dateLabel": "2026年12月25日(金) の相場",
-  "updatedAt": "2026-12-25 17:26 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/25 17:26)",
+  "updatedAt": "2026-12-25 18:55 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/25 18:55)",
   "indices": [
     {
       "code": "0000",
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "17:26",
+    "asOf": "18:55",
     "totalScanned": 50,
     "clearedCount": 5,
     "items": [
@@ -544,14 +544,13 @@
       ]
     },
     "perEps": {
-      "date": "2026-12-24",
-      "per": 15.49,
-      "eps": 3913,
+      "date": "2026-12-25",
+      "per": 15.43,
+      "eps": 3904,
       "pbr": 1.79,
-      "divYield": 1.98,
-      "earningsYield": 6.46,
+      "divYield": 1.99,
+      "earningsYield": 6.48,
       "series": [
-        16.77,
         16.79,
         16.56,
         15.93,
@@ -590,7 +589,8 @@
         15.45,
         15.5,
         15.4,
-        15.49
+        15.49,
+        15.43
       ]
     },
     "ntRatio": {
@@ -979,13 +979,13 @@
   ],
   "topics": {
     "minMcapLabel": "時価総額1,000億円以上",
-    "totalCount": 28,
+    "totalCount": 29,
     "categories": [
       {
         "id": "buyback",
         "label": "自社株買い",
         "sub": "取得決定・ToSTNeT・消却",
-        "count": 6,
+        "count": 7,
         "companies": [
           {
             "code": "1803",
@@ -1022,6 +1022,25 @@
                 "title": "自己株式の取得状況及び取得終了に関するお知らせ",
                 "detail": "（4）株式の取得価額の総額 / （発行済株式総数（自己株式を除く）に対する割合0.92%）",
                 "url": "https://www.release.tdnet.info/inbs/140120261224503056.pdf"
+              }
+            ]
+          },
+          {
+            "code": "3549",
+            "name": "クスリのアオキＨＤ",
+            "market": "S",
+            "marketCap": 508587000000.0,
+            "marketCapLabel": "5,086億円",
+            "price": "5,319.0",
+            "pct": 0.55,
+            "disclosures": [
+              {
+                "time": "今日 17:45",
+                "tag": "取得状況",
+                "badgeType": "開示",
+                "title": "自己株式の取得状況及び取得終了に関するお知らせ",
+                "detail": "3.取得価額の総額 368,818,100 円 / （2） 取得し得る株式の総数 6,000,000 株（上限）",
+                "url": "https://www.release.tdnet.info/inbs/140120261225504141.pdf"
               }
             ]
           },
@@ -1767,15 +1786,15 @@
       "reasons": [
         {
           "kind": "決算",
-          "time": "今日 15:57",
-          "title": "ＴＡＫＡＲＡが後場急伸、27年5月期第2四半期累計は大幅営業増益、年間配当予想も増額 15:57 ウエルスアドバイザー",
-          "url": "https://finance.yahoo.co.jp/news/detail/c40f5c018e0c23349a8ef1365b984885457b74aa"
+          "time": "今日 18:48",
+          "title": "【決算速報】TAKARA & COMPANY<7921>---27年5月期2Qは増益、経常利益は43.5%増 18:48",
+          "url": "https://finance.yahoo.co.jp/news/detail/ba1dd08ff7bd39be28e1569c342ae7b3c16d89e8"
         },
         {
           "kind": "決算",
-          "time": "今日 15:00",
-          "title": "＜決算速報＞ＴＡＫＡＲＡ、27年5月期第2四半期決算は純利益39.8%増の大幅増益 15:00 ウエルスアドバイザー",
-          "url": "https://finance.yahoo.co.jp/news/detail/5ee6e9a809fe19d3dcacc00216a3c313da39dd11"
+          "time": "今日 15:57",
+          "title": "ＴＡＫＡＲＡが後場急伸、27年5月期第2四半期累計は大幅営業増益、年間配当予想も増額 15:57 ウエルスアドバイザー",
+          "url": "https://finance.yahoo.co.jp/news/detail/c40f5c018e0c23349a8ef1365b984885457b74aa"
         }
       ]
     },
@@ -2406,9 +2425,9 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "直近",
-          "title": "【アナリスト評価】アスクル、レーティング中立に引上げ、目標株価1,310円に引上げ（米系大手証券） 12/23 アイフィス株予報",
-          "url": "https://finance.yahoo.co.jp/news/detail/d5c6b39e7a37c96a8a87e4f47eba01201fc79392"
+          "time": "今日 18:03",
+          "title": "【アナリスト評価】アスクル、レーティング中立、目標株価1,300円（日系大手証券） 18:03 アイフィス株予報",
+          "url": "https://finance.yahoo.co.jp/news/detail/94736ed055dfde1dfc163fed57928b7774c2c884"
         },
         {
           "kind": "材料",
@@ -2611,14 +2630,7 @@
       "turnoverOku": 0,
       "marketCap": 1013494000000.0,
       "marketCapLabel": "1.01兆円",
-      "reasons": [
-        {
-          "kind": "報道",
-          "time": "今日 09:16",
-          "title": "キヤノンマーケティングジャパン（8060）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBSZm5QUUEzc2lfVWo0ODhnM1p5THJNZEM2aWRaUHRkRFp5Rmp5bDd2MEdiTTNXNlpXcUdNLTNjUWh3SGFlbDV3RndZSnByX0NhckN3RXE1OHZOdDBZMnc?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "6532",
@@ -2956,7 +2968,7 @@
           "kind": "報道",
           "time": "12/21 16:30",
           "title": "河川の水位上昇をAIが自動検知、古野電気が監視業務の省力化に向け実証",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9YOE1YTTFwVVdpYXRrYnNwNlJ6Z3J2M25FNXY0Z291S19ldHUtRS1YTE1HSXZkNVkxMzY4Y01ITDdPMVdKM3Q2MVc5UW10Sk13RkR6TldtR0swdlpJNDAtdXpENW5nbTdCLUhScEtnVUMydGllU05B0gF8QVVfeXFMTjluT1pldDdhMmo4NGExT2tCcDJiY2U2OVpVVFlYWDVqbWU5T3UzQld2cHFEQWZzN3VGM2E1SThQMC1qNzIwRmItX0xocFI0RUIxb3BOMGRRRXIwMEVub1VXUWVKamRVcnFkZUluZnFnaWhRblJTS3RNbXJUUg?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWFNmODNUTWMzemIwOWhCN29md2k4ODgzajJOcDU4S1BiQTFYOERBcGwzY1ZGTGM3b1hJbnNsRE5HQldOSUdENVpXRHB6T0lWNS1HZWlTd3JVV1o0OTZPalhxUDgtbEhYZkJMWU8wQXVKWDhDcV9yV2VsYnJUdU9Sb1NJSHZrN1pqQ1RoUGo2dnhLbXVWRUNBNWlyOGh5RnpkR183THZSZE1pYkt0aHRTNjVEQ3FpYWNDUXVWaXh2UXFzS1EzN1YxSi1zMjLSAXxBVV95cUxOOW5PWmV0N2Eyajg0YTFPa0JwMmJjZTY5WlVUWVhYNWptZTlPdTNCV3ZwcURBZnM3dUYzYTVJOFAwLWo3MjBGYi1fTGhwUjRFQjFvcE4wZFFFcjAwRW5vVVdRZUpqZFVycWRlSW5mcWdpaFFuUlNLdE1tclRS?oc=5"
         }
       ]
     },
@@ -2995,7 +3007,14 @@
       "turnoverOku": 0,
       "marketCap": 112498000000.0,
       "marketCapLabel": "1,125億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "今日 18:12",
+          "title": "【アナリスト評価】大阪有機化学工業、レーティング強気を継続、目標株価6,400円に引上げ（日系中堅証券）(アイフィス株予報)",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNdlUwU2NwcFFwZkJjRk91bDZYMkg5REtJS2c3ZmtmZFVfVWtYSmZ0RUFKLWU2b1c0SFhjLUl4S3g0Wl9TLXl6V0pLX25IWklJeXJlUzlnblo3d256UmpzcGM1T2RxdElIVDZtdWdQUFM1TkJDQmtVdm5FTVFiMzBMb0xIM05rbVU?oc=5"
+        }
+      ]
     },
     {
       "code": "6506",
@@ -3016,9 +3035,9 @@
         },
         {
           "kind": "報道",
-          "time": "昨日 11:51",
-          "title": "安川電機・小川昌寛前社長の業績しのぶお別れの会…小笠原浩会長「知能を持つロボットの夢を会社全体で」",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBuNHY4MjBHLWw4Y2lZSjllR00zazNmS0Q4WHpVLU55aUU3NTlQYmU4TTNPVzBLdUVFTDZ2X08takh3Tzl4SE9RVzVWSjgxeWJrbDRGNWFPMnNjNkNVaVJubW5yNThnVC1EX19RWGdlWlN2OGM5?oc=5"
+          "time": "12/23 17:00",
+          "title": "安川電機 (6506) の株価・株式",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5pV1MyU3V3SVpFaWJWUEgxODZ1TnFCOXZGS2ZXZHFqWDFIV3BncVRnSnVHZWluc3hZaDY3UFBQT3ZYQk5NSHp2MktJQ2JneHdpVEExZXM4QQ?oc=5"
         }
       ]
     },
@@ -3150,14 +3169,7 @@
       "turnoverOku": 0,
       "marketCap": 633402000000.0,
       "marketCapLabel": "6,334億円",
-      "reasons": [
-        {
-          "kind": "報道",
-          "time": "12/19 18:59",
-          "title": "文字盤に「Grand Seiko」だけを冠した日。グランドセイコーはなぜ「セイコーの最高峰」であることをやめたのか【新人さんのためのマーケティング講座 Season11 vol.15】",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5XUWEtT1B0TW9pRndoQjFnMWZEcXZUb19kZEQtSHJ3Tzk2N1U5bDhpTW9pbWVFdnZxOHlSUkZyTXRzYk1IdzNWMVBUSkFBaWZaM3c?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "6104",
@@ -4790,31 +4802,49 @@
   ],
   "news": [
     {
-      "time": "17:26",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "東京為替:ドル・円はドル・円は伸び悩み、節目を意識 17:26 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/83bb0984ade2d5616a74c79c101fb9f87f683b64",
-      "source": "Yahoo"
-    },
-    {
-      "time": "17:25",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "欧米為替見通し:ドル・円は伸び悩みか、上値で為替介入に警戒 17:25 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/e371802826a6d6ca2c57dc8d1b0c9dba0ead79cd",
-      "source": "Yahoo"
-    },
-    {
-      "time": "17:11",
+      "time": "18:24",
       "tags": [
         "日本株"
       ],
-      "title": "〔東京外為〕ドル、161円台後半＝閑散とする中、小幅安（25日午後5時） 17:11 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/ddd1395d72f3ba4b582ead8db07f8b1e2f43b2d8",
+      "title": "〔NY外為〕休場（25日） 18:24 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/2e8e7c4ccbeb4874701ac822c3c7b9af185154ca",
       "source": "Yahoo"
+    },
+    {
+      "time": "18:23",
+      "tags": [
+        "米国株"
+      ],
+      "title": "〔米株式〕休場（25日） 18:23 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/4331669a2543f70bce1ff02d63a70a050d566196",
+      "source": "Yahoo"
+    },
+    {
+      "time": "17:48",
+      "tags": [
+        "日本株"
+      ],
+      "title": "アジア株市況-上海総合指数は反落　米中対立の激化を警戒 17:48 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/28cfef1afcb6f13eb53e659b91677cc57540492e",
+      "source": "Yahoo"
+    },
+    {
+      "time": "17:00",
+      "tags": [
+        "日本株"
+      ],
+      "title": "日経平均株主還元株40、京セラなど7銘柄を採用 定期入れ替え",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA4ZHVxMzVrNUcxWmltOXAwRUpVQ28xWS1qbklCTENEcU9RNFRFUktSOG5waWMtY0ZWcmhYXzRvcjFHYmYyRGVUNWNiMHZlTTl1XzdLRXp4SGZtZUpRQzkxdFBYV3R3OEdpX0Zzdg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "16:15",
+      "tags": [
+        "日本株"
+      ],
+      "title": "【↓】日経平均 大引け｜ 反落、薄商いのなか半導体関連が売られる (12月25日)",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9LOUk3d2dhaGQ5cFd3MXBscFpMRUZXNWl1WVp5TGxEWnAyWGVpOHY0MUJtckx6eEVtTkc2ZGI1ZDc5a2l6eVVGRTJhVjRqdEJQdGhRdXJIQlE1ZFAwdmZSWg?oc=5",
+      "source": "株探"
     },
     {
       "time": "15:57",
@@ -4823,35 +4853,6 @@
       ],
       "title": "東証大引け 日経平均は反落 AI・半導体に売り 売買代金は今年最低",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE12cjlNbFVvZG5pekNnWHVCbVFtWTdEaTVxZWZUMWk3d0hSRmQ1X3FURFVRSVJtcHlRSS1KV0pHN2IwdTRjYUJQMGtHUlNTc0s2aHVuY3hpRDdFN2daREVQNEVrbEtwOEVwTjNHWQ?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "15:36",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "日経平均大引け 反落 370円安の6万0245円",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE42c2c3QTFMSGtQeTFBZ1RkT1ktVnFBSXdCbUt5TlgwbE1YUzlwV0tqQmlNYTVkODNyTEl3YUNQYVFNSWhBSGtlOTZSQ1VWUHF6d18xUWdzTmU0Y0ZaY1Y3ZTc3eHJTYjd2WHJodg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "15:32",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "日経平均25日大引け＝反落、370円安の6万245円",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5UaFZUOXlLTWdsc0FWbVNFeFVLbkwwLS1DTlFKTE1XQlVTNVFFUDBBMG45d0VzWVBTVU1ZRTF5Rk93UFZoSkZhWWkxMDZIa0REdUE?oc=5",
-      "source": "株探"
-    },
-    {
-      "time": "14:13",
-      "tags": [
-        "日本株"
-      ],
-      "title": "東証14時 日経平均は引き続き安い 休暇中の海外投資家多いとの声も",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1sRnF3VTZXT3YtVHZpZlJKTGsyWDBYRkNuNlBQOTFLYkZ3Mld5bC1NUFFENFdhY1F4bTJiYjNZd1JOWlhjbnhnSFNrODZiZ25nOUZZLVBpcUJGRzdVazVlb3pXdUpPelA4WTUyUg?oc=5",
       "source": "日経"
     },
     {
@@ -4890,6 +4891,16 @@
       ],
       "title": "東証前引け 日経平均は反落 AI・半導体関連に売り 一時上昇する場面も",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA1bS1CWE5KbzVPOGNnSm1Td2ljaF92b19fQ2ZlcXZ0clpreFpfa09qdW13cV9jRTlWbTkwclJBcDBHQkhuM29FOFZjcEZQU0xKeDRubVQwcnNmSThvcUFLMWRsWlFJXzhMQ0pLQw?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "11:39",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "日経平均前引け 反落 299円安の6万0316円",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBHT0k5YVJrQ0RucEVFQ280b3hhQm9LUlZVVjhoNl9KZEZWUVBYNmN4X1FGOHhvaHBLRDJwZmtrZHM0bTNaaXZPbVBFcG5xbDFOcWhNdGZKSXpCNG44MWp6WGI2WTBMdk16cTBsNw?oc=5",
       "source": "日経"
     },
     {
@@ -6206,7 +6217,7 @@
     "OK YahooAPI[東証グロース250ETF]: 544.50 (-8.00 / -1.45%)",
     "OK YahooAPI[S&P 500]: 7,430.93 (+52.49 / +0.71%)",
     "OK ニュース統合(v55.1): 14件",
-    "OK TDnet走査(4p): トピック=28社 / 月次=7件(増5/減0)",
+    "OK TDnet走査(4p): トピック=29社 / 月次=7件(増5/減0)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
     "OK ランキング[値下がり率]: 50件 (％取得済=50件)",
     "OK ランキング[年初来高値]: 48件 (％取得済=0件)",
@@ -6216,7 +6227,7 @@
     "OK ランキング[売買代金]: 50件 (％取得済=50件)",
     "OK モメンタムTOP5: 対象50社 / クリア5件 / 1位=東洋エンジニアリング(92.2)",
     "OK 前日比％全件補完(429対策済): 対象=37社 / 成功=37社",
-    "OK 値動き根拠ニュース多段探索(v55.1): 対象49社 (Yahoo補完35社 / Google補完20社) → 根拠付与=52件",
+    "OK 値動き根拠ニュース多段探索(v55.1): 対象49社 (Yahoo補完35社 / Google補完20社) → 根拠付与=51件",
     "OK 財務省CSV[日10年国債]: 2.774% (12/24, 18日分)",
     "OK マクロ[米10年国債]: 5.028 (+0.000 / +0.00%)",
     "OK マクロ[ドル円]: 161.80 (-0.01 / -0.01%)",
