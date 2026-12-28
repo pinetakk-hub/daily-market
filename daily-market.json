@@ -1,8 +1,8 @@
 {
   "patchVersion": 55,
   "dateLabel": "2026年12月28日(月) の相場",
-  "updatedAt": "2026-12-28 17:28 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/28 17:28)",
+  "updatedAt": "2026-12-28 17:42 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/28 17:42)",
   "indices": [
     {
       "code": "0000",
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "17:28",
+    "asOf": "17:42",
     "totalScanned": 50,
     "clearedCount": 12,
     "items": [
@@ -701,9 +701,9 @@
     },
     "usdjpy": {
       "date": "12/28",
-      "value": 162.84,
-      "change": 1.03,
-      "pct": 0.63,
+      "value": 162.85,
+      "change": 1.04,
+      "pct": 0.64,
       "series": [
         157.68,
         157.91,
@@ -744,14 +744,14 @@
         161.69,
         161.61,
         161.81,
-        162.84
+        162.85
       ]
     },
     "gold": {
       "date": "12/28",
-      "value": 3614.0,
-      "change": -32.7,
-      "pct": -0.9,
+      "value": 3611.4,
+      "change": -35.3,
+      "pct": -0.97,
       "series": [
         3898.9,
         3969.6,
@@ -792,14 +792,14 @@
         3607.3,
         3618.6,
         3646.7,
-        3614.0
+        3611.4
       ]
     },
     "crudeOil": {
       "date": "12/28",
-      "value": 81.16,
-      "change": 0.23,
-      "pct": 0.28,
+      "value": 80.85,
+      "change": -0.08,
+      "pct": -0.1,
       "series": [
         104.12,
         96.46,
@@ -840,7 +840,7 @@
         84.34,
         81.29,
         80.93,
-        81.16
+        80.85
       ]
     }
   },
@@ -1608,14 +1608,7 @@
       "turnoverOku": 0,
       "marketCap": 649647000000.0,
       "marketCapLabel": "6,496億円",
-      "reasons": [
-        {
-          "kind": "報道",
-          "time": "12/25 15:57",
-          "title": "(株)ハーモニック・ドライブ・システムズ【6324】:今の株価の理由は？値動きの背景をAIが解説",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5DdkE5WGM4ZXRId01TX09kMEpMaFphZDF6QlJVZmVxQ0RtQlNzUm9INkFZeHpxUl96b0dqWkRMb1NWM0JweVBmTjZEQkhpYm5penZkczJkUlM3WmJIOEJB?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "5946",
@@ -1786,14 +1779,7 @@
       "turnoverOku": 0,
       "marketCap": 316609000000.0,
       "marketCapLabel": "3,166億円",
-      "reasons": [
-        {
-          "kind": "材料",
-          "time": "12/25 17:00",
-          "title": "あいちフィナンシャルグループ[7389]の株価・株主優待など。",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9CTjR4NzFqT0xyUzU0b09fbEF1c0hMOURhZEl5eGtodkt1SnlJZUxiUkEtX0FUU0phdGxERWhqX041SHJLRmN1bWJjaTlLQ09jUjhDalVPMXhVMWw4ZEdBVHVR?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "5821",
@@ -2306,10 +2292,10 @@
       "marketCapLabel": "1,360億円",
       "reasons": [
         {
-          "kind": "決算",
+          "kind": "報道",
           "time": "12/25 17:00",
-          "title": "(株)ジャパンディスプレイ【6740】:企業情報（決算時期・代表者名・大株主情報・IR動画など）",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE55dGJSd1JyOHVHYmt6aHctbmgyb3Y2clM5VGdwSWRSalFEZmlkSUNSMHpRMWdjekdvRXpyZDk5aVhjdUkzTGtSRGZDX3M3Zl9HWG9IWng3RXJWV0RD?oc=5"
+          "title": "(株)ジャパンディスプレイ【6740】:配当情報",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9sZnJsM2hCZFdpRlhqYVRfemEtWGJESm83VzBWYnhvb3dSZ2NTTS1WUWg2b0daMjNEZm1JY24wQmdXOUVrdWZHZUE5YWJfVllqbXNYUDgyY3NZSTVNV3c?oc=5"
         },
         {
           "kind": "報道",
@@ -2357,9 +2343,9 @@
       "reasons": [
         {
           "kind": "報道",
-          "time": "12/24 16:01",
+          "time": "12/25 16:03",
           "title": "(株)ソリトンシステムズ【3040】:今の株価の理由は？値動きの背景をAIが解説",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5vd2pGX0toUW9KVmNsVER6MzJfRzBLXzNNTlYybURYYlA0Z0xrMVFQRG4wc1VDdU8tN3YwQ0Ryd051anhZbTBoR3hkN0ZQYUxKQlluVlNrRV8zRS0wbUVZ?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5IaUtlajEwSjhtaXZvX1lZOXI4aWhPcER4a0ZaR2sxbVJOMXJ2UGFMOFdKd0tCZjBRUTBvb3hzdUJNVnBrbGhhS3hocDlOU2RTaFBmZ2VuM0x1cDZPb3NZ?oc=5"
         },
         {
           "kind": "報道",
@@ -2404,20 +2390,7 @@
       "turnoverOku": 0,
       "marketCap": 1536000000.0,
       "marketCapLabel": "15億円",
-      "reasons": [
-        {
-          "kind": "決算",
-          "time": "12/24 19:04",
-          "title": "(株)アドバンスクリエイト【8798】:企業情報（決算時期・代表者名・大株主情報・IR動画など）",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB4NXNYa0JLRVNTVVJZa3l4dEdadF9SUW5RdlZIQTI4aDNkbk5lLWJtOEJaekFjZnBRNndTOGRhUlczazJSaVdJTXRsdTlZdV9RcTRSRjBNNlRWanI4?oc=5"
-        },
-        {
-          "kind": "報道",
-          "time": "12/24 19:49",
-          "title": "アドバンスクリエイト、70億円の新株発行から1年で債務超過に",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSU9ZVldsdFc4X1lBc0lPa1hoTm40VlFBSE5mMkZ1aDJ5WWpUWWVKV3g0WWdOX04tT0g4R0VnMmpWRWRlNXF2RzRuRHRwOHlEMEJ1SXpjV0hlcUFBeTV0dzhBSl80ZWp2bjBOaTQxZUh6WXI4THZXOVpFZ3YtS0pQb3JZWVVJZzZKbGc?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "3549",
@@ -2437,10 +2410,10 @@
           "url": "https://finance.yahoo.co.jp/news/detail/541d4cc7b2ee3e2f0f52e37419363b128e869d28"
         },
         {
-          "kind": "開示",
-          "time": "今日 15:30",
-          "title": "2027年5月期 第2四半期（中間期）決算短信〔日本基準〕（連結）",
-          "url": "https://www.release.tdnet.info/inbs/140120261228504393.pdf"
+          "kind": "材料",
+          "time": "今日 17:32",
+          "title": "クスリのアオキ、中間連結純利益23.7%増　119億2300万円 17:32",
+          "url": "https://finance.yahoo.co.jp/news/detail/0bdd78bc8df32ddf775892a7bfd779fc6fccc626"
         }
       ]
     },
@@ -2526,9 +2499,9 @@
         },
         {
           "kind": "報道",
-          "time": "12/22 20:26",
-          "title": "メルカリの出品を「Muse」へお願いできるように 価格変更も20%以内ならお任せ可能",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBzbFlDQjFmSTVEZGdXRkZNZjBLcFRsVVZwaGtvTC1SS3ViN05JZHhjNmF5cElMbDlsclFjUF9KeHdLRi02aDFZWkptUG5MWjk2WkNJRWRYYlEzSFlneHJ3SExUeDlHUFllZGc?oc=5"
+          "time": "12/25 12:23",
+          "title": "【重要】メルカリアプリのアップデートのお願い（Androidをご利用のお客さまへ）",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBRSjgwX18wSmM5MVlBbXpvV1ZQakMwMWRlSWNxNzBjWnhEdTFlVTBVSGpybUZuYkVaNzBTNmFhYV9SR3dqNWhvQ2poalkydkE?oc=5"
         }
       ]
     },
@@ -2542,20 +2515,7 @@
       "turnoverOku": 0,
       "marketCap": 29420000000.0,
       "marketCapLabel": "294億円",
-      "reasons": [
-        {
-          "kind": "決算",
-          "time": "12/25 17:00",
-          "title": "ＧＭＯグローバルサイン・ホールディングス(株)【3788】:企業情報（決算時期・代表者名・大株主情報・IR動画など）",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE80X0tVS3U5QURyQzBfNm81UVhvUHhjdU41V2w5ZzllRENKaC1vcmxjQkUwQ2MwMUpsRDdrZ1Voai1zNlVHMHdtWmVwTnFoT21KS3lRT2dWR0tvcUxy?oc=5"
-        },
-        {
-          "kind": "報道",
-          "time": "12/24 13:33",
-          "title": "「AIが仕事をする」時代の信頼を支える。認証×AIで事業を広げるGMOグローバルサイン・ホールディングス（3788）",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nbWpqcW1yTXNFUnlKUHdwbFM4Z3g0SThoSGpaUmd1MmNjanhGNzB0dS14Yk9aQnhzYnJvbTlmS3VpajN5dnVTem1FcVRoeVg1c2p2ODl6SF8yUXM?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "4475",
@@ -2623,6 +2583,12 @@
           "time": "今日 16:00",
           "title": "主要株主の異動に関するお知らせ",
           "url": "https://www.release.tdnet.info/inbs/140120261228504622.pdf"
+        },
+        {
+          "kind": "報道",
+          "time": "14:11",
+          "title": "東証14時 日経平均は6万円近辺で膠着 キオクシアは一段安",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5pRnM5QnhTYVNRak8yVF9ockZQWkxBZVR4OTVtbWdBVXNxV1FuM0xDQ1h0VnNQeS10VEVURGxadVlRZHBYQmxKVHI3YW1KUzZZUm4zNnowZFFqaW9QbGhoMzV6MDl1MURDUFhCZw?oc=5"
         }
       ]
     },
@@ -2660,14 +2626,7 @@
       "turnoverOku": 0,
       "marketCap": 169708000000.0,
       "marketCapLabel": "1,697億円",
-      "reasons": [
-        {
-          "kind": "決算",
-          "time": "12/25 17:00",
-          "title": "(株)三井ハイテック【6966】:企業情報（決算時期・代表者名・大株主情報・IR動画など）",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9Tb3dKd2dHdFItUjJ6SFFCbGdRWkFRdzBodkdIQmN5V2pHVXExNWlueTN2QlM3RmVEZVVrZ3IyWnp0ZnRPZjVkOFVqVTlFTEdVVXB6anRvd1R0Qkh5?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "7868",
@@ -2691,20 +2650,7 @@
       "turnoverOku": 0,
       "marketCap": 1159704000000.0,
       "marketCapLabel": "1.16兆円",
-      "reasons": [
-        {
-          "kind": "報道",
-          "time": "12/25 09:21",
-          "title": "三越伊勢丹ホールディングス（3099）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBvYzd3Y20tNkRpWUFNVl9MUWRlZDN2SnNjNUxMczdrZjFJVzJXN2RYZnk1b1dHWTlleG8ya2pUR3dzbFBJb1ZlUDlCUjN1QnI2MVNjaGZPR3YtVkQ3SHc?oc=5"
-        },
-        {
-          "kind": "報道",
-          "time": "12/25 15:57",
-          "title": "(株)三越伊勢丹ホールディングス【3099】:今の株価の理由は？値動きの背景をAIが解説",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5EVlBlSXBfZHZmVkNwMTdiby1FampNUGkzZHRzYUl5YVhlb3FTeHI3eGk2WE8wOXdsV09oWl9JcG5lZ0hicU1ZZUotbUxPb2dYREN2aUNxaTdRWXh4bE80?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "4180",
@@ -2872,20 +2818,7 @@
       "turnoverOku": 0,
       "marketCap": 1097717000000.0,
       "marketCapLabel": "1.10兆円",
-      "reasons": [
-        {
-          "kind": "決算",
-          "time": "12/25 17:00",
-          "title": "(株)ＫＯＫＵＳＡＩ ＥＬＥＣＴＲＩＣ【6525】:企業情報（決算時期・代表者名・大株主情報・IR動画など）",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5nYUQ2cDhOdmdjZjJaU3QxemRJSVhwLWdiTmptSUZ6UUFReGRpNUtQdjEzVVdpbEpXNFJTNmdodkZfQ05nakFTVXRVS0JQMzBCcDdHZHpleWJ6R0xJ?oc=5"
-        },
-        {
-          "kind": "報道",
-          "time": "12/25 12:21",
-          "title": "KOKUSAI ELECTRIC（6525）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YNVZEaE1NZFM5NmxEZ0NYMlI3ai0xVlljdXdQZmt5dWVCQjg2QkNNRTFMSlF1bm5PUEZSdV8xQ2tqWUx2QXJGaW5ob3BnYWxtd0lsUXhEWDZuWVJJbGc?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "4307",
@@ -3942,6 +3875,15 @@
   ],
   "news": [
     {
+      "time": "17:40",
+      "tags": [
+        "日本株"
+      ],
+      "title": "〔ソウル株式〕3日ぶり反落＝米半導体輸出規制を不安視（28日） 17:40 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/c70dae997a55c497380d59728cb8754828912fe2",
+      "source": "Yahoo"
+    },
+    {
       "time": "17:25",
       "tags": [
         "マクロ"
@@ -3960,22 +3902,78 @@
       "source": "Yahoo"
     },
     {
-      "time": "17:16",
+      "time": "16:56",
       "tags": [
         "日本株"
       ],
-      "title": "東証グロ-ス指数は反発、堅調推移で高値引け/グロース市況 17:16 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/17e2c55ddadf9611f354c66bcf68815841218bbc",
-      "source": "Yahoo"
+      "title": "2027年の「10大予測」を予測する 暴走AI、止める理性を",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8tR0hxN2dqQi0ybGVMXzU1Q0V2RmRGVUlhdndCYU1BMnhVTzh3M05Lc1NvTG1tMWJiUXE0VWI1WnZwb1RkU1oxenFUS2N0dDZ5SWhUbnJtbXJfTXJ5Q3pCSHpPcHB2czBoWFZtLQ?oc=5",
+      "source": "日経"
     },
     {
-      "time": "14:19",
+      "time": "15:52",
       "tags": [
         "日本株"
       ],
-      "title": "日経平均VIは大幅に上昇、AI不安継続",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5nUmVDd2NuVktTUXU1eTYxVXJnakpIR29Ha3FOLU5fUXhXMFFMTVQxMVRvVGVQZV9uY1lNS2dVbzB4Q004ZnpwR012cm9GOTJXQnZuTFpseUVOcTliUG1lWA?oc=5",
+      "title": "東証大引け 日経平均は続落、6万円割れ 米半導体輸出規制を懸念",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5nWHZzMkZsU3BkTUtDSTdLcHNSWV9SdDJ2eWFuTHBQYXBSUWp0SEtuejhqUmNlNGI0cGplTGh1MUxBZXB6T25uXzlLamZOdExPYlpTTVhjaFZ6a3pkMFJib0Y0TTlENXRrVGFOWA?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "15:32",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "日経平均28日大引け＝続落、297円安の5万9947円",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBmcGM1MkpNYzJJeXJCNUZVUUpOeXRzQlNOaU1VblhtRUM3Uk9OM0MtNVVUZGNTU1ZIMUJ0VW44RENHYUd3RlVJV0RCMlRXUmVZdjh4NGNjUDhOSEt4ZWN0Yg?oc=5",
       "source": "株探"
+    },
+    {
+      "time": "14:11",
+      "tags": [
+        "日本株"
+      ],
+      "title": "東証14時 日経平均は6万円近辺で膠着 キオクシアは一段安",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5pRnM5QnhTYVNRak8yVF9ockZQWkxBZVR4OTVtbWdBVXNxV1FuM0xDQ1h0VnNQeS10VEVURGxadVlRZHBYQmxKVHI3YW1KUzZZUm4zNnowZFFqaW9QbGhoMzV6MDl1MURDUFhCZw?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "12:57",
+      "tags": [
+        "日本株"
+      ],
+      "title": "東証後場寄り 日経平均は6万円近辺で推移 半導体売りと先物買いの攻防",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0zUWtxNmctTmo4TnBmRlNXdHBfLTlSSVB1S3pSUUYxaVBkYnQ1cDhZZVd0QURGcENXWF9UT1pzazl1YlBXMDdDUXFnaGhRUXY3RnZlU2FuajJzck9tWkp4cFhsck1wTkx4ZGNJaA?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "11:58",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "日経平均終値297円安、6万円割れ Jフロント売りに映る消費不安",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9SV3FWR2Yzdi1xb2dmQ3pUMmYwMVNzQnpKRXR5YU1uemV1QnB5a19WMmx2WFRLQmZPODIwZkNDeGVuQm1mZ0cxSW1SWHktZVY2Y2p3ZnFJRXgyQVd5Rk50T1ZDaUZLNldhODJGaA?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "11:50",
+      "tags": [
+        "日本株"
+      ],
+      "title": "東証前引け 日経平均は続落 半導体の不透明感継続、先物主導で上げる場面も",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5pczZxeHBZd0F5bE9XdGctOXRQMHg5b24wbV9HOGdKemxvdU05eFlDcC05cy05d3VpTFFJMmRwVE04QjZBZE95c2FoemRPamNOazRnbzFsOTVhMnNINXV4NkVYbmhSQlpibV9TNg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "10:40",
+      "tags": [
+        "マクロ"
+      ],
+      "title": "日銀利上げ継続に意欲「引き締めまで相当な距離」 12月会合で意見",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9TaUFjNmlfWGN6dlVJVk04bUVsb3Y0c25oRGVDc3lva0VIU0VvNGl6Q3V5LVVFTWFmQlpEWkZxWC1EMkFCUUJBREk0b2pENVhJZGFTTlZBaEU4RC1KbzUtVVRWeVVmRFQwNENZXw?oc=5",
+      "source": "日経"
     },
     {
       "time": "07:42",
@@ -5310,8 +5308,7 @@
     "OK YahooAPI[日経平均株価]: 59,947.27 (-297.77 / -0.49%)",
     "OK YahooAPI[東証グロース250ETF]: 548.60 (+4.10 / +0.75%)",
     "OK YahooAPI[S&P 500]: 7,430.93 (+52.49 / +0.71%)",
-    "WARN ニュース[日経/日本株] 失敗: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Anikkei.com+%28%E6%97%A5%E7%B5%8C%E5%B9%B3%E5%9D%87+OR+%E6%9D%B1%E8%A8%BC+OR+%E7%B1%B3%E5%9B%BD%E6%A0%AA+OR+%E9%96%A2%E7%A8%8E+OR+%E6%97%A5%E9%8A%80+OR+%E5%8D%8A%E5%B0%8E%E4%BD%93+OR+AI+OR+%E6%B1%BA%E7%AE%97%29+when%3A2d&hl=ja&gl=JP&ceid=JP:ja",
-    "OK ニュース統合(v55.1): 7件",
+    "OK ニュース統合(v55.1): 14件",
     "OK TDnet走査(2p): トピック=10社 / 月次=4件(増0/減1)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
     "OK ランキング[値下がり率]: 50件 (％取得済=50件)",
@@ -5322,12 +5319,12 @@
     "OK ランキング[売買代金]: 50件 (％取得済=50件)",
     "OK モメンタムTOP5: 対象50社 / クリア12件 / 1位=プロレド・パートナーズ(93.7)",
     "OK 前日比％全件補完(429対策済): 対象=15社 / 成功=15社",
-    "OK 値動き根拠ニュース多段探索(v55.1): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=50件",
+    "OK 値動き根拠ニュース多段探索(v55.1): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=43件",
     "OK 財務省CSV[日10年国債]: 2.765% (12/25, 19日分)",
     "OK マクロ[米10年国債]: 5.028 (+0.000 / +0.00%)",
-    "OK マクロ[ドル円]: 162.84 (+1.03 / +0.63%)",
-    "OK マクロ[ゴールド]: 3614.0 (-32.7 / -0.90%)",
-    "OK マクロ[WTI原油]: 81.16 (+0.23 / +0.28%)"
+    "OK マクロ[ドル円]: 162.85 (+1.04 / +0.64%)",
+    "OK マクロ[ゴールド]: 3611.4 (-35.3 / -0.97%)",
+    "OK マクロ[WTI原油]: 80.85 (-0.08 / -0.10%)"
   ],
   "breadth": {
     "advancers": 930,
