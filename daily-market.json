@@ -1,8 +1,8 @@
 {
   "patchVersion": 55,
   "dateLabel": "2026年12月29日(火) の相場",
-  "updatedAt": "2026-12-29 16:49 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/29 16:49)",
+  "updatedAt": "2026-12-29 17:10 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/29 17:10)",
   "indices": [
     {
       "code": "0000",
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "16:49",
+    "asOf": "17:10",
     "totalScanned": 50,
     "clearedCount": 21,
     "items": [
@@ -701,9 +701,9 @@
     },
     "usdjpy": {
       "date": "12/29",
-      "value": 162.69,
-      "change": 0.78,
-      "pct": 0.48,
+      "value": 162.62,
+      "change": 0.72,
+      "pct": 0.44,
       "series": [
         157.91,
         158.47,
@@ -744,14 +744,14 @@
         161.61,
         161.81,
         161.91,
-        162.69
+        162.62
       ]
     },
     "gold": {
       "date": "12/29",
-      "value": 3630.0,
-      "change": 26.9,
-      "pct": 0.75,
+      "value": 3626.0,
+      "change": 22.9,
+      "pct": 0.64,
       "series": [
         3969.6,
         3940.4,
@@ -792,14 +792,14 @@
         3618.6,
         3646.7,
         3603.1,
-        3630.0
+        3626.0
       ]
     },
     "crudeOil": {
       "date": "12/29",
-      "value": 80.27,
-      "change": 0.38,
-      "pct": 0.48,
+      "value": 80.44,
+      "change": 0.55,
+      "pct": 0.69,
       "series": [
         96.46,
         96.09,
@@ -840,7 +840,7 @@
         81.29,
         80.93,
         79.89,
-        80.27
+        80.44
       ]
     }
   },
@@ -1081,12 +1081,6 @@
       "time": "16:14",
       "title": "ＤＣＭが5日続伸、香港オアシスの5%超保有が判明、企業再編への思惑 16:14 ウエルスアドバイザー",
       "url": "https://finance.yahoo.co.jp/news/detail/21fccad9a52c074d93f2d6410a68b9099cf01b43",
-      "source": "Yahoo!ファイナンス"
-    },
-    {
-      "time": "15:59",
-      "title": "名村造が2カ月ぶり高値、香港オアシスの5%超保有が判明 15:59 ウエルスアドバイザー",
-      "url": "https://finance.yahoo.co.jp/news/detail/47ca841a57e2f243c525e987d382245cbd7835f7",
       "source": "Yahoo!ファイナンス"
     }
   ],
@@ -1909,7 +1903,7 @@
         {
           "kind": "材料",
           "time": "今日 14:16",
-          "title": "動いた株・出来た株（前場）part2:KOKUSAI　ELECTRIC、Orchestra Holdingsなど15社 14:16",
+          "title": "еӢ•гҒ„гҒҹж Әгғ»еҮәжқҘгҒҹж ӘпјҲеүҚе ҙпјүpart2пјҡKOKUSAIгҖҖELECTRICгҖҒOrchestra HoldingsгҒӘгҒ©15зӨҫ 14:16 гғ•гӮЈгӮ№гӮі",
           "url": "https://finance.yahoo.co.jp/news/detail/ceee8b6b93e70b3c85581f7d4639333fd3e85bf7"
         }
       ]
@@ -3819,30 +3813,30 @@
   ],
   "news": [
     {
-      "time": "16:50",
+      "time": "17:06",
       "tags": [
         "日本株"
       ],
-      "title": "空売り集計（29日）43.5%に上昇　日経平均は3日ぶり反発 16:50 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/2061bf52f49fbb7f217d5630ab2521073c837739",
+      "title": "〔ソウル株式〕反発＝ハイテク株がけん引（29日） 17:06 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/f2bf30bd4f080bac6574eb33361e5b8e323f6484",
       "source": "Yahoo"
     },
     {
-      "time": "16:49",
+      "time": "17:04",
       "tags": [
         "日本株"
       ],
-      "title": "大引けにかけて上げ幅を拡大し高値引け【クロージング】 16:49 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/c7b4df35633301b708799d5815ecb9edbbbec596",
+      "title": "〔東京外為〕ドル、162円台後半＝終盤、材料交錯でもみ合い（29日午後5時） 17:04 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/92cf9b36fd9ac4b4ff412da459d7f94db81a8105",
       "source": "Yahoo"
     },
     {
-      "time": "16:40",
+      "time": "17:03",
       "tags": [
-        "日本株"
+        "マクロ"
       ],
-      "title": "＜マ-ケット日報＞　2026年12月29日 16:40 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/eb53ebf96a65ee500447fc0247656d545650b5fc",
+      "title": "225ナイト・セッションは日中終値比80円安の60850円で開始/先物ＯＰ市場ウォッチ 17:03 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/54b7dbc595a336bdb3e74e8134e75c7b3678cb51",
       "source": "Yahoo"
     },
     {
@@ -5292,9 +5286,9 @@
     "OK 値動き根拠ニュース多段探索(v55.1): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=39件",
     "OK 財務省CSV[日10年国債]: 2.765% (12/25, 19日分)",
     "OK マクロ[米10年国債]: 5.036 (+0.000 / +0.00%)",
-    "OK マクロ[ドル円]: 162.69 (+0.78 / +0.48%)",
-    "OK マクロ[ゴールド]: 3630.0 (+26.9 / +0.75%)",
-    "OK マクロ[WTI原油]: 80.27 (+0.38 / +0.48%)"
+    "OK マクロ[ドル円]: 162.62 (+0.72 / +0.44%)",
+    "OK マクロ[ゴールド]: 3626.0 (+22.9 / +0.64%)",
+    "OK マクロ[WTI原油]: 80.44 (+0.55 / +0.69%)"
   ],
   "breadth": {
     "advancers": 1091,
