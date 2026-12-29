@@ -1,8 +1,8 @@
 {
   "patchVersion": 55,
   "dateLabel": "2026年12月29日(火) の相場",
-  "updatedAt": "2026-12-29 17:10 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/29 17:10)",
+  "updatedAt": "2026-12-29 17:29 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/29 17:29)",
   "indices": [
     {
       "code": "0000",
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "17:10",
+    "asOf": "17:29",
     "totalScanned": 50,
     "clearedCount": 21,
     "items": [
@@ -702,7 +702,7 @@
     "usdjpy": {
       "date": "12/29",
       "value": 162.62,
-      "change": 0.72,
+      "change": 0.71,
       "pct": 0.44,
       "series": [
         157.91,
@@ -749,9 +749,9 @@
     },
     "gold": {
       "date": "12/29",
-      "value": 3626.0,
-      "change": 22.9,
-      "pct": 0.64,
+      "value": 3633.6,
+      "change": 30.5,
+      "pct": 0.85,
       "series": [
         3969.6,
         3940.4,
@@ -792,14 +792,14 @@
         3618.6,
         3646.7,
         3603.1,
-        3626.0
+        3633.6
       ]
     },
     "crudeOil": {
       "date": "12/29",
-      "value": 80.44,
-      "change": 0.55,
-      "pct": 0.69,
+      "value": 80.61,
+      "change": 0.72,
+      "pct": 0.9,
       "series": [
         96.46,
         96.09,
@@ -840,7 +840,7 @@
         81.29,
         80.93,
         79.89,
-        80.44
+        80.61
       ]
     }
   },
@@ -1231,14 +1231,7 @@
       "turnoverOku": 0,
       "marketCap": 462013000000.0,
       "marketCapLabel": "4,620億円",
-      "reasons": [
-        {
-          "kind": "材料",
-          "time": "12/25 17:00",
-          "title": "日東紡【3110】:株主優待",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9nVG05aXRQVHlfQzY5MUc2dXl3WFJhZXlNb0h4RlZTU3ZRM3E0SkswU05YaDVVcnVtX0ljcDlJbDF6bmZIN2NTdFlGR1ZEbGt3dnJ6dDNhYWNRelJMSG04?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "3050",
@@ -1366,9 +1359,9 @@
         },
         {
           "kind": "報道",
-          "time": "12/24 09:50",
-          "title": "三井金属（5706）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE42dTRzU0VoU1NyaEVHTWl5S2xRR1FuVXFNdG5XVnJpUmFfQm5HOGlWZlZERmk3MXE1SGtaM1J4R0l5ZFB2UFR5Q1Znd2RkSEs1TjV2dGNsZTJJWUVtVmc?oc=5"
+          "time": "昨日 12:36",
+          "title": "三井金属（5706）の株価が下落した理由は？今後の見通しを徹底解説【2026年12月】",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE54QmpqZmtXZ3p1a0NnZ3FYZ2NHaXV3Rjd0alltcENueWdjeGNIcUNZb09BdlJJNk16clVYSjVLV0UyUzY5LWt3UnI3T0ljNEFkU1l2bE5pRjBORVRhOEE?oc=5"
         }
       ]
     },
@@ -2310,13 +2303,13 @@
         {
           "kind": "材料",
           "time": "今日 11:08",
-          "title": "ＯＲＣＨＥＳＴＲ---大幅反落、配当・優待権利落ちで手仕舞い売り優勢 11:08",
+          "title": "пјҜпјІпјЈпјЁпјҘпјіпјҙпјІ---еӨ§е№…еҸҚиҗҪгҖҒй…ҚеҪ“гғ»е„Әеҫ…жЁ©еҲ©иҗҪгҒЎгҒ§жүӢд»•иҲһгҒ„еЈІгӮҠе„ӘеӢў 11:08 гғ•гӮЈгӮ№гӮі",
           "url": "https://finance.yahoo.co.jp/news/detail/812a1afc610ce799accd16c8a0249d9548c4a13d"
         },
         {
           "kind": "材料",
           "time": "今日 14:16",
-          "title": "動いた株・出来た株（前場）part2:KOKUSAI　ELECTRIC、Orchestra Holdingsなど15社 14:16",
+          "title": "еӢ•гҒ„гҒҹж Әгғ»еҮәжқҘгҒҹж ӘпјҲеүҚе ҙпјүpart2пјҡKOKUSAIгҖҖELECTRICгҖҒOrchestra HoldingsгҒӘгҒ©15зӨҫ 14:16 гғ•гӮЈгӮ№гӮі",
           "url": "https://finance.yahoo.co.jp/news/detail/ceee8b6b93e70b3c85581f7d4639333fd3e85bf7"
         }
       ]
@@ -2495,14 +2488,7 @@
       "turnoverOku": 0,
       "marketCap": 11388000000.0,
       "marketCapLabel": "114億円",
-      "reasons": [
-        {
-          "kind": "報道",
-          "time": "12/25 17:00",
-          "title": "テイクアンドギヴ・ニーズ（4331）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBpT09IcGE4UnAzRjJOUHQ0YlpTWUM4Y3NiNDlqV3FhdlFyQUkyVmEwQTNyU3hhd3A3N3N3UmdVWDB1dFZualdrVWVXUWhWZk05YjBCWGo4bW5rWEg4c3c?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "6630",
@@ -2514,20 +2500,7 @@
       "turnoverOku": 0,
       "marketCap": 29058000000.0,
       "marketCapLabel": "291億円",
-      "reasons": [
-        {
-          "kind": "決算",
-          "time": "昨日 10:54",
-          "title": "ヤーマン---急伸、業績予想の上方修正を好感",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5jeDlWZ29LTjlvQlItbV9ObDFkN0JzWUNIZ25icXRMdGh2c3NjM1M5VlVtRHU0ekZjakZYX2dpV0lZR191T1ZyWDUyakJmYU5iQ0VWckZremI4SDJRQVItVQ?oc=5"
-        },
-        {
-          "kind": "決算",
-          "time": "12/25 15:31",
-          "title": "【決算速報】ヤーマン、今期最終を2.1倍上方修正(株探ニュース)",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSG9TUWJhR2lLQ2IyWHNPMWMyb1ZmQ1dWU2RjVlRHWkoxcGwwdUlMWURvTGdtdllrcEl6dms1YWpkVXJuTVlmbzBPeXhFUG9fYmprNFZTQ005UXFZQ2lkVm51SlNhLU56UUlpbll1TmRWdzhiUThaSXViazQ4dFVKMmxCTW1lc0E?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "7972",
@@ -3813,30 +3786,30 @@
   ],
   "news": [
     {
+      "time": "17:25",
+      "tags": [
+        "マクロ"
+      ],
+      "title": "欧米為替見通し:ドル・円は伸び悩みか、163円視野に為替介入に警戒 17:25 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/32cea9f5c3b217cece0128cc48096e2920ee5998",
+      "source": "Yahoo"
+    },
+    {
+      "time": "17:18",
+      "tags": [
+        "マクロ"
+      ],
+      "title": "東京為替:ドル・円は伸び悩み、上値は重い 17:18 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/498171208eaabb95fa1f0440b6b91956d3ecf18b",
+      "source": "Yahoo"
+    },
+    {
       "time": "17:06",
       "tags": [
         "日本株"
       ],
       "title": "〔ソウル株式〕反発＝ハイテク株がけん引（29日） 17:06 時事通信",
       "url": "https://finance.yahoo.co.jp/news/detail/f2bf30bd4f080bac6574eb33361e5b8e323f6484",
-      "source": "Yahoo"
-    },
-    {
-      "time": "17:04",
-      "tags": [
-        "日本株"
-      ],
-      "title": "〔東京外為〕ドル、162円台後半＝終盤、材料交錯でもみ合い（29日午後5時） 17:04 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/92cf9b36fd9ac4b4ff412da459d7f94db81a8105",
-      "source": "Yahoo"
-    },
-    {
-      "time": "17:03",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "225ナイト・セッションは日中終値比80円安の60850円で開始/先物ＯＰ市場ウォッチ 17:03 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/54b7dbc595a336bdb3e74e8134e75c7b3678cb51",
       "source": "Yahoo"
     },
     {
@@ -3849,14 +3822,14 @@
       "source": "日経"
     },
     {
-      "time": "15:39",
+      "time": "15:32",
       "tags": [
         "日本株",
         "マクロ"
       ],
-      "title": "日経平均大引け 3日ぶり反発 808円高の6万0755円",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1iMEZ1eUNTWlVZdTRob2tZMm9OVWM1Q0luNmFscTBsSGtkajRzOU9Mb3MxVzdmZmdnYkp0ZEdKYm9fV3d3dUlPdDBGVHllRXc2NzJCT2FELTdUVEZ0QnUzejlkU2pzODktTDJWXw?oc=5",
-      "source": "日経"
+      "title": "日経平均29日大引け＝3日ぶり反発、808円高の6万755円",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBaNEVJQ253ZUpicm1KV0JERnQ1cUhOQUE2dTFicW5aUnNTaTZOamItM0lveWJINEJhSG15bE03Z2xIbTZtTl83ZHZ0N0hVYldlZ0Z3X1BVWXoxSGZZc3Q5Uw?oc=5",
+      "source": "株探"
     },
     {
       "time": "14:10",
@@ -3865,16 +3838,6 @@
       ],
       "title": "東証14時 日経平均は引き続き高い 薄商いも先物買いが支え",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1xc3FtUkhLX2tvZkNmUHFwRVd6MUxFVndyNF9CZTMwdnV6UEppam9Gd01NVlhOMkNNWGZvbm1QS1AxdXRrOXlUREo5TFhMUkp0RmZ5SjBwdEN4b3BWTzFkXzhSRlp4TFNIWFJkYw?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "12:57",
-      "tags": [
-        "日本株",
-        "米国株"
-      ],
-      "title": "東証後場寄り 日経平均は高値圏 米ナスダック先物が堅調",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9VYUtVQ3JXSUIzWnpweThxX1BjTnN1UlhQdnlxdUx5ekRiMTFzbWNDblN6bGc2NjRoRDFRbXpNd1F1MG9RVU96NGxLWE1QNDFDb1QzRXpGR1RJQ0dDY0tZMzNlaXpXaGtpelgwMg?oc=5",
       "source": "日経"
     },
     {
@@ -3894,6 +3857,25 @@
       ],
       "title": "日経平均終値808円高、キューバ攻撃に動じず 年末の危ういリスクオン",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAyUS1QTllfLTRLSXp1VWdkM3hFNzhVWE41VEIzOW12VWE0QzNYTjZxZVRDNjIzVmFQeTRGMjhRblhIaVF5eWt1QlI1LWpwemVueC1Ha29UMEY0SkpMWjRiaXRXMmppVWJtRnBiRg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "11:37",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "日経平均前引け 反発 616円高の6万0563円",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1xTXFqdVhkekl5Sm41MGY2YWlCUUtPcDE5YUJWQXdlVWdKVndrNVM1d0pGNU0xV1BkM1VLV2ROQUZTV2hsYmNWbE1pVWJwYmtjaWJfMXVYMmxSZGFQN2d0UG9qLWItbElYaUFGVg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "10:11",
+      "tags": [
+        "日本株"
+      ],
+      "title": "東証10時 日経平均は堅調 韓国株高も支え",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8xODdqWHd3QnVqd2N1RF90X2tVRFlrS1o3bzRCaVBibGs0UnhaanBQTzN2cHNQUG1ORzZKWXZXY2IxYzdBLTNfRGc1YzJINDRfRzZfLVlKZlVYWHNnVjNxYWxaMWxCc0dTNWZxTw?oc=5",
       "source": "日経"
     },
     {
@@ -3922,15 +3904,6 @@
       ],
       "title": "インテＧ、今期経常を99%上方修正、配当も50円増額",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1iVVBUcWMzVTgyZFlIQzBZMU9Ha3lGUUJPVDdWMkhBcWVuZHJkd3hBNFB6TXlJSmdLcTRqTXZiMzVsalVwNmREOGQ2ZC1FV0UtLUE?oc=5",
-      "source": "株探"
-    },
-    {
-      "time": "12/28 07:42",
-      "tags": [
-        "日本株"
-      ],
-      "title": "伊藤智洋が読む「日経平均株価・短期シナリオ」 (12月28日記）",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1GMURVbGhtRzZNODloUThyV05zSXlsZ0hxcGUwS0NueWFCdS1iVzVua2tqY21nbGZNVzFmR0hKcm10eU0xXzFUVG9yRllvTzRkT1NUdzg3SERFWUpQdnVacQ?oc=5",
       "source": "株探"
     },
     {
@@ -5283,12 +5256,12 @@
     "OK ランキング[売買代金]: 50件 (％取得済=50件)",
     "OK モメンタムTOP5: 対象50社 / クリア21件 / 1位=デンソー(79.3)",
     "OK 前日比％全件補完(429対策済): 対象=27社 / 成功=27社",
-    "OK 値動き根拠ニュース多段探索(v55.1): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=39件",
+    "OK 値動き根拠ニュース多段探索(v55.1): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=36件",
     "OK 財務省CSV[日10年国債]: 2.765% (12/25, 19日分)",
     "OK マクロ[米10年国債]: 5.036 (+0.000 / +0.00%)",
-    "OK マクロ[ドル円]: 162.62 (+0.72 / +0.44%)",
-    "OK マクロ[ゴールド]: 3626.0 (+22.9 / +0.64%)",
-    "OK マクロ[WTI原油]: 80.44 (+0.55 / +0.69%)"
+    "OK マクロ[ドル円]: 162.62 (+0.71 / +0.44%)",
+    "OK マクロ[ゴールド]: 3633.6 (+30.5 / +0.85%)",
+    "OK マクロ[WTI原油]: 80.61 (+0.72 / +0.90%)"
   ],
   "breadth": {
     "advancers": 1091,
