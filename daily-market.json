@@ -1,8 +1,8 @@
 {
   "patchVersion": 55,
   "dateLabel": "2026年12月29日(火) の相場",
-  "updatedAt": "2026-12-29 16:18 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/29 16:18)",
+  "updatedAt": "2026-12-29 16:49 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/29 16:49)",
   "indices": [
     {
       "code": "0000",
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "16:18",
+    "asOf": "16:49",
     "totalScanned": 50,
     "clearedCount": 21,
     "items": [
@@ -261,7 +261,7 @@
       "highs": 32,
       "lows": 1,
       "diff": 31,
-      "prevHighs": 30,
+      "prevHighs": 32,
       "prevLows": 1,
       "series": [
         8,
@@ -494,14 +494,13 @@
       ]
     },
     "shortRatio": {
-      "date": "2026-12-28",
-      "value": 43.2,
-      "change": -0.3,
-      "reg": 32.3,
-      "noreg": 10.9,
+      "date": "2026-12-29",
+      "value": 43.5,
+      "change": 0.3,
+      "reg": 32.7,
+      "noreg": 10.8,
       "status": "高水準(40%以上)",
       "series": [
-        40.0,
         36.8,
         38.8,
         35.5,
@@ -540,7 +539,8 @@
         44.3,
         43.8,
         43.5,
-        43.2
+        43.2,
+        43.5
       ]
     },
     "perEps": {
@@ -701,9 +701,9 @@
     },
     "usdjpy": {
       "date": "12/29",
-      "value": 162.71,
-      "change": 0.8,
-      "pct": 0.49,
+      "value": 162.69,
+      "change": 0.78,
+      "pct": 0.48,
       "series": [
         157.91,
         158.47,
@@ -744,14 +744,14 @@
         161.61,
         161.81,
         161.91,
-        162.71
+        162.69
       ]
     },
     "gold": {
       "date": "12/29",
-      "value": 3632.4,
-      "change": 29.3,
-      "pct": 0.81,
+      "value": 3630.0,
+      "change": 26.9,
+      "pct": 0.75,
       "series": [
         3969.6,
         3940.4,
@@ -792,14 +792,14 @@
         3618.6,
         3646.7,
         3603.1,
-        3632.4
+        3630.0
       ]
     },
     "crudeOil": {
       "date": "12/29",
-      "value": 80.85,
-      "change": 0.96,
-      "pct": 1.2,
+      "value": 80.27,
+      "change": 0.38,
+      "pct": 0.48,
       "series": [
         96.46,
         96.09,
@@ -840,7 +840,7 @@
         81.29,
         80.93,
         79.89,
-        80.85
+        80.27
       ]
     }
   },
@@ -1588,6 +1588,12 @@
       "marketCap": 1482239000000.0,
       "marketCapLabel": "1.48兆円",
       "reasons": [
+        {
+          "kind": "報道",
+          "time": "12/25 15:52",
+          "title": "古河電気工業(株)【5801】:今の株価の理由は？値動きの背景をAIが解説",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE02dE9rQWxmWEx3VlZJWjNuOWRheWdXQXNTbHF0TXlMVFZEaDE1Yi1jeUgzUmM0eS1RMGNMLU94bm9CdUQ1SC1waVJOd2hyelBxOVd2SWJlX2cxT254T2ZB?oc=5"
+        },
         {
           "kind": "報道",
           "time": "12/25 17:00",
@@ -2432,7 +2438,14 @@
       "turnoverOku": 0,
       "marketCap": 88910000000.0,
       "marketCapLabel": "889億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "材料",
+          "time": "12/24 03:02",
+          "title": "日本セラミック(株)【6929】:株主優待",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4tMjRIU0lLNjNqdEpnbTFic1lOSU5KWGhGTWt3VVduNkwzZUJpakNnVGpoOWpBY1dSTEp2NzQ5ZHk5Y3ZQNU1EQWxDYUZUUGNsQW5IZ2gtdXVDUmNkS3dF?oc=5"
+        }
+      ]
     },
     {
       "code": "3950",
@@ -3806,31 +3819,40 @@
   ],
   "news": [
     {
-      "time": "16:16",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "東京為替:ドル・円は底堅い、午後は162円後半 16:16 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/8ca4bde71924dcbe5007ea4924263096712bb6e5",
-      "source": "Yahoo"
-    },
-    {
-      "time": "16:15",
+      "time": "16:50",
       "tags": [
         "日本株"
       ],
-      "title": "大引け:終盤にかけて上げ幅を拡大/先物ＯＰ市場ウォッチ 16:15 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/becf7a6bfc7af2ee1185b60f63fb5e3d8e5ca800",
+      "title": "空売り集計（29日）43.5%に上昇　日経平均は3日ぶり反発 16:50 トレーダーズ・ウェブ",
+      "url": "https://finance.yahoo.co.jp/news/detail/2061bf52f49fbb7f217d5630ab2521073c837739",
       "source": "Yahoo"
     },
     {
-      "time": "16:08",
+      "time": "16:49",
       "tags": [
         "日本株"
       ],
-      "title": "抵抗線・支持線(大引け)/先物ＯＰ市場ウォッチ 16:08 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/a89c59bb5a3cf9817824474800123d86c1da898b",
+      "title": "大引けにかけて上げ幅を拡大し高値引け【クロージング】 16:49 フィスコ",
+      "url": "https://finance.yahoo.co.jp/news/detail/c7b4df35633301b708799d5815ecb9edbbbec596",
       "source": "Yahoo"
+    },
+    {
+      "time": "16:40",
+      "tags": [
+        "日本株"
+      ],
+      "title": "＜マ-ケット日報＞　2026年12月29日 16:40 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/eb53ebf96a65ee500447fc0247656d545650b5fc",
+      "source": "Yahoo"
+    },
+    {
+      "time": "15:54",
+      "tags": [
+        "日本株"
+      ],
+      "title": "東証大引け 日経平均は3日ぶり反発 米キューバ攻撃も先物買い",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9VQU15ZmZ2emVyVGdwUEx1dWltaXVQN2NiT2hmNU9KdFQ5U1pzdjhJYUY2cWFjWkZXOENHTVZsZlEwdlBFYllhamRjTks4aDhONHFiODJQNHZrcGJfTFBrakxweDk3VEZ6aVBYNQ?oc=5",
+      "source": "日経"
     },
     {
       "time": "15:39",
@@ -3881,15 +3903,6 @@
       "source": "日経"
     },
     {
-      "time": "10:11",
-      "tags": [
-        "日本株"
-      ],
-      "title": "東証10時 日経平均は堅調 韓国株高も支え",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8xODdqWHd3QnVqd2N1RF90X2tVRFlrS1o3bzRCaVBibGs0UnhaanBQTzN2cHNQUG1ORzZKWXZXY2IxYzdBLTNfRGc1YzJINDRfRzZfLVlKZlVYWHNnVjNxYWxaMWxCc0dTNWZxTw?oc=5",
-      "source": "日経"
-    },
-    {
       "time": "08:15",
       "tags": [
         "日本株"
@@ -3914,7 +3927,7 @@
         "日本株"
       ],
       "title": "インテＧ、今期経常を99%上方修正、配当も50円増額",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5VN0VKQm5qeFZIaTVnLTZ1UE4teUZGRkhRS3R2YXFuclFaSGdCZExsV2YxcXF0VEJua1VBZlA3SXF1UnI2UE1rWkdMdXlKaHFKbmc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1iVVBUcWMzVTgyZFlIQzBZMU9Ha3lGUUJPVDdWMkhBcWVuZHJkd3hBNFB6TXlJSmdLcTRqTXZiMzVsalVwNmREOGQ2ZC1FV0UtLUE?oc=5",
       "source": "株探"
     },
     {
@@ -5276,12 +5289,12 @@
     "OK ランキング[売買代金]: 50件 (％取得済=50件)",
     "OK モメンタムTOP5: 対象50社 / クリア21件 / 1位=デンソー(79.3)",
     "OK 前日比％全件補完(429対策済): 対象=27社 / 成功=27社",
-    "OK 値動き根拠ニュース多段探索(v55.1): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=38件",
+    "OK 値動き根拠ニュース多段探索(v55.1): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=39件",
     "OK 財務省CSV[日10年国債]: 2.765% (12/25, 19日分)",
     "OK マクロ[米10年国債]: 5.036 (+0.000 / +0.00%)",
-    "OK マクロ[ドル円]: 162.71 (+0.80 / +0.49%)",
-    "OK マクロ[ゴールド]: 3632.4 (+29.3 / +0.81%)",
-    "OK マクロ[WTI原油]: 80.85 (+0.96 / +1.20%)"
+    "OK マクロ[ドル円]: 162.69 (+0.78 / +0.48%)",
+    "OK マクロ[ゴールド]: 3630.0 (+26.9 / +0.75%)",
+    "OK マクロ[WTI原油]: 80.27 (+0.38 / +0.48%)"
   ],
   "breadth": {
     "advancers": 1091,
