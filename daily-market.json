@@ -1,8 +1,8 @@
 {
   "patchVersion": 55,
   "dateLabel": "2026年12月30日(水) の相場",
-  "updatedAt": "2026-12-30 17:28 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/30 17:28)",
+  "updatedAt": "2026-12-30 18:57 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/30 18:57)",
   "indices": [
     {
       "code": "0000",
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "17:28",
+    "asOf": "18:57",
     "totalScanned": 50,
     "clearedCount": 36,
     "items": [
@@ -315,11 +315,11 @@
     },
     "touraku": {
       "date": "2026-12-30",
-      "r6": 157.35,
-      "change": -13.79,
+      "r6": 157.32,
+      "change": -13.82,
       "r25": 131.6,
-      "r15": 139.33,
-      "r10": 169.36,
+      "r15": 139.32,
+      "r10": 169.34,
       "status": "値上がり優勢",
       "series": [
         65.8,
@@ -361,7 +361,7 @@
         174.95,
         172.3,
         171.14,
-        157.35
+        157.32
       ],
       "advancers": 744,
       "decliners": 737
@@ -544,14 +544,13 @@
       ]
     },
     "perEps": {
-      "date": "2026-12-29",
-      "per": 15.59,
-      "eps": 3897,
-      "pbr": 1.81,
-      "divYield": 1.96,
-      "earningsYield": 6.41,
+      "date": "2026-12-30",
+      "per": 15.71,
+      "eps": 3887,
+      "pbr": 1.82,
+      "divYield": 1.95,
+      "earningsYield": 6.37,
       "series": [
-        15.93,
         15.74,
         15.8,
         14.68,
@@ -590,7 +589,8 @@
         15.49,
         15.43,
         15.44,
-        15.59
+        15.59,
+        15.71
       ]
     },
     "ntRatio": {
@@ -701,9 +701,9 @@
     },
     "usdjpy": {
       "date": "12/30",
-      "value": 162.47,
-      "change": -0.11,
-      "pct": -0.07,
+      "value": 162.45,
+      "change": -0.13,
+      "pct": -0.08,
       "series": [
         158.47,
         158.36,
@@ -744,14 +744,14 @@
         161.81,
         161.91,
         162.58,
-        162.47
+        162.45
       ]
     },
     "gold": {
       "date": "12/30",
-      "value": 3570.3,
-      "change": 6.1,
-      "pct": 0.17,
+      "value": 3558.4,
+      "change": -5.8,
+      "pct": -0.16,
       "series": [
         3940.4,
         4073.0,
@@ -792,14 +792,14 @@
         3646.7,
         3603.1,
         3564.2,
-        3570.3
+        3558.4
       ]
     },
     "crudeOil": {
       "date": "12/30",
-      "value": 77.84,
-      "change": -1.09,
-      "pct": -1.38,
+      "value": 77.48,
+      "change": -1.45,
+      "pct": -1.84,
       "series": [
         96.09,
         88.12,
@@ -840,7 +840,7 @@
         80.93,
         79.89,
         78.93,
-        77.84
+        77.48
       ]
     }
   },
@@ -1154,12 +1154,6 @@
       "marketCapLabel": "1,669億円",
       "reasons": [
         {
-          "kind": "材料",
-          "time": "12/25 17:00",
-          "title": "テクマトリックス[3762]の株価・株主優待など。",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE41Z19kRk45WFJuWmdQZ0RWVnNDREpSOXhYUmhJekdFazUyWjgxV2U0NTNJdFphSzJXX18weEpyY2w3WmkxTGU1M2IzOVlJMndJQnVqM3pqX0tiVjlZbG1HZ3J3?oc=5"
-        },
-        {
           "kind": "報道",
           "time": "12/25 17:00",
           "title": "テクマトリックス（3762）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
@@ -1296,7 +1290,14 @@
       "turnoverOku": 0,
       "marketCap": 30728000000.0,
       "marketCapLabel": "307億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "12/24 19:38",
+          "title": "フォーカスシステムズ（4662）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ZN2wtY1lHRDBMdmVyZFFsRjF5N1FsNTRncEhqbmVHRkU4RTlhOUduMGsyc3BRMlRQLUEtckJmamdfcmRZSzlxeDZFdzYxa2NhQkx5dFpQbk5udFl4VUE?oc=5"
+        }
+      ]
     },
     {
       "code": "3040",
@@ -1780,9 +1781,9 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "12/28 20:00",
-          "title": "オービックが反落、前日比1.20%安の6833円で取引を終了",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA5MnAtTHdCbHVfSFFzNWRjRWVldXNhZ3U4Wkl5RVdxcXRoWFp1aGpZeVZza0hPOGRmZEFyUkQxX05KN3RlU19qYmdyVk02aWl3MmlQZDlvajF4VXdrSTE2WV9mUQ?oc=5"
+          "time": "今日 18:13",
+          "title": "オービックが反発して7033円、日経平均の上昇率を上回る",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAxR3U3NUdTR1g5VWVtaTdsZ0EtNWRCZHJVUTNZWWg0RjBBNVBUd1Bnc1d2SUFxNG5yUzBZVHlSRVFhdDZ1bkpYSjJhUmw5TUhvdmFSYXpUSWdzdXd2OFBjOW12RQ?oc=5"
         },
         {
           "kind": "材料",
@@ -2110,15 +2111,15 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "直近",
-          "title": "プロレド「高値警戒ゾーン突入」＝プラスカイ離率で読む 12/29 ウエルスアドバイザー",
-          "url": "https://finance.yahoo.co.jp/news/detail/da66ea065a25c02767fecd8ce29e0cc0fe988bcf"
+          "time": "今日 17:34",
+          "title": "プロレド「一過性のボリューム減、押し目買い継続」＝プラスカイ離率で読む 17:34 ウエルスアドバイザー",
+          "url": "https://finance.yahoo.co.jp/news/detail/d721d21d0a03cca559ca1c827d0f618f82288aa3"
         },
         {
           "kind": "材料",
           "time": "直近",
-          "title": "＜28日の動意株＞プロレドＰ 12/29 ウエルスアドバイザー",
-          "url": "https://finance.yahoo.co.jp/news/detail/788eb32a541b12c1696a8c01453ae4c88ac7c316"
+          "title": "プロレド「高値警戒ゾーン突入」＝プラスカイ離率で読む 12/29 ウエルスアドバイザー",
+          "url": "https://finance.yahoo.co.jp/news/detail/da66ea065a25c02767fecd8ce29e0cc0fe988bcf"
         }
       ]
     },
@@ -2285,7 +2286,7 @@
         },
         {
           "kind": "報道",
-          "time": "昨日 16:02",
+          "time": "今日 11:59",
           "title": "湖北工業(株)【6524】:今の株価の理由は？値動きの背景をAIが解説",
           "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9xakZObWgzb1gyUVNGRFRaUzlzYXpNOVpSb0lMVWZRd0M1a05qcDBEX2x6RHIzeHFjbGs4ZmhkbnZoSWJZQ295SEh5UXBRTDV1Xzd5eU1zNlZKRXRMQ0VV?oc=5"
         }
@@ -3946,31 +3947,13 @@
   ],
   "news": [
     {
-      "time": "17:25",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "欧米為替見通し:ドル・円は伸び悩みか、為替介入への警戒感で 17:25 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/12e4deffa7fd4ac942a51003b5bbd99e5b23a60d",
-      "source": "Yahoo"
-    },
-    {
-      "time": "17:09",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "東京為替:ドル・円は下げ渋り、162円半ばを維持 17:09 フィスコ",
-      "url": "https://finance.yahoo.co.jp/news/detail/978e43c5e12c767e06ad665ccaa4d1def02bcc37",
-      "source": "Yahoo"
-    },
-    {
-      "time": "17:05",
+      "time": "16:49",
       "tags": [
         "日本株"
       ],
-      "title": "〔東京外為〕ドル、162円台半ば＝終盤、閑散な中をもみ合う（30日午後5時） 17:05 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/64d3b1a597ec1cc380df477a889c3947ceb5640e",
-      "source": "Yahoo"
+      "title": "【↑】日経平均 大引け｜ 続伸、非AI株が買われ6万1000円台を回復 (12月30日)",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9oMFBmMkZ5RmxvejBfUU8yQTVkTEhmRkdqNGJURVlwMk1ZNjYzTHB0dEVOb0ZSUC05c2FGTC1HSm9SdFZTSzBPaThRQzNsaVN0cWJ1QmpFRFJQUjZraGFjcA?oc=5",
+      "source": "株探"
     },
     {
       "time": "16:08",
@@ -3980,26 +3963,6 @@
       "title": "東証大引け 日経平均が続伸、6万1000円台回復 年間の上げ幅は過去最大",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5aT2RGTzNPOHc1YThlc3pMQ3M4TDlvZXZWdjAzRnI1dWM0aGNoVnUzNVNmMW5za0FqZVZBd2FIZjVtSWYtZ1VPSWZFZEFkN3dLS2kxY01ZOC1hSVJxWkRwdlMxMkViZlk4SHlfXw?oc=5",
       "source": "日経"
-    },
-    {
-      "time": "15:36",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "日経平均大引け 続伸 304円高の6万1060円",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBXWGhKWnV5REdpeXh2Z2NUbmNvdFJ4VDFGU2l2WFZaZlNCbTNIMm1qcF9ZRkdOT19wSnMtYkw3NkZjb1pkVXhFUmIwdTFvQWVBMURLbGQ5LUc2Sk1mMkV3ekcxTF8xd0FxV0JNcw?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "15:32",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "日経平均30日大引け＝続伸、304円高の6万1060円",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9vWUZFd1A2Rnpod1Y2Z1hoRHhFTUpQdU5nYW9XY3Z3NHRyOWlCamlBRHBxVXI3eURFQ1BFa1FIWUtHVUJwWTktUTdjMjVSVXlZakVlY3JvYTBaQzY2Y3B0OA?oc=5",
-      "source": "株探"
     },
     {
       "time": "14:16",
@@ -4045,6 +4008,15 @@
       ],
       "title": "米国、27年以降もAI投資支えに2%成長 GDPで中国の接近許さず",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5wMDlmWVRJb0lhcEFudXM2RVZDVlM1MGRlU3cwNFBRT0EzTVFWUlIzUGZHWldOMlZCV3R2NExlWUtGbzU2ZVdsM1FaWWdad214SmRCWEV6TUJJd2NMUGdiUjRaZHR4ZjVJdWNqdw?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "10:00",
+      "tags": [
+        "日本株"
+      ],
+      "title": "ブルーインパルス対AI 共感と感動を得るのは人間か、機械か",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE04eUttc19TSTBiNXhxcEJFQkFqVjBzRTY1ejl1TWsxc3RxOVJzRW96RzQycUlrcXE5RDdhaGl5Z1U2U2xveHBibW9uNGdMbVJnS0FKc3AxazhXbTZIVExCc2tmX3NkVlZaMGxDdw?oc=5",
       "source": "日経"
     },
     {
@@ -5418,7 +5390,7 @@
     "OK YahooAPI[日経平均株価]: 61,060.46 (+304.65 / +0.50%)",
     "OK YahooAPI[東証グロース250ETF]: 568.90 (+3.90 / +0.69%)",
     "OK YahooAPI[S&P 500]: 7,393.40 (-25.57 / -0.34%)",
-    "OK ニュース統合(v55.1): 14件",
+    "OK ニュース統合(v55.1): 11件",
     "OK TDnet走査(1p): トピック=1社 / 月次=1件(増0/減1)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
     "OK ランキング[値下がり率]: 50件 (％取得済=50件)",
@@ -5429,12 +5401,12 @@
     "OK ランキング[売買代金]: 50件 (％取得済=49件)",
     "OK モメンタムTOP5: 対象50社 / クリア36件 / 1位=商船三井(85.4)",
     "OK 前日比％全件補完(429対策済): 対象=40社 / 成功=40社",
-    "OK 値動き根拠ニュース多段探索(v55.1): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=40件",
+    "OK 値動き根拠ニュース多段探索(v55.1): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=41件",
     "OK 財務省CSV[日10年国債]: 2.765% (12/25, 19日分)",
     "OK マクロ[米10年国債]: 5.064 (-0.000 / -0.00%)",
-    "OK マクロ[ドル円]: 162.47 (-0.11 / -0.07%)",
-    "OK マクロ[ゴールド]: 3570.3 (+6.1 / +0.17%)",
-    "OK マクロ[WTI原油]: 77.84 (-1.09 / -1.38%)"
+    "OK マクロ[ドル円]: 162.45 (-0.13 / -0.08%)",
+    "OK マクロ[ゴールド]: 3558.4 (-5.8 / -0.16%)",
+    "OK マクロ[WTI原油]: 77.48 (-1.45 / -1.84%)"
   ],
   "breadth": {
     "advancers": 744,
