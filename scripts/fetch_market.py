@@ -2072,6 +2072,87 @@ def fetch_with_playwright_indicators():
 
     log_diag(f"OK Playwright地合い指標取得(v57): {list(out.keys())}")
     return out, topix_pw, sectors_pw, five_pct_pw
+
+
+def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_total, prev_sentiment, pw_ext):
+    """地合い10指標＋マクロ5指標（日米10年国債・ドル円・金・原油）を集計して返す"""
+    sentiment = dict(prev_sentiment or {})
+    old_flows = sentiment.get("investorFlows") or {}
+    if old_flows and not any(it.get("name") == "海外投資家" for it in (old_flows.get("items") or [])):
+        sentiment.pop("investorFlows", None)
+
+    macro_rt = (pw_ext or {}).get("macroRealtime") or {}
+    for k, v in (pw_ext or {}).items():
+        if k == "macroRealtime":
+            continue
+        if v:
+            sentiment[k] = v
+
+    # 日経平均の移動平均乖離率（25/75/200日）と RSI(14日) を算出
+    nk_closes = fetch_daily_closes("^N225", "1y")
+    if len(nk_closes) >= 30:
+        cur = nk_closes[-1]
+        ma25 = sum(nk_closes[-25:]) / 25.0
+        dev25 = round((cur - ma25) / ma25 * 100.0, 2)
+        dev75 = round((cur - (sum(nk_closes[-75:]) / 75.0)) / (sum(nk_closes[-75:]) / 75.0) * 100.0, 2) if len(nk_closes) >= 75 else None
+        dev200 = round((cur - (sum(nk_closes[-200:]) / 200.0)) / (sum(nk_closes[-200:]) / 200.0) * 100.0, 2) if len(nk_closes) >= 200 else None
+        dev_series = [
+            round((nk_closes[i] - (sum(nk_closes[i - 24 : i + 1]) / 25.0)) / (sum(nk_closes[i - 24 : i + 1]) / 25.0) * 100.0, 2)
+            for i in range(max(25, len(nk_closes) - 40), len(nk_closes))
+        ]
+        sentiment["maDeviation"] = {
+            "dev25": dev25,
+            "dev75": dev75,
+            "dev200": dev200,
+            "status": "過熱" if dev25 >= 5.0 else ("売られすぎ" if dev25 <= -5.0 else "中立"),
+            "nkPrice": f"{cur:,.2f}",
+            "series": dev_series,
+        }
+
+        def calc_rsi(arr, period=14):
+            if len(arr) <= period:
+                return None
+            gains = [max(0.0, arr[j] - arr[j - 1]) for j in range(1, len(arr))]
+            losses = [max(0.0, arr[j - 1] - arr[j]) for j in range(1, len(arr))]
+            avg_g, avg_l = sum(gains[-period:]) / period, sum(losses[-period:]) / period
+            return 100.0 if avg_l == 0 else round(100.0 - (100.0 / (1.0 + avg_g / avg_l)), 1)
+
+        rsi_now, rsi_prev = calc_rsi(nk_closes, 14), calc_rsi(nk_closes[:-1], 14)
+        rsi_series = [
+            x
+            for x in (calc_rsi(nk_closes[: i + 1], 14) for i in range(max(15, len(nk_closes) - 40), len(nk_closes)))
+            if x is not None
+        ]
+        if rsi_now is not None:
+            sentiment["rsi14"] = {
+                "value": rsi_now,
+                "change": round(rsi_now - rsi_prev, 1) if rsi_prev is not None else 0.0,
+                "status": "買われすぎ" if rsi_now >= 70 else ("売られすぎ" if rsi_now <= 30 else "中立"),
+                "series": rsi_series,
+            }
+
+    # 新高値・新安値 差引推移
+    prev_hl = (prev_sentiment or {}).get("highLowDiff") or {}
+    hl_series = list(prev_hl.get("series") or [])
+    diff_now = int(high_total or 0) - int(low_total or 0)
+    if not hl_series or hl_series[-1] != diff_now:
+        hl_series.append(diff_now)
+    sentiment["highLowDiff"] = {
+        "highs": int(high_total or 0),
+        "lows": int(low_total or 0),
+        "diff": diff_now,
+        "prevHighs": prev_hl.get("highs", int(high_total or 0)),
+        "prevLows": prev_hl.get("lows", int(low_total or 0)),
+        "series": hl_series[-40:],
+    }
+
+    if breadth and "touraku" in sentiment:
+        sentiment["touraku"]["advancers"] = int(breadth.get("advancers") or 0)
+        sentiment["touraku"]["decliners"] = int(breadth.get("decliners") or 0)
+
+    # マクロ5指標（日本10年国債・米国10年国債・ドル円・ゴールド・原油）
+    now_md = datetime.now(JST).strftime("%m/%d")
+    prev_jp10 = (prev_sentiment or {}).get("jp10y") or {}
     mof_jp10 = fetch_jp10y_from_mof()
     rt_jp10 = macro_rt.get("jp10y")
     jp10_series = list(prev_jp10.get("series") or [])
