@@ -478,14 +478,23 @@
 
       <!-- 10. 大量保有（5%ルール・アクティビスト） -->
       <section id="sec-activist" class="scroll-mt-36 bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5">
-        <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-100 dark:border-slate-800">
-          <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
             <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">大量保有（5%ルール・アクティビスト）</h2>
             <span id="activistCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 tabular-nums">0件</span>
+            <span id="activistSummaryLabel" class="text-[11px] font-medium text-slate-400">EDINET／株探5%ルール・会社開示</span>
+            <a href="https://kabutan.jp/disclosures/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-brand dark:text-blue-400 hover:underline ml-1">株探 開示 ↗</a>
+            <a href="https://s.kabutan.jp/market_news/?category_org_id=12" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-slate-400 hover:text-brand dark:hover:text-blue-400">5%一覧 ↗</a>
+          </div>
+          <div id="activistFilterTabs" class="flex flex-wrap items-center gap-1 text-[11px] font-semibold">
+            <button type="button" data-act="all" class="activist-tab px-2.5 py-1 rounded-lg bg-brand text-white transition">すべて</button>
+            <button type="button" data-act="activist" class="activist-tab px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition">★ アクティビスト <span id="activistOnlyCnt" class="tabular-nums">0</span></button>
+            <button type="button" data-act="buy" class="activist-tab px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-market-up hover:bg-red-50 dark:hover:bg-red-950/40 transition">新規・買増 <span id="activistBuyCnt" class="tabular-nums">0</span></button>
+            <button type="button" data-act="sell" class="activist-tab px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-market-down hover:bg-blue-50 dark:hover:bg-blue-950/40 transition">減少・5%未満 <span id="activistSellCnt" class="tabular-nums">0</span></button>
           </div>
         </div>
-        <div id="activistList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[360px] overflow-y-auto thin-scroll pr-1"></div>
+        <div id="activistList" class="divide-y divide-slate-100 dark:divide-slate-800/70 max-h-[460px] overflow-y-auto thin-scroll pr-1"></div>
       </section>
     </div>
 
@@ -493,7 +502,7 @@
 
   <!-- フッター -->
   <footer class="border-t border-slate-200/80 dark:border-slate-800/80 mt-14 py-6 text-center text-[11px] text-slate-500 dark:text-slate-400">
-    <p class="font-medium">今日の相場まとめ v56（主要指数S&amp;P500対応・値動き根拠ニュース多段探索・グラフ高視認化版）</p>
+    <p class="font-medium">今日の相場まとめ v58（大量保有5%ルール＋株探開示統合版）</p>
     <p class="mt-1">※ 本ツールのデータは情報提供を目的としており、投資勧誘を目的としたものではありません。</p>
   </footer>
 
@@ -549,14 +558,14 @@
 
   <script>
     // =========================================================================
-    // 1. 定数・設定・初期状態（v56）
+    // 1. 定数・設定・初期状態（v58）
     // =========================================================================
-    const PATCH_VERSION = 56;
+    const PATCH_VERSION = 58;
     const STORAGE_KEYS = {
-      theme: 'jp_market_theme_v56',
-      autoConfig: 'jp_market_autoconfig_v56',
-      cachedData: 'jp_market_cache_v56',
-      filterState: 'jp_market_filter_v56'
+      theme: 'jp_market_theme_v58',
+      autoConfig: 'jp_market_autoconfig_v58',
+      cachedData: 'jp_market_cache_v58',
+      filterState: 'jp_market_filter_v58'
     };
     const SCHEDULED_SLOTS_JST = ['09:22', '11:42', '13:17', '15:12', '15:37', '15:45', '16:08', '16:38', '18:17'];
     const DEFAULT_REMOTE_JSON_URLS = [
@@ -601,6 +610,7 @@
       isFetching: false,
       newsFilter: 'all',
       monthlyTrendFilter: 'all',
+      activistFilter: 'all',
       sectorsExpanded: true,
       minMcap: 0,
       minAbsPct: 0,
@@ -2025,19 +2035,147 @@
       const aEl = document.getElementById('activistList');
       const aCnt = document.getElementById('activistCountBadge');
       const navAct = document.getElementById('navActivistCnt');
-      const q = state.searchQuery.trim().toLowerCase();
-      const activists = (MARKET_DATA.activistHoldings || []).filter(item => !q || String(item.title || '').toLowerCase().includes(q));
-      if (aCnt) aCnt.textContent = `${activists.length}件`;
-      if (navAct) navAct.textContent = activists.length;
-      if (aEl) {
-        aEl.innerHTML = activists.length ? activists.map(item => `
-          <a href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer"
-             class="flex items-start gap-2.5 py-2.5 px-2 rounded-xl hover:bg-amber-50/70 dark:hover:bg-amber-950/30 transition">
-            <span class="text-[11px] font-mono font-semibold text-amber-700 dark:text-amber-400 shrink-0 mt-0.5">${escapeHtml(item.time || '速報')}</span>
-            <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${escapeHtml(item.title)}</span>
-          </a>
-        `).join('') : '<p class="py-8 text-center text-xs text-slate-400">該当する大量保有報告はありません</p>';
+      const onlyCntEl = document.getElementById('activistOnlyCnt');
+      const buyCntEl = document.getElementById('activistBuyCnt');
+      const sellCntEl = document.getElementById('activistSellCnt');
+      const sumLbl = document.getElementById('activistSummaryLabel');
+      if (!aEl) return;
+
+      const rawAll = MARKET_DATA.activistHoldings || [];
+      const baseList = rawAll.filter(item =>
+        matchesStockFilters(item, {
+          applyPct: false,
+          extraText: `${item.title || ''} ${item.holder || ''} ${item.coHolders || ''} ${item.action || ''} ${item.detail || ''}`
+        })
+      );
+
+      const isBuyAction = a => ['新規5%超', '買い増し'].includes(a);
+      const isSellAction = a => ['減少', '5%未満'].includes(a);
+
+      const actOnlyTotal = baseList.filter(x => Boolean(x.isActivist)).length;
+      const buyTotal = baseList.filter(x => isBuyAction(x.action)).length;
+      const sellTotal = baseList.filter(x => isSellAction(x.action)).length;
+      if (onlyCntEl) onlyCntEl.textContent = actOnlyTotal;
+      if (buyCntEl) buyCntEl.textContent = buyTotal;
+      if (sellCntEl) sellCntEl.textContent = sellTotal;
+
+      let filtered = baseList;
+      if (state.activistFilter === 'activist') {
+        filtered = baseList.filter(x => Boolean(x.isActivist));
+      } else if (state.activistFilter === 'buy') {
+        filtered = baseList.filter(x => isBuyAction(x.action));
+      } else if (state.activistFilter === 'sell') {
+        filtered = baseList.filter(x => isSellAction(x.action));
       }
+
+      const ordered = state.sortMode === 'default' ? filtered : sortStockItems(filtered);
+
+      if (aCnt) aCnt.textContent = `${ordered.length}件`;
+      if (navAct) navAct.textContent = baseList.length;
+      if (sumLbl) {
+        sumLbl.textContent = state.minMcap > 0
+          ? `${getMcapLabelText(state.minMcap)}・EDINET／株探5%ルール`
+          : 'EDINET／株探5%ルール速報';
+      }
+
+      if (!ordered.length) {
+        aEl.innerHTML = '<p class="py-10 text-center text-xs text-slate-400">条件に一致する大量保有報告はありません</p>';
+        return;
+      }
+
+      const actionBadgeCls = act => {
+        if (act === '新規5%超') return 'bg-red-50 dark:bg-red-950/70 text-market-up border-red-300/80 dark:border-red-900';
+        if (act === '買い増し') return 'bg-rose-50 dark:bg-rose-950/70 text-market-up border-rose-300/80 dark:border-rose-900';
+        if (act === '5%未満' || act === '減少') return 'bg-blue-50 dark:bg-blue-950/70 text-market-down border-blue-300/80 dark:border-blue-900';
+        if (act === '主要株主異動') return 'bg-purple-50 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border-purple-300/80 dark:border-purple-900';
+        return 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+      };
+
+      aEl.innerHTML = ordered.map(item => {
+        const hasStructured = Boolean(item.code || item.holder || item.ratioText || item.reportType === '会社開示');
+        if (!hasStructured) {
+          return `
+            <a href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer"
+               class="flex items-start gap-2.5 py-2.5 px-2 rounded-xl hover:bg-amber-50/70 dark:hover:bg-amber-950/30 transition">
+              <span class="text-[11px] font-mono font-semibold text-amber-700 dark:text-amber-400 shrink-0 mt-0.5">${escapeHtml(item.time || '速報')}</span>
+              <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${escapeHtml(item.title)}</span>
+            </a>
+          `;
+        }
+
+        const pct = Number(item.pct || 0);
+        const pctCls = pct > 0 ? 'text-market-up' : (pct < 0 ? 'text-market-down' : 'text-slate-400');
+        const rowAccent = item.isActivist
+          ? 'bg-amber-50/45 dark:bg-amber-950/20 hover:bg-amber-50/85 dark:hover:bg-amber-950/35 border-l-4 border-l-amber-500 pl-2.5'
+          : 'hover:bg-slate-50/90 dark:hover:bg-slate-800/50 px-2';
+
+        const activistBadge = item.isActivist
+          ? '<span class="px-1.5 py-0.5 rounded bg-amber-500 text-white text-[10px] font-extrabold shrink-0">★ アクティビスト</span>'
+          : (item.investorTag === '機関・ファンド'
+            ? '<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-semibold shrink-0">機関</span>'
+            : '');
+
+        const stockLink = item.code
+          ? `<a href="https://kabutan.jp/stock/?code=${encodeURIComponent(item.code)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-baseline gap-1.5 hover:text-brand dark:hover:text-blue-400 transition">
+              <span class="text-xs sm:text-[13px] font-extrabold text-slate-900 dark:text-white">${escapeHtml(item.name || item.code)}</span>
+              <span class="text-[11px] font-mono font-semibold text-slate-400">${escapeHtml(item.code)}</span>
+            </a>`
+          : `<span class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHtml(item.name || '個別銘柄')}</span>`;
+
+        const holderDisplay = item.holder || item.title || '';
+        const showTitleSub = Boolean(item.holder && item.title && item.reportType === '会社開示');
+        const coHoldersHtml = item.coHolders
+          ? `<span class="text-[10.5px] text-slate-500 dark:text-slate-400">（共同: ${escapeHtml(item.coHolders)}）</span>`
+          : '';
+        const ratioHtml = item.ratioText
+          ? `<span class="text-xs font-extrabold tabular-nums ${isBuyAction(item.action) ? 'text-market-up' : (isSellAction(item.action) ? 'text-market-down' : 'text-slate-700 dark:text-slate-200')}">${escapeHtml(item.ratioText)}</span>`
+          : '';
+        const sourceBadge = item.reportType === '会社開示'
+          ? '<span class="px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/70 text-brand dark:text-blue-300 text-[10px] font-bold shrink-0">開示</span>'
+          : '<span class="px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-[10px] font-bold shrink-0">5%</span>';
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-2.5 pr-2 rounded-lg transition ${rowAccent}">
+            <!-- 左側：発行会社・コード・時価総額・株価 -->
+            <div class="sm:w-56 shrink-0 min-w-0">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="px-1 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold text-[9.5px] shrink-0">${escapeHtml(item.market || 'P')}</span>
+                <div class="truncate">${stockLink}</div>
+              </div>
+              <div class="flex items-center gap-2 mt-0.5 text-[10.5px] tabular-nums text-slate-500 dark:text-slate-400">
+                <span>${escapeHtml(item.marketCapLabel || '—')}</span>
+                ${item.price ? `<span class="font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(item.price)}円</span>` : ''}
+                ${(item.price || pct !== 0) ? `<span class="font-bold ${pctCls}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>` : ''}
+              </div>
+            </div>
+
+            <!-- 中央〜右：区分・アクティビスト・提出者・保有比率・日時 -->
+            <a href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer"
+               class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 group/act">
+              <div class="min-w-0 space-y-0.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${sourceBadge}
+                  <span class="px-1.5 py-0.5 rounded border text-[10px] font-bold shrink-0 ${actionBadgeCls(item.action)}">${escapeHtml(item.action || '5%報告')}</span>
+                  ${activistBadge}
+                  <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100 group-hover/act:text-brand dark:group-hover/act:text-blue-400 group-hover/act:underline truncate">${escapeHtml(holderDisplay)}</span>
+                  ${coHoldersHtml}
+                </div>
+                ${showTitleSub ? `<div class="text-[11px] font-medium text-slate-600 dark:text-slate-300 truncate">${escapeHtml(item.title)}</div>` : ''}
+                ${item.detail ? `<div class="text-[10.5px] text-slate-500 dark:text-slate-400 line-clamp-1">${escapeHtml(item.detail)}</div>` : ''}
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px] text-slate-500 dark:text-slate-400 tabular-nums">
+                  ${item.reportType ? `<span>${escapeHtml(item.reportType)}</span>` : ''}
+                  ${item.obligationDate ? `<span>義務発生日 ${escapeHtml(item.obligationDate)}</span>` : ''}
+                </div>
+              </div>
+
+              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0 sm:pl-2">
+                ${ratioHtml}
+                <span class="text-[10.5px] font-semibold text-slate-400 tabular-nums">${escapeHtml(item.time || '')}</span>
+              </div>
+            </a>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderFilteredSections() {
@@ -2245,6 +2383,33 @@
             }
           });
           renderMonthly();
+        });
+      });
+
+      // 大量保有フィルタータブ切替
+      document.querySelectorAll('.activist-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activistFilter = btn.getAttribute('data-act') || 'all';
+          document.querySelectorAll('.activist-tab').forEach(b => {
+            const active = b === btn;
+            const kind = b.getAttribute('data-act');
+            if (active) {
+              const activeBg = kind === 'activist'
+                ? 'bg-amber-500 text-white'
+                : (kind === 'buy' ? 'bg-red-600 text-white' : (kind === 'sell' ? 'bg-blue-600 text-white' : 'bg-brand text-white'));
+              b.className = `activist-tab px-2.5 py-1 rounded-lg ${activeBg} transition`;
+            } else {
+              const txtCls = kind === 'activist'
+                ? 'text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40'
+                : (kind === 'buy'
+                  ? 'text-market-up hover:bg-red-50 dark:hover:bg-red-950/40'
+                  : (kind === 'sell'
+                    ? 'text-market-down hover:bg-blue-50 dark:hover:bg-blue-950/40'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'));
+              b.className = `activist-tab px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 ${txtCls} transition`;
+            }
+          });
+          renderActivist();
         });
       });
 
