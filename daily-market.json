@@ -1,8 +1,8 @@
 {
   "patchVersion": 57,
   "dateLabel": "2027年1月1日(金) の相場",
-  "updatedAt": "2027-01-01 00:12 JST",
-  "sourceLabel": "GitHub Actions自動更新 (01/01 00:12)",
+  "updatedAt": "2027-01-01 00:39 JST",
+  "sourceLabel": "GitHub Actions自動更新 (01/01 00:39)",
   "indices": [
     {
       "code": "0000",
@@ -58,19 +58,21 @@
     {
       "code": "0951",
       "name": "S&P 500",
-      "value": "7,294.06",
-      "change": "-37.38",
-      "pct": -0.51,
+      "value": "7,266.99",
+      "change": "-64.45",
+      "pct": -0.88,
       "series": [
         7284.22,
         7304.28,
         7296.79,
-        7294.06
+        7282.46,
+        7267.07,
+        7266.99
       ]
     }
   ],
   "momentumTop5": {
-    "asOf": "00:12",
+    "asOf": "00:39",
     "totalScanned": 50,
     "clearedCount": 0,
     "items": [
@@ -644,7 +646,7 @@
     },
     "us10y": {
       "date": "01/01",
-      "value": 5.165,
+      "value": 5.179,
       "change": 0.0,
       "pct": 0.0,
       "series": [
@@ -686,13 +688,13 @@
         5.036,
         5.064,
         5.056,
-        5.165,
-        5.165
+        5.179,
+        5.179
       ]
     },
     "usdjpy": {
       "date": "01/01",
-      "value": 162.77,
+      "value": 162.76,
       "change": -0.0,
       "pct": -0.0,
       "series": [
@@ -734,8 +736,8 @@
         161.91,
         162.58,
         162.74,
-        162.77,
-        162.77
+        162.76,
+        162.76
       ]
     },
     "gold": {
@@ -1053,48 +1055,6 @@
     },
     {
       "code": "",
-      "name": "コスモルート",
-      "market": "P",
-      "holder": "高橋洋一氏",
-      "coHolders": "",
-      "action": "新規5%超",
-      "prevRatio": null,
-      "newRatio": null,
-      "ratioText": "",
-      "obligationDate": "",
-      "reportType": "[大量保有報告書]",
-      "time": "12/28 16:56",
-      "title": "コスモルートについて、高橋洋一氏は保有割合が5%を超えたと報告 [大量保有報告書]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA5Yno3ZDNyanNRSnFjalJBTERaOU5iaDV5RjNNX28yWkFqcjRpV3o3UC1scWk2TVVRMzVYcGMwb19tYXZMSWRLSEdhV0Y4dEpfTmZqSU16eXRzN0JKeWRLbg?oc=5",
-      "source": "株探5%ルール",
-      "isActivist": false,
-      "investorTag": "個人・事業法人",
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "",
-      "name": "ジェイエイシ",
-      "market": "P",
-      "holder": "公益財団法人JAC環境動物保護財団",
-      "coHolders": "",
-      "action": "新規5%超",
-      "prevRatio": null,
-      "newRatio": null,
-      "ratioText": "",
-      "obligationDate": "",
-      "reportType": "[大量保有報告書]",
-      "time": "12/28 16:45",
-      "title": "ジェイエイシについて、公益財団法人JAC環境動物保護財団は保有割合が5%を超えたと報告 [大量保有報告書]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8yc3RsV3MyS0s4bFRya0JOQVR5RWtidUFUb1ZXOU9nTnkwTWc5X0pjaUFmYnZ6VzdOMkJ4ZEN4WWw3V0d0cEd4WVVOai1qZm5kdFVfYzRTcThtcUNEbG5faw?oc=5",
-      "source": "株探5%ルール",
-      "isActivist": false,
-      "investorTag": "個人・事業法人",
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "",
       "name": "ビープラッツ",
       "market": "P",
       "holder": "SBI証券",
@@ -1216,6 +1176,27 @@
       "source": "株探5%ルール",
       "isActivist": false,
       "investorTag": "機関・ファンド",
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
+    {
+      "code": "",
+      "name": "アクセルＨＤ",
+      "market": "P",
+      "holder": "SMBC日興証券",
+      "coHolders": "",
+      "action": "減少",
+      "prevRatio": null,
+      "newRatio": null,
+      "ratioText": "",
+      "obligationDate": "",
+      "reportType": "[変更報告書No.3]",
+      "time": "12/28 14:11",
+      "title": "アクセルＨＤについて、SMBC日興証券は保有割合が減少したと報告 [変更報告書No.3]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE91SDIzSm05MWJvRTVOMXlHeS15NGJrLXN4SjZXTUNxbUszM2hFUGdDMDdLM1ZjLUFCTHMwaHNsWi1Gb1lNSmNzWkstYzhCd21kcHVhN1VsaXlIczZDdnl4Nw?oc=5",
+      "source": "株探5%ルール",
+      "isActivist": false,
+      "investorTag": "個人・事業法人",
       "marketCap": 0.0,
       "marketCapLabel": ""
     },
@@ -1452,6 +1433,27 @@
     },
     {
       "code": "",
+      "name": "長府製",
+      "market": "P",
+      "holder": "長府物産株式会社",
+      "coHolders": "",
+      "action": "新規5%超",
+      "prevRatio": null,
+      "newRatio": null,
+      "ratioText": "",
+      "obligationDate": "",
+      "reportType": "[大量保有報告書]",
+      "time": "12/25 14:37",
+      "title": "長府製について、長府物産株式会社は保有割合が5%を超えたと報告 [大量保有報告書]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5CUzZLbHJKbmF4LXZtaG8tVDAzNGUzQWhCNWhWMHJFV3RVWF9LMllBNG84S1FEVGQwNnRZWjVDY0Q5OGVEMGoweXhZTHJFellSRkU4SG9xS3VxMGtoWHJnTQ?oc=5",
+      "source": "株探5%ルール",
+      "isActivist": false,
+      "investorTag": "個人・事業法人",
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
+    {
+      "code": "",
       "name": "センコン物流",
       "market": "P",
       "holder": "久保田純子氏",
@@ -1507,27 +1509,6 @@
       "time": "12/25 09:54",
       "title": "ＪＡＬＣＯについて、悠晴は保有割合が5%を超えたと報告 [大量保有報告書]",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA4dnN5cW44V1I4eW83d3ZsZnJ5YmVLSG8wbVliWm5QUU1rWHhxd295clNwRVFYS0hNTU1jd3hvSHh3b1luR2Fsck84d0l1YmxPbzdYUUg5Q21RdTdEeGNabg?oc=5",
-      "source": "株探5%ルール",
-      "isActivist": false,
-      "investorTag": "個人・事業法人",
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "",
-      "name": "加地テック",
-      "market": "P",
-      "holder": "CSRI17号",
-      "coHolders": "",
-      "action": "新規5%超",
-      "prevRatio": null,
-      "newRatio": null,
-      "ratioText": "",
-      "obligationDate": "",
-      "reportType": "[大量保有報告書]",
-      "time": "12/25 09:05",
-      "title": "加地テックについて、CSRI17号は保有割合が増加したと報告 [大量保有報告書]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBCUlEtYmt1STN5LURyNUZBTjZmX05uVnBxLW5ZYV9RUldrNVhSandzUlNwWFBTcFF4eWhHMzUtSktPVlpTVlhRMlNSVHV3bHhVaWZ1YVhuMWs4ZnFLRXNVSw?oc=5",
       "source": "株探5%ルール",
       "isActivist": false,
       "investorTag": "個人・事業法人",
@@ -1654,6 +1635,27 @@
       "time": "12/24 13:26",
       "title": "野村マイクロについて、北興化は保有割合が減少したと報告 [変更報告書No.1]",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4yczhrV2x4WWw5MXdDdnVleFF5cGlRLWNFTXZ4a1haVmF3V1VQTlcyZXh1OEVKTXIzd0FiOFZINW1OYWwtTm1FQkwyV2gxc0IwOUF4ejBlUVRfSXhzNE9taQ?oc=5",
+      "source": "株探5%ルール",
+      "isActivist": false,
+      "investorTag": "個人・事業法人",
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
+    {
+      "code": "",
+      "name": "ツクルバ",
+      "market": "P",
+      "holder": "村上浩輝氏",
+      "coHolders": "",
+      "action": "買い増し",
+      "prevRatio": null,
+      "newRatio": null,
+      "ratioText": "",
+      "obligationDate": "",
+      "reportType": "[変更報告書No.19]",
+      "time": "12/23 15:51",
+      "title": "ツクルバについて、村上浩輝氏は保有割合が増加したと報告 [変更報告書No.19]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1TRHpuWVNvdkVJRWtxYnRXbm1oeUl5Y1JQbDdQb0JlUjFqQ1N2SE5kZXVXRHNFVDF0TGR4VHF2ZHp3dDN2cU9pb0RFU1NDWHhjZkFIVEVmNUhWeVVCN0ZXNQ?oc=5",
       "source": "株探5%ルール",
       "isActivist": false,
       "investorTag": "個人・事業法人",
@@ -1921,7 +1923,14 @@
       "turnoverOku": 0,
       "marketCap": 30728000000.0,
       "marketCapLabel": "307億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "12/29 12:04",
+          "title": "個別株戦略（後場）米国株安を跳ね返して大幅上昇/フォーカスシステムズ、瑞光に注目",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPa0xqSDY1ZFdTNDEwUnRuT2lubmYySlVBZ1Npa09ybGJWdDhFZDQyUXV1TEUzTHJoZ3NTRzM0ZWhidkZxNXUtd2w1UmlSSllDVThvTy1zQi1mc2hmclVWVzFHV0RFdVR0SXdGT3FQQ3hTdGtVT0k3c3JNXzhpZjhnblJTTFliVVpHQURn?oc=5"
+        }
+      ]
     },
     {
       "code": "3040",
@@ -2688,7 +2697,14 @@
       "turnoverOku": 0,
       "marketCap": 11547000000.0,
       "marketCapLabel": "115億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "昨日 13:11",
+          "title": "ソースネクスト（4344）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE05bXNPaktPUS1acE9RUllmNWd1THZ6V2hVZE9JblM1SklSelNrTnpzRjZNRGNuc3lyMVFqdFRIbWZmQ1hKenBTY2l4cWdQMFJuWVh2cmNlaVVBa0R0ZGc?oc=5"
+        }
+      ]
     },
     {
       "code": "7034",
@@ -2848,7 +2864,14 @@
       "turnoverOku": 0,
       "marketCap": 125970000000.0,
       "marketCapLabel": "1,260億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "12/30 22:48",
+          "title": "湖北工業(株)【6524】:株つぶやき",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9XRlI1bnc3Q3NaU2hkU0dQSUlsdFRNT2UtckMyLU9kLWRHZ2R5eHhvTXk2UzE5Q2RJcUtqTXFTOFo3emZ5blJHNzhVRDk1Vl9NSUJmdV85cXo?oc=5"
+        }
+      ]
     },
     {
       "code": "2325",
@@ -4511,16 +4534,6 @@
   ],
   "news": [
     {
-      "time": "0:09",
-      "tags": [
-        "米国株",
-        "マクロ"
-      ],
-      "title": "〔米株式〕ダウ続落、252ドル安＝ナスダックも安い（31日午前） 0:09 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/7faa56a5f2a5212af690d0bb6cf3c13dded3ad39",
-      "source": "Yahoo"
-    },
-    {
       "time": "--:--",
       "tags": [
         "日本株"
@@ -4538,6 +4551,26 @@
       "title": "〔米株式〕ダウ続落、267ドル安＝ナスダックも安い（31日朝） 12/31 時事通信",
       "url": "https://finance.yahoo.co.jp/news/detail/f95483560d8ca33e020971a437a756bbf2ab76e6",
       "source": "Yahoo"
+    },
+    {
+      "time": "0:09",
+      "tags": [
+        "米国株",
+        "マクロ"
+      ],
+      "title": "〔米株式〕ダウ続落、252ドル安＝ナスダックも安い（31日午前） 0:09 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/7faa56a5f2a5212af690d0bb6cf3c13dded3ad39",
+      "source": "Yahoo"
+    },
+    {
+      "time": "12/31 23:59",
+      "tags": [
+        "米国株",
+        "マクロ"
+      ],
+      "title": "米国株、ダウ続落で始まる 米イランの対立警戒 金利上昇も重荷",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBnZTJ5amx2VW9ScWNqdFFlXzE2aUNmWVhSbHhzSFlDUHNuMVRXRkducjdHd1o2NW5ycU1PYlFuWkdzVHJMa1VrUGI3YjN2R2FtSGhwTnRDR2tBMkRHS2hXb253Y2RqQzdFR2NLYQ?oc=5",
+      "source": "日経"
     },
     {
       "time": "12/31 23:23",
@@ -4587,15 +4620,6 @@
       "source": "株探"
     },
     {
-      "time": "12/31 07:21",
-      "tags": [
-        "日本株"
-      ],
-      "title": "レアアース株が映す米中対立の行方、米国の半導体輸出規制が火種",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE53b3lFUnZQZkRqY2hucXUtU0tlZ3c4Y0ZXbkV0dTg2SDc3RUozbGVjeTBCdDRLNzJmenVZQ1pBbDdkYTd0aFpTT2d2RE9tRmp5ZUlabTZwY2ZEbmExVG92c3pYOEtsZzl0RGJkZg?oc=5",
-      "source": "日経"
-    },
-    {
       "time": "12/31 07:12",
       "tags": [
         "日本株",
@@ -4635,13 +4659,12 @@
       "source": "株探"
     },
     {
-      "time": "12/30 11:31",
+      "time": "12/30 15:40",
       "tags": [
-        "日本株",
-        "マクロ"
+        "日本株"
       ],
-      "title": "日経平均30日前引け＝続伸、229円高の6万985円",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA5OXdlcTlRNHc4cnpRSWsxbXZZLTIzYTd6R0FPcnVOMkhHMUdUaV9KZGZ3OWdrTlZTTjhzUWw1NjBLQml3SXNkUjYtWUdsSW90Z3hrcUppaUtEc2g0blZXMw?oc=5",
+      "title": "エスイー、今期最終を3.4倍上方修正",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE56Tkh1NjVTLWIxNXlpWXM5T1ZIeElPQmpnZ1JnZGZIQjFDY1RRRnlDLVpiaTRfSzR1SUs2UHNzSkNWREhJVXBoMW56bS1oNnp0dUE?oc=5",
       "source": "株探"
     }
   ],
@@ -5990,7 +6013,7 @@
     "OK Playwright地合い指標取得(v57): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 61,060.46 (+304.65 / +0.50%)",
     "OK YahooAPI[東証グロース250ETF]: 568.90 (+3.90 / +0.69%)",
-    "OK YahooAPI[S&P 500]: 7,294.06 (-37.38 / -0.51%)",
+    "OK YahooAPI[S&P 500]: 7,266.99 (-64.45 / -0.88%)",
     "OK ニュース統合(v55.1): 14件",
     "OK 株探会社開示(kabutan.jp/disclosures/)大量保有・主要株主異動: 2件",
     "OK 大量保有5%ルール＋会社開示統合(v57): 全32件 (アクティビスト=4件 / 開示=2件)",
@@ -6004,10 +6027,10 @@
     "OK ランキング[売買代金]: 40件 (％取得済=39件)",
     "OK モメンタムTOP5: 対象50社 / クリア0件 / 1位=セグエグループ(55.4)",
     "OK 前日比％全件補完(429対策済): 対象=40社 / 成功=40社",
-    "OK 値動き根拠ニュース多段探索(v56): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=33件",
+    "OK 値動き根拠ニュース多段探索(v56): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=36件",
     "OK 財務省CSV[日10年国債]: 2.765% (12/25, 19日分)",
-    "OK マクロ[米10年国債]: 5.165 (+0.000 / +0.00%)",
-    "OK マクロ[ドル円]: 162.77 (-0.00 / -0.00%)",
+    "OK マクロ[米10年国債]: 5.179 (+0.000 / +0.00%)",
+    "OK マクロ[ドル円]: 162.76 (-0.00 / -0.00%)",
     "OK マクロ[ゴールド]: 3603.2 (+0.0 / +0.00%)",
     "OK マクロ[WTI原油]: 81.27 (+0.00 / +0.00%)"
   ],
