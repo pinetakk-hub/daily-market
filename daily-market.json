@@ -1,8 +1,8 @@
 {
   "patchVersion": 57,
   "dateLabel": "2026年12月31日(木) の相場",
-  "updatedAt": "2026-12-31 10:16 JST",
-  "sourceLabel": "GitHub Actions自動更新 (12/31 10:16)",
+  "updatedAt": "2026-12-31 12:28 JST",
+  "sourceLabel": "GitHub Actions自動更新 (12/31 12:28)",
   "indices": [
     {
       "code": "0000",
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "10:16",
+    "asOf": "12:28",
     "totalScanned": 50,
     "clearedCount": 40,
     "items": [
@@ -162,13 +162,12 @@
   },
   "sentiment": {
     "maDeviation": {
-      "dev25": 1.83,
-      "dev75": -2.79,
-      "dev200": -3.17,
+      "dev25": 2.06,
+      "dev75": -2.21,
+      "dev200": -2.73,
       "status": "中立",
-      "nkPrice": "60,755.81",
+      "nkPrice": "61,060.46",
       "series": [
-        -4.37,
         -5.51,
         -6.95,
         -12.0,
@@ -207,15 +206,15 @@
         2.04,
         1.36,
         0.62,
-        1.83
+        1.83,
+        2.06
       ]
     },
     "rsi14": {
-      "value": 56.4,
-      "change": 6.7,
+      "value": 55.7,
+      "change": -0.7,
       "status": "中立",
       "series": [
-        31.3,
         29.2,
         35.0,
         21.7,
@@ -254,7 +253,8 @@
         53.1,
         52.8,
         49.7,
-        56.4
+        56.4,
+        55.7
       ]
     },
     "highLowDiff": {
@@ -701,9 +701,9 @@
     },
     "usdjpy": {
       "date": "12/31",
-      "value": 162.28,
-      "change": -0.46,
-      "pct": -0.28,
+      "value": 162.3,
+      "change": -0.43,
+      "pct": -0.27,
       "series": [
         158.36,
         157.5,
@@ -744,16 +744,15 @@
         161.91,
         162.58,
         162.74,
-        162.28
+        162.3
       ]
     },
     "gold": {
       "date": "12/31",
-      "value": 3521.6,
-      "change": -42.6,
-      "pct": -1.2,
+      "value": 3580.3,
+      "change": 46.7,
+      "pct": 1.32,
       "series": [
-        3940.4,
         4073.0,
         4113.5,
         4074.9,
@@ -792,16 +791,16 @@
         3646.7,
         3603.1,
         3564.2,
-        3521.6
+        3533.6,
+        3580.3
       ]
     },
     "crudeOil": {
       "date": "12/31",
-      "value": 77.74,
-      "change": -1.19,
-      "pct": -1.51,
+      "value": 78.88,
+      "change": 2.52,
+      "pct": 3.3,
       "series": [
-        96.09,
         88.12,
         90.52,
         90.83,
@@ -840,7 +839,8 @@
         80.93,
         79.89,
         78.93,
-        77.74
+        76.36,
+        78.88
       ]
     }
   },
@@ -980,37 +980,8 @@
   ],
   "topics": {
     "minMcapLabel": "時価総額1,000億円以上",
-    "totalCount": 1,
-    "categories": [
-      {
-        "id": "ma",
-        "label": "M&A・TOB・提携",
-        "sub": "子会社化・TOB・業務提携",
-        "count": 1,
-        "companies": [
-          {
-            "code": "4553",
-            "name": "東和薬品",
-            "market": "P",
-            "marketCap": 170776000000.0,
-            "marketCapLabel": "1,708億円",
-            "price": "3,315.0",
-            "pct": 0.3,
-            "disclosures": [
-              {
-                "time": "今日 15:30",
-                "tag": "M&A",
-                "badgeType": "開示",
-                "title": "田辺ファーマ株式会社からの田辺ファーマファクトリー株式会社の株式の取得完了（完全子会社化）に関するお知らせ",
-                "detail": "市中央区、代表取締役社長:古瀬裕介）の株式の取得（完全子会社化）に関し、2026 年 12 月 30 / （5） 資 本 金 100 百万円",
-                "url": "https://www.release.tdnet.info/inbs/140120261230505010.pdf"
-              }
-            ]
-          }
-        ],
-        "statusOnly": []
-      }
-    ],
+    "totalCount": 0,
+    "categories": [],
     "emptyCategories": [
       "自社株買い",
       "決算発表",
@@ -1019,6 +990,7 @@
       "増資・売出し",
       "大量保有(5%ルール)",
       "株式分割",
+      "M&A・TOB・提携",
       "指数・市場変更・優待"
     ]
   },
@@ -1085,6 +1057,27 @@
       "source": "株探5%ルール",
       "isActivist": true,
       "investorTag": "アクティビスト",
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
+    {
+      "code": "",
+      "name": "コスモルート",
+      "market": "P",
+      "holder": "高橋洋一氏",
+      "coHolders": "",
+      "action": "新規5%超",
+      "prevRatio": null,
+      "newRatio": null,
+      "ratioText": "",
+      "obligationDate": "",
+      "reportType": "[大量保有報告書]",
+      "time": "12/28 16:56",
+      "title": "コスモルートについて、高橋洋一氏は保有割合が5%を超えたと報告 [大量保有報告書]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA5Yno3ZDNyanNRSnFjalJBTERaOU5iaDV5RjNNX28yWkFqcjRpV3o3UC1scWk2TVVRMzVYcGMwb19tYXZMSWRLSEdhV0Y4dEpfTmZqSU16eXRzN0JKeWRLbg?oc=5",
+      "source": "株探5%ルール",
+      "isActivist": false,
+      "investorTag": "個人・事業法人",
       "marketCap": 0.0,
       "marketCapLabel": ""
     },
@@ -1195,6 +1188,27 @@
     },
     {
       "code": "",
+      "name": "オロ",
+      "market": "P",
+      "holder": "ヴァレックス・パートナーズ",
+      "coHolders": "",
+      "action": "減少",
+      "prevRatio": null,
+      "newRatio": null,
+      "ratioText": "",
+      "obligationDate": "",
+      "reportType": "[変更報告書No.8]",
+      "time": "12/28 15:35",
+      "title": "オロについて、ヴァレックス・パートナーズは保有割合が減少したと報告 [変更報告書No.8]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9IbGxWSmdxdklFdFh4UTh0ak1iTy0zNGVXSUw1YndUaHlNb2h6NlpzM0Y2UUw4YnNKdXNoamM4ZWtLUXZWcVlDRFpNVm1ka2VLdW9xTkFBN0JwVUNLb1VvNg?oc=5",
+      "source": "株探5%ルール",
+      "isActivist": false,
+      "investorTag": "機関・ファンド",
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
+    {
+      "code": "",
       "name": "リンコー",
       "market": "P",
       "holder": "みずほ銀行",
@@ -1279,19 +1293,19 @@
     },
     {
       "code": "",
-      "name": "ＨＩＳ",
+      "name": "北浜ＣＰ",
       "market": "P",
-      "holder": "米山 実香氏",
+      "holder": "Ado Plus",
       "coHolders": "",
-      "action": "新規5%超",
+      "action": "減少",
       "prevRatio": null,
       "newRatio": null,
       "ratioText": "",
       "obligationDate": "",
-      "reportType": "[大量保有報告書]",
-      "time": "12/25 17:47",
-      "title": "ＨＩＳについて、米山 実香氏は保有割合が5%を超えたと報告 [大量保有報告書]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5JeUhQWlRBOUdfd3FfdmNleFNja0hSa3BXMFgxOTJJY3VReE5kanZOd0lJSGV6RldWRVU2R0NtX3dPSG9hY1c3d0t6VEZNWnBvMWRVOVp1VlAzMThKc1A3Vw?oc=5",
+      "reportType": "[変更報告書No.53]",
+      "time": "12/25 17:44",
+      "title": "北浜ＣＰについて、Ado Plusは保有割合が減少したと報告 [変更報告書No.53]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE44TUV0REdqYkRnQm5PNTJUUkg5cEJRdXMzNndIUFZIeklWSk1KU01XNFdGUkFjRnJLVGN2WVdhTW1IblQ5eVBPS1dQVm1rb1FOOFZkM3hQX1FqSFJ3Q3l1cg?oc=5",
       "source": "株探5%ルール",
       "isActivist": false,
       "investorTag": "個人・事業法人",
@@ -1439,27 +1453,6 @@
       "time": "12/25 16:36",
       "title": "キオクシアについて、東芝は保有割合が減少したと報告 [変更報告書No.23]",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5CVkJ0bFd0LURkWHRyVkVXZ01vSk1xNkpCTkQ0ekJNTGJDeTVWNFg5RDk1dktoUWEtb2hZcUNsVmRJS29pcGRWTWVRRlhNU01vRHM0NWVFRVFxRVRBRVU0cA?oc=5",
-      "source": "株探5%ルール",
-      "isActivist": false,
-      "investorTag": "個人・事業法人",
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "",
-      "name": "長府製",
-      "market": "P",
-      "holder": "長府物産株式会社",
-      "coHolders": "",
-      "action": "買い増し",
-      "prevRatio": null,
-      "newRatio": null,
-      "ratioText": "",
-      "obligationDate": "",
-      "reportType": "[変更報告書No.1]",
-      "time": "12/25 16:35",
-      "title": "長府製について、長府物産株式会社は保有割合が増加したと報告 [変更報告書No.1]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5XbWhHNm1yUTJUVVJoYkFiUks1YlF3WnA2OEpFSU1XbFlKamxWYU9tOWVPcDV4VndwT3JodnBaZWhDVGgtNFZwWVRzemxXSjRjbWRWY0FVd3NYR2F5THoxVQ?oc=5",
       "source": "株探5%ルール",
       "isActivist": false,
       "investorTag": "個人・事業法人",
@@ -1670,27 +1663,6 @@
       "time": "12/24 13:26",
       "title": "野村マイクロについて、北興化は保有割合が減少したと報告 [変更報告書No.1]",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4yczhrV2x4WWw5MXdDdnVleFF5cGlRLWNFTXZ4a1haVmF3V1VQTlcyZXh1OEVKTXIzd0FiOFZINW1OYWwtTm1FQkwyV2gxc0IwOUF4ejBlUVRfSXhzNE9taQ?oc=5",
-      "source": "株探5%ルール",
-      "isActivist": false,
-      "investorTag": "個人・事業法人",
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "",
-      "name": "昭文社ＨＤ",
-      "market": "P",
-      "holder": "黒田茂夫氏",
-      "coHolders": "",
-      "action": "買い増し",
-      "prevRatio": null,
-      "newRatio": null,
-      "ratioText": "",
-      "obligationDate": "",
-      "reportType": "[変更報告書No.11]",
-      "time": "12/24 11:22",
-      "title": "昭文社ＨＤについて、黒田茂夫氏は保有割合が増加したと報告 [変更報告書No.11]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5KcjdGVTlCMEFSUzBmcmJ1ZGZxdTk3dU9iZXp1Z0cyVDNXLTJ1V3JHZlplRnduUW1TWTVkUXVCSVRuUXg3SWZadVJfVjQwTVhDaG96X3FLd1FWaC1idlp5MQ?oc=5",
       "source": "株探5%ルール",
       "isActivist": false,
       "investorTag": "個人・事業法人",
@@ -1980,7 +1952,7 @@
       "reasons": [
         {
           "kind": "報道",
-          "time": "12/25 16:03",
+          "time": "昨日 16:02",
           "title": "(株)ソリトンシステムズ【3040】:今の株価の理由は？値動きの背景をAIが解説",
           "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5IaUtlajEwSjhtaXZvX1lZOXI4aWhPcER4a0ZaR2sxbVJOMXJ2UGFMOFdKd0tCZjBRUTBvb3hzdUJNVnBrbGhhS3hocDlOU2RTaFBmZ2VuM0x1cDZPb3NZ?oc=5"
         },
@@ -2863,14 +2835,7 @@
       "turnoverOku": 0,
       "marketCap": 40724000000.0,
       "marketCapLabel": "407億円",
-      "reasons": [
-        {
-          "kind": "報道",
-          "time": "昨日 05:53",
-          "title": "(株)ホットランドホールディングス【3196】:株つぶやき",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBsRWd2SHY3QjdOcm5sOGNOLTJVS1ZFNWxfOEdSekFrTkFnYXB5NEZJVl9QdnFGa01zQXo2cHU4ZVZJZFlEUEVjTXpRWDQ3VG4xUVV3YTNtS0w?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "4617",
@@ -2926,14 +2891,7 @@
       "turnoverOku": 0,
       "marketCap": 125970000000.0,
       "marketCapLabel": "1,260億円",
-      "reasons": [
-        {
-          "kind": "決算",
-          "time": "12/25 17:00",
-          "title": "湖北工業(株)【6524】:企業情報（決算時期・代表者名・大株主情報・IR動画など）",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBMM1Q1V0tYVUM2OHRlRWR4SmFTUy04aGNOUUY3RE1xdGhXTVpJVm9yeWdtUGQwa0NPd3JfU3FkeE1RRTBSRUpickVFSTc5ZG5IaDE5Ul92WFcxYUtK?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "2325",
@@ -4602,6 +4560,15 @@
   ],
   "news": [
     {
+      "time": "11:30",
+      "tags": [
+        "日本株"
+      ],
+      "title": "〔シドニー株式〕下落＝年間では小幅上昇（31日午前） 11:30 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/45fbcb5d59b73d09663086333aaf5f2e0cd01aef",
+      "source": "Yahoo"
+    },
+    {
       "time": "9:30",
       "tags": [
         "日本株"
@@ -4629,16 +4596,6 @@
       "source": "Yahoo"
     },
     {
-      "time": "8:22",
-      "tags": [
-        "米国株",
-        "マクロ"
-      ],
-      "title": "米コモディティー市場-銅、小麦が上昇　原油、ガソリン、天然ガス、金、銀、トウモロコシが下落 8:22 トレーダーズ・ウェブ",
-      "url": "https://finance.yahoo.co.jp/news/detail/4493912c40f8e883a41eb409990a10b9f44ef2a0",
-      "source": "Yahoo"
-    },
-    {
       "time": "07:21",
       "tags": [
         "日本株"
@@ -4658,16 +4615,6 @@
       "source": "日経"
     },
     {
-      "time": "06:31",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "シカゴ日本株先物概況・30日 日経平均先物は25円安の6万0685円",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA0dFlldmx4V0NGR1oxc1pXa25NU0hoc1Y4WWZYblRDS1ZfY1ZRV0g5QzNybmFkS3dhZFZUY05FXzQ0T2M0MnpDN0dqRUpnMExyR2FEVTV1eUN4bjVneWQyR2hlSGxlWVMxb04yZw?oc=5",
-      "source": "日経"
-    },
-    {
       "time": "06:30",
       "tags": [
         "米国株",
@@ -4684,6 +4631,15 @@
       ],
       "title": "米国株15時、ダウ続落 半導体・大型ハイテクの一角に売り",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5YaFdwMldYd2lFcVIzTThSQnlzQkVrTWFyNXdFNm5STVZ1NTQxMEh3LUFOelRrbzhnMUoyNkF4ZExtZEg3Sm4zM05aZ010S1dWZ21Tc2hrZEJkcl9QSDBobzQ5YVg1UUxUbzI4Rw?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "05:00",
+      "tags": [
+        "日本株"
+      ],
+      "title": "北朝鮮工作員、遠隔拠点は木造アパート一室 日本人社長「信用していた」",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE50ZmhfamhXYS1SWmdsRko1OFo3ay02cUExMnRMcXFRdmpORjdvM0luWTNXS1I1TllOSkV1OGpHQlo0MkxUUWhWU3VxYXVNVU5HTUt1ZHpNYzItcVpYRmVDWjdKdjZKb0cxcElLMQ?oc=5",
       "source": "日経"
     },
     {
@@ -6089,12 +6045,12 @@
     "OK ランキング[売買代金]: 40件 (％取得済=39件)",
     "OK モメンタムTOP5: 対象50社 / クリア40件 / 1位=不動テトラ(94.0)",
     "OK 前日比％全件補完(429対策済): 対象=40社 / 成功=40社",
-    "OK 値動き根拠ニュース多段探索(v56): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=39件",
+    "OK 値動き根拠ニュース多段探索(v56): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=37件",
     "OK 財務省CSV[日10年国債]: 2.765% (12/25, 19日分)",
     "OK マクロ[米10年国債]: 5.056 (-0.000 / -0.00%)",
-    "OK マクロ[ドル円]: 162.28 (-0.46 / -0.28%)",
-    "OK マクロ[ゴールド]: 3521.6 (-42.6 / -1.20%)",
-    "OK マクロ[WTI原油]: 77.74 (-1.19 / -1.51%)"
+    "OK マクロ[ドル円]: 162.30 (-0.43 / -0.27%)",
+    "OK マクロ[ゴールド]: 3580.3 (+46.7 / +1.32%)",
+    "OK マクロ[WTI原油]: 78.88 (+2.52 / +3.30%)"
   ],
   "breadth": {
     "advancers": 744,
