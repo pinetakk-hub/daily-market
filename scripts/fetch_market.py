@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-日本株マーケットダッシュボード 日次データ自動取得スクリプト (v55.1)
-- main() 内で抜けていた時価総額一覧・Playwright地合い指標の呼び出し2行を修復（NameError解消）
-- 主要指数の4枠目を「ドル / 円」から「S&P 500 (^GSPC)」へ変更（ドル円は地合い3段目へ集約）
-- 大きく動いた銘柄の「材料・ニュース」根拠探索を5ソース横断で実行
-- 相場全体の指標（地合い・推移グラフ）にマクロ5指標を追加（日米10年債・ドル円・金・原油）
-- モメンタムスコア TOP5（東証全市場売買代金上位50個別銘柄・log2増加幅/継続性/株価モメンタム）
-- 売買代金ランキング（株探直接取得）・東証33業種・今日のトピック・月次統合
+日本株マーケットダッシュボード 日次データ自動取得スクリプト (v57)
+- 大量保有（5%ルール・アクティビスト）の取得精度を4段構成へ刷新：
+  1) 株探「会社開示情報」(https://kabutan.jp/disclosures/) を最大5ページ走査し、大量保有報告書・変更報告書・主要株主異動の適時開示を抽出＋PDF本文(tdnet-pdf.kabutan.jp)から株主名・保有比率・アクティビスト判定を自動解析
+  2) 株探「市場ニュース 5％カテゴリ」を Playwright実クリック ＋ s.kabutan.jp(category_org_id=12) / kabutan.jp/news/?category=12 の両経路で取得し、各記事詳細から提出者・共同保有者・前回→今回比率・義務発生日を精密抽出
+  3) Google News RSS の株探5%ルール記事（直近10日）＋ Yahoo!ファイナンスのアクティビスト関連速報で漏れを補完
+  4) 連休・休場日を挟んでも空にならないよう最大14日分を保持し、時価総額1,000億円以上の報告は「今日のトピック」にも自動統合
+- 主要指数4枠目は「S&P 500 (^GSPC)」・地合い15指標（日米10年債・ドル円・金・原油含む）
+- 大きく動いた銘柄の「材料・ニュース」5ソース横断探索・モメンタムスコア TOP5・売買代金ランキング（株探）・東証33業種・月次統合
 """
 
 import io
@@ -1627,11 +1628,12 @@ def fetch_with_playwright_indicators():
     out = {}
     topix_pw = None
     sectors_pw = []
+    five_pct_pw = []
     try:
         from playwright.sync_api import sync_playwright
     except Exception as e:
         log_diag(f"WARN Playwright未導入: {e}")
-        return out, topix_pw, sectors_pw
+        return out, topix_pw, sectors_pw, five_pct_pw
 
     date_re = re.compile(r"^\d{2,4}[/-]\d{1,2}[/-]\d{1,2}|^\d{1,2}[/-]\d{1,2}")
 
@@ -1997,79 +1999,79 @@ def fetch_with_playwright_indicators():
             except Exception as e:
                 log_diag(f"WARN 世界の株価(sekai-kabuka.com) 取得失敗: {e}")
 
+            # 10. 株探「５％」カテゴリをブラウザ実操作で取得（URL仕様変更・JS遷移に完全対応）
+            try:
+                seen_pw_5 = set()
+                for target_u in (
+                    "https://s.kabutan.jp/market_news/?category_org_id=12",
+                    "https://kabutan.jp/news/marketnews/",
+                ):
+                    try:
+                        page.goto(target_u, wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_timeout(1500)
+                        if "marketnews" in target_u and "category_org_id" not in target_u:
+                            # 「５％」または「5%」タブを探して直接クリック
+                            clicked = False
+                            for txt_cand in ("５％", "5%", "5％"):
+                                try:
+                                    loc = page.get_by_role("link", name=txt_cand, exact=True).first
+                                    if loc.count() > 0:
+                                        loc.click(timeout=2500)
+                                        page.wait_for_timeout(1800)
+                                        clicked = True
+                                        break
+                                except Exception:
+                                    pass
+                            if not clicked:
+                                try:
+                                    page.locator("a", has_text=re.compile(r"^[5５][%％]$")).first.click(timeout=2500)
+                                    page.wait_for_timeout(1800)
+                                except Exception:
+                                    pass
+
+                        soup_5 = BeautifulSoup(page.content(), "html.parser")
+                        for el in soup_5.select("table tr, li, article, div"):
+                            a = el.select_one("a[href*='b=n'], a[href*='/market_news/n'], a[href*='/news/marketnews/']")
+                            if not a:
+                                continue
+                            t = normalize_symbols(a.get_text(" ", strip=True))
+                            if len(t) < 10:
+                                continue
+                            if not any(k in t for k in ("保有割合", "大量保有報告書", "変更報告書", "5％", "5%")):
+                                continue
+                            href = a.get("href", "").strip()
+                            # スマホ版リンク(/market_news/nXXXX)もPC版詳細URLへ正規化
+                            m_bid = re.search(r"(n\d{10,})", href)
+                            if m_bid:
+                                norm_url = f"https://kabutan.jp/news/marketnews/?b={m_bid.group(1)}"
+                            else:
+                                norm_url = href if href.startswith("http") else f"https://kabutan.jp{href}"
+                            if norm_url in seen_pw_5:
+                                continue
+                            seen_pw_5.add(norm_url)
+                            time_el = el.select_one("time")
+                            iso_attr = time_el.get("datetime", "") if time_el else ""
+                            ctx_txt = normalize_symbols(time_el.get_text(" ", strip=True) if time_el else el.get_text(" ", strip=True))
+                            five_pct_pw.append({
+                                "url": norm_url,
+                                "title": t,
+                                "rawTime": ctx_txt[:40],
+                                "isoTime": iso_attr,
+                            })
+                        if len(five_pct_pw) >= 15:
+                            break
+                    except Exception:
+                        continue
+                log_diag(f"OK Playwright株探5%取得: {len(five_pct_pw)}件")
+            except Exception as e:
+                log_diag(f"WARN Playwright株探5%取得失敗: {e}")
+
             browser.close()
     except Exception as e:
         log_diag(f"WARN Playwright全体失敗: {e}")
 
-    log_diag(f"OK Playwright地合い指標取得(v55.1): {list(out.keys())}")
-    return out, topix_pw, sectors_pw
-
-
-def compute_sentiment_indicators(nk_item, topix_item, breadth, high_total, low_total, prev_sentiment, pw_ext):
-    sentiment = dict(prev_sentiment or {})
-    old_flows = sentiment.get("investorFlows") or {}
-    if old_flows and not any(it.get("name") == "海外投資家" for it in (old_flows.get("items") or [])):
-        sentiment.pop("investorFlows", None)
-
-    pw_copy = dict(pw_ext or {})
-    macro_rt = pw_copy.pop("macroRealtime", None) or {}
-
-    for k, v in pw_copy.items():
-        if v:
-            sentiment[k] = v
-
-    nk_closes = fetch_daily_closes("^N225", "1y")
-    if len(nk_closes) >= 30:
-        cur = nk_closes[-1]
-        ma25 = sum(nk_closes[-25:]) / 25.0
-        dev25 = round((cur - ma25) / ma25 * 100.0, 2)
-        dev75 = round((cur - (sum(nk_closes[-75:]) / 75.0)) / (sum(nk_closes[-75:]) / 75.0) * 100.0, 2) if len(nk_closes) >= 75 else None
-        dev200 = round((cur - (sum(nk_closes[-200:]) / 200.0)) / (sum(nk_closes[-200:]) / 200.0) * 100.0, 2) if len(nk_closes) >= 200 else None
-        dev_series = [round((nk_closes[i] - (sum(nk_closes[i - 24 : i + 1]) / 25.0)) / (sum(nk_closes[i - 24 : i + 1]) / 25.0) * 100.0, 2) for i in range(max(25, len(nk_closes) - 40), len(nk_closes))]
-        sentiment["maDeviation"] = {
-            "dev25": dev25, "dev75": dev75, "dev200": dev200,
-            "status": "過熱" if dev25 >= 5.0 else ("売られすぎ" if dev25 <= -5.0 else "中立"),
-            "nkPrice": f"{cur:,.2f}", "series": dev_series,
-        }
-
-        def calc_rsi(arr, period=14):
-            if len(arr) <= period:
-                return None
-            gains = [max(0.0, arr[j] - arr[j - 1]) for j in range(1, len(arr))]
-            losses = [max(0.0, arr[j - 1] - arr[j]) for j in range(1, len(arr))]
-            avg_g, avg_l = sum(gains[-period:]) / period, sum(losses[-period:]) / period
-            return 100.0 if avg_l == 0 else round(100.0 - (100.0 / (1.0 + avg_g / avg_l)), 1)
-
-        rsi_now, rsi_prev = calc_rsi(nk_closes, 14), calc_rsi(nk_closes[:-1], 14)
-        rsi_series = [x for x in (calc_rsi(nk_closes[: i + 1], 14) for i in range(max(15, len(nk_closes) - 40), len(nk_closes))) if x is not None]
-        if rsi_now is not None:
-            sentiment["rsi14"] = {
-                "value": rsi_now,
-                "change": round(rsi_now - rsi_prev, 1) if rsi_prev is not None else 0.0,
-                "status": "買われすぎ" if rsi_now >= 70 else ("売られすぎ" if rsi_now <= 30 else "中立"),
-                "series": rsi_series,
-            }
-
-    prev_hl = (prev_sentiment or {}).get("highLowDiff") or {}
-    hl_series = list(prev_hl.get("series") or [])
-    diff_now = int(high_total or 0) - int(low_total or 0)
-    if not hl_series or hl_series[-1] != diff_now:
-        hl_series.append(diff_now)
-    sentiment["highLowDiff"] = {
-        "highs": int(high_total or 0), "lows": int(low_total or 0), "diff": diff_now,
-        "prevHighs": prev_hl.get("highs", int(high_total or 0)),
-        "prevLows": prev_hl.get("lows", int(low_total or 0)),
-        "series": hl_series[-40:],
-    }
-
-    if breadth and "touraku" in sentiment:
-        sentiment["touraku"]["advancers"] = int(breadth.get("advancers") or 0)
-        sentiment["touraku"]["decliners"] = int(breadth.get("decliners") or 0)
-
-    # --- 3段目マクロ5指標（日本10年債・米国10年債・ドル円・ゴールド・原油） ---
-    now_md = datetime.now(JST).strftime("%m/%d")
-
-    prev_jp10 = (prev_sentiment or {}).get("jp10y") or {}
+    log_diag(f"OK Playwright地合い指標取得(v57): {list(out.keys())}")
+    return out, topix_pw, sectors_pw, five_pct_pw
     mof_jp10 = fetch_jp10y_from_mof()
     rt_jp10 = macro_rt.get("jp10y")
     jp10_series = list(prev_jp10.get("series") or [])
@@ -2658,29 +2660,69 @@ def fetch_tdnet_topics_and_monthly(now_jst: datetime, mcap_loaded_count: int, ac
         head_recs = list(ex.map(attach_pdf_detail, target_recs[:35]))
     target_recs = head_recs + target_recs[35:]
 
+    existing_activist_keys = {
+        (r["code"], re.sub(r"\s+", "", r["title"])[:14])
+        for r in target_recs
+        if r.get("catId") == "activist"
+    }
     for ah in activist_holdings or []:
         t = str(ah.get("title") or "")
-        cm = re.search(r"[<＜【\[\(（]([0-9A-Z]{4})[>＞】\]\)）]", t)
-        if not cm:
+        code = str(ah.get("code") or "").strip()
+        if not re.match(r"^[0-9A-Z]{4}$", code):
+            cm = re.search(r"[<＜【\[\(（]([0-9A-Z]{4})[>＞】\]\)）]", t)
+            code = cm.group(1) if cm else ""
+        if not code:
             continue
-        code = cm.group(1)
         meta = META_CACHE.get(code) or {}
-        if meta.get("marketCap", 0.0) < 1e11:
+        mcap_v = float(ah.get("marketCap") or meta.get("marketCap") or 0.0)
+        if mcap_v < 1e11:
             continue
-        sub_tag = "買い増し" if any(k in t for k in ("買い増し", "買増")) else ("減少" if any(k in t for k in ("減少", "売却")) else "新規保有")
-        tm_s = ah.get("time") or ""
+
+        action = str(ah.get("action") or "")
+        if action in ("新規5%超", "買い増し", "減少", "5%未満", "変更"):
+            sub_tag = action
+        elif any(k in t for k in ("買い増し", "買増", "増加")):
+            sub_tag = "買い増し"
+        elif any(k in t for k in ("5%未満", "5％未満")):
+            sub_tag = "5%未満"
+        elif any(k in t for k in ("減少", "売却")):
+            sub_tag = "減少"
+        else:
+            sub_tag = "新規5%超"
+
+        holder = str(ah.get("holder") or "").strip()
+        report_type = str(ah.get("reportType") or "").strip()
+        disp_title = f"{holder} {report_type}".strip() if holder else t
+        if ah.get("isActivist") and holder and "アクティビスト" not in disp_title:
+            disp_title = f"★ {disp_title}"
+
+        detail_parts = []
+        if ah.get("ratioText"):
+            detail_parts.append(f"保有比率 {ah['ratioText']}")
+        if ah.get("obligationDate"):
+            detail_parts.append(f"義務発生日 {ah['obligationDate']}")
+        if ah.get("coHolders"):
+            detail_parts.append(f"共同保有: {ah['coHolders']}")
+        detail_txt = " ／ ".join(detail_parts)
+
+        tm_s = str(ah.get("time") or "").strip()
         disp_tm = f"今日 {tm_s}" if re.match(r"^\d{1,2}:\d{2}$", tm_s) else (tm_s or "速報")
+        dedup_k = (code, re.sub(r"\s+", "", disp_title)[:14])
+        if dedup_k in existing_activist_keys:
+            continue
+        existing_activist_keys.add(dedup_k)
+
         target_recs.append({
             "code": code,
-            "name": meta.get("name") or t.split("について")[0][:16],
+            "name": ah.get("name") or meta.get("name") or t.split("について")[0][:16],
             "catId": "activist",
             "tag": sub_tag,
             "badgeType": "5%",
             "isStatusOnly": False,
             "time": disp_tm,
             "rawTime": tm_s,
-            "title": t,
-            "detail": "",
+            "title": disp_title,
+            "detail": detail_txt,
             "url": ah.get("url") or "",
         })
 
@@ -3130,9 +3172,22 @@ def attach_mover_reasons(gainers, losers, now_jst: datetime, extra_news=None, ac
                 base_reasons.append({"kind": "月次", "time": m.get("period") or "今日", "title": t_lbl, "url": m.get("url") or ""})
 
             for ah in activist_holdings or []:
+                ah_code = str(ah.get("code") or "").strip()
                 at = unicodedata.normalize("NFKC", str(ah.get("title") or ""))
-                if code in at or any(tok in at for tok in tokens if len(tok) >= 3):
-                    base_reasons.append({"kind": "5%", "time": ah.get("time") or "速報", "title": ah.get("title") or "", "url": ah.get("url") or ""})
+                if (ah_code and ah_code == code) or (code in at) or any(tok in at for tok in tokens if len(tok) >= 3):
+                    holder = str(ah.get("holder") or "").strip()
+                    ratio_txt = str(ah.get("ratioText") or "").strip()
+                    action = str(ah.get("action") or "").strip()
+                    if holder and ratio_txt:
+                        ah_title = f"{holder}（{action} {ratio_txt}）"
+                    else:
+                        ah_title = ah.get("title") or ""
+                    base_reasons.append({
+                        "kind": "5%",
+                        "time": ah.get("time") or "速報",
+                        "title": ah_title,
+                        "url": ah.get("url") or "",
+                    })
                     break
 
             for nw in extra_news or []:
@@ -3225,56 +3280,661 @@ def attach_mover_reasons(gainers, losers, now_jst: datetime, extra_news=None, ac
                 attached_cnt += 1
 
     log_diag(
-        f"OK 値動き根拠ニュース多段探索(v55.1): 対象{len(target_codes)}社 "
+        f"OK 値動き根拠ニュース多段探索(v56): 対象{len(target_codes)}社 "
         f"(Yahoo補完{len(need_yahoo)}社 / Google補完{len(need_google)}社) → 根拠付与={attached_cnt}件"
     )
 
 
-ACTIVIST_KEYWORDS = [
-    "旧村上", "村上ファンド", "シティインデックス", "南青山", "レノ", "エフィッシモ",
-    "オアシス", "ダルトン", "ストラテジックキャピタル", "3Dインベストメント", "シルチェスター",
-    "バリューアクト", "エリオット", "ファラロン", "ひびき・パース", "アクティビスト",
-    "物言う株主", "大量保有", "変更報告書", "5％超", "5%超", "買い増し",
+ACTIVIST_INVESTOR_KW = (
+    # 旧村上ファンド系
+    "旧村上", "村上ファンド", "村上世彰", "村上貴輝", "野村絢",
+    "シティインデックス", "南青山不動産", "レノ", "エスグラント", "オフィスサポート", "MI2", "C&I",
+    # 主要アクティビスト・物言う株主
+    "エフィッシモ", "Effissimo", "オアシス", "Oasis", "ダルトン", "Dalton",
+    "ストラテジックキャピタル", "Strategic Capital", "3Dインベストメント", "3D Investment",
+    "シルチェスター", "Silchester", "バリューアクト", "ValueAct", "エリオット", "Elliott",
+    "ファラロン", "Farallon", "ひびき・パース", "Hibiki",
+    "アセット・バリュー・インベスターズ", "Asset Value Investors", "AVI", "サード・ポイント", "Third Point",
+    "パリサー", "Palliser", "いちごアセット", "光通信", "リム・アドバイザーズ", "LIM Advisors",
+    "ブランデス", "Brandes", "ニッポン・アクティブ", "Nippon Active", "タイヨウ・ファンド", "Taiyo",
+    "ナナホシ", "ファンドノート", "fundnote", "カタリスト", "ロング・コリドー", "WILL FIELD",
+    "ミダスキャピタル", "日本成長投資アライアンス", "インテグラル", "ベインキャピタル",
+    "カーライル", "KKR", "MBK", "エンデバー・ユナイテッド", "アクティビスト", "物言う株主",
+    # 著名個人投資家・注目大株主
+    "五味大輔", "片山晃", "井村俊哉", "Kaihou",
+)
+
+INSTITUTIONAL_INVESTOR_KW = (
+    "ブラックロック", "BlackRock", "バンガード", "Vanguard", "野村証券", "野村証", "野村アセット",
+    "三菱UFJ", "三菱ＵＦＪ", "三井住友", "みずほ", "大和アセット", "フィデリティ", "Fidelity",
+    "キャピタル・リサーチ", "JPモルガン", "モルガン・スタンレー", "ゴールドマン", "UBS",
+    "バークレイズ", "ステート・ストリート", "ベイリー・ギフォード", "シュローダー", "インベスコ",
+    "アセットマネジメント", "投資顧問", "キャピタル", "パートナーズ", "ファンド", "アセット",
+)
+
+ACTIVIST_NEWS_KW = [
+    "大量保有", "変更報告書", "5％超", "5%超", "5％未満", "5%未満", "保有割合",
+    "買い増し", "旧村上", "シティインデックス", "エフィッシモ", "オアシス", "ダルトン",
+    "ストラテジックキャピタル", "3Dインベストメント", "シルチェスター", "バリューアクト",
+    "エリオット", "アセット・バリュー", "いちごアセット", "アクティビスト", "物言う株主",
 ]
 
 
-def fetch_activist_holdings():
-    results, seen = [], set()
+def classify_investor_type(holder: str, co_holders: str = "", title: str = ""):
+    """提出者・共同保有者・見出しからアクティビスト／機関投資家を判定"""
+    combined = unicodedata.normalize("NFKC", f"{holder} {co_holders} {title}")
+    combined_low = combined.lower()
+    for kw in ACTIVIST_INVESTOR_KW:
+        if kw.lower() in combined_low:
+            return True, "アクティビスト"
+    for kw in INSTITUTIONAL_INVESTOR_KW:
+        if kw.lower() in combined_low:
+            return False, "機関・ファンド"
+    return False, "個人・事業法人"
+
+
+def infer_5pct_action(title: str, prev_ratio=None, new_ratio=None) -> str:
+    """5%ルールの見出し・保有割合変化から区分を判定"""
+    t = unicodedata.normalize("NFKC", title or "")
+    if "5%未満" in t or (new_ratio is not None and new_ratio < 5.0):
+        return "5%未満"
+    if "5%を超えた" in t or "新たに5%" in t or "[大量保有報告書]" in t:
+        return "新規5%超"
+    if "増加した" in t or "買い増し" in t or "買増" in t or "取得" in t:
+        return "買い増し"
+    if "減少した" in t or "売却" in t:
+        return "減少"
+    if "主要株主" in t or "筆頭株主" in t:
+        if prev_ratio is not None and new_ratio is not None:
+            return "買い増し" if new_ratio > prev_ratio else ("減少" if new_ratio < prev_ratio else "異動")
+        return "主要株主異動"
+    if prev_ratio is not None and new_ratio is not None:
+        if new_ratio > prev_ratio:
+            return "買い増し"
+        if new_ratio < prev_ratio:
+            return "減少"
+    return "変更"
+
+
+DISCLOSURE_5PCT_KW = (
+    "大量保有", "変更報告書", "主要株主", "筆頭株主",
+    "親会社以外の支配株主", "その他の関係会社", "5%ルール", "5％ルール",
+)
+
+DISCLOSURE_5PCT_EXCLUDE_KW = (
+    "訂正", "自己株式", "自社株", "新株予約権", "譲渡制限付", "ストックオプション",
+    "配当", "業績予想", "決算短信", "人事", "役員",
+)
+
+
+def parse_kabutan_disclosure_5pct_pdf(disc_url: str, code: str, name: str, market: str, title: str, time_lbl: str):
+    """
+    株探の会社開示情報(https://kabutan.jp/disclosures/pdf/YYYYMMDD/1401.../)に紐づく
+    適時開示PDF(tdnet-pdf.kabutan.jp)を読み取り、株主名・保有比率・アクティビスト判定を抽出する。
+    """
+    out = {
+        "code": code,
+        "name": name,
+        "market": market or "P",
+        "holder": "",
+        "coHolders": "",
+        "action": infer_5pct_action(title),
+        "prevRatio": None,
+        "newRatio": None,
+        "ratioText": "",
+        "obligationDate": "",
+        "reportType": "会社開示",
+        "detail": "",
+        "time": time_lbl or "速報",
+        "title": title,
+        "url": disc_url,
+        "source": "株探 会社開示",
+    }
+
+    # 株探のPDF閲覧URLから直接PDFファイルURLを組み立てる
+    pdf_url = ""
+    m_pdf = re.search(r"/disclosures/pdf/(\d{8})/([0-9A-Za-z_-]+)", disc_url)
+    if m_pdf:
+        pdf_url = f"https://tdnet-pdf.kabutan.jp/{m_pdf.group(1)}/{m_pdf.group(2)}.pdf"
+    elif disc_url.lower().endswith(".pdf"):
+        pdf_url = disc_url
+
+    pdf_txt = extract_pdf_text(pdf_url, max_pages=2) if pdf_url else ""
+    if pdf_txt:
+        norm = unicodedata.normalize("NFKC", pdf_txt)
+
+        # 提出者・異動株主名の抽出
+        holder_pats = (
+            r"(?:名称|氏名|商号又は名称|提出者|異動する株主|当該株主の名称)[^\n:：]{0,12}[:：\s]+([^\n]{2,45})",
+            r"([一-龥ァ-ヶA-Za-z0-9・＆&.,\-\s]{3,40}?(?:株式会社|合同会社|ファンド|キャピタル|インベストメント|パートナーズ|アセット|マネジメント|インベスターズ|証券|銀行|L\.P\.|LLC|Ltd\.|Limited|Inc\.))",
+        )
+        for pat in holder_pats:
+            mh = re.search(pat, norm)
+            if mh:
+                cand = re.sub(r"\s+", " ", mh.group(1)).strip(" 　:：()（）")
+                if cand and cand != name and not any(ng in cand for ng in ("所在地", "代表者", "事業内容", "証券コード", "上場取引所")):
+                    out["holder"] = cand[:42]
+                    break
+
+        # 保有比率（異動前→異動後）の抽出
+        m_pair = re.search(r"(\d{1,2}\.\d{1,2})\s*%[^\d%\n]{0,20}(?:→|から|⇒)\s*(\d{1,2}\.\d{1,2})\s*%", norm)
+        if m_pair:
+            p_v, n_v = round(float(m_pair.group(1)), 2), round(float(m_pair.group(2)), 2)
+            out["prevRatio"], out["newRatio"] = p_v, n_v
+            diff = round(n_v - p_v, 2)
+            out["ratioText"] = f"{p_v:.2f}% → {n_v:.2f}% ({diff:+.2f}pt)"
+        else:
+            pcts = [float(x) for x in re.findall(r"(\d{1,2}\.\d{2})\s*%", norm) if 0.0 < float(x) <= 95.0]
+            if len(pcts) >= 2 and pcts[0] != pcts[1]:
+                p_v, n_v = round(pcts[0], 2), round(pcts[1], 2)
+                out["prevRatio"], out["newRatio"] = p_v, n_v
+                diff = round(n_v - p_v, 2)
+                out["ratioText"] = f"{p_v:.2f}% → {n_v:.2f}% ({diff:+.2f}pt)"
+            elif len(pcts) == 1:
+                out["newRatio"] = round(pcts[0], 2)
+                out["ratioText"] = f"{pcts[0]:.2f}%"
+
+        # 異動日・義務発生日
+        m_dt = re.search(r"(?:異動年月日|報告義務発生日|提出日)[^\d]{0,10}(20\d{2}[年/-]\d{1,2}[月/-]\d{1,2})", norm)
+        if m_dt:
+            d_s = re.sub(r"[年月]", "/", m_dt.group(1)).replace("-", "/")
+            out["obligationDate"] = d_s
+
+        # PDF抜粋テキスト（1行）
+        picked_lines = []
+        for ln in norm.splitlines():
+            clean_ln = re.sub(r"\s+", " ", ln).strip()
+            if len(clean_ln) < 10 or len(clean_ln) > 120:
+                continue
+            if any(ng in clean_ln for ng in ("問い合わせ先", "電話番号", "コード番号", "各位", "上場取引所", "代表者")):
+                continue
+            if any(k in clean_ln for k in ("大量保有", "変更報告書", "主要株主", "筆頭株主", "議決権", "保有割合", "所有割合", "%")):
+                picked_lines.append(clean_ln)
+                if len(picked_lines) >= 2:
+                    break
+        if picked_lines:
+            detail_s = " / ".join(picked_lines)
+            out["detail"] = (detail_s[:120] + "…") if len(detail_s) > 120 else detail_s
+
+    out["action"] = infer_5pct_action(title, out["prevRatio"], out["newRatio"])
+    is_act, inv_tag = classify_investor_type(out["holder"], out["coHolders"], f"{title} {out['detail']}")
+    out["isActivist"] = is_act
+    out["investorTag"] = inv_tag
+    return out
+
+
+def fetch_kabutan_disclosures_large_holding(now_jst: datetime, max_pages: int = 5):
+    """
+    ご指定の株探「会社開示情報」(https://kabutan.jp/disclosures/) を最大5ページ走査し、
+    大量保有報告書・変更報告書・主要株主の異動に関する開示を漏れなく収集・PDF解析する。
+    """
+    raw_hits = []
+    seen_urls = set()
+    max_age_sec = 14 * 86400
+    mkt_map = {"東P": "P", "東S": "S", "東G": "G", "東証P": "P", "東証S": "S", "東証G": "G"}
+
+    for page_no in range(1, max_pages + 1):
+        # PC版・スマホ版の両方の構造に対応できるよう順番に試行
+        page_urls = [
+            f"https://kabutan.jp/disclosures/?page={page_no}",
+            f"https://s.kabutan.jp/disclosures/?page={page_no}",
+        ]
+        html = ""
+        for u in page_urls:
+            try:
+                html = safe_get(u, sleep_sec=0.18, timeout=11, retries=0).text
+                if html and ("/disclosures/pdf/" in html or "開示" in html):
+                    break
+            except Exception:
+                continue
+        if not html:
+            break
+
+        soup = BeautifulSoup(html, "html.parser")
+        rows_found_in_page = 0
+
+        for el in soup.select("table tr, li, article"):
+            a_pdf = el.select_one("a[href*='/disclosures/pdf/'], a[href*='tdnet-pdf.kabutan.jp']")
+            if not a_pdf:
+                continue
+            rows_found_in_page += 1
+            title = normalize_symbols(a_pdf.get_text(" ", strip=True))
+            if not title or len(title) < 8:
+                continue
+            title_nfkc = unicodedata.normalize("NFKC", title)
+            if not any(k in title_nfkc for k in DISCLOSURE_5PCT_KW):
+                continue
+            if any(ng in title_nfkc for ng in DISCLOSURE_5PCT_EXCLUDE_KW):
+                continue
+            # 英語のみの重複開示はスキップ
+            if len(re.findall(r"[ぁ-ん一-龥]", title_nfkc)) < 4:
+                continue
+
+            href = a_pdf.get("href", "").strip()
+            full_url = href if href.startswith("http") else f"https://kabutan.jp{href}"
+            if full_url in seen_urls:
+                continue
+
+            row_txt = normalize_symbols(el.get_text(" ", strip=True))
+            code = ""
+            a_stk = el.select_one("a[href*='/stock/?code='], a[href*='/stocks/']")
+            if a_stk:
+                cm = re.search(r"(?:code=|/stocks/)([0-9A-Z]{4})", a_stk.get("href", ""))
+                if cm:
+                    code = cm.group(1)
+            if not code:
+                cm = re.search(r"\b([0-9][0-9A-Z]{3})\b", row_txt)
+                if cm and not cm.group(1).startswith("202"):
+                    code = cm.group(1)
+
+            # 社名の抽出
+            name = ""
+            if a_stk:
+                st_txt = normalize_symbols(a_stk.get_text(" ", strip=True))
+                if st_txt and st_txt != code:
+                    name = st_txt
+            if not name and "、" in title:
+                name = title.split("、", 1)[0].strip()[:24]
+                title = title.split("、", 1)[1].strip()
+            elif not name and code and code in META_CACHE:
+                name = META_CACHE[code].get("name", "")
+
+            mkt = "P"
+            for mk_k, mk_v in mkt_map.items():
+                if mk_k in row_txt:
+                    mkt = mk_v
+                    break
+
+            time_el = el.select_one("time")
+            iso_attr = time_el.get("datetime", "") if time_el else ""
+            time_txt = time_el.get_text(" ", strip=True) if time_el else row_txt
+            dt_obj = parse_jp_news_datetime(time_txt, now_jst, iso_attr=iso_attr) or parse_jp_news_datetime(row_txt, now_jst)
+            if dt_obj is None:
+                m_url_d = re.search(r"/(\d{4})(\d{2})(\d{2})/", full_url)
+                if m_url_d:
+                    try:
+                        dt_obj = datetime(int(m_url_d.group(1)), int(m_url_d.group(2)), int(m_url_d.group(3)), 15, 30, tzinfo=JST)
+                    except Exception:
+                        pass
+            if dt_obj is not None and (now_jst - dt_obj).total_seconds() > max_age_sec:
+                continue
+
+            seen_urls.add(full_url)
+            raw_hits.append({
+                "url": full_url,
+                "code": code,
+                "name": name,
+                "market": mkt,
+                "title": title,
+                "time": format_relative_time_label(dt_obj, now_jst) if dt_obj else "開示",
+                "_ts": dt_obj.timestamp() if dt_obj else now_jst.timestamp(),
+            })
+
+        if rows_found_in_page == 0 or len(raw_hits) >= 20:
+            break
+
+    parsed_results = []
+    if raw_hits:
+        def worker_disc(item):
+            rec = parse_kabutan_disclosure_5pct_pdf(
+                item["url"], item["code"], item["name"], item["market"], item["title"], item["time"]
+            )
+            rec["_ts"] = item["_ts"]
+            return rec
+
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            parsed_results = list(ex.map(worker_disc, raw_hits[:20]))
+
+    log_diag(f"OK 株探会社開示(kabutan.jp/disclosures/)大量保有・主要株主異動: {len(parsed_results)}件")
+    return parsed_results
+
+
+def parse_kabutan_5pct_detail(url: str, fallback_title: str, fallback_time: str):
+    """株探の5%ルール個別記事から発行会社・コード・提出者・共同保有者・保有比率・義務発生日を精密抽出"""
+    title_norm = normalize_symbols(fallback_title or "")
+    out = {
+        "code": "",
+        "name": "",
+        "market": "P",
+        "holder": "",
+        "coHolders": "",
+        "action": infer_5pct_action(title_norm),
+        "prevRatio": None,
+        "newRatio": None,
+        "ratioText": "",
+        "obligationDate": "",
+        "reportType": "",
+        "time": fallback_time or "速報",
+        "title": title_norm,
+        "url": url,
+        "source": "株探5%ルール",
+    }
+
+    m_rt = re.search(r"(\[(?:大量保有報告書|変更報告書[^\]]*)\])", title_norm)
+    if m_rt:
+        out["reportType"] = m_rt.group(1)
+
+    m_hd = re.search(r"^(.+?)について、(.+?)は保有割合", title_norm)
+    if m_hd:
+        out["name"] = m_hd.group(1).strip()
+        out["holder"] = m_hd.group(2).strip()
+
+    try:
+        res = safe_get(url, sleep_sec=0.12, timeout=9, retries=0)
+        soup = BeautifulSoup(res.text, "html.parser")
+        body_el = soup.select_one("div.body, article, #news_contents, main") or soup
+        txt = normalize_symbols(body_el.get_text("\n", strip=True))
+        txt_nfkc = unicodedata.normalize("NFKC", txt)
+
+        # 1. 発行会社・銘柄コード・市場区分
+        m_iss = re.search(r"■発行会社\s*[:：]\s*([^\n<＜]+?)\s*[<＜]([0-9A-Z]{4})[>＞](?:\s*\[([^\]]+)\])?", txt_nfkc)
+        if not m_iss:
+            m_iss = re.search(r"([^\n<＜]{2,30}?)\s*[<＜]([0-9A-Z]{4})[>＞](?:\s*\[([^\]]+)\])?\s*について", txt_nfkc)
+        if m_iss:
+            out["name"] = m_iss.group(1).strip().replace("(株)", "")
+            out["code"] = m_iss.group(2).strip()
+            mkt_s = m_iss.group(3) or ""
+            if "東証S" in mkt_s or "東証Ｓ" in mkt_s:
+                out["market"] = "S"
+            elif "東証G" in mkt_s or "東証Ｇ" in mkt_s:
+                out["market"] = "G"
+            else:
+                out["market"] = "P"
+
+        # 2. 提出者
+        m_sub = re.search(r"■提出者\s*[:：]\s*([^\n]+)", txt_nfkc)
+        if m_sub:
+            out["holder"] = m_sub.group(1).strip()
+
+        # 3. 義務発生日・保有割合（前回→今回）
+        m_row = re.search(
+            r"(20\d{2}/\d{1,2}/\d{1,2})\s+([―\-－ー]|\d+(?:\.\d+)?)\s*%\s*→\s*(\d+(?:\.\d+)?)\s*%",
+            txt_nfkc,
+        )
+        if m_row:
+            out["obligationDate"] = m_row.group(1)
+            p_raw = m_row.group(2)
+            n_val = round(float(m_row.group(3)), 2)
+            out["newRatio"] = n_val
+            if re.match(r"^\d+(?:\.\d+)?$", p_raw):
+                p_val = round(float(p_raw), 2)
+                out["prevRatio"] = p_val
+                diff = round(n_val - p_val, 2)
+                diff_s = f" ({diff:+.2f}pt)" if diff != 0 else ""
+                out["ratioText"] = f"{p_val:.2f}% → {n_val:.2f}%{diff_s}"
+            else:
+                out["ratioText"] = f"新規 → {n_val:.2f}%"
+        else:
+            m_pair = re.search(r"(\d+(?:\.\d+)?)\s*%\s*→\s*(\d+(?:\.\d+)?)\s*%", txt_nfkc)
+            m_single = re.search(r"保有比率は\s*(\d+(?:\.\d+)?)\s*%", txt_nfkc)
+            if m_pair:
+                p_val, n_val = round(float(m_pair.group(1)), 2), round(float(m_pair.group(2)), 2)
+                out["prevRatio"], out["newRatio"] = p_val, n_val
+                diff = round(n_val - p_val, 2)
+                out["ratioText"] = f"{p_val:.2f}% → {n_val:.2f}% ({diff:+.2f}pt)"
+            elif m_single:
+                n_val = round(float(m_single.group(1)), 2)
+                out["newRatio"] = n_val
+                out["ratioText"] = f"{n_val:.2f}%"
+
+        # 4. 提出者および共同保有者（共同保有者にアクティビストがいる場合も拾う）
+        m_co = re.search(r"■提出者および共同保有者\s*\n(.*?)(?:\n※|\n株探ニュース|\n▶|$)", txt_nfkc, re.S)
+        if m_co:
+            co_names = []
+            for ln in m_co.group(1).splitlines():
+                m_c = re.match(r"^\(\d+\)\s*(.+?)(?:\s+[―\-\d].*|$)", ln.strip())
+                if m_c:
+                    cn = m_c.group(1).strip()
+                    if cn and cn != out["holder"] and cn not in co_names:
+                        co_names.append(cn)
+            if co_names:
+                out["coHolders"] = "・".join(co_names[:4])
+
+    except Exception:
+        pass
+
+    out["action"] = infer_5pct_action(out["title"], out["prevRatio"], out["newRatio"])
+    is_act, inv_tag = classify_investor_type(out["holder"], out["coHolders"], out["title"])
+    out["isActivist"] = is_act
+    out["investorTag"] = inv_tag
+    return out
+
+
+def fetch_activist_holdings(now_jst: datetime = None, five_pct_pw=None):
+    """
+    大量保有（5%ルール・アクティビスト）を4段構成で高精度取得：
+    1) Playwrightで株探「５％」タブを実クリックして得た一覧 ＋ s.kabutan.jp(category_org_id=12) / kabutan.jp/news/?category=12
+    2) ユーザー指定の株探「会社開示情報」(https://kabutan.jp/disclosures/) から大量保有・主要株主異動開示＋PDF解析
+    3) Google News RSS の株探5%ルール記事（直近10日）で漏れを補完
+    4) Yahoo!ファイナンスニュースの著名アクティビスト関連速報を補完
+    """
+    if now_jst is None:
+        now_jst = datetime.now(JST)
+
+    raw_entries = []
+    seen_urls = set()
+    max_age_sec = 14 * 86400  # 連休・年末年始を挟んでも直近営業日の報告が残るよう14日以内を対象
+
+    # --- 1A. Playwright実クリック取得分を最優先投入 ---
+    for pw_it in five_pct_pw or []:
+        u = pw_it.get("url") or ""
+        t = pw_it.get("title") or ""
+        if not u or not t or u in seen_urls:
+            continue
+        dt_obj = parse_jp_news_datetime(pw_it.get("rawTime", ""), now_jst, iso_attr=pw_it.get("isoTime", ""))
+        if dt_obj is None:
+            m_bid = re.search(r"b=n(\d{4})(\d{2})(\d{2})", u)
+            if m_bid:
+                try:
+                    dt_obj = datetime(int(m_bid.group(1)), int(m_bid.group(2)), int(m_bid.group(3)), 15, 0, tzinfo=JST)
+                except Exception:
+                    pass
+        if dt_obj is not None and (now_jst - dt_obj).total_seconds() > max_age_sec:
+            continue
+        seen_urls.add(u)
+        raw_entries.append({
+            "url": u,
+            "title": t,
+            "time": format_relative_time_label(dt_obj, now_jst) if dt_obj else "直近",
+            "_ts": dt_obj.timestamp() if dt_obj else now_jst.timestamp(),
+        })
+
+    # --- 1B. 株探「5％」カテゴリ直接HTTP取得（正しいURL: s.kabutan.jp?category_org_id=12 / kabutan.jp/news/?category=12） ---
+    if len(raw_entries) < 20:
+        five_pct_urls = [
+            "https://s.kabutan.jp/market_news/?category_org_id=12",
+            "https://kabutan.jp/news/?category=12",
+        ]
+        for base_url in five_pct_urls:
+            hit_any_in_base = False
+            for page_no in range(1, 4):
+                sep = "&" if "?" in base_url else "?"
+                page_url = base_url if page_no == 1 else f"{base_url}{sep}page={page_no}"
+                try:
+                    html = safe_get(page_url, sleep_sec=0.2, timeout=12, retries=0).text
+                except Exception:
+                    break
+                soup = BeautifulSoup(html, "html.parser")
+                page_added = 0
+
+                for el in soup.select("table tr, li, article"):
+                    a = el.select_one("a[href*='b=n'], a[href*='/market_news/n'], a[href*='/news/marketnews/']")
+                    if not a:
+                        continue
+                    title = normalize_symbols(a.get_text(" ", strip=True))
+                    if not title or len(title) < 10:
+                        continue
+                    if not any(k in title for k in ("保有割合", "大量保有報告書", "変更報告書", "5％", "5%")):
+                        continue
+
+                    href = a.get("href", "").strip()
+                    m_bid = re.search(r"(n\d{10,})", href)
+                    full_url = f"https://kabutan.jp/news/marketnews/?b={m_bid.group(1)}" if m_bid else (
+                        href if href.startswith("http") else f"https://kabutan.jp{href}"
+                    )
+                    if full_url in seen_urls:
+                        continue
+
+                    row_txt = normalize_symbols(el.get_text(" ", strip=True))
+                    time_el = el.select_one("time")
+                    iso_attr = time_el.get("datetime", "") if time_el else ""
+                    time_txt = time_el.get_text(" ", strip=True) if time_el else row_txt
+                    dt_obj = parse_jp_news_datetime(time_txt, now_jst, iso_attr=iso_attr) or parse_jp_news_datetime(row_txt, now_jst)
+                    if dt_obj is None and m_bid:
+                        m_d = re.match(r"n(\d{4})(\d{2})(\d{2})", m_bid.group(1))
+                        if m_d:
+                            try:
+                                dt_obj = datetime(int(m_d.group(1)), int(m_d.group(2)), int(m_d.group(3)), 15, 0, tzinfo=JST)
+                            except Exception:
+                                pass
+                    if dt_obj is not None and (now_jst - dt_obj).total_seconds() > max_age_sec:
+                        continue
+
+                    seen_urls.add(full_url)
+                    ts_val = dt_obj.timestamp() if dt_obj else now_jst.timestamp()
+                    time_lbl = format_relative_time_label(dt_obj, now_jst) if dt_obj else "直近"
+                    raw_entries.append({"url": full_url, "title": title, "time": time_lbl, "_ts": ts_val})
+                    page_added += 1
+                    hit_any_in_base = True
+
+                if page_added == 0 or len(raw_entries) >= 40:
+                    break
+            if hit_any_in_base and len(raw_entries) >= 15:
+                break
+
+    # --- 2. Google News RSS の株探5%ルール記事で補完（直近10日） ---
+    if len(raw_entries) < 15:
+        q = 'site:kabutan.jp/news/marketnews ("大量保有報告書" OR "変更報告書") when:10d'
+        rss_url = f"https://news.google.com/rss/search?q={quote_plus(q)}&hl=ja&gl=JP&ceid=JP:ja"
+        try:
+            res = safe_get(rss_url, sleep_sec=0.2, timeout=10, retries=0)
+            root = ET.fromstring(res.content)
+            for item in root.findall(".//item"):
+                raw_t = normalize_symbols((item.findtext("title") or "").strip())
+                link = (item.findtext("link") or "").strip()
+                pub = (item.findtext("pubDate") or "").strip()
+                clean_t = re.sub(r"\s*-\s*株探.*$", "", raw_t).strip()
+                if not clean_t or not link or link in seen_urls:
+                    continue
+                if not any(k in clean_t for k in ("保有割合", "大量保有", "変更報告書")):
+                    continue
+                try:
+                    dt = parsedate_to_datetime(pub).astimezone(JST)
+                    ts_val = dt.timestamp()
+                    time_lbl = format_relative_time_label(dt, now_jst)
+                except Exception:
+                    ts_val = now_jst.timestamp()
+                    time_lbl = "直近"
+                if (now_jst.timestamp() - ts_val) > max_age_sec:
+                    continue
+                seen_urls.add(link)
+                raw_entries.append({"url": link, "title": clean_t, "time": time_lbl, "_ts": ts_val})
+                if len(raw_entries) >= 35:
+                    break
+        except Exception as e:
+            log_diag(f"WARN GoogleRSS 5%ルール補完失敗: {e}")
+
+    # 株探5%ルール個別記事を並列解析（最大30件）
+    structured = []
+    if raw_entries:
+        raw_entries.sort(key=lambda x: x.get("_ts", 0.0), reverse=True)
+        targets = raw_entries[:30]
+
+        def worker(entry):
+            detail = parse_kabutan_5pct_detail(entry["url"], entry["title"], entry["time"])
+            detail["_ts"] = entry.get("_ts", 0.0)
+            return detail
+
+        with ThreadPoolExecutor(max_workers=5) as ex:
+            structured = list(ex.map(worker, targets))
+
+    # --- 3. 株探「会社開示情報」(https://kabutan.jp/disclosures/) の大量保有・主要株主異動を統合 ---
+    disc_items = fetch_kabutan_disclosures_large_holding(now_jst, max_pages=5)
+    seen_title_keys = {
+        re.sub(r"\s+", "", unicodedata.normalize("NFKC", x.get("title", "")))[:16]
+        for x in structured
+    }
+    for di in disc_items:
+        t_key = re.sub(r"\s+", "", unicodedata.normalize("NFKC", di.get("title", "")))[:16]
+        if di["url"] in seen_urls or (t_key and t_key in seen_title_keys):
+            continue
+        seen_urls.add(di["url"])
+        if t_key:
+            seen_title_keys.add(t_key)
+        structured.append(di)
+
+    # --- 4. Yahoo!ファイナンスニュースからもアクティビスト関連の重要報道を補完 ---
     for url in (
         "https://finance.yahoo.co.jp/news/bus_all",
         "https://finance.yahoo.co.jp/news/stocks",
         "https://finance.yahoo.co.jp/news/market",
     ):
         try:
-            soup = BeautifulSoup(safe_get(url, sleep_sec=0.25, timeout=10).text, "html.parser")
+            soup = BeautifulSoup(safe_get(url, sleep_sec=0.2, timeout=10, retries=0).text, "html.parser")
             for a in soup.select("a[href*='/news/detail/']"):
                 title = normalize_symbols(a.get_text(" ", strip=True))
                 href = a.get("href", "").strip()
-                if not title or len(title) < 8:
+                if not title or len(title) < 10:
                     continue
                 full_url = href if href.startswith("http") else f"https://finance.yahoo.co.jp{href}"
-                if full_url in seen:
+                t_key = re.sub(r"\s+", "", unicodedata.normalize("NFKC", title))[:16]
+                if full_url in seen_urls or t_key in seen_title_keys:
                     continue
-                if any(k in title for k in ACTIVIST_KEYWORDS) and any(
+                if any(k in title for k in ACTIVIST_NEWS_KW) and any(
                     w in title for w in ("保有", "買い増し", "買増", "%", "取得", "提案", "報告")
                 ):
-                    seen.add(full_url)
+                    seen_urls.add(full_url)
+                    seen_title_keys.add(t_key)
                     tm = re.search(
                         r"(\d{1,2}/\d{1,2}\s+\d{1,2}:\d{2}|\d{1,2}:\d{2})",
                         a.parent.get_text(" ", strip=True) if a.parent else "",
                     )
-                    results.append({
-                        "time": tm.group(1) if tm else "",
+                    cm = re.search(r"[<＜【\[\(（]([0-9A-Z]{4})[>＞】\]\)）]", title)
+                    code = cm.group(1) if cm else ""
+                    is_act, inv_tag = classify_investor_type("", "", title)
+                    structured.append({
+                        "code": code,
+                        "name": (META_CACHE.get(code) or {}).get("name", "") if code else "",
+                        "market": (META_CACHE.get(code) or {}).get("market", "P") if code else "P",
+                        "holder": "",
+                        "coHolders": "",
+                        "action": infer_5pct_action(title),
+                        "prevRatio": None,
+                        "newRatio": None,
+                        "ratioText": "",
+                        "obligationDate": "",
+                        "reportType": "ニュース",
+                        "detail": "",
+                        "isActivist": is_act,
+                        "investorTag": inv_tag,
+                        "time": tm.group(1) if tm else "速報",
                         "title": title,
                         "url": full_url,
                         "source": "Yahoo!ファイナンス",
+                        "_ts": now_jst.timestamp() - 3600,
                     })
         except Exception:
             continue
-    return results[:15]
+
+    # 時系列降順で整列し、時価総額・株価を補完
+    structured.sort(key=lambda x: x.get("_ts", 0.0), reverse=True)
+    structured = attach_mcap_and_pct(structured[:45], max_fetch_missing=25)
+    for x in structured:
+        x.pop("_ts", None)
+        code = x.get("code") or ""
+        if code and code in META_CACHE:
+            if not x.get("name") and META_CACHE[code].get("name"):
+                x["name"] = META_CACHE[code]["name"]
+            if not x.get("price") and META_CACHE[code].get("price"):
+                x["price"] = META_CACHE[code]["price"]
+
+    act_cnt = sum(1 for x in structured if x.get("isActivist"))
+    log_diag(f"OK 大量保有5%ルール＋会社開示統合(v57): 全{len(structured)}件 (アクティビスト={act_cnt}件 / 開示={len(disc_items)}件)")
+    return structured
 
 
 def parse_sectors_from_text(art_txt: str):
+    """市況記事テキストから東証33業種騰落率をフォールバック抽出"""
     found = []
     for canonical, aliases in SECTOR_ALIASES:
         val = None
@@ -3294,6 +3954,7 @@ def parse_sectors_from_text(art_txt: str):
 
 
 def fetch_yahoo_jp_news_and_sectors():
+    """Yahoo!ファイナンスから市況ニュース・騰落銘柄数・フォールバック用業種/月次を取得"""
     news_items, monthly_reports, sectors = [], [], []
     breadth = None
     seen_urls = set()
@@ -3394,6 +4055,7 @@ def fetch_yahoo_jp_news_and_sectors():
 
 
 def load_previous_json(path: Path):
+    """前回の daily-market.json を読み込む（フォールバック＆キャッシュ引き継ぎ用）"""
     if not path.exists():
         return {}
     try:
@@ -3421,11 +4083,11 @@ def main():
     now = datetime.now(JST)
     w = WEEKDAYS_JA[now.weekday()]
 
-    # 1. 時価総額ランキング一括取得＆Playwright地合い・業種取得
+    # 1. 時価総額ランキング一括取得＆Playwright地合い・業種・5%ルール取得
     mcap_loaded = fetch_mcap_map_from_yahoo(max_pages=18)
-    pw_ext, topix_pw, sectors_pw = fetch_with_playwright_indicators()
+    pw_ext, topix_pw, sectors_pw, five_pct_pw = fetch_with_playwright_indicators()
 
-    # 2. 主要指数（日経平均・TOPIX・グロース250・S&P 500）
+    # 2. 主要指数（日経平均・TOPIX・東証グロース250ETF・S&P 500）
     nk = fetch_yahoo_api_index("^N225", "0000", "日経平均株価") or prev_indices.get("0000")
     topix = (
         topix_pw
@@ -3435,24 +4097,22 @@ def main():
     )
     growth = fetch_yahoo_api_index("2516.T", "0012", "東証グロース250ETF") or prev_indices.get("0012")
     sp500 = (
-        fetch_yahoo_api_index("^GSPC", "SP500", "S&P 500")
-        or fetch_yahoo_api_index("SPY", "SP500", "S&P 500 ETF")
-        or prev_indices.get("SP500")
+        fetch_yahoo_api_index("^GSPC", "0951", "S&P 500")
+        or fetch_yahoo_api_index("SPY", "0951", "S&P 500 ETF")
+        or prev_indices.get("0951")
     )
     indices = [x for x in (nk, topix, growth, sp500) if x]
 
-    # 3. 相場ニュース・業種・騰落銘柄数
+    # 3. 相場ニュース・東証33業種・騰落銘柄数
     yahoo_news, yahoo_sectors, breadth, yahoo_monthly = fetch_yahoo_jp_news_and_sectors()
     multi_news = fetch_multi_source_news(yahoo_news)
 
-    if len(sectors_pw) >= 25:
+    if len(sectors_pw) >= 15:
         sectors = sectors_pw
     else:
         kabutan_sectors = fetch_kabutan_sectors()
-        if len(kabutan_sectors) >= 25:
+        if len(kabutan_sectors) >= 15:
             sectors = kabutan_sectors
-        elif len(sectors_pw) >= 15:
-            sectors = sectors_pw
         elif len(yahoo_sectors) >= 15:
             sectors = yahoo_sectors
         else:
@@ -3461,34 +4121,43 @@ def main():
     if not breadth and prev.get("breadth"):
         breadth = prev["breadth"]
 
-    # 4. 大量保有・TDnet適時開示トピック＆月次（5%大量保有ニュースもトピックへ統合）
-    activist_holdings = fetch_activist_holdings()
+    # 4. 大量保有（株探5%ルール＋株探会社開示情報＋RSS＋Yahoo!）→ トピック・月次へ連携
+    activist_holdings = fetch_activist_holdings(now, five_pct_pw=five_pct_pw)
+    if not activist_holdings and prev.get("activistHoldings"):
+        activist_holdings = prev["activistHoldings"]
+
     topics, tdnet_monthly = fetch_tdnet_topics_and_monthly(now, mcap_loaded, activist_holdings=activist_holdings)
     if not topics.get("categories") and prev.get("topics") and prev.get("topics", {}).get("categories") and now.hour < 11:
         topics = prev["topics"]
 
     monthly = tdnet_monthly if tdnet_monthly else attach_mcap_and_pct(yahoo_monthly, max_fetch_missing=15)
 
-    # 5. 各種ランキング（売買代金は株探から全市場80件を取得し、モメンタム母集団50社＋表示用40社に活用）
+    # 5. ランキング取得（大幅高安・年初来高安・売買代金）
     gainers, _ = fetch_yahoo_jp_ranking("up", "値上がり率", limit=50, max_pages=1)
     losers, _ = fetch_yahoo_jp_ranking("down", "値下がり率", limit=50, max_pages=1)
     new_highs, high_total = fetch_yahoo_jp_ranking("yearToDateHigh", "年初来高値", limit=60, max_pages=2)
     new_lows, low_total = fetch_yahoo_jp_ranking("yearToDateLow", "年初来安値", limit=60, max_pages=2)
-    turnover_pool = fetch_kabutan_trading_value_ranking(limit=80, max_pages=4)
-    if not turnover_pool:
-        turnover_pool, _ = fetch_yahoo_jp_ranking("tradingValueHigh", "売買代金", limit=50, max_pages=1)
-    turnover_top = turnover_pool[:40]
+
+    kabutan_tv_all = fetch_kabutan_trading_value_ranking(limit=80, max_pages=4)
+    if kabutan_tv_all:
+        turnover_top = kabutan_tv_all[:40]
+        momentum_pool = kabutan_tv_all
+    else:
+        turnover_top, _ = fetch_yahoo_jp_ranking("tradingValueHigh", "売買代金", limit=40, max_pages=1)
+        momentum_pool = turnover_top
 
     gainers = attach_mcap_and_pct(gainers, max_fetch_missing=20)
     losers = attach_mcap_and_pct(losers, max_fetch_missing=20)
     new_highs = attach_mcap_and_pct(new_highs, max_fetch_missing=20)
     new_lows = attach_mcap_and_pct(new_lows, max_fetch_missing=20)
-    turnover_top = attach_mcap_and_pct(turnover_top, max_fetch_missing=25)
+    turnover_top = attach_mcap_and_pct(turnover_top, max_fetch_missing=20)
+    if momentum_pool is not turnover_top:
+        attach_mcap_and_pct(momentum_pool[40:], max_fetch_missing=15)
 
-    # モメンタムスコア TOP5 を算出（全市場売買代金上位50個別銘柄から算出）
-    momentum_top5 = compute_momentum_top5(now, turnover_pool, gainers, losers)
+    # 6. モメンタムスコア TOP5 算出
+    momentum_top5 = compute_momentum_top5(now, momentum_pool, gainers, losers)
 
-    # 未取得の前日比％を全リストで漏れなく補完してから大型株マージ＆値動き理由ニュース付与
+    # 7. 前日比％の欠損を全件補完＋大型株マージ＋値動き理由ニュース付与
     enrich_all_missing_pct([gainers, losers, new_highs, new_lows, turnover_top])
     gainers, losers = merge_large_cap_movers(gainers, losers)
     attach_mover_reasons(
@@ -3515,7 +4184,7 @@ def main():
     }
 
     payload = {
-        "patchVersion": 55,
+        "patchVersion": 57,
         "dateLabel": f"{now.year}年{now.month}月{now.day}日({w}) の相場",
         "updatedAt": now.strftime("%Y-%m-%d %H:%M JST"),
         "sourceLabel": f"GitHub Actions自動更新 ({now.strftime('%m/%d %H:%M')})",
@@ -3532,17 +4201,17 @@ def main():
         "turnoverTop": turnover_top if turnover_top else prev.get("turnoverTop", []),
         "news": multi_news if multi_news else prev.get("news", []),
         "mcapCache": mcap_cache_out,
-        "diagnostics": DIAGNOSTICS[-25:],
+        "diagnostics": DIAGNOSTICS[-30:],
     }
     if breadth:
         payload["breadth"] = breadth
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
-        f"Saved {out_path} ({payload['updatedAt']}) v55.1 "
-        f"sectors={len(sectors)} turnover={len(turnover_top)} "
-        f"macro_ok={sum(1 for k in ('jp10y', 'us10y', 'usdjpy', 'gold', 'crudeOil') if k in sentiment)}/5 "
-        f"mover_reasons={sum(1 for x in gainers + losers if x.get('reasons'))}"
+        f"Saved {out_path} ({payload['updatedAt']}) v57 "
+        f"activist={len(activist_holdings)} "
+        f"sectors={len(sectors)} "
+        f"turnover={len(turnover_top)}"
     )
 
 
