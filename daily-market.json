@@ -1,8 +1,8 @@
 {
   "patchVersion": 57,
-  "dateLabel": "2027年1月1日(金) の相場",
-  "updatedAt": "2027-01-01 23:51 JST",
-  "sourceLabel": "GitHub Actions自動更新 (01/01 23:51)",
+  "dateLabel": "2027年1月2日(土) の相場",
+  "updatedAt": "2027-01-02 00:16 JST",
+  "sourceLabel": "GitHub Actions自動更新 (01/02 00:16)",
   "indices": [
     {
       "code": "0000",
@@ -79,25 +79,10 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "23:51",
+    "asOf": "00:16",
     "totalScanned": 50,
-    "clearedCount": 40,
+    "clearedCount": 0,
     "items": [
-      {
-        "code": "1813",
-        "name": "不動テトラ",
-        "market": "P",
-        "marketCap": 48595000000.0,
-        "marketCapLabel": "486億円",
-        "price": "5,770",
-        "pct": 39.04,
-        "pct5d": 107.03,
-        "turnoverOku": 39,
-        "turnoverRatio": 20.75,
-        "score": 94.0,
-        "cleared": true,
-        "rank": 1
-      },
       {
         "code": "3968",
         "name": "セグエグループ",
@@ -107,10 +92,25 @@
         "price": "1,193",
         "pct": 5.3,
         "pct5d": 18.47,
-        "turnoverOku": 25,
-        "turnoverRatio": 2.11,
-        "score": 92.4,
-        "cleared": true,
+        "turnoverOku": 0,
+        "turnoverRatio": null,
+        "score": 55.4,
+        "cleared": false,
+        "rank": 1
+      },
+      {
+        "code": "2395",
+        "name": "新日本科学",
+        "market": "P",
+        "marketCap": 52041000000.0,
+        "marketCapLabel": "520億円",
+        "price": "1,683",
+        "pct": 6.25,
+        "pct5d": 21.6,
+        "turnoverOku": 0,
+        "turnoverRatio": null,
+        "score": 52.8,
+        "cleared": false,
         "rank": 2
       },
       {
@@ -122,11 +122,26 @@
         "price": "8,220",
         "pct": 5.52,
         "pct5d": 12.14,
-        "turnoverOku": 27,
-        "turnoverRatio": 2.39,
-        "score": 89.8,
-        "cleared": true,
+        "turnoverOku": 0,
+        "turnoverRatio": null,
+        "score": 52.8,
+        "cleared": false,
         "rank": 3
+      },
+      {
+        "code": "1813",
+        "name": "不動テトラ",
+        "market": "P",
+        "marketCap": 48595000000.0,
+        "marketCapLabel": "486億円",
+        "price": "5,770",
+        "pct": 39.04,
+        "pct5d": 107.03,
+        "turnoverOku": 0,
+        "turnoverRatio": null,
+        "score": 52.5,
+        "cleared": false,
+        "rank": 4
       },
       {
         "code": "4475",
@@ -137,25 +152,10 @@
         "price": "4,120",
         "pct": 5.91,
         "pct5d": 17.55,
-        "turnoverOku": 95,
-        "turnoverRatio": 2.28,
-        "score": 89.2,
-        "cleared": true,
-        "rank": 4
-      },
-      {
-        "code": "3762",
-        "name": "テクマトリックス",
-        "market": "P",
-        "marketCap": 166944000000.0,
-        "marketCapLabel": "1,669億円",
-        "price": "3,750",
-        "pct": 5.78,
-        "pct5d": 17.19,
-        "turnoverOku": 23,
-        "turnoverRatio": 2.33,
-        "score": 89.1,
-        "cleared": true,
+        "turnoverOku": 0,
+        "turnoverRatio": null,
+        "score": 51.5,
+        "cleared": false,
         "rank": 5
       }
     ]
@@ -700,12 +700,11 @@
       ]
     },
     "usdjpy": {
-      "date": "01/01",
+      "date": "01/02",
       "value": 162.55,
-      "change": 0.12,
-      "pct": 0.08,
+      "change": -0.0,
+      "pct": -0.0,
       "series": [
-        157.5,
         158.29,
         157.98,
         158.71,
@@ -744,6 +743,7 @@
         162.58,
         162.74,
         162.43,
+        162.55,
         162.55
       ]
     },
@@ -1915,8 +1915,8 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "今日 12:15",
-          "title": "1株→3株に分割した商船三井株、大納会で上場来高値更新。2027年の新NISAで100株買ったら6月にもらう配当はいくらか 12:15 LIMO",
+          "time": "直近",
+          "title": "1株→3株に分割した商船三井株、大納会で上場来高値更新。2027年の新NISAで100株買ったら6月にもらう配当はいくらか 1/1 LIMO",
           "url": "https://finance.yahoo.co.jp/news/detail/4679bc5e0342d3a2f78987890049c18c28d70b85"
         },
         {
@@ -2022,15 +2022,15 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "今日 21:20",
-          "title": "株主優待名人･桐谷さんが｢2026年に儲けた株＆損した株｣公開！ 保有株のTOBで200万円超も儲けた一方、IDOMの優待廃止やキオクシアの高値掴みで損失も！ 21:20 ダイヤモンド・ザイ",
-          "url": "https://finance.yahoo.co.jp/news/detail/3ef139df0deb7402a367041b27682acbc81c6172"
+          "time": "直近",
+          "title": "キオクシア---反落、米メモリー株の下落などで売りが先行 12/30",
+          "url": "https://finance.yahoo.co.jp/news/detail/e395f8d53e501fb3a525fb1e16ce021c8f14bed0"
         },
         {
           "kind": "材料",
           "time": "直近",
-          "title": "キオクシア---反落、米メモリー株の下落などで売りが先行 12/30",
-          "url": "https://finance.yahoo.co.jp/news/detail/e395f8d53e501fb3a525fb1e16ce021c8f14bed0"
+          "title": "株主優待名人･桐谷さんが｢2026年に儲けた株＆損した株｣公開！ 保有株のTOBで200万円超も儲けた一方、IDOMの優待廃止やキオクシアの高値掴みで損失も！ 1/1 ダイヤモンド・ザイ",
+          "url": "https://finance.yahoo.co.jp/news/detail/3ef139df0deb7402a367041b27682acbc81c6172"
         }
       ]
     },
@@ -2721,15 +2721,15 @@
       "reasons": [
         {
           "kind": "報道",
-          "time": "昨日 13:11",
-          "title": "ソースネクスト（4344）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE05bXNPaktPUS1acE9RUllmNWd1THZ6V2hVZE9JblM1SklSelNrTnpzRjZNRGNuc3lyMVFqdFRIbWZmQ1hKenBTY2l4cWdQMFJuWVh2cmNlaVVBa0R0ZGc?oc=5"
-        },
-        {
-          "kind": "報道",
           "time": "12/30 17:00",
           "title": "ソースネクスト(株)【4344】:株価・株式情報（夜間PTS含む）",
           "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBFb2pocHdxOUFxZmlmWW5PQ2dTNjBlV0ZNcTVyWkhscllqaGpyeDI1eVhaUHMtSTlUMlhyOU1kQ2ZSTmFaZkR0ZkNoeWRIQ2tOS3c?oc=5"
+        },
+        {
+          "kind": "報道",
+          "time": "12/31 13:11",
+          "title": "ソースネクスト（4344）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE05bXNPaktPUS1acE9RUllmNWd1THZ6V2hVZE9JblM1SklSelNrTnpzRjZNRGNuc3lyMVFqdFRIbWZmQ1hKenBTY2l4cWdQMFJuWVh2cmNlaVVBa0R0ZGc?oc=5"
         }
       ]
     },
@@ -2912,20 +2912,7 @@
       "turnoverOku": 0,
       "marketCap": 125970000000.0,
       "marketCapLabel": "1,260億円",
-      "reasons": [
-        {
-          "kind": "決算",
-          "time": "12/30 17:00",
-          "title": "湖北工業(株)【6524】:決算情報",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5BZ3ZHc2VVa3p0TlRuRmVGTm5DbXhia2JLZWlTdHZtcl9vZjUwRV9XVWxTc0toODZ5MV9vVEtRdE5pWHR0Wm5uQWhCRFg3TUctYXFXMDBpQkNPVjAzZGh1NQ?oc=5"
-        },
-        {
-          "kind": "報道",
-          "time": "12/30 17:00",
-          "title": "湖北工業(株)【6524】:株価・株式情報（夜間PTS含む）",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5ONlo4alloS1lTaVZtTEFQNUJEaFI4RnB6eXpqc1hQTzhaMXAwTUY2cTlvZDdPNGg5YldqRno4dnRZOU5iX1Y2amVZbzZUQjF1Ymc?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "2325",
@@ -3049,16 +3036,16 @@
       "marketCapLabel": "1,477億円",
       "reasons": [
         {
-          "kind": "報道",
-          "time": "今日 09:18",
-          "title": "スパーズがレスターの18歳MFルイス・ペイジの獲得争いで「前進」とBBC Sport──アーセナル、ユナイテッド、ヴィラも関心とThe Spurs Webが伝える",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMGtROVhab2ljWXZ3MERtVTNpbkEwUEY5dldwWWx4YzZhQTNXOXJjUFlYeUtVYXBXWVNtSnZ3eWV3azFuZkRCbzhKZlJNRDlQdGJvR2RpVFBDRU1JalBoNy1hZ3RWRXE3YjFlM2RteElia1UxQzJ4ZUJpbTRBcVc2TGJCZHN0WVFYU1E0?oc=5"
-        },
-        {
           "kind": "材料",
           "time": "12/28 08:55",
           "title": "レスターが東芝デバイス買収へ、27年6月に合弁会社化:東芝D＆Sの商社機能",
           "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE03aG92SEs1bWdjUEIxREVNQkJPQjFUMVd6NEZpUEVNMno5Y0F3a0owazQtZWxEbXJSbnl4RnR2MWZtZnp2UndUSzdTM2gtZGs3MjJ0VWcwMTdaSTZtWHctRUlxYll2Z2VELXBCUVZqYw?oc=5"
+        },
+        {
+          "kind": "報道",
+          "time": "昨日 09:18",
+          "title": "スパーズがレスターの18歳MFルイス・ペイジの獲得争いで「前進」とBBC Sport──アーセナル、ユナイテッド、ヴィラも関心とThe Spurs Webが伝える",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMGtROVhab2ljWXZ3MERtVTNpbkEwUEY5dldwWWx4YzZhQTNXOXJjUFlYeUtVYXBXWVNtSnZ3eWV3azFuZkRCbzhKZlJNRDlQdGJvR2RpVFBDRU1JalBoNy1hZ3RWRXE3YjFlM2RteElia1UxQzJ4ZUJpbTRBcVc2TGJCZHN0WVFYU1E0?oc=5"
         }
       ]
     },
@@ -4588,7 +4575,36 @@
   ],
   "news": [
     {
-      "time": "11:00",
+      "time": "--:--",
+      "tags": [
+        "米国株",
+        "マクロ"
+      ],
+      "title": "米国市場データ　ＮＹダウは441ドル安と4日続落　（12月31日） 1/1 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/049ca1c827b58dc56da374152df0dcabc15043e4",
+      "source": "Yahoo"
+    },
+    {
+      "time": "--:--",
+      "tags": [
+        "日本株"
+      ],
+      "title": "〔NY外為〕円、163円近辺（31日） 1/1 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/d39ba945182299b27f8e5e34a3579594918c770e",
+      "source": "Yahoo"
+    },
+    {
+      "time": "--:--",
+      "tags": [
+        "米国株",
+        "マクロ"
+      ],
+      "title": "〔米株式〕ダウ続落、一時700ドル超安＝原油高や金利上昇が重荷（31日）☆差替 1/1 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/4d4e454e7978612168cbf73f5b5998e5e2f8ee79",
+      "source": "Yahoo"
+    },
+    {
+      "time": "01/01 11:00",
       "tags": [
         "日本株"
       ],
@@ -4597,7 +4613,7 @@
       "source": "日経"
     },
     {
-      "time": "08:29",
+      "time": "01/01 08:29",
       "tags": [
         "米国株",
         "マクロ"
@@ -4607,17 +4623,7 @@
       "source": "日経"
     },
     {
-      "time": "7:49",
-      "tags": [
-        "米国株",
-        "マクロ"
-      ],
-      "title": "米国市場データ　ＮＹダウは441ドル安と4日続落　（12月31日） 7:49 株探ニュース",
-      "url": "https://finance.yahoo.co.jp/news/detail/049ca1c827b58dc56da374152df0dcabc15043e4",
-      "source": "Yahoo"
-    },
-    {
-      "time": "07:43",
+      "time": "01/01 07:43",
       "tags": [
         "日本株",
         "マクロ"
@@ -4627,26 +4633,7 @@
       "source": "株探"
     },
     {
-      "time": "7:31",
-      "tags": [
-        "日本株"
-      ],
-      "title": "〔NY外為〕円、163円近辺（31日） 7:31 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/d39ba945182299b27f8e5e34a3579594918c770e",
-      "source": "Yahoo"
-    },
-    {
-      "time": "6:55",
-      "tags": [
-        "米国株",
-        "マクロ"
-      ],
-      "title": "〔米株式〕ダウ続落、一時700ドル超安＝原油高や金利上昇が重荷（31日）☆差替 6:55 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/4d4e454e7978612168cbf73f5b5998e5e2f8ee79",
-      "source": "Yahoo"
-    },
-    {
-      "time": "06:49",
+      "time": "01/01 06:49",
       "tags": [
         "日本株",
         "マクロ"
@@ -4656,7 +4643,7 @@
       "source": "日経"
     },
     {
-      "time": "06:46",
+      "time": "01/01 06:46",
       "tags": [
         "米国株",
         "マクロ"
@@ -4666,7 +4653,7 @@
       "source": "日経"
     },
     {
-      "time": "05:19",
+      "time": "01/01 05:19",
       "tags": [
         "日本株",
         "米国株"
@@ -4676,7 +4663,7 @@
       "source": "株探"
     },
     {
-      "time": "05:00",
+      "time": "01/01 05:00",
       "tags": [
         "日本株"
       ],
@@ -4685,7 +4672,16 @@
       "source": "日経"
     },
     {
-      "time": "05:00",
+      "time": "01/01 05:00",
+      "tags": [
+        "日本株"
+      ],
+      "title": "「教皇のAI」、バチカンの逆襲 宗教が巨大テックの番人に",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE00Q2NtWElJREoxdGhIRmhkQktzVVlCOGwxbnB3dE9aaGwwdkM1eTNLZWNFZE9tSTY3cEFPVVFRTmdaY0MxRUttakRVdHJtT2c1b1FONE9rcjVEQXk1NXNBTmhmaTZIQnl1d0wwcg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "01/01 05:00",
       "tags": [
         "日本株"
       ],
@@ -4711,15 +4707,6 @@
       "title": "ＮＹ各市場 5時台 ダウ平均は586ドル安 シカゴ日経平均先物は6万565円",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9nQ2pUeXFxWXVfRkpHLTFpRGRzVTVXdlJHckZ5bzRUSGE0R3hDbjV6LWpSa3o4RV9FamlpVVZNQWx6VU1PT0xFNkVyV2YxS0o5MHprM090WUM0UE1CcDJYdw?oc=5",
       "source": "株探"
-    },
-    {
-      "time": "12/31 00:00",
-      "tags": [
-        "日本株"
-      ],
-      "title": "「教皇のAI」、バチカンの逆襲 宗教が巨大テックの番人に",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE00Q2NtWElJREoxdGhIRmhkQktzVVlCOGwxbnB3dE9aaGwwdkM1eTNLZWNFZE9tSTY3cEFPVVFRTmdaY0MxRUttakRVdHJtT2c1b1FONE9rcjVEQXk1NXNBTmhmaTZIQnl1d0wwcg?oc=5",
-      "source": "日経"
     }
   ],
   "mcapCache": {
@@ -6079,12 +6066,12 @@
     "WARN 株探売買代金 page=1 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/warning/trading_value_ranking?page=1",
     "OK 株探売買代金ランキング: 0件 (％取得済=0件)",
     "OK ランキング[売買代金]: 40件 (％取得済=39件)",
-    "OK モメンタムTOP5: 対象50社 / クリア40件 / 1位=不動テトラ(94.0)",
+    "OK モメンタムTOP5: 対象50社 / クリア0件 / 1位=セグエグループ(55.4)",
     "OK 前日比％全件補完(429対策済): 対象=40社 / 成功=40社",
-    "OK 値動き根拠ニュース多段探索(v56): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=41件",
+    "OK 値動き根拠ニュース多段探索(v56): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=40件",
     "OK 財務省CSV[日10年国債]: 2.765% (12/25, 19日分)",
     "OK マクロ[米10年国債]: 5.200 (+0.000 / +0.00%)",
-    "OK マクロ[ドル円]: 162.55 (+0.12 / +0.08%)",
+    "OK マクロ[ドル円]: 162.55 (-0.00 / -0.00%)",
     "OK マクロ[ゴールド]: 3588.9 (-7.8 / -0.22%)",
     "OK マクロ[WTI原油]: 80.64 (-0.23 / -0.28%)"
   ],
