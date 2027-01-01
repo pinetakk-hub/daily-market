@@ -1,8 +1,8 @@
 {
   "patchVersion": 57,
   "dateLabel": "2027年1月1日(金) の相場",
-  "updatedAt": "2027-01-01 02:11 JST",
-  "sourceLabel": "GitHub Actions自動更新 (01/01 02:11)",
+  "updatedAt": "2027-01-01 16:00 JST",
+  "sourceLabel": "GitHub Actions自動更新 (01/01 16:00)",
   "indices": [
     {
       "code": "0000",
@@ -58,30 +58,46 @@
     {
       "code": "0951",
       "name": "S&P 500",
-      "value": "7,234.93",
-      "change": "-96.51",
-      "pct": -1.32,
+      "value": "7,265.61",
+      "change": "-65.83",
+      "pct": -0.9,
       "series": [
         7284.22,
-        7304.28,
         7296.79,
-        7282.46,
         7265.35,
-        7263.67,
         7251.02,
-        7239.53,
         7241.9,
-        7244.16,
         7235.42,
-        7234.93
+        7220.39,
+        7226.88,
+        7239.85,
+        7239.5,
+        7240.73,
+        7256.06,
+        7265.61
       ]
     }
   ],
   "momentumTop5": {
-    "asOf": "02:11",
+    "asOf": "16:00",
     "totalScanned": 50,
-    "clearedCount": 0,
+    "clearedCount": 40,
     "items": [
+      {
+        "code": "1813",
+        "name": "不動テトラ",
+        "market": "P",
+        "marketCap": 48595000000.0,
+        "marketCapLabel": "486億円",
+        "price": "5,770",
+        "pct": 39.04,
+        "pct5d": 107.03,
+        "turnoverOku": 39,
+        "turnoverRatio": 20.75,
+        "score": 94.0,
+        "cleared": true,
+        "rank": 1
+      },
       {
         "code": "3968",
         "name": "セグエグループ",
@@ -91,25 +107,10 @@
         "price": "1,193",
         "pct": 5.3,
         "pct5d": 18.47,
-        "turnoverOku": 0,
-        "turnoverRatio": null,
-        "score": 55.4,
-        "cleared": false,
-        "rank": 1
-      },
-      {
-        "code": "2395",
-        "name": "新日本科学",
-        "market": "P",
-        "marketCap": 52041000000.0,
-        "marketCapLabel": "520億円",
-        "price": "1,683",
-        "pct": 6.25,
-        "pct5d": 21.6,
-        "turnoverOku": 0,
-        "turnoverRatio": null,
-        "score": 52.8,
-        "cleared": false,
+        "turnoverOku": 25,
+        "turnoverRatio": 2.11,
+        "score": 92.4,
+        "cleared": true,
         "rank": 2
       },
       {
@@ -121,26 +122,11 @@
         "price": "8,220",
         "pct": 5.52,
         "pct5d": 12.14,
-        "turnoverOku": 0,
-        "turnoverRatio": null,
-        "score": 52.8,
-        "cleared": false,
+        "turnoverOku": 27,
+        "turnoverRatio": 2.39,
+        "score": 89.8,
+        "cleared": true,
         "rank": 3
-      },
-      {
-        "code": "1813",
-        "name": "不動テトラ",
-        "market": "P",
-        "marketCap": 48595000000.0,
-        "marketCapLabel": "486億円",
-        "price": "5,770",
-        "pct": 39.04,
-        "pct5d": 107.03,
-        "turnoverOku": 0,
-        "turnoverRatio": null,
-        "score": 52.5,
-        "cleared": false,
-        "rank": 4
       },
       {
         "code": "4475",
@@ -151,10 +137,25 @@
         "price": "4,120",
         "pct": 5.91,
         "pct5d": 17.55,
-        "turnoverOku": 0,
-        "turnoverRatio": null,
-        "score": 51.5,
-        "cleared": false,
+        "turnoverOku": 95,
+        "turnoverRatio": 2.28,
+        "score": 89.2,
+        "cleared": true,
+        "rank": 4
+      },
+      {
+        "code": "3762",
+        "name": "テクマトリックス",
+        "market": "P",
+        "marketCap": 166944000000.0,
+        "marketCapLabel": "1,669億円",
+        "price": "3,750",
+        "pct": 5.78,
+        "pct5d": 17.19,
+        "turnoverOku": 23,
+        "turnoverRatio": 2.33,
+        "score": 89.1,
+        "cleared": true,
         "rank": 5
       }
     ]
@@ -652,7 +653,7 @@
     },
     "us10y": {
       "date": "01/01",
-      "value": 5.179,
+      "value": 5.2,
       "change": 0.0,
       "pct": 0.0,
       "series": [
@@ -694,15 +695,15 @@
         5.036,
         5.064,
         5.056,
-        5.179,
-        5.179
+        5.2,
+        5.2
       ]
     },
     "usdjpy": {
       "date": "01/01",
-      "value": 162.88,
-      "change": 0.0,
-      "pct": 0.0,
+      "value": 162.55,
+      "change": 0.12,
+      "pct": 0.08,
       "series": [
         157.5,
         158.29,
@@ -742,15 +743,15 @@
         161.91,
         162.58,
         162.74,
-        162.88,
-        162.88
+        162.43,
+        162.55
       ]
     },
     "gold": {
       "date": "01/01",
-      "value": 3593.7,
-      "change": 0.0,
-      "pct": 0.0,
+      "value": 3588.9,
+      "change": -7.8,
+      "pct": -0.22,
       "series": [
         4113.5,
         4074.9,
@@ -790,15 +791,15 @@
         3603.1,
         3564.2,
         3533.6,
-        3593.7,
-        3593.7
+        3596.7,
+        3588.9
       ]
     },
     "crudeOil": {
       "date": "01/01",
-      "value": 80.94,
-      "change": -0.0,
-      "pct": -0.0,
+      "value": 80.64,
+      "change": -0.23,
+      "pct": -0.28,
       "series": [
         90.52,
         90.83,
@@ -838,8 +839,8 @@
         79.89,
         78.93,
         76.36,
-        80.94,
-        80.94
+        80.87,
+        80.64
       ]
     }
   },
@@ -1061,6 +1062,27 @@
     },
     {
       "code": "",
+      "name": "航空電子",
+      "market": "P",
+      "holder": "シンプレクス・アセット",
+      "coHolders": "",
+      "action": "買い増し",
+      "prevRatio": null,
+      "newRatio": null,
+      "ratioText": "",
+      "obligationDate": "",
+      "reportType": "[変更報告書No.9]",
+      "time": "12/28 17:05",
+      "title": "航空電子について、シンプレクス・アセットは保有割合が増加したと報告 [変更報告書No.9]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8yOHU3UXRpQ1FtcHJ1Z0lSbEE5cVVCdk5waXUtTXdPd19VLTRKNURHU3VMYmc5Q09DWXNvNzdEcG9tNk56TWFNemduSm1CQmpBSm9uU3JJVktTT1lUbENQTA?oc=5",
+      "source": "株探5%ルール",
+      "isActivist": false,
+      "investorTag": "機関・ファンド",
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
+    {
+      "code": "",
       "name": "コスモルート",
       "market": "P",
       "holder": "高橋洋一氏",
@@ -1082,19 +1104,19 @@
     },
     {
       "code": "",
-      "name": "ジェイエイシ",
+      "name": "ＭＨＴ",
       "market": "P",
-      "holder": "公益財団法人JAC環境動物保護財団",
+      "holder": "刀禰真之介氏",
       "coHolders": "",
-      "action": "新規5%超",
+      "action": "減少",
       "prevRatio": null,
       "newRatio": null,
       "ratioText": "",
       "obligationDate": "",
-      "reportType": "[大量保有報告書]",
-      "time": "12/28 16:45",
-      "title": "ジェイエイシについて、公益財団法人JAC環境動物保護財団は保有割合が5%を超えたと報告 [大量保有報告書]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8yc3RsV3MyS0s4bFRya0JOQVR5RWtidUFUb1ZXOU9nTnkwTWc5X0pjaUFmYnZ6VzdOMkJ4ZEN4WWw3V0d0cEd4WVVOai1qZm5kdFVfYzRTcThtcUNEbG5faw?oc=5",
+      "reportType": "[変更報告書No.6]",
+      "time": "12/28 16:46",
+      "title": "ＭＨＴについて、刀禰真之介氏は保有割合が減少したと報告 [変更報告書No.6]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE01VmRKLW8zRE8xaDMyTUlrUklXZXhuTkJNNThMaHAwek8wbGJScnJLYlVkOVFxeEs4dFVaS1paTzB1MEN4Zkt1SnJFTkR1NTROd3Z3TmFTbnJzQ3BZRU9rTg?oc=5",
       "source": "株探5%ルール",
       "isActivist": false,
       "investorTag": "個人・事業法人",
@@ -1208,22 +1230,64 @@
     },
     {
       "code": "",
-      "name": "オロ",
+      "name": "タカキュー",
       "market": "P",
-      "holder": "ヴァレックス・パートナーズ",
+      "holder": "グロースパートナーズ",
       "coHolders": "",
       "action": "減少",
       "prevRatio": null,
       "newRatio": null,
       "ratioText": "",
       "obligationDate": "",
-      "reportType": "[変更報告書No.8]",
-      "time": "12/28 15:35",
-      "title": "オロについて、ヴァレックス・パートナーズは保有割合が減少したと報告 [変更報告書No.8]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9IbGxWSmdxdklFdFh4UTh0ak1iTy0zNGVXSUw1YndUaHlNb2h6NlpzM0Y2UUw4YnNKdXNoamM4ZWtLUXZWcVlDRFpNVm1ka2VLdW9xTkFBN0JwVUNLb1VvNg?oc=5",
+      "reportType": "[変更報告書No.13]",
+      "time": "12/28 15:24",
+      "title": "タカキューについて、グロースパートナーズは保有割合が減少したと報告 [変更報告書No.13]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBuWDNnZ3N0ZmppbG1pQ1JtbFV0UzU2WFZqRU1NazNYUjZsU18xS1NacE5rcnhtTzh1ekVJdDV4Z2QxWmZnWjNkYzFNd3BlZzM0dzdRLVhabUtVNG1SMF96eA?oc=5",
       "source": "株探5%ルール",
       "isActivist": false,
       "investorTag": "機関・ファンド",
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
+    {
+      "code": "",
+      "name": "チャームケア",
+      "market": "P",
+      "holder": "下村隆彦氏",
+      "coHolders": "",
+      "action": "5%未満",
+      "prevRatio": null,
+      "newRatio": null,
+      "ratioText": "",
+      "obligationDate": "",
+      "reportType": "[変更報告書No.10]",
+      "time": "12/28 14:53",
+      "title": "チャームケアについて、下村隆彦氏は保有割合が5%未満に減少したと報告 [変更報告書No.10]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE42SE5rOVZKUmJ0MHJabUxyUmtTRkxDVEEwR3JuLXZjUEFKcTNHMHdYYXBUTXQ2SkhLZzNRM2tlc0M5Q0FnOFlNU2JSb0tDZ1Vpdm80ejhLakpuNjVxOTJmdA?oc=5",
+      "source": "株探5%ルール",
+      "isActivist": false,
+      "investorTag": "個人・事業法人",
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
+    {
+      "code": "",
+      "name": "アクセルＨＤ",
+      "market": "P",
+      "holder": "SMBC日興証券",
+      "coHolders": "",
+      "action": "減少",
+      "prevRatio": null,
+      "newRatio": null,
+      "ratioText": "",
+      "obligationDate": "",
+      "reportType": "[変更報告書No.3]",
+      "time": "12/28 14:11",
+      "title": "アクセルＨＤについて、SMBC日興証券は保有割合が減少したと報告 [変更報告書No.3]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE91SDIzSm05MWJvRTVOMXlHeS15NGJrLXN4SjZXTUNxbUszM2hFUGdDMDdLM1ZjLUFCTHMwaHNsWi1Gb1lNSmNzWkstYzhCd21kcHVhN1VsaXlIczZDdnl4Nw?oc=5",
+      "source": "株探5%ルール",
+      "isActivist": false,
+      "investorTag": "個人・事業法人",
       "marketCap": 0.0,
       "marketCapLabel": ""
     },
@@ -1242,6 +1306,48 @@
       "time": "12/28 12:14",
       "title": "デジタリフトについて、百本正博氏は保有割合が減少したと報告 [変更報告書No.4]",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5UVTJGV0VGS2dDbF9zRFZVUkZuS1hBbmNHQ0RSUW1kZW5udjNOcHFpWjFoZ3dLaGdzQ2xNMmxfMjRwTmhSSDJ5TVFqeW9QLTJsby1sbXQySzZaMUNPVldIbg?oc=5",
+      "source": "株探5%ルール",
+      "isActivist": false,
+      "investorTag": "個人・事業法人",
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
+    {
+      "code": "",
+      "name": "コスモバイオ",
+      "market": "P",
+      "holder": "東京中小企業投資育成",
+      "coHolders": "",
+      "action": "買い増し",
+      "prevRatio": null,
+      "newRatio": null,
+      "ratioText": "",
+      "obligationDate": "",
+      "reportType": "[変更報告書(No.2)]",
+      "time": "12/28 11:26",
+      "title": "コスモバイオについて、東京中小企業投資育成は保有割合が増加したと報告 [変更報告書(No.2)]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE80WFB5aU9PTVpOWFpWandXRkFZcGk3LVVnMmx6VmdDN0dDVkRVX2M0TzJPY2I5SXlkMjVESDZYekU5RzcyQUdVNS05WkR5eXREdmZtT2ZsWFRfcS02S0R3Wg?oc=5",
+      "source": "株探5%ルール",
+      "isActivist": false,
+      "investorTag": "個人・事業法人",
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
+    {
+      "code": "",
+      "name": "イメージワン",
+      "market": "P",
+      "holder": "KAY LEO BROTHERS LIMITED",
+      "coHolders": "",
+      "action": "減少",
+      "prevRatio": null,
+      "newRatio": null,
+      "ratioText": "",
+      "obligationDate": "",
+      "reportType": "[変更報告書No.6]",
+      "time": "12/28 10:54",
+      "title": "イメージワンについて、KAY LEO BROTHERS LIMITEDは保有割合が減少したと報告 [変更報告書No.6]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9CdFlrNnhJR3duY25oMlMteVF1djQ3VG9EaHl5Z0VIZUhuUjBUZm50QzZ0WEV3WUVaLV91MVdDZGVOQjZpV1QyQ01yZVhjWTdaeTJKeDk5TnA1N1dWelN4Qw?oc=5",
       "source": "株探5%ルール",
       "isActivist": false,
       "investorTag": "個人・事業法人",
@@ -1308,6 +1414,69 @@
       "source": "株探5%ルール",
       "isActivist": false,
       "investorTag": "個人・事業法人",
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
+    {
+      "code": "",
+      "name": "アーキテクツ",
+      "market": "P",
+      "holder": "ベーア・ディミトリー・フィリップ氏",
+      "coHolders": "",
+      "action": "5%未満",
+      "prevRatio": null,
+      "newRatio": null,
+      "ratioText": "",
+      "obligationDate": "",
+      "reportType": "[変更報告書No.5]",
+      "time": "12/25 17:46",
+      "title": "アーキテクツについて、ベーア・ディミトリー・フィリップ氏は保有割合が5%未満に減少したと報告 [変更報告書No.5]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5iYjF2WnM4SFZjMVhwUEp4YVpoWE5FQW5pSG41U2JzZC1BQklDaE1NSFllUVVMZlYzX3J6Qk1PWVZNcUhJNGZobFhBWnY0VUhUdTFtX3dmNWtYN1FBVm1hVg?oc=5",
+      "source": "株探5%ルール",
+      "isActivist": false,
+      "investorTag": "個人・事業法人",
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
+    {
+      "code": "",
+      "name": "北浜ＣＰ",
+      "market": "P",
+      "holder": "Ado Plus",
+      "coHolders": "",
+      "action": "減少",
+      "prevRatio": null,
+      "newRatio": null,
+      "ratioText": "",
+      "obligationDate": "",
+      "reportType": "[変更報告書No.52]",
+      "time": "12/25 17:43",
+      "title": "北浜ＣＰについて、Ado Plusは保有割合が減少したと報告 [変更報告書No.52]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5GcEJqdjFKRHJoUnRfSlUwZkRPMXVyOG1IWF9LWVNieWJBMDJIVTVpcm9oNkN6dGNYc09JX0syZXF1U3BLby0zbTVGUHpUaWtXMzRyQUU0aWFtdFhPVG9lag?oc=5",
+      "source": "株探5%ルール",
+      "isActivist": false,
+      "investorTag": "個人・事業法人",
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
+    {
+      "code": "",
+      "name": "マクニカＨＤ",
+      "market": "P",
+      "holder": "ダルトン インベストメンツ インク",
+      "coHolders": "",
+      "action": "買い増し",
+      "prevRatio": null,
+      "newRatio": null,
+      "ratioText": "",
+      "obligationDate": "",
+      "reportType": "[変更報告書No.6]",
+      "time": "12/25 17:30",
+      "title": "マクニカＨＤについて、ダルトン インベストメンツ インクは保有割合が増加したと報告 [変更報告書No.6]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4zZm1yb1F4OW5Sb211WnBmRl9JTk00aXlua2FiM29UbUhWWVJENWRnQzlmZHFmVUhqcXFDM2p3UFpXWjNGOVNjNU5lRXdjN2NkYzAyMzlnMnhKSWlHUVk0Qw?oc=5",
+      "source": "株探5%ルール",
+      "isActivist": true,
+      "investorTag": "アクティビスト",
       "marketCap": 0.0,
       "marketCapLabel": ""
     },
@@ -1460,27 +1629,6 @@
     },
     {
       "code": "",
-      "name": "センコン物流",
-      "market": "P",
-      "holder": "久保田純子氏",
-      "coHolders": "",
-      "action": "減少",
-      "prevRatio": null,
-      "newRatio": null,
-      "ratioText": "",
-      "obligationDate": "",
-      "reportType": "[変更報告書No.28]",
-      "time": "12/25 13:23",
-      "title": "センコン物流について、久保田純子氏は保有割合が減少したと報告 [変更報告書No.28]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1xVVJYZmZoQk1sSFdxSVJtZEhNLUJVd1JqcGtpVVByTDZ4ODBNMU9rWlFBT0ZTNkNzOWFzRHVZbXVtM0k4aDdDV2pQVnhLSjJfM01kdlhNck40cnRrbGl6Vg?oc=5",
-      "source": "株探5%ルール",
-      "isActivist": false,
-      "investorTag": "個人・事業法人",
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "",
       "name": "アゼアス",
       "market": "P",
       "holder": "Asahicho",
@@ -1515,153 +1663,6 @@
       "time": "12/25 09:54",
       "title": "ＪＡＬＣＯについて、悠晴は保有割合が5%を超えたと報告 [大量保有報告書]",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA4dnN5cW44V1I4eW83d3ZsZnJ5YmVLSG8wbVliWm5QUU1rWHhxd295clNwRVFYS0hNTU1jd3hvSHh3b1luR2Fsck84d0l1YmxPbzdYUUg5Q21RdTdEeGNabg?oc=5",
-      "source": "株探5%ルール",
-      "isActivist": false,
-      "investorTag": "個人・事業法人",
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "",
-      "name": "加地テック",
-      "market": "P",
-      "holder": "CSRI17号",
-      "coHolders": "",
-      "action": "新規5%超",
-      "prevRatio": null,
-      "newRatio": null,
-      "ratioText": "",
-      "obligationDate": "",
-      "reportType": "[大量保有報告書]",
-      "time": "12/25 09:05",
-      "title": "加地テックについて、CSRI17号は保有割合が増加したと報告 [大量保有報告書]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBCUlEtYmt1STN5LURyNUZBTjZmX05uVnBxLW5ZYV9RUldrNVhSandzUlNwWFBTcFF4eWhHMzUtSktPVlpTVlhRMlNSVHV3bHhVaWZ1YVhuMWs4ZnFLRXNVSw?oc=5",
-      "source": "株探5%ルール",
-      "isActivist": false,
-      "investorTag": "個人・事業法人",
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "",
-      "name": "富士山ＭＳ",
-      "market": "P",
-      "holder": "神谷アントニオ氏",
-      "coHolders": "",
-      "action": "減少",
-      "prevRatio": null,
-      "newRatio": null,
-      "ratioText": "",
-      "obligationDate": "",
-      "reportType": "[変更報告書No.6]",
-      "time": "12/24 16:39",
-      "title": "富士山ＭＳについて、神谷アントニオ氏は保有割合が減少したと報告 [変更報告書No.6]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1mVnVlenljSE14WWZYZ01pb0ZkaE9vWXNvaWVmdkE0Vkh1X181VC1HUXBMNHlwMkpBTEo2TXVtRWp0d2lEbERpWlc4NS14SllYNHZWV3pEb1pyaGRLbjg0TQ?oc=5",
-      "source": "株探5%ルール",
-      "isActivist": false,
-      "investorTag": "個人・事業法人",
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "",
-      "name": "小林製薬",
-      "market": "P",
-      "holder": "井植由佳子氏",
-      "coHolders": "",
-      "action": "新規5%超",
-      "prevRatio": null,
-      "newRatio": null,
-      "ratioText": "",
-      "obligationDate": "",
-      "reportType": "[大量保有報告書]",
-      "time": "12/24 15:59",
-      "title": "小林製薬について、井植由佳子氏は保有割合が5%を超えたと報告 [大量保有報告書]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA1UGNzYTU4bllKRm05XzNLSDZOdDdwVW1vX0N2M1BURGtqUGVFMGpPclFhRkVpM0k1NExaemVZMWNPVHlQcnVfeU9OSGNEbWhCTUYyZVk4RS1JcThlVFRWZA?oc=5",
-      "source": "株探5%ルール",
-      "isActivist": false,
-      "investorTag": "個人・事業法人",
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "",
-      "name": "グロスバース",
-      "market": "P",
-      "holder": "吉村英毅氏",
-      "coHolders": "",
-      "action": "新規5%超",
-      "prevRatio": null,
-      "newRatio": null,
-      "ratioText": "",
-      "obligationDate": "",
-      "reportType": "[大量保有報告書]",
-      "time": "12/24 14:31",
-      "title": "グロスバースについて、吉村英毅氏は保有割合が5%を超えたと報告 [大量保有報告書]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4xUkZ0aWowVWlCbHFzY3pwNjlUbU02T1NOZGppNkg3NjV5VDBpamFQZkRjc2UwX2RzdDFDazc4SWRnRjdCdUxuNTBiZnYwdjZOMlBsOFBkS0VvWnVIbXZBUQ?oc=5",
-      "source": "株探5%ルール",
-      "isActivist": false,
-      "investorTag": "個人・事業法人",
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "",
-      "name": "レボリュー",
-      "market": "P",
-      "holder": "林 和人氏",
-      "coHolders": "",
-      "action": "新規5%超",
-      "prevRatio": null,
-      "newRatio": null,
-      "ratioText": "",
-      "obligationDate": "",
-      "reportType": "[大量保有報告書]",
-      "time": "12/24 13:46",
-      "title": "レボリューについて、林 和人氏は保有割合が5%を超えたと報告 [大量保有報告書]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1xbW43aFE4UnBpY1kwc3B6eW5vVXpKeGh6OUJ4LXFzRzJ3Tkl1N0VMUTBkTWRWeG10bC1xLVpndVVJR3RWSmhzS1pLODIxR0JHLTlXS2tNYl81SFRNLVgwaw?oc=5",
-      "source": "株探5%ルール",
-      "isActivist": false,
-      "investorTag": "個人・事業法人",
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "",
-      "name": "野村マイクロ",
-      "market": "P",
-      "holder": "北興化",
-      "coHolders": "",
-      "action": "減少",
-      "prevRatio": null,
-      "newRatio": null,
-      "ratioText": "",
-      "obligationDate": "",
-      "reportType": "[変更報告書No.1]",
-      "time": "12/24 13:26",
-      "title": "野村マイクロについて、北興化は保有割合が減少したと報告 [変更報告書No.1]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4yczhrV2x4WWw5MXdDdnVleFF5cGlRLWNFTXZ4a1haVmF3V1VQTlcyZXh1OEVKTXIzd0FiOFZINW1OYWwtTm1FQkwyV2gxc0IwOUF4ejBlUVRfSXhzNE9taQ?oc=5",
-      "source": "株探5%ルール",
-      "isActivist": false,
-      "investorTag": "個人・事業法人",
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "",
-      "name": "豊和銀",
-      "market": "P",
-      "holder": "SBI証券",
-      "coHolders": "",
-      "action": "買い増し",
-      "prevRatio": null,
-      "newRatio": null,
-      "ratioText": "",
-      "obligationDate": "",
-      "reportType": "[変更報告書No.1]",
-      "time": "12/22 17:00",
-      "title": "豊和銀について、SBI証券は保有割合が増加したと報告 [変更報告書No.1]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5OeGpsWWNhQnNZVHZqY1lkYU1rNFN2Q3NvWGgtRm16SzhaUWZaZ0dxbi15NTdzUzltdF9LMUJwamlJOHViVm1CZ2lDUXNneGJCMEtBb0tCMFJjc3hldkNnWg?oc=5",
       "source": "株探5%ルール",
       "isActivist": false,
       "investorTag": "個人・事業法人",
@@ -1723,7 +1724,14 @@
       "turnoverOku": 0,
       "marketCap": 29420000000.0,
       "marketCapLabel": "294億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "今日 10:50",
+          "title": "GMOグローバルサイン・ホールディングスのWADAXへの不正アクセス、対象が1,018契約に拡大 共用サーバーでも侵害を確認",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMmpSUm9LWVhuUFBvc3JwRkVwdkN3SVhBeF82QW5HcHQweGJsbjlkOE5sRlRFeGZ2TFFGYkt3bGgtRW9ablVKZXhpY1IzOGV2SlMyTFZGSElhbzdCVHFZQmdYSTV3WDIxUVd3Y2ZwRmxIU2s4d3ZzLXRXS3QxWFdKTEl6Q0E1LTFiX1gtcVZ1QmF6d3VDdjlUWGxB?oc=5"
+        }
+      ]
     },
     {
       "code": "8237",
@@ -1777,14 +1785,14 @@
         {
           "kind": "材料",
           "time": "直近",
-          "title": "注目銘柄ダイジェスト（前場）:インフォメティス、オークネット、HENNGEなど 12/30",
-          "url": "https://finance.yahoo.co.jp/news/detail/541d2bb347802bc027682ca8be050991f9fb308a"
+          "title": "キオクシアHD、HENNGE、川崎船など/本日の注目個別銘柄 12/30",
+          "url": "https://finance.yahoo.co.jp/news/detail/4e257b3bd9673f0ea4fd6bbba7ed431d14a7db40"
         },
         {
           "kind": "材料",
           "time": "直近",
-          "title": "キオクシアHD、HENNGE、川崎船など/本日の注目個別銘柄 12/30",
-          "url": "https://finance.yahoo.co.jp/news/detail/4e257b3bd9673f0ea4fd6bbba7ed431d14a7db40"
+          "title": "動いた株・出来た株（前場）part1:不動テトラ、HENNGEなど13社 12/30",
+          "url": "https://finance.yahoo.co.jp/news/detail/bd8cdb767aeacfa5dbce3011c0dfcc067b820e89"
         }
       ]
     },
@@ -1907,9 +1915,9 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "直近",
-          "title": "商船三井-大幅に3日続伸　コンテナ運賃が高騰　地政学リスク上昇も材料視 12/30",
-          "url": "https://finance.yahoo.co.jp/news/detail/dd93c628c577da346984051481e02257e8e6aa79"
+          "time": "今日 12:15",
+          "title": "1株→3株に分割した商船三井株、大納会で上場来高値更新。2027年の新NISAで100株買ったら6月にもらう配当はいくらか 12:15 LIMO",
+          "url": "https://finance.yahoo.co.jp/news/detail/4679bc5e0342d3a2f78987890049c18c28d70b85"
         },
         {
           "kind": "材料",
@@ -1948,7 +1956,14 @@
       "turnoverOku": 0,
       "marketCap": 59217000000.0,
       "marketCapLabel": "592億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "今日 15:08",
+          "title": "(株)ソリトンシステムズ【3040】:株価・株式情報（夜間PTS含む）",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9CQkRXSEVWNHJoSTBvcmFLZ09WVzRmNjdWakhMTVVmOWNNSEdlNXFkYjk0QXpEanpJTTZlSzdhdC1rTXhianJ3M182THdZTXFmV0E?oc=5"
+        }
+      ]
     },
     {
       "code": "7504",
@@ -2226,7 +2241,14 @@
       "turnoverOku": 0,
       "marketCap": 337250000000.0,
       "marketCapLabel": "3,372億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "5%",
+          "time": "12/28 17:05",
+          "title": "航空電子について、シンプレクス・アセットは保有割合が増加したと報告 [変更報告書No.9]",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8yOHU3UXRpQ1FtcHJ1Z0lSbEE5cVVCdk5waXUtTXdPd19VLTRKNURHU3VMYmc5Q09DWXNvNzdEcG9tNk56TWFNemduSm1CQmpBSm9uU3JJVktTT1lUbENQTA?oc=5"
+        }
+      ]
     },
     {
       "code": "3315",
@@ -2393,10 +2415,10 @@
           "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAxR3U3NUdTR1g5VWVtaTdsZ0EtNWRCZHJVUTNZWWg0RjBBNVBUd1Bnc1d2SUFxNG5yUzBZVHlSRVFhdDZ1bkpYSjJhUmw5TUhvdmFSYXpUSWdzdXd2OFBjOW12RQ?oc=5"
         },
         {
-          "kind": "報道",
-          "time": "12/26 07:16",
-          "title": "オービック（4684）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9HWG9sQm5xenBlM0ZlNXJWWEdWU2Q4YWJvV2Y2QmtsSXFWSUFfY2ZIaTV4WDRMSldSdS15NWlYRTlEUkFYTmE5MDdUdzBjQjNnR0dtek5uUjFjVmlNTUE?oc=5"
+          "kind": "材料",
+          "time": "12/28 20:00",
+          "title": "オービックが反落、前日比1.20%安の6833円で取引を終了",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA5MnAtTHdCbHVfSFFzNWRjRWVldXNhZ3U4Wkl5RVdxcXRoWFp1aGpZeVZza0hPOGRmZEFyUkQxX05KN3RlU19qYmdyVk02aWl3MmlQZDlvajF4VXdrSTE2WV9mUQ?oc=5"
         }
       ]
     },
@@ -2696,7 +2718,14 @@
       "turnoverOku": 0,
       "marketCap": 11547000000.0,
       "marketCapLabel": "115億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "昨日 13:11",
+          "title": "ソースネクスト（4344）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE05bXNPaktPUS1acE9RUllmNWd1THZ6V2hVZE9JblM1SklSelNrTnpzRjZNRGNuc3lyMVFqdFRIbWZmQ1hKenBTY2l4cWdQMFJuWVh2cmNlaVVBa0R0ZGc?oc=5"
+        }
+      ]
     },
     {
       "code": "7034",
@@ -2994,9 +3023,9 @@
         },
         {
           "kind": "材料",
-          "time": "12/26 06:55",
-          "title": "東芝デバイス＆ストレージ、売上364億円の販売子会社をレスターと合弁に 51%を譲渡（ビジネス+IT）",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5CZlBINlU4UGp3QkQ2UGlZcnFveC10bUJOX0hwUWE2SzhpdUp1Ym0wd09JLW1TbXlOV3A3ZUVqRnZKbUh6QzZ1a0dnbHNNSjBwZmZORzFhSno3TktPd2lHQXV4YWNfd2F3ek5SdzAzdllnVWpLVEg4aExaZ2JSLTQ?oc=5"
+          "time": "12/26 18:00",
+          "title": "【半導体商社はなぜメーカー系販売会社を取り込むのか】レスター、東芝デバイス子会社化で技術提案力を強化",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1PZDY1dklyY1lhQWdldVZFZFJhMVhsLU41Wlc3S0lCSFpqVmhiOU9KakdIS2gySUJpOHlCOWJwQjF2WVdaOHBXUXBpYlhITmZrUmdOSQ?oc=5"
         }
       ]
     },
@@ -3013,9 +3042,9 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "12/30 14:31",
-          "title": "ハーモニック---大幅反落、年末年始休暇控えて換金売り圧力強まる(フィスコ)",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOVWpCMDhDanRpUHFnVGsxUHpRaU1VVlViWlM2ZU5oLVdZWUhmZExlWUt3eG05b1N6WGFnOHRRdXZNSklzLXhmYjZMQzEtUklnaVYyTENZUjExU2RIb3lRQVRFNE90UkFFNmhCanRnZmxUR3o4ZTNHUTJtWUFNMHhWYUlfenhsQXM?oc=5"
+          "time": "12/30 14:45",
+          "title": "ハーモニック---大幅反落、年末年始休暇控えて換金売り圧力強まる 執筆 Fisco - Investing.com",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4zb29uNWhwUU9BYnNHZ29uQm80SHBUT2p6U1R4WXUtRjR2SHBFcFhsM0FMS2RWRm96V21kQUdJTWw0SUt5cXE0OXpJNnBjWE0teTZWWGYxelQ3RGtJbk9JREc3ZDRZTi1nWG9vcFIwLXc?oc=5"
         },
         {
           "kind": "材料",
@@ -4532,79 +4561,107 @@
   ],
   "news": [
     {
-      "time": "--:--",
+      "time": "11:00",
       "tags": [
         "日本株"
       ],
-      "title": "〔NY石油〕WTI急反発、80ドル台（31日午前） 12/31 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/16eb785cd55b10af7ba24a44e005c971581f272b",
-      "source": "Yahoo"
+      "title": "日立やソニー、半導体の設計人材育成で11社連携 産官学組織が4月稼働",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBBRzlPYnR1MDVVZEpTMklkdXUtb2Z6eDJFWWFLWEhCelpKU3k2QnJaMERTWnpGcUVQanZETHY3UFdleDl5Z2E4WFRVMDlxaTN0NUY5dkRJbWVDN1NQc3hUZnBtZk56RXVCUFRtVQ?oc=5",
+      "source": "日経"
     },
     {
-      "time": "1:22",
-      "tags": [
-        "米国株"
-      ],
-      "title": "〔米株式〕ダウ続落、一時500ドル超の下げ（31日午前11時15分） 1:22 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/17112cc46da4e92b9319254d587b19f0403cb6ef",
-      "source": "Yahoo"
-    },
-    {
-      "time": "00:55",
+      "time": "08:29",
       "tags": [
         "米国株",
         "マクロ"
       ],
-      "title": "米国で中国車排除法が成立 生産も禁止、関税で防げぬ進出に防壁",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1tRmpuZGRMR0FScW82aWFHZVhnSFFlOHJnN28tYXcyZUpFUWZwVzA1N254UmJCUGNTM21mZ3Jzc3lIVXlrX0JnYm8teE9ZU0w5cVNmMk1RU3EwNU9kM0VMUkdGOTNBaEx1b00zMA?oc=5",
+      "title": "トランプ政権、対カナダ自動車関税を35%に 北米協定の軽減は継続",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5xNjNZWFV2ZUpTcXY3a0Vrdi01YXJLczhzRjJHR0U5OFhPWHlJM200T2czYWtqWG5oTU9qSC03M3dTRGJ2U051WjNvdHhxX2FOMHhNMFNjVHBod2dfNjIxdXpJLXpDMkVQdHFNVw?oc=5",
       "source": "日経"
     },
     {
-      "time": "0:09",
+      "time": "7:49",
       "tags": [
         "米国株",
         "マクロ"
       ],
-      "title": "〔米株式〕ダウ続落、252ドル安＝ナスダックも安い（31日午前） 0:09 時事通信",
-      "url": "https://finance.yahoo.co.jp/news/detail/7faa56a5f2a5212af690d0bb6cf3c13dded3ad39",
+      "title": "米国市場データ　ＮＹダウは441ドル安と4日続落　（12月31日） 7:49 株探ニュース",
+      "url": "https://finance.yahoo.co.jp/news/detail/049ca1c827b58dc56da374152df0dcabc15043e4",
       "source": "Yahoo"
     },
     {
-      "time": "12/31 23:59",
+      "time": "07:43",
       "tags": [
-        "米国株",
+        "日本株",
         "マクロ"
       ],
-      "title": "米国株、ダウ続落で始まる 米イランの対立警戒 金利上昇も重荷",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBnZTJ5amx2VW9ScWNqdFFlXzE2aUNmWVhSbHhzSFlDUHNuMVRXRkducjdHd1o2NW5ycU1PYlFuWkdzVHJMa1VrUGI3YjN2R2FtSGhwTnRDR2tBMkRHS2hXb253Y2RqQzdFR2NLYQ?oc=5",
-      "source": "日経"
+      "title": "シカゴ日経平均先物 大取終値比 1030円安 （12月31日）",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE40UTJLYXdBdEJFeTc3b0F5dHA0cEJTb1p6cWFrOEhDUnlsNnAxaEFMVk1sV0xyR0wxSjVqdWNfb0NQcHZFSXByWXZ4X0lyTVVjYjJYM3VWcDZPeXJJYWhUVA?oc=5",
+      "source": "株探"
     },
     {
-      "time": "12/31 23:23",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "ロンドン株31日 続伸、資源株に買い 米関税措置受け銅先物上昇 年間では10%上昇",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5acUhUMTBMSllORGlMQWRER0VhT1hacUpBcXNLanZkWHo5ZHFRdWhIb1FUdGVTeUlndi1BOXJfTHpzNUVRTWgwRnk4NERtSzJhSm9LbnZobUFOY2t6RE1vVkR6WnoydUZXUGp2Ug?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "12/31 20:47",
+      "time": "7:31",
       "tags": [
         "日本株"
       ],
-      "title": "LINEヤフー、地方自治体のAI活用へ社員30人出向 デジタル格差縮小へ",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE85RmJfdGV1SjhnekJRemVUdXlLcldta1MydlJhY1oycXdEUG1Cck95NTVweWNld0xnajNoeEFSZkNOajc0eEpfX2ZkbEotanlqYkhBSmVYckp4bGU1enl6STNqQld3THA4OEJyNA?oc=5",
-      "source": "日経"
+      "title": "〔NY外為〕円、163円近辺（31日） 7:31 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/d39ba945182299b27f8e5e34a3579594918c770e",
+      "source": "Yahoo"
     },
     {
-      "time": "12/31 20:22",
+      "time": "6:55",
       "tags": [
         "米国株",
         "マクロ"
       ],
-      "title": "米銅先物、一時19%高 精製銅にトランプ関税",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBpOVpKTllSREtsZXVibEpyZm1qQTduZXRveENGUGsyalhQVmtXUVFCTFM2UEVfVkU1MDNnVDNCek9mVm1jS2RyZ0NMSjBqVHBuYTRjNV9UTzVKcWtiRm52SmpmQW9fa2VYd192ZQ?oc=5",
+      "title": "〔米株式〕ダウ続落、一時700ドル超安＝原油高や金利上昇が重荷（31日）☆差替 6:55 時事通信",
+      "url": "https://finance.yahoo.co.jp/news/detail/4d4e454e7978612168cbf73f5b5998e5e2f8ee79",
+      "source": "Yahoo"
+    },
+    {
+      "time": "06:46",
+      "tags": [
+        "米国株",
+        "マクロ"
+      ],
+      "title": "米国株、ダウ続落し441ドル安 イラン情勢を警戒 年間では4年連続上昇",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1xbEdXREFDM1lkVEtBV1RKSmhrVlJvZDdScjZKSk81bHNOcGtmeU16Slh1ZUJxa2RmdUJRdVc4NjNjdmtRd3IzUTdHWVJSaC1BSlZEMUtlbWxoekRhek1sdGZrQVZmRXAxYVc4Sg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "05:00",
+      "tags": [
+        "日本株"
+      ],
+      "title": "「人類は終わらない」 AIは道具にすぎず、ガンダム生みの親が語る未来",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5sM2tEdVpvcVd6UjdMVHlBaUctUlF0dk9WYlRFSnlpTFlDTG83LUpjNkhsTGNNMmVnUWhzck5WVGZLbURIMFJDMkthNUNCa2psdFFPeDhOYkowOE9Rb2ZYRG5JWVUwOGw2Wm0ycQ?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "05:00",
+      "tags": [
+        "日本株"
+      ],
+      "title": "「神の座」脅かすAI、バチカンの逆襲 宗教が巨大テックの番人に",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE00Q2NtWElJREoxdGhIRmhkQktzVVlCOGwxbnB3dE9aaGwwdkM1eTNLZWNFZE9tSTY3cEFPVVFRTmdaY0MxRUttakRVdHJtT2c1b1FONE9rcjVEQXk1NXNBTmhmaTZIQnl1d0wwcg?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "05:00",
+      "tags": [
+        "日本株"
+      ],
+      "title": "広島・呉、旧海軍の街が半導体装置の拠点に 製鉄所閉鎖を乗り越え",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5WS201bzk5eHVWTmNxM2VvUmI0Tkp4MGNWcktpREdpQ1g2QjN1RUc5VG10VGQxTHUzZEZ3dzBlbFl1aTJtVzg3Y3JVNjFUMFQtUkZ1TElfcFA2SXhsaFZsOUt2WFdZaFJ6cFZseQ?oc=5",
+      "source": "日経"
+    },
+    {
+      "time": "03:39",
+      "tags": [
+        "マクロ"
+      ],
+      "title": "鉱山のフリーポート株が一時14.9%高 米国が精錬銅に関税を導入",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBGQVltM3pwWmNTdTZwOE9BeDc4TlNWeVhJSUUxYUpRNWl3bm52bVFVaEh2LTI1MkhlejhjYzB1WmtSaTlQcFE5cnNvVDVLUGJHVWY0ZUpBVHZhWkhtYjg4a1NOU0pvS25oZ3Vibg?oc=5",
       "source": "日経"
     },
     {
@@ -4617,34 +4674,13 @@
       "source": "株探"
     },
     {
-      "time": "12/31 07:50",
+      "time": "12/30 20:30",
       "tags": [
-        "日本株",
-        "マクロ"
+        "日本株"
       ],
-      "title": "シカゴ日経平均先物 大取終値比 505円安 （12月30日）",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1pdkdVd2xYRVNBbFRiUGRiQ2RXRVJKVzdicjRRSGxJRjJyZzI1QVhhbndDZFF0cUZNNEg1cUZzZE5EZy13OGVhakhyV25oSTBkNUV0NlgyOExLZy0zX0JoTA?oc=5",
+      "title": "30日＝シンガポール・日経平均先物寄り付き6万0590円（-265円）",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1BLTR1UHVQd3NfemYwbmFnY3NqUnpyWHBYNjhrOGJOUGVQR2ZRc3BGMm1EeHBNUmpiWTFnUmpxZjRfUWUzSVkxVERBTFhuazdsZ3c?oc=5",
       "source": "株探"
-    },
-    {
-      "time": "12/31 07:12",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "日経平均先物、大取の夜間取引で下落 510円安の6万700円",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5kVE5mLUpqSkRmbWJaeENUU0dwYkNBcURkaDdSb1RMUnpTeWZoODV6U04yX1lza1MxVWhvSHJweXBHei03dDYzcGY5MjZNV3Q1T0swYm9tV0JodVAtY1IyRmlJNGJESXM1SmIxcw?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "12/31 06:30",
-      "tags": [
-        "米国株",
-        "マクロ"
-      ],
-      "title": "NYダウ続落、493ドル安 半導体・大型ハイテクの一角に売り",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9wOTNTV3FXTHpHYXdlakRjQnV6N1BsSDA5YmxKb29qUWtZbWJ2cjRXaHZmSTAwb2R0ZnN5cjdBcmhmQzNpQjluVmxRaV9aNzRLLTRkdHNzblNROS1uSUwwd1N0dnZNQ3dTek9uZg?oc=5",
-      "source": "日経"
     },
     {
       "time": "12/30 16:49",
@@ -4653,16 +4689,6 @@
       ],
       "title": "【↑】日経平均 大引け｜ 続伸、非AI株が買われ6万1000円台を回復 (12月30日)",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9oMFBmMkZ5RmxvejBfUU8yQTVkTEhmRkdqNGJURVlwMk1ZNjYzTHB0dEVOb0ZSUC05c2FGTC1HSm9SdFZTSzBPaThRQzNsaVN0cWJ1QmpFRFJQUjZraGFjcA?oc=5",
-      "source": "株探"
-    },
-    {
-      "time": "12/30 11:31",
-      "tags": [
-        "日本株",
-        "マクロ"
-      ],
-      "title": "日経平均30日前引け＝続伸、229円高の6万985円",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA5OXdlcTlRNHc4cnpRSWsxbXZZLTIzYTd6R0FPcnVOMkhHMUdUaV9KZGZ3OWdrTlZTTjhzUWw1NjBLQml3SXNkUjYtWUdsSW90Z3hrcUppaUtEc2g0blZXMw?oc=5",
       "source": "株探"
     }
   ],
@@ -6011,10 +6037,10 @@
     "OK Playwright地合い指標取得(v57): ['touraku', 'nikkeiVI', 'shortRatio', 'perEps', 'ntRatio', 'marginBalance', 'marginPL', 'investorFlows']",
     "OK YahooAPI[日経平均株価]: 61,060.46 (+304.65 / +0.50%)",
     "OK YahooAPI[東証グロース250ETF]: 568.90 (+3.90 / +0.69%)",
-    "OK YahooAPI[S&P 500]: 7,234.93 (-96.51 / -1.32%)",
+    "OK YahooAPI[S&P 500]: 7,265.61 (-65.83 / -0.90%)",
     "OK ニュース統合(v55.1): 14件",
     "OK 株探会社開示(kabutan.jp/disclosures/)大量保有・主要株主異動: 2件",
-    "OK 大量保有5%ルール＋会社開示統合(v57): 全32件 (アクティビスト=4件 / 開示=2件)",
+    "OK 大量保有5%ルール＋会社開示統合(v57): 全32件 (アクティビスト=5件 / 開示=2件)",
     "OK TDnet走査(1p): トピック=0社 / 月次=0件(増0/減0)",
     "OK ランキング[値上がり率]: 50件 (％取得済=50件)",
     "OK ランキング[値下がり率]: 50件 (％取得済=50件)",
@@ -6023,14 +6049,14 @@
     "WARN 株探売買代金 page=1 失敗: 405 Client Error: Not Allowed for url: https://kabutan.jp/warning/trading_value_ranking?page=1",
     "OK 株探売買代金ランキング: 0件 (％取得済=0件)",
     "OK ランキング[売買代金]: 40件 (％取得済=39件)",
-    "OK モメンタムTOP5: 対象50社 / クリア0件 / 1位=セグエグループ(55.4)",
+    "OK モメンタムTOP5: 対象50社 / クリア40件 / 1位=不動テトラ(94.0)",
     "OK 前日比％全件補完(429対策済): 対象=40社 / 成功=40社",
-    "OK 値動き根拠ニュース多段探索(v56): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=34件",
+    "OK 値動き根拠ニュース多段探索(v56): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=38件",
     "OK 財務省CSV[日10年国債]: 2.765% (12/25, 19日分)",
-    "OK マクロ[米10年国債]: 5.179 (+0.000 / +0.00%)",
-    "OK マクロ[ドル円]: 162.88 (+0.00 / +0.00%)",
-    "OK マクロ[ゴールド]: 3593.7 (+0.0 / +0.00%)",
-    "OK マクロ[WTI原油]: 80.94 (-0.00 / -0.00%)"
+    "OK マクロ[米10年国債]: 5.200 (+0.000 / +0.00%)",
+    "OK マクロ[ドル円]: 162.55 (+0.12 / +0.08%)",
+    "OK マクロ[ゴールド]: 3588.9 (-7.8 / -0.22%)",
+    "OK マクロ[WTI原油]: 80.64 (-0.23 / -0.28%)"
   ],
   "breadth": {
     "advancers": 744,
