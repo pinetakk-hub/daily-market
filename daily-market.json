@@ -1,8 +1,8 @@
 {
   "patchVersion": 57,
   "dateLabel": "2027年1月2日(土) の相場",
-  "updatedAt": "2027-01-02 00:16 JST",
-  "sourceLabel": "GitHub Actions自動更新 (01/02 00:16)",
+  "updatedAt": "2027-01-02 00:42 JST",
+  "sourceLabel": "GitHub Actions自動更新 (01/02 00:42)",
   "indices": [
     {
       "code": "0000",
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "00:16",
+    "asOf": "00:42",
     "totalScanned": 50,
     "clearedCount": 0,
     "items": [
@@ -2912,7 +2912,20 @@
       "turnoverOku": 0,
       "marketCap": 125970000000.0,
       "marketCapLabel": "1,260億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "決算",
+          "time": "12/30 17:00",
+          "title": "湖北工業(株)【6524】:決算情報",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5BZ3ZHc2VVa3p0TlRuRmVGTm5DbXhia2JLZWlTdHZtcl9vZjUwRV9XVWxTc0toODZ5MV9vVEtRdE5pWHR0Wm5uQWhCRFg3TUctYXFXMDBpQkNPVjAzZGh1NQ?oc=5"
+        },
+        {
+          "kind": "報道",
+          "time": "12/30 17:00",
+          "title": "湖北工業(株)【6524】:株価・株式情報（夜間PTS含む）",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5ONlo4alloS1lTaVZtTEFQNUJEaFI4RnB6eXpqc1hQTzhaMXAwTUY2cTlvZDdPNGg5YldqRno4dnRZOU5iX1Y2amVZbzZUQjF1Ymc?oc=5"
+        }
+      ]
     },
     {
       "code": "2325",
@@ -6068,7 +6081,7 @@
     "OK ランキング[売買代金]: 40件 (％取得済=39件)",
     "OK モメンタムTOP5: 対象50社 / クリア0件 / 1位=セグエグループ(55.4)",
     "OK 前日比％全件補完(429対策済): 対象=40社 / 成功=40社",
-    "OK 値動き根拠ニュース多段探索(v56): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=40件",
+    "OK 値動き根拠ニュース多段探索(v56): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=41件",
     "OK 財務省CSV[日10年国債]: 2.765% (12/25, 19日分)",
     "OK マクロ[米10年国債]: 5.200 (+0.000 / +0.00%)",
     "OK マクロ[ドル円]: 162.55 (-0.00 / -0.00%)",
