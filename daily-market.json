@@ -1,8 +1,8 @@
 {
   "patchVersion": 57,
   "dateLabel": "2027年1月1日(金) の相場",
-  "updatedAt": "2027-01-01 21:41 JST",
-  "sourceLabel": "GitHub Actions自動更新 (01/01 21:41)",
+  "updatedAt": "2027-01-01 23:51 JST",
+  "sourceLabel": "GitHub Actions自動更新 (01/01 23:51)",
   "indices": [
     {
       "code": "0000",
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "21:41",
+    "asOf": "23:51",
     "totalScanned": 50,
     "clearedCount": 40,
     "items": [
@@ -1398,6 +1398,27 @@
     },
     {
       "code": "",
+      "name": "長府製",
+      "market": "P",
+      "holder": "株式会社長府共済会",
+      "coHolders": "",
+      "action": "新規5%超",
+      "prevRatio": null,
+      "newRatio": null,
+      "ratioText": "",
+      "obligationDate": "",
+      "reportType": "[大量保有報告書]",
+      "time": "12/25 17:50",
+      "title": "長府製について、株式会社長府共済会は保有割合が5%を超えたと報告 [大量保有報告書]",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9EVjl4ZUtqVEE2ZEkwV2MzcWhsRkxEajd5MzNMN21oUW9GcnM4RGptb1psU3B2bnJVeFBxVi1ETnh3OFo0cl9PN25qeU5xVTJ2RkpkSnlXRUNnSHh4RXZ0dA?oc=5",
+      "source": "株探5%ルール",
+      "isActivist": false,
+      "investorTag": "個人・事業法人",
+      "marketCap": 0.0,
+      "marketCapLabel": ""
+    },
+    {
+      "code": "",
       "name": "ＨＩＳ",
       "market": "P",
       "holder": "米山 実香氏",
@@ -1411,27 +1432,6 @@
       "time": "12/25 17:47",
       "title": "ＨＩＳについて、米山 実香氏は保有割合が5%を超えたと報告 [大量保有報告書]",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5JeUhQWlRBOUdfd3FfdmNleFNja0hSa3BXMFgxOTJJY3VReE5kanZOd0lJSGV6RldWRVU2R0NtX3dPSG9hY1c3d0t6VEZNWnBvMWRVOVp1VlAzMThKc1A3Vw?oc=5",
-      "source": "株探5%ルール",
-      "isActivist": false,
-      "investorTag": "個人・事業法人",
-      "marketCap": 0.0,
-      "marketCapLabel": ""
-    },
-    {
-      "code": "",
-      "name": "アーキテクツ",
-      "market": "P",
-      "holder": "ベーア・ディミトリー・フィリップ氏",
-      "coHolders": "",
-      "action": "5%未満",
-      "prevRatio": null,
-      "newRatio": null,
-      "ratioText": "",
-      "obligationDate": "",
-      "reportType": "[変更報告書No.5]",
-      "time": "12/25 17:46",
-      "title": "アーキテクツについて、ベーア・ディミトリー・フィリップ氏は保有割合が5%未満に減少したと報告 [変更報告書No.5]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5iYjF2WnM4SFZjMVhwUEp4YVpoWE5FQW5pSG41U2JzZC1BQklDaE1NSFllUVVMZlYzX3J6Qk1PWVZNcUhJNGZobFhBWnY0VUhUdTFtX3dmNWtYN1FBVm1hVg?oc=5",
       "source": "株探5%ルール",
       "isActivist": false,
       "investorTag": "個人・事業法人",
@@ -2724,6 +2724,12 @@
           "time": "昨日 13:11",
           "title": "ソースネクスト（4344）の業績・財務｜LIMO＆ファイナンス｜専門家と実務家が発信する金融経済ニュースサイト",
           "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE05bXNPaktPUS1acE9RUllmNWd1THZ6V2hVZE9JblM1SklSelNrTnpzRjZNRGNuc3lyMVFqdFRIbWZmQ1hKenBTY2l4cWdQMFJuWVh2cmNlaVVBa0R0ZGc?oc=5"
+        },
+        {
+          "kind": "報道",
+          "time": "12/30 17:00",
+          "title": "ソースネクスト(株)【4344】:株価・株式情報（夜間PTS含む）",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBFb2pocHdxOUFxZmlmWW5PQ2dTNjBlV0ZNcTVyWkhscllqaGpyeDI1eVhaUHMtSTlUMlhyOU1kQ2ZSTmFaZkR0ZkNoeWRIQ2tOS3c?oc=5"
         }
       ]
     },
@@ -2908,16 +2914,16 @@
       "marketCapLabel": "1,260億円",
       "reasons": [
         {
+          "kind": "決算",
+          "time": "12/30 17:00",
+          "title": "湖北工業(株)【6524】:決算情報",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5BZ3ZHc2VVa3p0TlRuRmVGTm5DbXhia2JLZWlTdHZtcl9vZjUwRV9XVWxTc0toODZ5MV9vVEtRdE5pWHR0Wm5uQWhCRFg3TUctYXFXMDBpQkNPVjAzZGh1NQ?oc=5"
+        },
+        {
           "kind": "報道",
           "time": "12/30 17:00",
           "title": "湖北工業(株)【6524】:株価・株式情報（夜間PTS含む）",
           "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5ONlo4alloS1lTaVZtTEFQNUJEaFI4RnB6eXpqc1hQTzhaMXAwTUY2cTlvZDdPNGg5YldqRno4dnRZOU5iX1Y2amVZbzZUQjF1Ymc?oc=5"
-        },
-        {
-          "kind": "報道",
-          "time": "12/30 15:59",
-          "title": "湖北工業(株)【6524】:今の株価の理由は？値動きの背景をAIが解説",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9xakZObWgzb1gyUVNGRFRaUzlzYXpNOVpSb0lMVWZRd0M1a05qcDBEX2x6RHIzeHFjbGs4ZmhkbnZoSWJZQ295SEh5UXBRTDV1Xzd5eU1zNlZKRXRMQ0VV?oc=5"
         }
       ]
     },
@@ -4582,6 +4588,15 @@
   ],
   "news": [
     {
+      "time": "11:00",
+      "tags": [
+        "日本株"
+      ],
+      "title": "日立やソニー、半導体の設計人材育成で11社連携 産官学組織が4月稼働",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBBRzlPYnR1MDVVZEpTMklkdXUtb2Z6eDJFWWFLWEhCelpKU3k2QnJaMERTWnpGcUVQanZETHY3UFdleDl5Z2E4WFRVMDlxaTN0NUY5dkRJbWVDN1NQc3hUZnBtZk56RXVCUFRtVQ?oc=5",
+      "source": "日経"
+    },
+    {
       "time": "08:29",
       "tags": [
         "米国株",
@@ -4631,6 +4646,16 @@
       "source": "Yahoo"
     },
     {
+      "time": "06:49",
+      "tags": [
+        "日本株",
+        "マクロ"
+      ],
+      "title": "シカゴ日本株先物概況・31日 日経平均先物は525円安の6万160円",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9OdElNOGFpZGRHd3lYYjZObGtqLU43cFd6enVRbFJKTnc0T2NoelhrcGxuMnBtLUtQb0hMa1kxZFRkUGExOHZCVWlQdFBSdEtCLUhTWnViM0t1VmtuMWFOVS0tQURwd1pNSWt6cA?oc=5",
+      "source": "日経"
+    },
+    {
       "time": "06:46",
       "tags": [
         "米国株",
@@ -4666,24 +4691,6 @@
       ],
       "title": "AI主権、Europe2031で描かれた「絶望シナリオ」 日本への教訓は",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9zOVZDRXM5Y3lWUXc1ZVhUYkVsMUpEUHYxQnBGT05hSHFTcXBvQ285dEdYQzZhVlZXblZmcS1VMS1ZOEJ5UEE4RHh5WVZKT0tTUDE4NFZQZ3E1VGRsMjdWbjVuamVIX1JXMFBHeg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "03:39",
-      "tags": [
-        "マクロ"
-      ],
-      "title": "鉱山のフリーポート株が一時14.9%高 米国が精錬銅に関税を導入",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBGQVltM3pwWmNTdTZwOE9BeDc4TlNWeVhJSUUxYUpRNWl3bm52bVFVaEh2LTI1MkhlejhjYzB1WmtSaTlQcFE5cnNvVDVLUGJHVWY0ZUpBVHZhWkhtYjg4a1NOU0pvS25oZ3Vibg?oc=5",
-      "source": "日経"
-    },
-    {
-      "time": "02:00",
-      "tags": [
-        "日本株"
-      ],
-      "title": "AI「暴走」抑止へ27年が分岐点 生物兵器・北朝鮮の工作…脅威生む人の驕り",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE01LVk5WTRkMlVibkFwZnJ4M0JjLWVkS2lSXzRpRFM1Mk1lWG5kaUxLRGREODBwWVNPV2RXNktSanFTWWZtcmhDT2luYXlQS09ybDJQSFQyckU2cFhFUUhSZWY2bk1kdmhoYk51OQ?oc=5",
       "source": "日経"
     },
     {
