@@ -1,8 +1,8 @@
 {
   "patchVersion": 57,
   "dateLabel": "2027年1月2日(土) の相場",
-  "updatedAt": "2027-01-02 00:42 JST",
-  "sourceLabel": "GitHub Actions自動更新 (01/02 00:42)",
+  "updatedAt": "2027-01-02 00:58 JST",
+  "sourceLabel": "GitHub Actions自動更新 (01/02 00:58)",
   "indices": [
     {
       "code": "0000",
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "00:42",
+    "asOf": "00:58",
     "totalScanned": 50,
     "clearedCount": 0,
     "items": [
@@ -3072,20 +3072,7 @@
       "turnoverOku": 0,
       "marketCap": 665636000000.0,
       "marketCapLabel": "6,656億円",
-      "reasons": [
-        {
-          "kind": "材料",
-          "time": "12/30 13:59",
-          "title": "ハーモニックDは3日ぶり反落､4連休前に短期利益確定売り",
-          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9NUkJsb3hLbnNYX0NiM2t5aV9NVWhRelR0NVdMZ0xqN2ZuN3p4NThIZjZMTDNSdllRd1JWS2hfWFdmUVZLd2hfY1hVZzFnMVk3VUNTbGwzMA?oc=5"
-        },
-        {
-          "kind": "報道",
-          "time": "12/30 17:00",
-          "title": "(株)ハーモニック・ドライブ・システムズ【6324】:株価・株式情報（夜間PTS含む）",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9KZ1loeHVyZWtjSGY3OGdLaTEzc2dIVWpQaW5MdmxqZkQ2Y0pzMjViNVM1c2RrRXZaVWVDQmxVdHNUXzhvaEt2b2NOWEtySElzZkE?oc=5"
-        }
-      ]
+      "reasons": []
     },
     {
       "code": "5344",
@@ -6081,7 +6068,7 @@
     "OK ランキング[売買代金]: 40件 (％取得済=39件)",
     "OK モメンタムTOP5: 対象50社 / クリア0件 / 1位=セグエグループ(55.4)",
     "OK 前日比％全件補完(429対策済): 対象=40社 / 成功=40社",
-    "OK 値動き根拠ニュース多段探索(v56): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=41件",
+    "OK 値動き根拠ニュース多段探索(v56): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=40件",
     "OK 財務省CSV[日10年国債]: 2.765% (12/25, 19日分)",
     "OK マクロ[米10年国債]: 5.200 (+0.000 / +0.00%)",
     "OK マクロ[ドル円]: 162.55 (-0.00 / -0.00%)",
