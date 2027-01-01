@@ -1,8 +1,8 @@
 {
   "patchVersion": 57,
   "dateLabel": "2027年1月1日(金) の相場",
-  "updatedAt": "2027-01-01 19:10 JST",
-  "sourceLabel": "GitHub Actions自動更新 (01/01 19:10)",
+  "updatedAt": "2027-01-01 21:41 JST",
+  "sourceLabel": "GitHub Actions自動更新 (01/01 21:41)",
   "indices": [
     {
       "code": "0000",
@@ -79,7 +79,7 @@
     }
   ],
   "momentumTop5": {
-    "asOf": "19:10",
+    "asOf": "21:41",
     "totalScanned": 50,
     "clearedCount": 40,
     "items": [
@@ -604,19 +604,19 @@
       "items": [
         {
           "name": "海外投資家",
-          "valueOku": -337
+          "valueOku": -336
         },
         {
           "name": "個人",
-          "valueOku": 641
+          "valueOku": 640
         },
         {
           "name": "投資信託",
-          "valueOku": -4277
+          "valueOku": -4276
         },
         {
           "name": "信託銀行",
-          "valueOku": -3932
+          "valueOku": -3931
         },
         {
           "name": "証券自己",
@@ -2022,15 +2022,15 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "直近",
-          "title": "キオクシア---反落、米メモリー株の下落などで売りが先行 12/30",
-          "url": "https://finance.yahoo.co.jp/news/detail/e395f8d53e501fb3a525fb1e16ce021c8f14bed0"
+          "time": "今日 21:20",
+          "title": "株主優待名人･桐谷さんが｢2026年に儲けた株＆損した株｣公開！ 保有株のTOBで200万円超も儲けた一方、IDOMの優待廃止やキオクシアの高値掴みで損失も！ 21:20 ダイヤモンド・ザイ",
+          "url": "https://finance.yahoo.co.jp/news/detail/3ef139df0deb7402a367041b27682acbc81c6172"
         },
         {
           "kind": "材料",
           "time": "直近",
-          "title": "キオクシアHD、HENNGE、川崎船など/本日の注目個別銘柄 12/30",
-          "url": "https://finance.yahoo.co.jp/news/detail/4e257b3bd9673f0ea4fd6bbba7ed431d14a7db40"
+          "title": "キオクシア---反落、米メモリー株の下落などで売りが先行 12/30",
+          "url": "https://finance.yahoo.co.jp/news/detail/e395f8d53e501fb3a525fb1e16ce021c8f14bed0"
         }
       ]
     },
@@ -2824,7 +2824,14 @@
       "turnoverOku": 0,
       "marketCap": 8966000000.0,
       "marketCapLabel": "90億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "12/30 17:00",
+          "title": "ＫＬａｂ(株)【3656】:株価・株式情報（夜間PTS含む）",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBCdlVHNC1qWVVrbTdnVmpPLVIzWEtiOXZvOWdvUmw0UHVuZmJIX1U5OGQzQUtsaVR4ODE3a2psRlRITzFJRzRXLXl4Tl83ZUJMdlE?oc=5"
+        }
+      ]
     },
     {
       "code": "3196",
@@ -2880,7 +2887,14 @@
       "turnoverOku": 0,
       "marketCap": 43949000000.0,
       "marketCapLabel": "439億円",
-      "reasons": []
+      "reasons": [
+        {
+          "kind": "報道",
+          "time": "12/30 17:00",
+          "title": "(株)ユーグレナ【2931】:株価・株式情報（夜間PTS含む）",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBNcVZzOEN3VmdBYmNZUl9iQVNlWTZTamNGei1ycDFweUJnVDgwRnVoNGZ1ZWN6MHJyUFZpeFY4VmlJdWJheWVIN1cxVlQ0YWp2VkE?oc=5"
+        }
+      ]
     },
     {
       "code": "6524",
@@ -2960,6 +2974,12 @@
           "time": "12/29 14:16",
           "title": "動いた株・出来た株（前場）part2:KOKUSAI ELECTRIC、Orchestra Holdingsなど15社(フィスコ)",
           "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNYURPRUdsb1lsQVhjalQzUzJKTnNYNE1vbThNTTJrN1dBQTVDR1RJZ1NIbXZIRWJTNlVSNjNWN3ZWbm5teThVdk1ZelNUMWxrWF9COTJFYmRkaVMxZDJSUEhpMlBPdXFHMUNqYUdfZ0Y1TTlHR0FOcy1yRmtoQ1VXb25SVldNdUU?oc=5"
+        },
+        {
+          "kind": "報道",
+          "time": "12/30 17:00",
+          "title": "(株)Ｏｒｃｈｅｓｔｒａ Ｈｏｌｄｉｎｇｓ【6533】:株価・株式情報（夜間PTS含む）",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE15bmppRzVtQ3hfckdsVXk1SmpNbFZIeVlCQWxRYWNRV013SjEzMkFnT0VrUlFHcGU3OU85YndhZ0JBQUJHN25vQi1FdURhRGZsclE?oc=5"
         }
       ]
     },
@@ -3049,15 +3069,15 @@
       "reasons": [
         {
           "kind": "材料",
-          "time": "12/30 14:45",
-          "title": "ハーモニック---大幅反落、年末年始休暇控えて換金売り圧力強まる 執筆 Fisco - Investing.com",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4zb29uNWhwUU9BYnNHZ29uQm80SHBUT2p6U1R4WXUtRjR2SHBFcFhsM0FMS2RWRm96V21kQUdJTWw0SUt5cXE0OXpJNnBjWE0teTZWWGYxelQ3RGtJbk9JREc3ZDRZTi1nWG9vcFIwLXc?oc=5"
-        },
-        {
-          "kind": "材料",
           "time": "12/30 13:59",
           "title": "ハーモニックDは3日ぶり反落､4連休前に短期利益確定売り",
           "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9NUkJsb3hLbnNYX0NiM2t5aV9NVWhRelR0NVdMZ0xqN2ZuN3p4NThIZjZMTDNSdllRd1JWS2hfWFdmUVZLd2hfY1hVZzFnMVk3VUNTbGwzMA?oc=5"
+        },
+        {
+          "kind": "報道",
+          "time": "12/30 17:00",
+          "title": "(株)ハーモニック・ドライブ・システムズ【6324】:株価・株式情報（夜間PTS含む）",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9KZ1loeHVyZWtjSGY3OGdLaTEzc2dIVWpQaW5MdmxqZkQ2Y0pzMjViNVM1c2RrRXZaVWVDQmxVdHNUXzhvaEt2b2NOWEtySElzZkE?oc=5"
         }
       ]
     },
@@ -4562,15 +4582,6 @@
   ],
   "news": [
     {
-      "time": "11:00",
-      "tags": [
-        "日本株"
-      ],
-      "title": "日立やソニー、半導体の設計人材育成で11社連携 産官学組織が4月稼働",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBBRzlPYnR1MDVVZEpTMklkdXUtb2Z6eDJFWWFLWEhCelpKU3k2QnJaMERTWnpGcUVQanZETHY3UFdleDl5Z2E4WFRVMDlxaTN0NUY5dkRJbWVDN1NQc3hUZnBtZk56RXVCUFRtVQ?oc=5",
-      "source": "日経"
-    },
-    {
       "time": "08:29",
       "tags": [
         "米国株",
@@ -4630,6 +4641,16 @@
       "source": "日経"
     },
     {
+      "time": "05:19",
+      "tags": [
+        "日本株",
+        "米国株"
+      ],
+      "title": "ＮＹ各市場 5時台 ダウ平均は501ドル安 シカゴ日経平均先物は6万120円",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1Fbnd6amVKVUVZTFkxWHpqdHdSVE5RUWNSYnRBMTEzLWcxbGFZUmhvSTVBUVJMWktuaFNfVm9ITV9pdTBld3FpaXM2YmxTNWU1TFMzQmx3OHhjd1RsRzJ0OA?oc=5",
+      "source": "株探"
+    },
+    {
       "time": "05:00",
       "tags": [
         "日本株"
@@ -4643,8 +4664,8 @@
       "tags": [
         "日本株"
       ],
-      "title": "「神の座」脅かすAI、バチカンの逆襲 宗教が巨大テックの番人に",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE00Q2NtWElJREoxdGhIRmhkQktzVVlCOGwxbnB3dE9aaGwwdkM1eTNLZWNFZE9tSTY3cEFPVVFRTmdaY0MxRUttakRVdHJtT2c1b1FONE9rcjVEQXk1NXNBTmhmaTZIQnl1d0wwcg?oc=5",
+      "title": "AI主権、Europe2031で描かれた「絶望シナリオ」 日本への教訓は",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9zOVZDRXM5Y3lWUXc1ZVhUYkVsMUpEUHYxQnBGT05hSHFTcXBvQ285dEdYQzZhVlZXblZmcS1VMS1ZOEJ5UEE4RHh5WVZKT0tTUDE4NFZQZ3E1VGRsMjdWbjVuamVIX1JXMFBHeg?oc=5",
       "source": "日経"
     },
     {
@@ -4661,7 +4682,7 @@
       "tags": [
         "日本株"
       ],
-      "title": "AI vs 驕れる人類 27年にも人知超え、「暴走」抑止・共存へ分岐点",
+      "title": "AI「暴走」抑止へ27年が分岐点 生物兵器・北朝鮮の工作…脅威生む人の驕り",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE01LVk5WTRkMlVibkFwZnJ4M0JjLWVkS2lSXzRpRFM1Mk1lWG5kaUxLRGREODBwWVNPV2RXNktSanFTWWZtcmhDT2luYXlQS09ybDJQSFQyckU2cFhFUUhSZWY2bk1kdmhoYk51OQ?oc=5",
       "source": "日経"
     },
@@ -4685,13 +4706,13 @@
       "source": "株探"
     },
     {
-      "time": "12/30 20:30",
+      "time": "12/31 00:00",
       "tags": [
         "日本株"
       ],
-      "title": "30日＝シンガポール・日経平均先物寄り付き6万0590円（-265円）",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1BLTR1UHVQd3NfemYwbmFnY3NqUnpyWHBYNjhrOGJOUGVQR2ZRc3BGMm1EeHBNUmpiWTFnUmpxZjRfUWUzSVkxVERBTFhuazdsZ3c?oc=5",
-      "source": "株探"
+      "title": "「教皇のAI」、バチカンの逆襲 宗教が巨大テックの番人に",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE00Q2NtWElJREoxdGhIRmhkQktzVVlCOGwxbnB3dE9aaGwwdkM1eTNLZWNFZE9tSTY3cEFPVVFRTmdaY0MxRUttakRVdHJtT2c1b1FONE9rcjVEQXk1NXNBTmhmaTZIQnl1d0wwcg?oc=5",
+      "source": "日経"
     }
   ],
   "mcapCache": {
@@ -6053,7 +6074,7 @@
     "OK ランキング[売買代金]: 40件 (％取得済=39件)",
     "OK モメンタムTOP5: 対象50社 / クリア40件 / 1位=不動テトラ(94.0)",
     "OK 前日比％全件補完(429対策済): 対象=40社 / 成功=40社",
-    "OK 値動き根拠ニュース多段探索(v56): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=39件",
+    "OK 値動き根拠ニュース多段探索(v56): 対象50社 (Yahoo補完35社 / Google補完20社) → 根拠付与=41件",
     "OK 財務省CSV[日10年国債]: 2.765% (12/25, 19日分)",
     "OK マクロ[米10年国債]: 5.200 (+0.000 / +0.00%)",
     "OK マクロ[ドル円]: 162.55 (+0.12 / +0.08%)",
